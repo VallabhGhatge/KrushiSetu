@@ -3,7 +3,7 @@ import { Menu as MenuIcon, Search, FavoriteBorder, AccountCircle } from "@mui/ic
 import { KrushiSetu } from "../constants/constant"
 
 const StyledAppBar = styled(AppBar)({
-    background: '#9afd82',
+    background: '#F5F7F9',
     boxShadow: 'none',
 })
 
@@ -36,6 +36,10 @@ const OptionsWrapper = styled(Box)({
     }
 })
 
+const StyledButton = styled(Button)({
+    background: '#01AA4F'
+})
+
 const Header = ({toggleDrawer}) => {
   return (
     <StyledAppBar >
@@ -48,7 +52,7 @@ const Header = ({toggleDrawer}) => {
             </SearchWrapper>
 
             <OptionsWrapper>
-                <Button variant="contained">Upgrade</Button>
+                <StyledButton  variant="contained">Upgrade</StyledButton>
                 <FavoriteBorder />
                 <AccountCircle />
             </OptionsWrapper>

@@ -3,6 +3,7 @@ import Login from "./auth/LogIn.jsx";
 import Signup from "./auth/SignUp.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./auth/ProfileForm.jsx";
+
 const App = () => {
   return (
     <Router>

@@ -1,12 +1,15 @@
 import { Drawer } from "@mui/material";
 import SideBarContent from "./SideBarContent";
+import { AppProvider } from '@toolpad/core/AppProvider';
 
 
-const SideBar = ({openDrawer}) => {
+const SideBar = ({toggleDrawer, openDrawer}) => {
   return (
-    <Drawer
+    <AppProvider>
+        <Drawer
         anchor='left'
         open={openDrawer}
+        onClose={toggleDrawer}
         hideBackdrop={true}
         ModalProps={{
             keepMounted: true
@@ -14,16 +17,20 @@ const SideBar = ({openDrawer}) => {
         variant="persistent"
         sx={{
             '& .MuiDrawer-paper': {
-                marginTop: '69px',
+                marginTop: '68px',
                 width: 200,
-                background: '#9afd82',
+                background: '#F5F7F9',
                 borderRight: 'none',
                 height: 'calc(100vh - 69px)'
             }
         }}
+            
     >
         <SideBarContent />
+
     </Drawer>
+    </AppProvider>
+    
   )
 }
 
