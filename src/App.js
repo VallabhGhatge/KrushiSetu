@@ -2,6 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./auth/LogIn.jsx";
 import Signup from "./auth/SignUp.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+
+
+
 const App = () => {
   return (
     <Router>
