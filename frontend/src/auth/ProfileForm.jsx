@@ -19,6 +19,13 @@ import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "./firebase-config/firebase";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  CitySelect,
+  CountrySelect,
+  StateSelect,
+} from "react-country-state-city";
+// import "react-country-state-city/dist/react-country-state-city.css";
 
 const profileStyles = {
   container: {
@@ -50,26 +57,48 @@ const profileStyles = {
 };
 
 const Profile = () => {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
+  const [region, setRegion] = useState("");
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
 
   const [userDetails, setUserDetails] = useState(null);
   const [formData, setFormData] = useState({
     firstName: "",
-    middleName: "",
     lastName: "",
     gender: "",
     age: "",
+
+    country: "",
+    state: "",
+    tahsil: "",
+
     role: "",
+    email: userDetails?.email || "",
+    phoneNumber: userDetails?.phoneNumber || "",
   });
 
   useEffect(() => {
     const user = auth.currentUser;
     if (user) {
+      const isPhoneLogin = user.providerData.some(
+        (provider) => provider.providerId === "phone"
+      );
+
       setUserDetails({
         username: user.displayName || "User",
-        email: user.email,
+        email: isPhoneLogin ? null : user.email,
+        phoneNumber: isPhoneLogin ? user.phoneNumber : null,
         photoURL: user.photoURL,
       });
+
+      setFormData((prevData) => ({
+        ...prevData,
+        email: isPhoneLogin ? "" : user.email,
+        phoneNumber: isPhoneLogin ? "" : user.phoneNumber,
+      }));
     }
   }, []);
 
@@ -90,9 +119,40 @@ const Profile = () => {
     }));
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
-    console.log("User Details Submitted:", formData);
+    try {
+      const response = await fetch("http://localhost:5000/api/user-data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        alert(data.message);
+        setFormData({
+          firstName: "",
+          lastName: "",
+          gender: "",
+          country: "",
+          state: "",
+          tahsil: "",
+          age: "",
+          role: "",
+          email: userDetails?.email || "",
+          phoneNumber: userDetails?.phoneNumber || "",
+        });
+        navigate("/home");
+      } else {
+        throw new Error("Failed to submit form");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("There was an error submitting the form");
+    }
   };
 
   if (!userDetails) {
@@ -112,18 +172,21 @@ const Profile = () => {
           {userDetails.username.charAt(0).toUpperCase()}
         </Avatar>
         <Typography variant="h5" gutterBottom>
-          Welcome, {userDetails.username}!
+          {t("welcome")}, {userDetails.username}!
         </Typography>
         <Typography variant="body1" color="textSecondary">
-          Email: {userDetails.email}
+          {userDetails.phoneNumber
+            ? `${t("phone")}: ${userDetails.phoneNumber}`
+            : `${t("email")}: ${userDetails.email}`}
         </Typography>
+
         <Button
           variant="contained"
           color="error"
           style={profileStyles.button}
           onClick={handleSignOut}
         >
-          Sign Out
+          {t("signout")}
         </Button>
       </Paper>
 
@@ -137,35 +200,124 @@ const Profile = () => {
         }}
       >
         <Typography variant="h6" gutterBottom>
-          Update Your Details
+          {t("updateDetails")}
         </Typography>
         <form onSubmit={handleFormSubmit} style={profileStyles.form}>
           <TextField
-            label="First Name"
+            label={t("firstname")}
             name="firstName"
             value={formData.firstName}
             onChange={handleInputChange}
             fullWidth
             margin="normal"
           />
+
           <TextField
-            label="Middle Name"
-            name="middleName"
-            value={formData.middleName}
-            onChange={handleInputChange}
-            fullWidth
-            margin="normal"
-          />
-          <TextField
-            label="Last Name"
+            label={t("lastname")}
             name="lastName"
             value={formData.lastName}
             onChange={handleInputChange}
             fullWidth
             margin="normal"
           />
+          {userDetails.phoneNumber ? (
+            <TextField
+              label={t("phone")}
+              name="phoneNumber"
+              value={userDetails.phoneNumber}
+              fullWidth
+              margin="normal"
+              disabled
+            />
+          ) : (
+            <TextField
+              label={t("email")}
+              name="email"
+              value={userDetails.email}
+              fullWidth
+              margin="normal"
+              disabled
+            />
+          )}
+          <div>
+            <FormControl fullWidth margin="normal">
+              <CountrySelect
+                onChange={(e) => {
+                  setCountryid(e.id);
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    country: e.name,
+                  }));
+                }}
+                placeHolder={t("selectCountry")}
+                region={region}
+                defaultValue={{ id: 101, name: "India" }}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+                name="country"
+                value={formData.country}
+              />
+            </FormControl>
+
+            <FormControl fullWidth margin="normal">
+              <FormLabel>{t("state")}</FormLabel>
+              <StateSelect
+                countryid={countryid}
+                onChange={(e) => {
+                  setstateid(e.id);
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    state: e.name,
+                  }));
+                }}
+                placeHolder={t("selectState")}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+                name="state"
+                value={formData.state}
+              />
+            </FormControl>
+
+            <FormControl fullWidth margin="normal">
+              <FormLabel>{t("tahsil")}</FormLabel>
+              <CitySelect
+                countryid={countryid}
+                stateid={stateid}
+                onChange={(e) => {
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    tahsil: e.name,
+                  }));
+                }}
+                placeHolder={t("selectTahsil")}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+                name="tahsil"
+                value={formData.tahsil}
+              />
+            </FormControl>
+          </div>
+
           <FormControl component="fieldset" margin="normal" fullWidth>
-            <FormLabel component="legend">Gender</FormLabel>
+            <FormLabel component="legend">{t("gender")}</FormLabel>
             <RadioGroup
               row
               name="gender"
@@ -175,30 +327,34 @@ const Profile = () => {
               <FormControlLabel
                 value="female"
                 control={<Radio />}
-                label="Female"
+                label={t("female")}
               />
-              <FormControlLabel value="male" control={<Radio />} label="Male" />
+              <FormControlLabel
+                value="male"
+                control={<Radio />}
+                label={t("male")}
+              />
               <FormControlLabel
                 value="other"
                 control={<Radio />}
-                label="Other"
+                label={t("others")}
               />
             </RadioGroup>
           </FormControl>
           <FormControl fullWidth margin="normal">
-            <InputLabel id="role-label">Role</InputLabel>
+            <InputLabel id="role-label">{t("role")}</InputLabel>
             <Select
               labelId="role-label"
               name="role"
               value={formData.role}
               onChange={handleInputChange}
             >
-              <MenuItem value="Buyer">Buyer</MenuItem>
-              <MenuItem value="Seller">Seller</MenuItem>
+              <MenuItem value="Buyer">{t("buyer")}</MenuItem>
+              <MenuItem value="Seller">{t("seller")}</MenuItem>
             </Select>
           </FormControl>
           <TextField
-            label="Age"
+            label={t("age")}
             name="age"
             type="number"
             value={formData.age}
@@ -212,7 +368,7 @@ const Profile = () => {
             type="submit"
             style={profileStyles.button}
           >
-            Submit
+            {t("submit")}
           </Button>
         </form>
       </Paper>

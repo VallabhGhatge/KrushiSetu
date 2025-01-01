@@ -1,0 +1,36 @@
+{
+  "signup": "साइन अप करा",
+  "login": "लॉगिन करा",
+  "phone": "फोन नंबर ",
+  "google": "गूगल",
+  "otp": "ओटीपी टाका",
+  "enterotp": "ओटीपी..",
+  "verify": "ओटीपी तपासा",
+  "or": "किंवा",
+
+  "welcome": "आपले स्वागत आहे",
+  "email": "ईमेल",
+  "signout": "साइन आउट",
+
+  "updateDetails": "आपली माहिती भरा",
+  "firstname": "पहिले नाव",
+  "middlename": "मधले नाव",
+  "lastname": "आडनाव",
+
+  "country": "देश",
+  "selectCountry": "देश निवडा",
+  "state": "राज्य",
+  "selectState": "राज्य निवडा",
+  "tahsil": "तालुका",
+  "selectTahsil": "तालुका निवडा",
+
+  "gender": "लिंग",
+  "male": "पुरुष",
+  "female": "महिला",
+  "others": "इतर",
+  "role": "भूमिका",
+  "seller": "विक्रेता",
+  "buyer": "खरेदीदार",
+  "age": "वय",
+  "submit": "फॉर्म सबमिट करा"
+}

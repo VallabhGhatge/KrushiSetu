@@ -1,0 +1,36 @@
+{
+  "welcome": "Welcome",
+  "signup": "Sign Up",
+  "login": "Log In",
+  "phone": "Enter phone number",
+  "otp": "Send OTP",
+  "enterotp": "Enter OTP",
+  "verify": "Verify",
+  "or": "Or",
+
+  "welcome": "Welcome",
+  "email": "email",
+  "signout": "Sign Out",
+
+  "updateDetails": "Update your details",
+  "firstname": "First name",
+  "middlename": "Middle name",
+  "lastname": "Last name",
+
+  "countryt": "Country",
+  "selectCountry": "Select Country",
+  "state": "State",
+  "selectState": "Select State",
+  "tahsil": "Tehsil",
+  "selectTahsil": "Select Tehsil",
+
+  "gender": "Gender",
+  "male": "Male",
+  "female": "Female",
+  "others": "Others",
+  "role": "Role",
+  "seller": "Seller",
+  "buyer": "Buyer",
+  "age": "Age",
+  "submit": "Submit Form"
+}
