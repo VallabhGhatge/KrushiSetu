@@ -10,7 +10,6 @@ import InfoIcon from "@mui/icons-material/Info";
 import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import { AppProvider } from "@toolpad/core/AppProvider";
 import { DashboardLayout } from "@toolpad/core/DashboardLayout";
-import { PageContainer } from "@toolpad/core/PageContainer";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import IconButton from "@mui/material/IconButton";
@@ -29,6 +28,7 @@ import Settings from "./Settings";
 import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
+
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -60,7 +60,7 @@ const NAVIGATION = [
   },
   {
     segment: "list-property",
-    title: "List Property",
+    title: "List Plot",
     icon: <FeaturedPlayListIcon />,
   },
   {
@@ -211,7 +211,7 @@ const Dashboard = (props) => {
         return <PlansPricing />;
       case "/profile":
         return <Profile />;
-      case "/wishlist":
+      case "/wishlist": 
         return <Wishlist />;
       case "/settings":
         return <Settings />;
