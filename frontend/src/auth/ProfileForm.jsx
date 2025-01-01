@@ -70,6 +70,11 @@ const Profile = () => {
     lastName: "",
     gender: "",
     age: "",
+
+    country: "",
+    state: "",
+    tahsil: "",
+
     role: "",
     email: userDetails?.email || "",
     phoneNumber: userDetails?.phoneNumber || "",
@@ -132,6 +137,9 @@ const Profile = () => {
           firstName: "",
           lastName: "",
           gender: "",
+          country: "",
+          state: "",
+          tahsil: "",
           age: "",
           role: "",
           email: userDetails?.email || "",
@@ -203,14 +211,7 @@ const Profile = () => {
             fullWidth
             margin="normal"
           />
-          {/* <TextField
-            label={t("middlename")}
-            name="middleName"
-            value={formData.middleName}
-            onChange={handleInputChange}
-            fullWidth
-            margin="normal"
-          /> */}
+
           <TextField
             label={t("lastname")}
             name="lastName"
@@ -257,6 +258,8 @@ const Profile = () => {
                   fontFamily: "Roboto, sans-serif",
                   width: "90%",
                 }}
+                name="country"
+                value={formData.country}
               />
             </FormControl>
 
@@ -277,6 +280,8 @@ const Profile = () => {
                   fontFamily: "Roboto, sans-serif",
                   width: "90%",
                 }}
+                name="state"
+                value={formData.state}
               />
             </FormControl>
 
@@ -297,6 +302,8 @@ const Profile = () => {
                   fontFamily: "Roboto, sans-serif",
                   width: "90%",
                 }}
+                name="tahsil"
+                value={formData.tahsil}
               />
             </FormControl>
           </div>

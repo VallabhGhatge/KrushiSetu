@@ -25,6 +25,9 @@ const userSchema = new mongoose.Schema({
   role: String,
   email: String,
   phoneNumber: Number,
+  country: String,
+  state: String,
+  tahsil: String,
 });
 
 const User = mongoose.model("User", userSchema);
