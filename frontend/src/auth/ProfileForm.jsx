@@ -241,10 +241,13 @@ const Profile = () => {
           )}
           <div>
             <FormControl fullWidth margin="normal">
-              <FormLabel>{t("country")}</FormLabel>
               <CountrySelect
                 onChange={(e) => {
                   setCountryid(e.id);
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    country: e.name,
+                  }));
                 }}
                 placeHolder={t("selectCountry")}
                 region={region}
@@ -252,7 +255,6 @@ const Profile = () => {
                 style={{
                   marginTop: "8px",
                   padding: "20px",
-
                   borderRadius: "4px",
                   border: "1px solid rgba(0, 0, 0, 0.23)",
                   fontFamily: "Roboto, sans-serif",
@@ -269,12 +271,15 @@ const Profile = () => {
                 countryid={countryid}
                 onChange={(e) => {
                   setstateid(e.id);
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    state: e.name,
+                  }));
                 }}
                 placeHolder={t("selectState")}
                 style={{
                   marginTop: "8px",
                   padding: "20px",
-
                   borderRadius: "4px",
                   border: "1px solid rgba(0, 0, 0, 0.23)",
                   fontFamily: "Roboto, sans-serif",
@@ -291,7 +296,10 @@ const Profile = () => {
                 countryid={countryid}
                 stateid={stateid}
                 onChange={(e) => {
-                  console.log(e);
+                  setFormData((prevData) => ({
+                    ...prevData,
+                    tahsil: e.name,
+                  }));
                 }}
                 placeHolder={t("selectTahsil")}
                 style={{
