@@ -16,6 +16,14 @@
   "firstname": "First name",
   "middlename": "Middle name",
   "lastname": "Last name",
+
+  "countryt": "Country",
+  "selectCountry": "Select Country",
+  "state": "State",
+  "selectState": "Select State",
+  "tahsil": "Tehsil",
+  "selectTahsil": "Select Tehsil",
+
   "gender": "Gender",
   "male": "Male",
   "female": "Female",

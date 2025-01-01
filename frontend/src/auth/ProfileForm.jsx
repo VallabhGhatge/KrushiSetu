@@ -20,6 +20,12 @@ import { signOut } from "firebase/auth";
 import { auth } from "./firebase-config/firebase";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  CitySelect,
+  CountrySelect,
+  StateSelect,
+} from "react-country-state-city";
+// import "react-country-state-city/dist/react-country-state-city.css";
 
 const profileStyles = {
   container: {
@@ -54,6 +60,9 @@ const Profile = () => {
   const { t } = useTranslation();
 
   const navigate = useNavigate();
+  const [region, setRegion] = useState("");
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
 
   const [userDetails, setUserDetails] = useState(null);
   const [formData, setFormData] = useState({
@@ -229,6 +238,68 @@ const Profile = () => {
               disabled
             />
           )}
+          <div>
+            <FormControl fullWidth margin="normal">
+              <FormLabel>{t("country")}</FormLabel>
+              <CountrySelect
+                onChange={(e) => {
+                  setCountryid(e.id);
+                }}
+                placeHolder={t("selectCountry")}
+                region={region}
+                defaultValue={{ id: 101, name: "India" }}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+              />
+            </FormControl>
+
+            <FormControl fullWidth margin="normal">
+              <FormLabel>{t("state")}</FormLabel>
+              <StateSelect
+                countryid={countryid}
+                onChange={(e) => {
+                  setstateid(e.id);
+                }}
+                placeHolder={t("selectState")}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+              />
+            </FormControl>
+
+            <FormControl fullWidth margin="normal">
+              <FormLabel>{t("tahsil")}</FormLabel>
+              <CitySelect
+                countryid={countryid}
+                stateid={stateid}
+                onChange={(e) => {
+                  console.log(e);
+                }}
+                placeHolder={t("selectTahsil")}
+                style={{
+                  marginTop: "8px",
+                  padding: "20px",
+                  borderRadius: "4px",
+                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  fontFamily: "Roboto, sans-serif",
+                  width: "90%",
+                }}
+              />
+            </FormControl>
+          </div>
 
           <FormControl component="fieldset" margin="normal" fullWidth>
             <FormLabel component="legend">{t("gender")}</FormLabel>
@@ -251,7 +322,7 @@ const Profile = () => {
               <FormControlLabel
                 value="other"
                 control={<Radio />}
-                label={t("other")}
+                label={t("others")}
               />
             </RadioGroup>
           </FormControl>

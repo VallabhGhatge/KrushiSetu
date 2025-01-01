@@ -16,6 +16,14 @@
   "firstname": "पहिले नाव",
   "middlename": "मधले नाव",
   "lastname": "आडनाव",
+
+  "country": "देश",
+  "selectCountry": "देश निवडा",
+  "state": "राज्य",
+  "selectState": "राज्य निवडा",
+  "tahsil": "तालुका",
+  "selectTahsil": "तालुका निवडा",
+
   "gender": "लिंग",
   "male": "पुरुष",
   "female": "महिला",

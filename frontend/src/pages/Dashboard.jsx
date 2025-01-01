@@ -30,6 +30,7 @@ import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
 import { WindowSharp } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -109,6 +110,8 @@ function useDemoRouter(initialPath) {
 }
 
 function ToolbarActionsSearch() {
+  const navigate = useNavigate();
+
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -145,10 +148,7 @@ function ToolbarActionsSearch() {
         }}
       />
       <Stack direction="row" alignItems="center" spacing={2}>
-        <StyledButton
-          variant="contained"
-          onClick={() => (WindowSharp.location.href = "/signup")}
-        >
+        <StyledButton variant="contained" onClick={() => navigate("/signup")}>
           Log In
         </StyledButton>
         <StyledButton variant="contained">
@@ -156,7 +156,11 @@ function ToolbarActionsSearch() {
           <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
         </StyledButton>
         <StyledFavoriteIcon fontSize="large" color="primary" />
-        <StyledPersonIcon fontSize="large" color="primary" />
+        <StyledPersonIcon
+          fontSize="large"
+          color="primary"
+          onClick={() => navigate("/profile")}
+        />
       </Stack>
     </Stack>
   );
@@ -195,14 +199,14 @@ const demoTheme = extendTheme({
 const Dashboard = (props) => {
   const { window } = props;
 
-  const router = useDemoRouter("/dashboard");
+  const router = useDemoRouter("/home");
 
   const activePage = useActivePage();
 
   const renderPageContent = () => {
     console.log("router:", router.pathname);
     switch (router.pathname) {
-      case "/dashboard":
+      case "/home":
         return <Home />;
       case "/search":
         return <Search />;
