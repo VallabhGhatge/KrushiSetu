@@ -29,6 +29,7 @@ import Settings from "./Settings";
 import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
+import { WindowSharp } from "@mui/icons-material";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -44,8 +45,6 @@ const StyledFavoriteIcon = styled(FavoriteIcon)({
 const StyledPersonIcon = styled(PersonIcon)({
   color: "#01AA4F",
 });
-
-
 
 const NAVIGATION = [
   {
@@ -146,9 +145,12 @@ function ToolbarActionsSearch() {
         }}
       />
       <Stack direction="row" alignItems="center" spacing={2}>
-        <Typography fontFamily={"sans-serif"} fontWeight={500}>
-          LogIn
-        </Typography>
+        <StyledButton
+          variant="contained"
+          onClick={() => (WindowSharp.location.href = "/signup")}
+        >
+          Log In
+        </StyledButton>
         <StyledButton variant="contained">
           Upgrade
           <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
@@ -198,13 +200,12 @@ const Dashboard = (props) => {
   const activePage = useActivePage();
 
   const renderPageContent = () => {
-    
-    console.log("router:",router.pathname);
+    console.log("router:", router.pathname);
     switch (router.pathname) {
       case "/dashboard":
         return <Home />;
       case "/search":
-        return <Search />;      
+        return <Search />;
       case "/list-property":
         return <ListProperty />;
       case "/plans-pricing":
@@ -220,7 +221,7 @@ const Dashboard = (props) => {
       case "/support":
         return <Support />;
       default:
-        return <Home />; // Default to DashboardHome if no match
+        return <Home />;
     }
   };
   return (
