@@ -3,7 +3,6 @@ import {
   Typography,
   Button,
   Paper,
-  Grid2,
   TextField,
   Box,
   FormControl,
@@ -25,7 +24,6 @@ import {
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
-// import "react-country-state-city/dist/react-country-state-city.css";
 
 const profileStyles = {
   container: {
@@ -58,7 +56,6 @@ const profileStyles = {
 
 const Profile = () => {
   const { t } = useTranslation();
-
   const navigate = useNavigate();
   const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
@@ -70,14 +67,12 @@ const Profile = () => {
     lastName: "",
     gender: "",
     age: "",
-
-    country: "",
+    country: "India",
     state: "",
     tahsil: "",
-
     role: "",
-    email: userDetails?.email || "",
-    phoneNumber: userDetails?.phoneNumber || "",
+    email: "",
+    phoneNumber: "",
   });
 
   useEffect(() => {
@@ -89,15 +84,15 @@ const Profile = () => {
 
       setUserDetails({
         username: user.displayName || "User",
-        email: isPhoneLogin ? null : user.email,
-        phoneNumber: isPhoneLogin ? user.phoneNumber : null,
+        email: user.email || "",
+        phoneNumber: isPhoneLogin ? user.phoneNumber : "",
         photoURL: user.photoURL,
       });
 
       setFormData((prevData) => ({
         ...prevData,
-        email: isPhoneLogin ? "" : user.email,
-        phoneNumber: isPhoneLogin ? "" : user.phoneNumber,
+        email: user.email || "",
+        phoneNumber: isPhoneLogin ? user.phoneNumber : "",
       }));
     }
   }, []);
@@ -137,7 +132,7 @@ const Profile = () => {
           firstName: "",
           lastName: "",
           gender: "",
-          country: "",
+          country: "India",
           state: "",
           tahsil: "",
           age: "",
@@ -179,7 +174,6 @@ const Profile = () => {
             ? `${t("phone")}: ${userDetails.phoneNumber}`
             : `${t("email")}: ${userDetails.email}`}
         </Typography>
-
         <Button
           variant="contained"
           color="error"
@@ -220,25 +214,26 @@ const Profile = () => {
             fullWidth
             margin="normal"
           />
-          {userDetails.phoneNumber ? (
-            <TextField
-              label={t("phone")}
-              name="phoneNumber"
-              value={userDetails.phoneNumber}
-              fullWidth
-              margin="normal"
-              disabled
-            />
-          ) : (
-            <TextField
-              label={t("email")}
-              name="email"
-              value={userDetails.email}
-              fullWidth
-              margin="normal"
-              disabled
-            />
-          )}
+
+          <TextField
+            label={t("phone")}
+            name="phoneNumber"
+            value={formData.phoneNumber}
+            onChange={handleInputChange}
+            fullWidth
+            margin="normal"
+          />
+
+          <TextField
+            label={t("email")}
+            name="email"
+            value={formData.email}
+            onChange={handleInputChange}
+            fullWidth
+            margin="normal"
+            disabled={!userDetails.phoneNumber}
+          />
+
           <div>
             <FormControl fullWidth margin="normal">
               <CountrySelect
@@ -262,6 +257,7 @@ const Profile = () => {
                 }}
                 name="country"
                 value={formData.country}
+                disabled
               />
             </FormControl>
 
@@ -315,7 +311,6 @@ const Profile = () => {
               />
             </FormControl>
           </div>
-
           <FormControl component="fieldset" margin="normal" fullWidth>
             <FormLabel component="legend">{t("gender")}</FormLabel>
             <RadioGroup
@@ -362,6 +357,7 @@ const Profile = () => {
             fullWidth
             margin="normal"
           />
+
           <Button
             variant="contained"
             color="primary"

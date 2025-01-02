@@ -2,12 +2,13 @@ import React, { useRef, useState } from "react";
 import {
   Avatar,
   Button,
-  Grid2,
+  Grid,
   Paper,
   TextField,
   Typography,
   IconButton,
 } from "@mui/material";
+import CircularProgress from "@mui/material/CircularProgress";
 import firebase from "./firebase-config/firebase";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { auth, googleProvider } from "./firebase-config/firebase";
@@ -24,7 +25,8 @@ const paperStyle = {
   borderRadius: "15px",
   backgroundColor: "#ffffff",
   boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-  width: 350,
+  width: "100%",
+  maxWidth: "400px",
 };
 const avatarStyle = {
   backgroundColor: "#4CAF50",
@@ -34,12 +36,11 @@ const buttonStyle = {
   marginTop: "20px",
   borderRadius: "30px",
   fontSize: "16px",
+  width: "100%",
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
   cursor: "pointer",
-  marginLeft: "auto",
-  marginRight: "auto",
 };
 const languageIconStyle = {
   position: "absolute",
@@ -53,37 +54,43 @@ const SignUp = () => {
   const [otp, setOtp] = useState("");
   const [verificationId, setVerificationId] = useState("");
   const [showOtpField, setShowOtpField] = useState(false);
+  const [loadingOTP, setLoadingOTP] = useState(false);
+  const [loadingGoogle, setLoadingGoogle] = useState(false);
   const recaptchaRef = useRef(null);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
-  const requestOTP = () => {
+  const requestOTP = async () => {
     if (!phone) {
       alert("Please enter a valid phone number.");
       return;
     }
 
+    setLoadingOTP(true);
     if (recaptchaRef.current) {
       recaptchaRef.current.innerHTML = '<div id="recaptcha"></div>';
     }
+
     const verifier = new firebase.auth.RecaptchaVerifier("recaptcha", {
       size: "invisible",
     });
 
-    firebase
-      .auth()
-      .signInWithPhoneNumber(phone, verifier)
-      .then((confirmationResult) => {
-        setVerificationId(confirmationResult.verificationId);
-        alert("OTP sent to your phone number.");
-        setShowOtpField(true);
-      })
-      .catch((error) => {
-        console.error("Error requesting OTP:", error.message);
-        alert("Failed to send OTP. Please try again.");
-      });
+    try {
+      const confirmationResult = await firebase
+        .auth()
+        .signInWithPhoneNumber(phone, verifier);
+      setVerificationId(confirmationResult.verificationId);
+      alert("OTP sent to your phone number.");
+      setShowOtpField(true);
+    } catch (error) {
+      console.error("Error requesting OTP:", error.message);
+      alert("Failed to send OTP. Please try again.");
+    } finally {
+      setLoadingOTP(false);
+    }
   };
 
-  const verifyOTP = () => {
+  const verifyOTP = async () => {
     if (!otp || !verificationId) {
       alert("Please enter the OTP.");
       return;
@@ -93,31 +100,32 @@ const SignUp = () => {
       verificationId,
       otp
     );
-    firebase
-      .auth()
-      .signInWithCredential(credential)
-      .then(async (userCredential) => {
-        const user = userCredential.user;
-        console.log("User logged in successfully!", user);
 
-        const response = await fetch(
-          `http://localhost:5000/api/check-user/${user.phoneNumber}`
-        );
-        const data = await response.json();
+    try {
+      const userCredential = await firebase
+        .auth()
+        .signInWithCredential(credential);
+      const user = userCredential.user;
+      console.log("User logged in successfully!", user.phoneNumber);
 
-        if (data.exists) {
-          navigate("/home");
-        } else {
-          navigate("/userform");
-        }
-      })
-      .catch((error) => {
-        console.error("Error verifying OTP:", error.message);
-        alert("Invalid OTP. Please try again.");
-      });
+      const response = await fetch(
+        `http://localhost:5000/api/check-user-by-phone/${user.phoneNumber}`
+      );
+      const data = await response.json();
+
+      if (data.exists) {
+        navigate("/home");
+      } else {
+        navigate("/userform");
+      }
+    } catch (error) {
+      console.error("Error verifying OTP:", error.message);
+      alert("Invalid OTP. Please try again.");
+    }
   };
 
   const signInWithGoogle = async () => {
+    setLoadingGoogle(true);
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
@@ -136,10 +144,10 @@ const SignUp = () => {
     } catch (error) {
       console.error("Google login error:", error.message);
       alert("Error logging in with Google. Please try again.");
+    } finally {
+      setLoadingGoogle(false);
     }
   };
-
-  const { t } = useTranslation();
 
   return (
     <div style={{ position: "relative" }}>
@@ -150,16 +158,16 @@ const SignUp = () => {
       >
         <Language fontSize="large" />
       </IconButton>
-      <Grid2 container justifyContent="center">
+      <Grid container justifyContent="center">
         <Paper elevation={6} style={paperStyle}>
-          <Grid2 align="center">
+          <Grid align="center">
             <Avatar style={avatarStyle}>
               <LockOutlinedIcon />
             </Avatar>
             <Typography variant="h5" fontWeight="bold">
               {t("signup")}
             </Typography>
-          </Grid2>
+          </Grid>
 
           <TextField
             label={t("phone")}
@@ -177,9 +185,16 @@ const SignUp = () => {
             color="primary"
             style={buttonStyle}
             onClick={requestOTP}
+            disabled={loadingOTP}
           >
-            {t("otp")}
-            <SendIcon style={{ marginLeft: "5px" }} />
+            {loadingOTP ? (
+              <CircularProgress size={24} style={{ color: "white" }} />
+            ) : (
+              <>
+                {t("otp")}
+                <SendIcon style={{ marginLeft: "5px" }} />
+              </>
+            )}
           </Button>
 
           {showOtpField && (
@@ -212,12 +227,19 @@ const SignUp = () => {
             color="secondary"
             style={buttonStyle}
             onClick={signInWithGoogle}
+            disabled={loadingGoogle}
           >
-            <Google style={{ marginRight: "5px" }} />
-            {t("google")}
+            {loadingGoogle ? (
+              <CircularProgress size={24} style={{ color: "white" }} />
+            ) : (
+              <>
+                <Google style={{ marginRight: "5px" }} />
+                {t("google")}
+              </>
+            )}
           </Button>
         </Paper>
-      </Grid2>
+      </Grid>
     </div>
   );
 };

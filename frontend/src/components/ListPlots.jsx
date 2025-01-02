@@ -13,7 +13,7 @@ import {
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
-import "react-country-state-city/dist/react-country-state-city.css";
+// import "react-country-state-city/dist/react-country-state-city.css";
 
 const ListPlots = () => {
   const [address, setAddress] = useState("");
@@ -25,14 +25,12 @@ const ListPlots = () => {
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
 
-  
-
   const handleChange = (event) => {
     const { target } = event;
     const value = target.value;
     const name = target.name;
 
-    console.log("data submited",name,value);
+    console.log("data submited", name, value);
 
     switch (name) {
       case "address":
@@ -110,7 +108,7 @@ const ListPlots = () => {
         <Typography sx={{ m: 1, fontSize: 15, fontWeight: 500 }}>
           Select State, District, Taluka & Village*
         </Typography>
-        <Box sx={{display:'flex', flexDirection:'row', m:1, gap:5 }}>
+        <Box sx={{ display: "flex", flexDirection: "row", m: 1, gap: 5 }}>
           <CountrySelect
             onChange={(e) => {
               setCountryid(e.id);
@@ -120,6 +118,14 @@ const ListPlots = () => {
             defaultValue={{ id: 101, name: "India" }}
             onClick={handleChange}
             name="country"
+            style={{
+              marginTop: "8px",
+              padding: "12px",
+              borderRadius: "4px",
+              border: "1px solid rgba(0, 0, 0, 0.23)",
+              fontFamily: "Roboto, sans-serif",
+              width: "90%",
+            }}
           />
 
           <StateSelect
@@ -130,6 +136,14 @@ const ListPlots = () => {
             placeHolder="Select State"
             onClick={handleChange}
             name="state"
+            style={{
+              marginTop: "8px",
+              padding: "12px",
+              borderRadius: "4px",
+              border: "1px solid rgba(0, 0, 0, 0.23)",
+              fontFamily: "Roboto, sans-serif",
+              width: "90%",
+            }}
           />
 
           <CitySelect
@@ -141,6 +155,14 @@ const ListPlots = () => {
             placeHolder="Select City"
             onClick={handleChange}
             name="city"
+            style={{
+              marginTop: "8px",
+              padding: "12px",
+              borderRadius: "4px",
+              border: "1px solid rgba(0, 0, 0, 0.23)",
+              fontFamily: "Roboto, sans-serif",
+              width: "90%",
+            }}
           />
         </Box>
       </Box>
@@ -158,7 +180,11 @@ const ListPlots = () => {
             Select Category*
           </Typography>
           <FormControl sx={{ m: 1, width: "25ch" }} size="small">
-            <InputLabel htmlFor="grouped-native-select" onChange={handleChange} name="category">
+            <InputLabel
+              htmlFor="grouped-native-select"
+              onChange={handleChange}
+              name="category"
+            >
               Category
             </InputLabel>
             <Select
@@ -248,7 +274,12 @@ const ListPlots = () => {
           >
             Contact no*
           </Typography>
-          <TextField id="outlined-basic" size="small" onChange={handleChange} name="contactNumber" />
+          <TextField
+            id="outlined-basic"
+            size="small"
+            onChange={handleChange}
+            name="contactNumber"
+          />
         </Box>
       </Box>
 
