@@ -152,6 +152,7 @@ const ListPlots = () => {
     setplotCategory(typeof value === "string" ? value.split(",") : value);
   };
 
+
   return (
     <Box>
       <Typography

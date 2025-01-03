@@ -19,7 +19,7 @@
   "middlename": "Middle name",
   "lastname": "Last name",
 
-  "countryt": "Country",
+  "country": "Country",
   "selectCountry": "Select Country",
   "state": "State",
   "selectState": "Select State",

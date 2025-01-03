@@ -6,11 +6,14 @@ import {
   Paper,
   Box,
   Skeleton,
+  Stack,
+  TextField,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../auth/firebase-config/firebase";
 import { useTranslation } from "react-i18next";
+import EditIcon from "@mui/icons-material/Edit";
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -99,56 +102,200 @@ const Profile = () => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        padding: "20px",
+        width: "100%",
       }}
     >
-      <Avatar src={userDetails.photoURL} sx={{ width: 90, height: 90, mb: 2 }}>
-        {userDetails.username.charAt(0).toUpperCase()}
-      </Avatar>
-      <Typography variant="h5" gutterBottom>
-        {t("welcome")}, {userDetails.username}!
-      </Typography>
-
-      {userData && (
-        <>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("email")}: {userData.email}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("firstname")}: {userData.firstName}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("lastname")}: {userData.lastName}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("gender")}: {userData.gender}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("age")}: {userData.age}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("country")}: {userData.country}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("state")}: {userData.state}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("tahsil")}: {userData.tahsil}
-          </Typography>
-          <Typography variant="body1" color="textSecondary" gutterBottom>
-            {t("phone")}: {userData.phoneNumber}
-          </Typography>
-        </>
-      )}
-
-      <Button
-        variant="contained"
-        color="error"
-        sx={{ mt: 2 }}
-        onClick={handleSignOut}
+      <Paper
+        elevation={3}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          padding: 5,
+          borderBottom: "1px solid gray",
+          width: "100%",
+          height: "100%",
+        }}
       >
-        {t("signout")}
-      </Button>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 50,
+            width: "100%",
+            marginBottom: 5,
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 50,
+              }}
+            >
+              <Button
+                variant="contained"
+                sx={{ background: "#01AA4F", gap: 1 }}
+              >
+                Edit
+                <EditIcon sx={{ width: 20 }} />
+              </Button>
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <Typography
+                  sx={{ fontSize: 20, color: "#01AA4F", fontWeight: 600 }}
+                >
+                  {t("welcome")}, {userDetails.username}!
+                </Typography>
+                <Typography sx={{ fontSize: 13 }}>
+                  {t("email")}: {userDetails.email}
+                </Typography>
+              </Box>
+            </Box>
+            <Avatar
+              src={userDetails.photoURL}
+              sx={{ width: 50, height: 50, mb: 2,  display:'flex',justifyContent:'center', alignItems:'center'}}
+            >
+              {userDetails.username.charAt(0).toUpperCase()}
+            </Avatar>
+          </Box>
+        </Box>
+
+        {userData && (
+          <>
+            <Box sx={{ display: "flex", flexDirection: "column" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 10,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography>
+                  <Typography> {t("firstname")}</Typography>
+                  <Typography>
+                    <TextField
+                      value={userData.firstName}
+                      disabled
+                      size="small"
+                    />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("lastname")}</Typography>
+                  <Typography>
+                    <TextField
+                      value={userData.lastName}
+                      disabled
+                      size="small"
+                    />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("phone")}</Typography>
+                  <Typography>
+                    <TextField
+                      value={userData.phoneNumber}
+                      disabled
+                      size="small"
+                    />
+                  </Typography>
+                </Typography>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 10,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography>
+                  <Typography>{t("country")}</Typography>
+                  <Typography>
+                    <TextField value={userData.country} disabled size="small" />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("state")}</Typography>
+                  <Typography>
+                    <TextField value={userData.state} disabled size="small" />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("tahsil")}</Typography>
+                  <Typography>
+                    <TextField value={userData.tahsil} disabled size="small" />
+                  </Typography>
+                </Typography>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 10,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography>
+                  <Typography>{t("gender")}</Typography>
+                  <Typography>
+                    <TextField value={userData.gender} disabled size="small" />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("role")}</Typography>
+                  <Typography>
+                    <TextField value={userData.role} disabled size="small" />
+                  </Typography>
+                </Typography>
+
+                <Typography>
+                  <Typography>{t("age")}</Typography>
+                  <Typography>
+                    <TextField value={userData.age} disabled size="small" />
+                  </Typography>
+                </Typography>
+              </Box>
+            </Box>
+          </>
+        )}
+
+        <Button
+          variant="contained"
+          color="error"
+          sx={{ mt: 2 }}
+          onClick={handleSignOut}
+          style={{ marginRight: 750 }}
+        >
+          {t("signout")}
+        </Button>
+      </Paper>
     </Box>
   );
 };

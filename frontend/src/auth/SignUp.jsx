@@ -7,6 +7,7 @@ import {
   TextField,
   Typography,
   IconButton,
+  Box,
 } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import firebase from "./firebase-config/firebase";
@@ -15,39 +16,14 @@ import { auth, googleProvider } from "./firebase-config/firebase";
 import { useNavigate } from "react-router-dom";
 import "react-phone-input-2/lib/style.css";
 import SendIcon from "@mui/icons-material/Send";
-import { CheckCircleOutline, Google, Language } from "@mui/icons-material";
+import {
+  CheckCircleOutline,
+  Flare,
+  Google,
+  Language,
+} from "@mui/icons-material";
 import { signInWithPopup } from "@firebase/auth";
 import { useTranslation } from "react-i18next";
-
-const paperStyle = {
-  padding: "30px",
-  margin: "50px auto",
-  borderRadius: "15px",
-  backgroundColor: "#ffffff",
-  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
-  width: "100%",
-  maxWidth: "400px",
-};
-const avatarStyle = {
-  backgroundColor: "#4CAF50",
-  marginBottom: "20px",
-};
-const buttonStyle = {
-  marginTop: "20px",
-  borderRadius: "30px",
-  fontSize: "16px",
-  width: "100%",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  cursor: "pointer",
-};
-const languageIconStyle = {
-  position: "absolute",
-  top: "10px",
-  right: "10px",
-  color: "#4CAF50",
-};
 
 const SignUp = () => {
   const [phone, setPhone] = useState("");
@@ -109,7 +85,7 @@ const SignUp = () => {
       console.log("User logged in successfully!", user.phoneNumber);
 
       const response = await fetch(
-        `http://localhost:5000/api/check-user-by-phone/${user.phoneNumber}`
+        ` http://localhost:5000/api/check-user-by-phone/${user.phoneNumber}`
       );
       const data = await response.json();
 
@@ -132,7 +108,7 @@ const SignUp = () => {
       console.log("Google login success:", user);
 
       const response = await fetch(
-        `http://localhost:5000/api/check-user/${user.email}`
+        ` http://localhost:5000/api/check-user/${user.email}`
       );
       const data = await response.json();
 
@@ -150,97 +126,108 @@ const SignUp = () => {
   };
 
   return (
-    <div style={{ position: "relative" }}>
-      <IconButton
-        style={languageIconStyle}
-        onClick={() => navigate("/")}
-        title={t("changeLanguage")}
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
       >
-        <Language fontSize="large" />
-      </IconButton>
-      <Grid container justifyContent="center">
-        <Paper elevation={6} style={paperStyle}>
-          <Grid align="center">
-            <Avatar style={avatarStyle}>
-              <LockOutlinedIcon />
-            </Avatar>
-            <Typography variant="h5" fontWeight="bold">
-              {t("signup")}
-            </Typography>
-          </Grid>
+        <Avatar sx={{ marginBottom: 2, background: "#01AA4F" }}>
+          <LockOutlinedIcon />
+        </Avatar>
+        <Typography
+          sx={{
+            fontSize: 25,
+            fontWeight: 600,
+            marginBottom: 4,
+            color: "#01AA4F",
+          }}
+        >
+          {t("signup")}
+        </Typography>
 
-          <TextField
-            label={t("phone")}
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            style={{ marginTop: "20px" }}
-            fullWidth
-            placeholder="+919988776655"
-          />
+        <TextField
+          label={t("phone")}
+          type="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="+919988776655"
+          size="small"
+          sx={{ width: "100%", marginBottom: 1 }}
+        />
 
-          <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
-          <Button
-            variant="contained"
-            color="primary"
-            style={buttonStyle}
-            onClick={requestOTP}
-            disabled={loadingOTP}
-          >
-            {loadingOTP ? (
-              <CircularProgress size={24} style={{ color: "white" }} />
-            ) : (
-              <>
-                {t("otp")}
-                <SendIcon style={{ marginLeft: "5px" }} />
-              </>
-            )}
-          </Button>
-
-          {showOtpField && (
+        <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={requestOTP}
+          disabled={loadingOTP}
+          sx={{ width: "100%", marginBottom: 3, gap: 1, background: "#01AA4F" }}
+        >
+          {loadingOTP ? (
+            <CircularProgress size={24} style={{ color: "white" }} />
+          ) : (
             <>
-              <TextField
-                label={t("enterotp")}
-                type="number"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                style={{ marginTop: "20px" }}
-                fullWidth
-              />
-              <Button
-                variant="contained"
-                color="success"
-                style={buttonStyle}
-                onClick={verifyOTP}
-              >
-                {t("verify")}
-                <CheckCircleOutline style={{ marginLeft: "5px" }} />
-              </Button>
+              {t("otp")}
+              <SendIcon />
             </>
           )}
+        </Button>
 
-          <Typography align="center" style={{ marginTop: "20px" }}>
-            {t("or")}
-          </Typography>
-          <Button
-            variant="contained"
-            color="secondary"
-            style={buttonStyle}
-            onClick={signInWithGoogle}
-            disabled={loadingGoogle}
-          >
-            {loadingGoogle ? (
-              <CircularProgress size={24} style={{ color: "white" }} />
-            ) : (
-              <>
-                <Google style={{ marginRight: "5px" }} />
-                {t("google")}
-              </>
-            )}
-          </Button>
-        </Paper>
-      </Grid>
-    </div>
+        {showOtpField && (
+          <>
+            <TextField
+              label={t("enterotp")}
+              type="number"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              size="small"
+            />
+            <Button
+              variant="contained"
+              sx={{
+                width: "100%",
+                marginTop: 2,
+                gap: 1,
+                background: "#01AA4F",
+              }}
+              onClick={verifyOTP}
+            >
+              {t("verify")}
+              <CheckCircleOutline />
+            </Button>
+          </>
+        )}
+
+        <Typography sx={{ margin: 2 }}>{t("or")}</Typography>
+        <Button
+          variant="contained"
+          onClick={signInWithGoogle}
+          disabled={loadingGoogle}
+          sx={{ width: "100%", gap: 1, background: "#2E67F8" }}
+        >
+          {loadingGoogle ? (
+            <CircularProgress size={24} style={{ color: "white" }} />
+          ) : (
+            <>
+              <Google />
+              {t("google")}
+            </>
+          )}
+        </Button>
+      </Box>
+    </Box>
   );
 };
 

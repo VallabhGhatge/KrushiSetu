@@ -1,0 +1,55 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import "./LanguageSelector.css";
+import { Box, Button, Typography } from "@mui/material";
+
+const LanguageSelector = () => {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+
+  const changeLanguage = (language) => {
+    i18n.changeLanguage(language);
+    navigate("/signup");
+  };
+
+  return (
+
+    <Box sx={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:"center",height:"100vh", marginRight:20}}>
+      <Box >
+        <Typography sx={{ fontSize: 30, fontWeight: 600, marginBottom: 3,  marginLeft:20 }}>
+          Select Language/भाषा चुनें/भाषा निवडा
+        </Typography>
+        <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', marginLeft:20, gap:3}}>
+          <Button
+          variant="contained"
+          onClick={() => changeLanguage("en")}
+          sx={{width:'80%', background:'#01AA4F' , display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+          >
+            <img src="letter-aa.png" alt="" style={{width:40, marginBottom:5}} />
+            {t("english")}
+          </Button>
+          <Button
+          variant="contained"
+          onClick={() => changeLanguage("hin")}
+          sx={{width:'80%', background:'#01AA4F', display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+          >
+            <img src="letter-a.png" alt="" style={{width:40, marginBottom:5, borderRadius:15,}} />
+            {t("हिन्दी")}
+          </Button>
+
+          <Button
+          variant="contained"
+            onClick={() => changeLanguage("mar")}
+            sx={{width:'80%', background:'#01AA4F', display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+          >
+            <img src="letter-k.png" alt="" style={{width:40, marginBottom:5, borderRadius:15}} />
+            {t("मराठी")}
+          </Button>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+export default LanguageSelector;
