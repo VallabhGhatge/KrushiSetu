@@ -8,12 +8,54 @@ import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { Box, Typography } from "@mui/material";
 import Button from "@mui/material/Button";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import { styled } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
+import MenuItem from "@mui/material/MenuItem";
+import Chip from "@mui/material/Chip";
 import {
   CitySelect,
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
+
+const VisuallyHiddenInput = styled("input")({
+  clip: "rect(0 0 0 0)",
+  clipPath: "inset(50%)",
+  height: 1,
+  overflow: "hidden",
+  position: "absolute",
+  bottom: 0,
+  left: 0,
+  whiteSpace: "nowrap",
+  width: 1,
+});
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
+
+const names = [
+  "Pomegranate Farm",
+  "Apple Farm",
+  "Ornage Farm",
+];
+
+function getStyles(name, personName, theme) {
+  return {
+    fontWeight: personName.includes(name)
+      ? theme.typography.fontWeightMedium
+      : theme.typography.fontWeightRegular,
+  };
+}
 
 const ListPlots = () => {
   const [address, setAddress] = useState("");
@@ -24,19 +66,33 @@ const ListPlots = () => {
   const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
+  const [country, setCountry] = useState("");
+  const [state, setState] = useState("");
+  const [city, setCity] = useState("");
+  const [village, setVillage] = useState("");
 
-  
+  const theme = useTheme();
+  const [personName, setPersonName] = useState([]);
 
   const handleChange = (event) => {
     const { target } = event;
     const value = target.value;
     const name = target.name;
 
-    console.log("data submited",name,value);
+    console.log("data submited", name, value);
 
     switch (name) {
-      case "address":
-        setAddress(value);
+      case "country":
+        setCountry(value);
+        break;
+      case "state":
+        setState(value);
+        break;
+      case "city":
+        setCity(value);
+        break;
+      case "village":
+        setVillage(value);
         break;
       case "category":
         setCategory(value);
@@ -59,7 +115,10 @@ const ListPlots = () => {
     event.preventDefault();
 
     const formData = {
-      address,
+      country,
+      state,
+      city,
+      village,
       category,
       area,
       amount,
@@ -71,6 +130,16 @@ const ListPlots = () => {
 
     // Display confirmation or redirect (optional)
     alert("Plot details submitted successfully!");
+  };
+
+  const handleChangeEvent = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setPersonName(
+      // On autofill we get a stringified value.
+      typeof value === "string" ? value.split(",") : value
+    );
   };
 
   return (
@@ -87,30 +156,33 @@ const ListPlots = () => {
         Plot Details
       </Typography>
 
-      <Box sx={{ marginBottom: 4 }}>
-        <Typography
-          sx={{
-            m: 1,
-            marginTop: 4,
-            fontSize: 15,
-            fontWeight: 500,
-          }}
-        >
-          Add Photo*
-        </Typography>
-        <TextField
-          id="outlined-basic"
-          size="small"
+      <Typography sx={{ m: 1, marginBottom: 1, fontSize: 15, fontWeight: 500 }}>
+        Add Photos*
+      </Typography>
+      <Button
+        component="label"
+        role={undefined}
+        variant="contained"
+        tabIndex={-1}
+        startIcon={<CloudUploadIcon />}
+        sx={{ m: 1, marginBottom: 4 }}
+      >
+        Upload files
+        <VisuallyHiddenInput
           type="file"
-          onChange={handleChange}
+          onChange={(event) => console.log(event.target.files)}
+          multiple
+          onClick={handleChange}
         />
-      </Box>
+      </Button>
 
       <Box>
-        <Typography sx={{ m: 1, fontSize: 15, fontWeight: 500 }}>
-          Select State, District, Taluka & Village*
+        <Typography
+          sx={{ m: 1, fontSize: 15, fontWeight: 500, marginBottom: 2 }}
+        >
+          Select Country, State, City & Village*
         </Typography>
-        <Box sx={{display:'flex', flexDirection:'row', m:1, gap:5 }}>
+        <Box sx={{ display: "flex", flexDirection: "row", m: 1, gap: 5 }}>
           <CountrySelect
             onChange={(e) => {
               setCountryid(e.id);
@@ -142,6 +214,12 @@ const ListPlots = () => {
             onClick={handleChange}
             name="city"
           />
+
+          <CitySelect
+            placeHolder="Add Village"
+            onClick={handleChange}
+            name="village"
+          />
         </Box>
       </Box>
 
@@ -157,25 +235,34 @@ const ListPlots = () => {
           >
             Select Category*
           </Typography>
-          <FormControl sx={{ m: 1, width: "25ch" }} size="small">
-            <InputLabel htmlFor="grouped-native-select" onChange={handleChange} name="category">
-              Category
-            </InputLabel>
+          <FormControl sx={{ m: 1, width: 250 }} size="small">
+            <InputLabel id="demo-multiple-chip-label">Category</InputLabel>
             <Select
-              native
-              defaultValue=""
-              id="grouped-native-select"
-              label="Catrgory"
+              labelId="demo-multiple-chip-label"
+              id="demo-multiple-chip"
+              multiple
+              value={personName}
+              onChange={handleChangeEvent}
+              name="personName"
+              input={<OutlinedInput id="select-multiple-chip" label="category" />}
+              renderValue={(selected) => (
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                  {selected.map((value) => (
+                    <Chip key={value} label={value} />
+                  ))}
+                </Box>
+              )}
+              MenuProps={MenuProps}
             >
-              <option value="" label="Category" />
-              <optgroup label="Category 1">
-                <option value={1}>Option 1</option>
-                <option value={2}>Option 2</option>
-              </optgroup>
-              <optgroup label="Category 2">
-                <option value={3}>Option 3</option>
-                <option value={4}>Option 4</option>
-              </optgroup>
+              {names.map((name) => (
+                <MenuItem
+                  key={name}
+                  value={name}
+                  style={getStyles(name, personName, theme)}
+                >
+                  {name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         </Box>
@@ -213,7 +300,7 @@ const ListPlots = () => {
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", gap: 12.5 }}>
+      <Box sx={{ display: "flex", gap: 16 }}>
         <Box>
           <Typography
             sx={{
@@ -248,7 +335,12 @@ const ListPlots = () => {
           >
             Contact no*
           </Typography>
-          <TextField id="outlined-basic" size="small" onChange={handleChange} name="contactNumber" />
+          <TextField
+            id="outlined-basic"
+            size="small"
+            onChange={handleChange}
+            name="contactNumber"
+          />
         </Box>
       </Box>
 

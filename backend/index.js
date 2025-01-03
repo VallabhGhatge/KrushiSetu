@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema({
   age: Number,
   role: String,
   email: String,
-  phoneNumber: Number,
+  phoneNumber: String,
   country: String,
   state: String,
   tahsil: String,
@@ -44,18 +44,20 @@ app.post("/api/user-data", async (req, res) => {
 });
 
 // api for getting data
-app.get("/api/user-data/:email", async (req, res) => {
-  try {
-    const email = req.params.email;
-    const user = await User.findOne({ email });
-    if (user) {
-      res.status(200).json(user);
-    } else {
-      res.status(404).json({ error: "User not found." });
-    }
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch user details." });
-  }
+app.get("/api/user-data/:identifier", (req, res) => {
+  const { identifier } = req.params;
+
+  // Match either email or phone number in the database
+  User.findOne({
+    $or: [{ email: identifier }, { phoneNumber: identifier }],
+  })
+    .then((user) => {
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      res.json(user);
+    })
+    .catch((error) => res.status(500).json({ message: error.message }));
 });
 
 // api to check user
@@ -63,6 +65,22 @@ app.get("/api/check-user/:email", async (req, res) => {
   try {
     const email = req.params.email;
     const user = await User.findOne({ email });
+
+    if (user) {
+      res.status(200).json({ exists: true });
+    } else {
+      res.status(404).json({ exists: false });
+    }
+  } catch (error) {
+    res.status(500).json({ error: "Server error while checking user." });
+  }
+});
+app.get("/api/check-user-by-phone/:phoneNumber", async (req, res) => {
+  console.log("Phone Number: ", req.params.phoneNumber);
+
+  try {
+    const phoneNumber = req.params.phoneNumber;
+    const user = await User.findOne({ phoneNumber });
     if (user) {
       res.status(200).json({ exists: true });
     } else {

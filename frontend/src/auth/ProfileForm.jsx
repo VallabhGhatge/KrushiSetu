@@ -3,7 +3,6 @@ import {
   Typography,
   Button,
   Paper,
-  Grid2,
   TextField,
   Box,
   FormControl,
@@ -25,7 +24,6 @@ import {
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
-// import "react-country-state-city/dist/react-country-state-city.css";
 
 const profileStyles = {
   container: {
@@ -58,7 +56,6 @@ const profileStyles = {
 
 const Profile = () => {
   const { t } = useTranslation();
-
   const navigate = useNavigate();
   const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
@@ -70,14 +67,12 @@ const Profile = () => {
     lastName: "",
     gender: "",
     age: "",
-
-    country: "",
+    country: "India",
     state: "",
     tahsil: "",
-
     role: "",
-    email: userDetails?.email || "",
-    phoneNumber: userDetails?.phoneNumber || "",
+    email: "",
+    phoneNumber: "",
   });
 
   useEffect(() => {
@@ -89,15 +84,15 @@ const Profile = () => {
 
       setUserDetails({
         username: user.displayName || "User",
-        email: isPhoneLogin ? null : user.email,
-        phoneNumber: isPhoneLogin ? user.phoneNumber : null,
+        email: user.email || "",
+        phoneNumber: isPhoneLogin ? user.phoneNumber : "",
         photoURL: user.photoURL,
       });
 
       setFormData((prevData) => ({
         ...prevData,
-        email: isPhoneLogin ? "" : user.email,
-        phoneNumber: isPhoneLogin ? "" : user.phoneNumber,
+        email: user.email || "",
+        phoneNumber: isPhoneLogin ? user.phoneNumber : "",
       }));
     }
   }, []);
@@ -137,7 +132,7 @@ const Profile = () => {
           firstName: "",
           lastName: "",
           gender: "",
-          country: "",
+          country: "India",
           state: "",
           tahsil: "",
           age: "",
@@ -165,21 +160,33 @@ const Profile = () => {
 
   return (
     <Box
-      sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "start",
+        justifyContent:'space-between',
+        // backgroundImage: "url(background.jpg)"
+        background:'#62cff4 '
+      }}
     >
-      <Paper elevation={3} style={profileStyles.container}>
+      <Box
+        sx={{
+          margin: 20,
+        }}
+        >
+        <Box sx={{position:"fixed", display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center'}}> 
+        <img src="KrushiSetu.png" alt=""  style={{width:200}}/>
         <Avatar src={userDetails.photoURL} style={profileStyles.avatar}>
           {userDetails.username.charAt(0).toUpperCase()}
         </Avatar>
         <Typography variant="h5" gutterBottom>
-          {t("welcome")}, {userDetails.username}!
+          {t("welcome")}, {userDetails.username}
         </Typography>
         <Typography variant="body1" color="textSecondary">
           {userDetails.phoneNumber
             ? `${t("phone")}: ${userDetails.phoneNumber}`
             : `${t("email")}: ${userDetails.email}`}
         </Typography>
-
         <Button
           variant="contained"
           color="error"
@@ -188,7 +195,8 @@ const Profile = () => {
         >
           {t("signout")}
         </Button>
-      </Paper>
+        </Box>
+      </Box>
 
       <Paper
         elevation={3}
@@ -197,9 +205,37 @@ const Profile = () => {
           marginTop: "30px",
           borderRadius: "12px",
           maxWidth: "450px",
+          // marginRight:15,
+          marginLeft:50,
+          marginBottom:5,
         }}
-      >
-        <Typography variant="h6" gutterBottom>
+      > 
+      {/* <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "20px",
+          marginTop: "30px",
+          borderRadius: "12px",
+          maxWidth: "450px",
+          color:'white',
+          marginRight:15
+        }}
+      > */}
+        <Typography
+          variant="h6"
+          gutterBottom
+          sx={{
+            color: "#01AA4F",
+            fontWeight: 600,
+            fontSize: 25,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           {t("updateDetails")}
         </Typography>
         <form onSubmit={handleFormSubmit} style={profileStyles.form}>
@@ -210,6 +246,7 @@ const Profile = () => {
             onChange={handleInputChange}
             fullWidth
             margin="normal"
+            size="small"
           />
 
           <TextField
@@ -219,28 +256,33 @@ const Profile = () => {
             onChange={handleInputChange}
             fullWidth
             margin="normal"
+            size="small"
           />
-          {userDetails.phoneNumber ? (
-            <TextField
-              label={t("phone")}
-              name="phoneNumber"
-              value={userDetails.phoneNumber}
-              fullWidth
-              margin="normal"
-              disabled
-            />
-          ) : (
-            <TextField
-              label={t("email")}
-              name="email"
-              value={userDetails.email}
-              fullWidth
-              margin="normal"
-              disabled
-            />
-          )}
+
+          <TextField
+            label={t("phone")}
+            name="phoneNumber"
+            value={formData.phoneNumber}
+            onChange={handleInputChange}
+            fullWidth
+            margin="normal"
+            size="small"
+          />
+
+          <TextField
+            label={t("email")}
+            name="email"
+            value={formData.email}
+            onChange={handleInputChange}
+            fullWidth
+            margin="normal"
+            size="small"
+            disabled={!userDetails.phoneNumber}
+          />
+
           <div>
             <FormControl fullWidth margin="normal">
+            <FormLabel>{t("country")}</FormLabel>
               <CountrySelect
                 onChange={(e) => {
                   setCountryid(e.id);
@@ -253,12 +295,12 @@ const Profile = () => {
                 region={region}
                 defaultValue={{ id: 101, name: "India" }}
                 style={{
-                  marginTop: "8px",
-                  padding: "20px",
+                  // marginTop: "8px",
+                  // padding: "20px",
                   borderRadius: "4px",
-                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  // border: "1px solid rgba(0, 0, 0, 0.23)",
                   fontFamily: "Roboto, sans-serif",
-                  width: "90%",
+                  // width: "90%",
                 }}
                 name="country"
                 value={formData.country}
@@ -278,12 +320,12 @@ const Profile = () => {
                 }}
                 placeHolder={t("selectState")}
                 style={{
-                  marginTop: "8px",
-                  padding: "20px",
+                  // marginTop: "8px",
+                  // padding: "20px",
                   borderRadius: "4px",
-                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  // border: "1px solid rgba(0, 0, 0, 0.23)",
                   fontFamily: "Roboto, sans-serif",
-                  width: "90%",
+                  // width: "90%",
                 }}
                 name="state"
                 value={formData.state}
@@ -303,19 +345,18 @@ const Profile = () => {
                 }}
                 placeHolder={t("selectTahsil")}
                 style={{
-                  marginTop: "8px",
-                  padding: "20px",
+                  // marginTop: "8px",
+                  // padding: "20px",
                   borderRadius: "4px",
-                  border: "1px solid rgba(0, 0, 0, 0.23)",
+                  // border: "1px solid rgba(0, 0, 0, 0.23)",
                   fontFamily: "Roboto, sans-serif",
-                  width: "90%",
+                  // width: "90%",
                 }}
                 name="tahsil"
                 value={formData.tahsil}
               />
             </FormControl>
           </div>
-
           <FormControl component="fieldset" margin="normal" fullWidth>
             <FormLabel component="legend">{t("gender")}</FormLabel>
             <RadioGroup
@@ -328,16 +369,19 @@ const Profile = () => {
                 value="female"
                 control={<Radio />}
                 label={t("female")}
+                sx={{color:"gray"}}
               />
               <FormControlLabel
                 value="male"
                 control={<Radio />}
                 label={t("male")}
+                sx={{color:"gray"}}
               />
               <FormControlLabel
                 value="other"
                 control={<Radio />}
                 label={t("others")}
+                sx={{color:"gray"}}
               />
             </RadioGroup>
           </FormControl>
@@ -345,8 +389,10 @@ const Profile = () => {
             <InputLabel id="role-label">{t("role")}</InputLabel>
             <Select
               labelId="role-label"
+              label="role"
               name="role"
               value={formData.role}
+              size="small"
               onChange={handleInputChange}
             >
               <MenuItem value="Buyer">{t("buyer")}</MenuItem>
@@ -361,18 +407,35 @@ const Profile = () => {
             onChange={handleInputChange}
             fullWidth
             margin="normal"
+            size="small"
           />
-          <Button
-            variant="contained"
-            color="primary"
-            type="submit"
-            style={profileStyles.button}
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
           >
-            {t("submit")}
-          </Button>
+            <Button
+              variant="contained"
+              color="#01AA4F"
+              type="submit"
+              sx={{
+                background: "#01AA4F",
+                marginTop: 4,
+                color: "white",
+                fontWeight: 600,
+                width:"100%"
+              }}
+            >
+              {t("submit")}
+            </Button>
+          </Box>
         </form>
-      </Paper>
-    </Box>
+        </Paper> 
+    // </Box>
   );
 };
 
