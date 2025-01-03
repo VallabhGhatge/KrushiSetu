@@ -49,6 +49,8 @@ const Profile = () => {
   const handleSignOut = async () => {
     try {
       await signOut(auth);
+      window.location.reload();
+
       navigate("/home");
     } catch (error) {
       console.error("Error signing out:", error.message);
@@ -100,68 +102,53 @@ const Profile = () => {
         padding: "20px",
       }}
     >
-      <Paper
-        elevation={3}
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "20px",
-          borderRadius: "12px",
-          maxWidth: "450px",
-        }}
+      <Avatar src={userDetails.photoURL} sx={{ width: 90, height: 90, mb: 2 }}>
+        {userDetails.username.charAt(0).toUpperCase()}
+      </Avatar>
+      <Typography variant="h5" gutterBottom>
+        {t("welcome")}, {userDetails.username}!
+      </Typography>
+
+      {userData && (
+        <>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("email")}: {userData.email}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("firstname")}: {userData.firstName}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("lastname")}: {userData.lastName}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("gender")}: {userData.gender}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("age")}: {userData.age}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("country")}: {userData.country}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("state")}: {userData.state}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("tahsil")}: {userData.tahsil}
+          </Typography>
+          <Typography variant="body1" color="textSecondary" gutterBottom>
+            {t("phone")}: {userData.phoneNumber}
+          </Typography>
+        </>
+      )}
+
+      <Button
+        variant="contained"
+        color="error"
+        sx={{ mt: 2 }}
+        onClick={handleSignOut}
       >
-        <Avatar
-          src={userDetails.photoURL}
-          sx={{ width: 90, height: 90, mb: 2 }}
-        >
-          {userDetails.username.charAt(0).toUpperCase()}
-        </Avatar>
-        <Typography variant="h5" gutterBottom>
-          {t("welcome")}, {userDetails.username}!
-        </Typography>
-
-        {userData && (
-          <>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("email")}: {userData.email}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("firstname")}: {userData.firstName}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("lastname")}: {userData.lastName}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("gender")}: {userData.gender}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("age")}: {userData.age}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("country")}: {userData.country}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("state")}: {userData.state}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("tahsil")}: {userData.tahsil}
-            </Typography>
-            <Typography variant="body1" color="textSecondary" gutterBottom>
-              {t("phone")}: + {userData.phoneNumber}
-            </Typography>
-          </>
-        )}
-
-        <Button
-          variant="contained"
-          color="error"
-          sx={{ mt: 2 }}
-          onClick={handleSignOut}
-        >
-          {t("signout")}
-        </Button>
-      </Paper>
+        {t("signout")}
+      </Button>
     </Box>
   );
 };

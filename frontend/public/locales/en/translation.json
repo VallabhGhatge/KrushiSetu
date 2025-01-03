@@ -41,11 +41,16 @@
   "dashboard": "Dashboard",
   "search": "Search",
   "list-plot": "List Your Property",
+  "list-all-plots": "List All Plots",
   "plans-pricing": "Plans & Pricing",
   "profile": "Profile",
   "wishlist": "Wishlist",
   "settings": "Settings",
   "about": "About",
   "support": "Support",
-  "madeWithLove": "© Made with love by Krushi Setu"
+  "madeWithLove": "© Made with love by Krushi Setu",
+
+  "listBuyers": "Buyers List",
+  "listSellers": "Sellers List",
+  "managePlans": "Manage Plans"
 }

@@ -31,9 +31,18 @@ import Settings from "./Settings";
 import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
-import { WindowSharp } from "@mui/icons-material";
+import {
+  FeaturedPlayListOutlined,
+  FeaturedPlayListRounded,
+  Language,
+  WindowSharp,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import ManagePlans from "./AdminPages/ManagePlans";
+import ListBuyers from "./AdminPages/ListBuyers";
+import ListSellers from "./AdminPages/ListSellers";
+import ListAllPlots from "./AdminPages/ListAllPlots";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -71,6 +80,8 @@ function ToolbarActionsSearch() {
   const [userDetails, setUserDetails] = useState(null);
   const [userData, setUserData] = useState(null);
 
+  const adminEmail = "iampratik70@gmail.com";
+
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -106,6 +117,7 @@ function ToolbarActionsSearch() {
   if (!userDetails) {
     return (
       <Stack direction="row" alignItems="center" spacing={2}>
+        {" "}
         <Tooltip title="Search" enterDelay={1000}>
           <div>
             <IconButton
@@ -116,7 +128,7 @@ function ToolbarActionsSearch() {
               }}
             >
               <SearchIcon />
-            </IconButton>
+            </IconButton>{" "}
           </div>
         </Tooltip>
         <TextField
@@ -140,6 +152,13 @@ function ToolbarActionsSearch() {
           }}
         />
         <Stack direction="row" alignItems="center" spacing={2}>
+          <IconButton
+            style={{ color: "#01AA4F" }}
+            onClick={() => navigate("/")}
+            title={t("changeLanguage")}
+          >
+            <Language fontSize="large" />
+          </IconButton>
           <StyledFavoriteIcon fontSize="large" color="primary" />
           <StyledButton variant="contained">
             {t("upgrade")}
@@ -190,12 +209,25 @@ function ToolbarActionsSearch() {
         }}
       />
       <Stack direction="row" alignItems="center" spacing={2}>
-        <StyledFavoriteIcon fontSize="large" color="primary" />
-        <StyledButton variant="contained">
-          {t("upgrade")}
-          <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-        </StyledButton>
+        <IconButton
+          style={{ color: "#01AA4F" }}
+          onClick={() => navigate("/")}
+          title={t("changeLanguage")}
+        >
+          <Language fontSize="large" />
+        </IconButton>
 
+        {/* admin dashboard */}
+
+        {userDetails.email !== adminEmail && (
+          <>
+            <StyledFavoriteIcon fontSize="large" color="primary" />
+            <StyledButton variant="contained">
+              {t("upgrade")}
+              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+            </StyledButton>
+          </>
+        )}
         <Avatar
           src={userDetails.photoURL}
           sx={{ width: 40, height: 40, mb: 2 }}
@@ -215,7 +247,7 @@ function SidebarFooter({ mini }) {
       variant="caption"
       sx={{ m: 1, whiteSpace: "nowrap", overflow: "hidden" }}
     >
-      {mini ? t("madeWithLove") : t("madeWithLove")}
+      {mini ? t("krushiSetu") : t("madeWithLove")}
     </Typography>
   );
 }
@@ -242,9 +274,21 @@ const Dashboard = (props) => {
   const { t } = useTranslation();
 
   const router = useDemoRouter("/home");
-
   const activePage = useActivePage();
 
+  const [isAdmin, setIsAdmin] = useState(false);
+  // if user is an admin
+  useEffect(() => {
+    auth.onAuthStateChanged((user) => {
+      if (user && user.email === "iampratik70@gmail.com") {
+        setIsAdmin(true);
+      } else {
+        setIsAdmin(false);
+      }
+    });
+  }, []);
+
+  // navigation
   const NAVIGATION = [
     {
       segment: "dashboard",
@@ -257,40 +301,68 @@ const Dashboard = (props) => {
       icon: <SearchIcon />,
     },
     {
-      segment: "list-property",
-      title: t("list-plot"),
-      icon: <FeaturedPlayListIcon />,
-    },
-    {
-      segment: "plans-pricing",
-      title: t("plans-pricing"),
-      icon: <CardMembershipIcon />,
-    },
-    {
       segment: "profile",
       title: t("profile"),
       icon: <PersonIcon />,
     },
-    {
-      segment: "wishlist",
-      title: t("wishlist"),
-      icon: <FavoriteIcon />,
-    },
-    {
-      segment: "settings",
-      title: t("settings"),
-      icon: <SettingsIcon />,
-    },
-    {
-      segment: "about",
-      title: t("about"),
-      icon: <InfoIcon />,
-    },
-    {
-      segment: "support",
-      title: t("support"),
-      icon: <SupportAgentIcon />,
-    },
+    ...(isAdmin
+      ? [
+          {
+            segment: "list-buyers",
+            title: t("listBuyers"),
+            icon: <FeaturedPlayListIcon />,
+          },
+          {
+            segment: "list-sellers",
+            title: t("listSellers"),
+            icon: <FeaturedPlayListIcon />,
+          },
+
+          {
+            segment: "list-all-plots",
+            title: t("list-all-plots"),
+            icon: <FeaturedPlayListRounded />,
+          },
+
+          {
+            segment: "manage-plans",
+            title: t("managePlans"),
+            icon: <CardMembershipIcon />,
+          },
+        ]
+      : [
+          {
+            segment: "list-property",
+            title: t("list-plot"),
+            icon: <FeaturedPlayListIcon />,
+          },
+          {
+            segment: "plans-pricing",
+            title: t("plans-pricing"),
+            icon: <CardMembershipIcon />,
+          },
+          {
+            segment: "wishlist",
+            title: t("wishlist"),
+            icon: <FavoriteIcon />,
+          },
+
+          {
+            segment: "settings",
+            title: t("settings"),
+            icon: <SettingsIcon />,
+          },
+          {
+            segment: "about",
+            title: t("about"),
+            icon: <InfoIcon />,
+          },
+          {
+            segment: "support",
+            title: t("support"),
+            icon: <SupportAgentIcon />,
+          },
+        ]),
   ];
 
   const renderPageContent = () => {
@@ -302,6 +374,15 @@ const Dashboard = (props) => {
         return <Search />;
       case "/list-property":
         return <ListProperty />;
+      case "/manage-plans":
+        return isAdmin ? <ManagePlans /> : <Home />;
+      case "/list-buyers":
+        return isAdmin ? <ListBuyers /> : <Home />;
+      case "/list-sellers":
+        return isAdmin ? <ListSellers /> : <Home />;
+      case "/list-all-plots":
+        return isAdmin ? <ListAllPlots /> : <Home />;
+      case "/signup":
       case "/plans-pricing":
         return <PlansPricing />;
       case "/profile":
@@ -318,6 +399,7 @@ const Dashboard = (props) => {
         return <Home />;
     }
   };
+
   return (
     <AppProvider
       navigation={NAVIGATION}
