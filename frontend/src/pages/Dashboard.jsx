@@ -1,5 +1,8 @@
 import * as React from "react";
+import { useState, useEffect } from "react";
 import { extendTheme, styled } from "@mui/material/styles";
+import { auth } from "../auth/firebase-config/firebase";
+
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import FeaturedPlayListIcon from "@mui/icons-material/FeaturedPlayList";
 import CardMembershipIcon from "@mui/icons-material/CardMembership";
@@ -17,7 +20,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { Button } from "@mui/material";
+import { Avatar, Button } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
 import ListProperty from "./ListProperty";
@@ -28,9 +31,18 @@ import Settings from "./Settings";
 import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
-import { WindowSharp } from "@mui/icons-material";
+import {
+  FeaturedPlayListOutlined,
+  FeaturedPlayListRounded,
+  Language,
+  WindowSharp,
+} from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
-
+import { useTranslation } from "react-i18next";
+import ManagePlans from "./AdminPages/ManagePlans";
+import ListBuyers from "./AdminPages/ListBuyers";
+import ListSellers from "./AdminPages/ListSellers";
+import ListAllPlots from "./AdminPages/ListAllPlots";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -46,54 +58,6 @@ const StyledFavoriteIcon = styled(FavoriteIcon)({
 const StyledPersonIcon = styled(PersonIcon)({
   color: "#01AA4F",
 });
-
-const NAVIGATION = [
-  {
-    segment: "dashboard",
-    title: "Dashboard",
-    icon: <DashboardIcon />,
-  },
-  {
-    segment: "search",
-    title: "Search",
-    icon: <SearchIcon />,
-  },
-  {
-    segment: "list-property",
-    title: "List Plot",
-    icon: <FeaturedPlayListIcon />,
-  },
-  {
-    segment: "plans-pricing",
-    title: "Plans & Pricing",
-    icon: <CardMembershipIcon />,
-  },
-  {
-    segment: "profile",
-    title: "Profile",
-    icon: <PersonIcon />,
-  },
-  {
-    segment: "wishlist",
-    title: "Wishlist",
-    icon: <FavoriteIcon />,
-  },
-  {
-    segment: "settings",
-    title: "Settings",
-    icon: <SettingsIcon />,
-  },
-  {
-    segment: "about",
-    title: "About",
-    icon: <InfoIcon />,
-  },
-  {
-    segment: "support",
-    title: "Support",
-    icon: <SupportAgentIcon />,
-  },
-];
 
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
@@ -111,6 +75,103 @@ function useDemoRouter(initialPath) {
 
 function ToolbarActionsSearch() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const [userDetails, setUserDetails] = useState(null);
+  const [userData, setUserData] = useState(null);
+
+  const adminEmail = "iampratik70@gmail.com";
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      if (user) {
+        const identifier = user.email || user.phoneNumber;
+
+        setUserDetails({
+          username: user.displayName || "User",
+          email: user.email || "N/A",
+          phoneNumber: user.phoneNumber || "N/A",
+          photoURL: user.photoURL,
+        });
+
+        fetch(
+          `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
+        )
+          .then((response) => {
+            if (response.ok) {
+              return response.json();
+            } else {
+              throw new Error("Failed to fetch user data.");
+            }
+          })
+          .then((data) => setUserData(data))
+          .catch((error) => console.error("Error:", error));
+      } else {
+        setUserDetails(null);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  if (!userDetails) {
+    return (
+      <Stack direction="row" alignItems="center" spacing={2}>
+        {" "}
+        <Tooltip title="Search" enterDelay={1000}>
+          <div>
+            <IconButton
+              type="button"
+              aria-label="search"
+              sx={{
+                display: { xs: "inline", md: "none" },
+              }}
+            >
+              <SearchIcon />
+            </IconButton>{" "}
+          </div>
+        </Tooltip>
+        <TextField
+          label={t("search")}
+          variant="outlined"
+          size="small"
+          color="#01AA4F"
+          slotProps={{
+            input: {
+              endAdornment: (
+                <IconButton type="button" aria-label="search" size="small">
+                  <SearchIcon />
+                </IconButton>
+              ),
+              sx: { pr: 0.5, width: "500px" },
+            },
+          }}
+          sx={{
+            display: { xs: "none", md: "inline-block", width: "68ch" },
+            mr: 1,
+          }}
+        />
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <IconButton
+            style={{ color: "#01AA4F" }}
+            onClick={() => navigate("/")}
+            title={t("changeLanguage")}
+          >
+            <Language fontSize="large" />
+          </IconButton>
+          <StyledFavoriteIcon fontSize="large" color="primary" />
+          <StyledButton variant="contained">
+            {t("upgrade")}
+            <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+          </StyledButton>
+
+          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+            {t("login")}
+          </StyledButton>
+        </Stack>
+      </Stack>
+    );
+  }
 
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
@@ -128,7 +189,7 @@ function ToolbarActionsSearch() {
         </div>
       </Tooltip>
       <TextField
-        label="Search"
+        label={t("search")}
         variant="outlined"
         size="small"
         color="#01AA4F"
@@ -148,33 +209,45 @@ function ToolbarActionsSearch() {
         }}
       />
       <Stack direction="row" alignItems="center" spacing={2}>
-        <StyledButton variant="contained" onClick={() => navigate("/signup")}>
-          Log In
-        </StyledButton>
-        <StyledButton variant="contained">
-          Upgrade
-          <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-        </StyledButton>
-        <StyledFavoriteIcon fontSize="large" color="primary" />
-        <StyledPersonIcon
-          fontSize="large"
-          color="primary"
-          onClick={() => navigate("/profile")}
-        />
+        <IconButton
+          style={{ color: "#01AA4F" }}
+          onClick={() => navigate("/")}
+          title={t("changeLanguage")}
+        >
+          <Language fontSize="large" />
+        </IconButton>
+
+        {/* admin dashboard */}
+
+        {userDetails.email !== adminEmail && (
+          <>
+            <StyledFavoriteIcon fontSize="large" color="primary" />
+            <StyledButton variant="contained">
+              {t("upgrade")}
+              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+            </StyledButton>
+          </>
+        )}
+        <Avatar
+          src={userDetails.photoURL}
+          sx={{ width: 40, height: 40, mb: 2 }}
+        >
+          {userDetails.username.charAt(0).toUpperCase()}
+        </Avatar>
       </Stack>
     </Stack>
   );
 }
 
 function SidebarFooter({ mini }) {
+  const { t } = useTranslation();
+
   return (
     <Typography
       variant="caption"
       sx={{ m: 1, whiteSpace: "nowrap", overflow: "hidden" }}
     >
-      {mini
-        ? "© Krushi Setu"
-        : `© ${new Date().getFullYear()} Made with love by Krushi Setu`}
+      {mini ? t("krushiSetu") : t("madeWithLove")}
     </Typography>
   );
 }
@@ -198,10 +271,99 @@ const demoTheme = extendTheme({
 
 const Dashboard = (props) => {
   const { window } = props;
+  const { t } = useTranslation();
 
   const router = useDemoRouter("/home");
-
   const activePage = useActivePage();
+
+  const [isAdmin, setIsAdmin] = useState(false);
+  // if user is an admin
+  useEffect(() => {
+    auth.onAuthStateChanged((user) => {
+      if (user && user.email === "iampratik70@gmail.com") {
+        setIsAdmin(true);
+      } else {
+        setIsAdmin(false);
+      }
+    });
+  }, []);
+
+  // navigation
+  const NAVIGATION = [
+    {
+      segment: "dashboard",
+      title: t("dashboard"),
+      icon: <DashboardIcon />,
+    },
+    {
+      segment: "search",
+      title: t("search"),
+      icon: <SearchIcon />,
+    },
+    {
+      segment: "profile",
+      title: t("profile"),
+      icon: <PersonIcon />,
+    },
+    ...(isAdmin
+      ? [
+          {
+            segment: "list-buyers",
+            title: t("listBuyers"),
+            icon: <FeaturedPlayListIcon />,
+          },
+          {
+            segment: "list-sellers",
+            title: t("listSellers"),
+            icon: <FeaturedPlayListIcon />,
+          },
+
+          {
+            segment: "list-all-plots",
+            title: t("list-all-plots"),
+            icon: <FeaturedPlayListRounded />,
+          },
+
+          {
+            segment: "manage-plans",
+            title: t("managePlans"),
+            icon: <CardMembershipIcon />,
+          },
+        ]
+      : [
+          {
+            segment: "list-property",
+            title: t("list-plot"),
+            icon: <FeaturedPlayListIcon />,
+          },
+          {
+            segment: "plans-pricing",
+            title: t("plans-pricing"),
+            icon: <CardMembershipIcon />,
+          },
+          {
+            segment: "wishlist",
+            title: t("wishlist"),
+            icon: <FavoriteIcon />,
+          },
+
+          {
+            segment: "settings",
+            title: t("settings"),
+            icon: <SettingsIcon />,
+          },
+          {
+            segment: "about",
+            title: t("about"),
+            icon: <InfoIcon />,
+          },
+          {
+            segment: "support",
+            title: t("support"),
+            icon: <SupportAgentIcon />,
+          },
+        ]),
+  ];
 
   const renderPageContent = () => {
     console.log("router:", router.pathname);
@@ -212,11 +374,20 @@ const Dashboard = (props) => {
         return <Search />;
       case "/list-property":
         return <ListProperty />;
+      case "/manage-plans":
+        return isAdmin ? <ManagePlans /> : <Home />;
+      case "/list-buyers":
+        return isAdmin ? <ListBuyers /> : <Home />;
+      case "/list-sellers":
+        return isAdmin ? <ListSellers /> : <Home />;
+      case "/list-all-plots":
+        return isAdmin ? <ListAllPlots /> : <Home />;
+      case "/signup":
       case "/plans-pricing":
         return <PlansPricing />;
       case "/profile":
         return <Profile />;
-      case "/wishlist": 
+      case "/wishlist":
         return <Wishlist />;
       case "/settings":
         return <Settings />;
@@ -228,6 +399,7 @@ const Dashboard = (props) => {
         return <Home />;
     }
   };
+
   return (
     <AppProvider
       navigation={NAVIGATION}
@@ -244,7 +416,7 @@ const Dashboard = (props) => {
         ),
         title: (
           <Typography fontSize={"20px"} fontWeight={750} color="#01AA4F">
-            KrushiSetu
+            {t("krushiSetu")}
           </Typography>
         ),
       }}
