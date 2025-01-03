@@ -304,6 +304,7 @@ const Profile = () => {
                 }}
                 name="country"
                 value={formData.country}
+                disabled
               />
             </FormControl>
 

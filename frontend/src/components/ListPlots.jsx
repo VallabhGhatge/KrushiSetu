@@ -43,15 +43,11 @@ const MenuProps = {
   },
 };
 
-const names = [
-  "Pomegranate Farm",
-  "Apple Farm",
-  "Ornage Farm",
-];
+const names = ["Pomegranate Farm", "Apple Farm", "Ornage Farm"];
 
-function getStyles(name, personName, theme) {
+function getStyles(name, plotCategory, theme) {
   return {
-    fontWeight: personName.includes(name)
+    fontWeight: plotCategory.includes(name)
       ? theme.typography.fontWeightMedium
       : theme.typography.fontWeightRegular,
   };
@@ -66,18 +62,21 @@ const ListPlots = () => {
   const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
-  const [country, setCountry] = useState("");
+  // const [country, setCountry] = useState("");
+  const [country, setCountry] = useState("India");
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
   const [village, setVillage] = useState("");
 
   const theme = useTheme();
-  const [personName, setPersonName] = useState([]);
+  const [plotCategory, setplotCategory] = useState([]);
+  const [selectedFiles, setSelectedFiles] = useState([]);
 
   const handleChange = (event) => {
     const { target } = event;
     const value = target.value;
     const name = target.name;
+    // setSelectedFiles([...event.target.files]);
 
     console.log("data submited", name, value);
 
@@ -111,36 +110,48 @@ const ListPlots = () => {
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const formData = {
-      country,
-      state,
-      city,
-      village,
-      category,
-      area,
-      amount,
-      contactNumber,
-    };
+    const formData = new FormData();
+    formData.append("country", country);
+    formData.append("state", state);
+    formData.append("city", city);
+    formData.append("village", village);
+    formData.append("category", plotCategory.join(","));
+    formData.append("area", area);
+    formData.append("amount", amount);
+    formData.append("contactNumber", contactNumber);
 
-    // Process data (e.g., validation)
-    console.log("Submitted data:", formData);
+    selectedFiles.forEach((file) => {
+      formData.append("photos", file);
+    });
 
-    // Display confirmation or redirect (optional)
-    alert("Plot details submitted successfully!");
+    try {
+      const response = await fetch("http://localhost:5000/api/plots", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.ok) {
+        alert("Plot details submitted successfully!");
+      } else {
+        const errorData = await response.json();
+        alert(`Failed to submit: ${errorData.error}`);
+      }
+    } catch (error) {
+      console.error("Error submitting plot details:", error);
+      alert("An error occurred while submitting the plot details.");
+    }
   };
 
   const handleChangeEvent = (event) => {
     const {
       target: { value },
     } = event;
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
+    setplotCategory(typeof value === "string" ? value.split(",") : value);
   };
+
 
   return (
     <Box>
@@ -161,18 +172,16 @@ const ListPlots = () => {
       </Typography>
       <Button
         component="label"
-        role={undefined}
         variant="contained"
-        tabIndex={-1}
         startIcon={<CloudUploadIcon />}
         sx={{ m: 1, marginBottom: 4 }}
       >
         Upload files
         <VisuallyHiddenInput
           type="file"
-          onChange={(event) => console.log(event.target.files)}
+          onChange={(event) => setSelectedFiles([...event.target.files])}
           multiple
-          onClick={handleChange}
+          accept="image/*"
         />
       </Button>
 
@@ -185,34 +194,43 @@ const ListPlots = () => {
         <Box sx={{ display: "flex", flexDirection: "row", m: 1, gap: 5 }}>
           <CountrySelect
             onChange={(e) => {
+              setCountry(e.name);
               setCountryid(e.id);
             }}
             placeHolder="Select Country"
-            region={region}
             defaultValue={{ id: 101, name: "India" }}
-            onClick={handleChange}
-            name="country"
+            value={"India"}
           />
 
           <StateSelect
             countryid={countryid}
             onChange={(e) => {
+              setState(e.name);
               setstateid(e.id);
             }}
             placeHolder="Select State"
-            onClick={handleChange}
-            name="state"
           />
 
           <CitySelect
             countryid={countryid}
             stateid={stateid}
             onChange={(e) => {
-              console.log(e);
+              setCity(e.name);
             }}
             placeHolder="Select City"
+          />
+
+          {/* <CitySelect
+            placeHolder="Add Village"
             onClick={handleChange}
-            name="city"
+            name="village"
+          /> */}
+          <TextField
+            placeholder="Add Village"
+            onChange={(event) => setVillage(event.target.value)}
+            name="village"
+            label="Village"
+            size="small"
           />
 
           <CitySelect
@@ -241,10 +259,12 @@ const ListPlots = () => {
               labelId="demo-multiple-chip-label"
               id="demo-multiple-chip"
               multiple
-              value={personName}
+              value={plotCategory}
               onChange={handleChangeEvent}
-              name="personName"
-              input={<OutlinedInput id="select-multiple-chip" label="category" />}
+              name="plotCategory"
+              input={
+                <OutlinedInput id="select-multiple-chip" label="category" />
+              }
               renderValue={(selected) => (
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                   {selected.map((value) => (
@@ -258,7 +278,7 @@ const ListPlots = () => {
                 <MenuItem
                   key={name}
                   value={name}
-                  style={getStyles(name, personName, theme)}
+                  style={getStyles(name, plotCategory, theme)}
                 >
                   {name}
                 </MenuItem>

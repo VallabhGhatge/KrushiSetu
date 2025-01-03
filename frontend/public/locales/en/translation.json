@@ -1,8 +1,10 @@
 {
+  "krushiSetu": "Krushi Setu",
+
   "welcome": "Welcome",
   "signup": "Sign Up",
   "login": "Log In",
-  "phone": "Enter phone number",
+  "phone": "Phone Number",
   "otp": "Send OTP",
   "enterotp": "Enter OTP",
   "verify": "Verify",
@@ -32,5 +34,23 @@
   "seller": "Seller",
   "buyer": "Buyer",
   "age": "Age",
-  "submit": "Submit Form"
+  "submit": "Submit Form",
+
+  "upgrade": "Upgrade",
+
+  "dashboard": "Dashboard",
+  "search": "Search",
+  "list-plot": "List Your Property",
+  "list-all-plots": "List All Plots",
+  "plans-pricing": "Plans & Pricing",
+  "profile": "Profile",
+  "wishlist": "Wishlist",
+  "settings": "Settings",
+  "about": "About",
+  "support": "Support",
+  "madeWithLove": "© Made with love by Krushi Setu",
+
+  "listBuyers": "Buyers List",
+  "listSellers": "Sellers List",
+  "managePlans": "Manage Plans"
 }

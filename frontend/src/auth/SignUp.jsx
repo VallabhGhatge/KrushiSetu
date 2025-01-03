@@ -2,7 +2,6 @@ import React, { useRef, useState } from "react";
 import {
   Avatar,
   Button,
-  Grid,
   Paper,
   TextField,
   Typography,
@@ -24,6 +23,36 @@ import {
 } from "@mui/icons-material";
 import { signInWithPopup } from "@firebase/auth";
 import { useTranslation } from "react-i18next";
+
+const paperStyle = {
+  padding: "30px",
+  margin: "50px auto",
+  borderRadius: "15px",
+  backgroundColor: "#ffffff",
+  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.1)",
+  width: 350,
+};
+const avatarStyle = {
+  backgroundColor: "#4CAF50",
+  marginBottom: "20px",
+};
+const buttonStyle = {
+  marginTop: "20px",
+  borderRadius: "30px",
+  fontSize: "16px",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  cursor: "pointer",
+  marginLeft: "auto",
+  marginRight: "auto",
+};
+const languageIconStyle = {
+  position: "absolute",
+  top: "10px",
+  right: "10px",
+  color: "#4CAF50",
+};
 
 const SignUp = () => {
   const [phone, setPhone] = useState("");
@@ -84,10 +113,10 @@ const SignUp = () => {
       const user = userCredential.user;
       console.log("User logged in successfully!", user.phoneNumber);
 
-      const response = await fetch(
-        ` http://localhost:5000/api/check-user-by-phone/${user.phoneNumber}`
-      );
-      const data = await response.json();
+        const response = await fetch(
+          `http://localhost:5000/api/check-user/${user.phoneNumber}`
+        );
+        const data = await response.json();
 
       if (data.exists) {
         navigate("/home");
@@ -126,36 +155,24 @@ const SignUp = () => {
   };
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
+    <div style={{ position: "relative" }}>
+      <IconButton
+        style={languageIconStyle}
+        onClick={() => navigate("/")}
+        title={t("changeLanguage")}
       >
-        <Avatar sx={{ marginBottom: 2, background: "#01AA4F" }}>
-          <LockOutlinedIcon />
-        </Avatar>
-        <Typography
-          sx={{
-            fontSize: 25,
-            fontWeight: 600,
-            marginBottom: 4,
-            color: "#01AA4F",
-          }}
-        >
-          {t("signup")}
-        </Typography>
+        <Language fontSize="large" />
+      </IconButton>
+      <Grid2 container justifyContent="center">
+        <Paper elevation={6} style={paperStyle}>
+          <Grid2 align="center">
+            <Avatar style={avatarStyle}>
+              <LockOutlinedIcon />
+            </Avatar>
+            <Typography variant="h5" fontWeight="bold">
+              {t("signup")}
+            </Typography>
+          </Grid2>
 
         <TextField
           label={t("phone")}
@@ -167,23 +184,16 @@ const SignUp = () => {
           sx={{ width: "100%", marginBottom: 1 }}
         />
 
-        <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={requestOTP}
-          disabled={loadingOTP}
-          sx={{ width: "100%", marginBottom: 3, gap: 1, background: "#01AA4F" }}
-        >
-          {loadingOTP ? (
-            <CircularProgress size={24} style={{ color: "white" }} />
-          ) : (
-            <>
-              {t("otp")}
-              <SendIcon />
-            </>
-          )}
-        </Button>
+          <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
+          <Button
+            variant="contained"
+            color="primary"
+            style={buttonStyle}
+            onClick={requestOTP}
+          >
+            {t("otp")}
+            <SendIcon style={{ marginLeft: "5px" }} />
+          </Button>
 
         {showOtpField && (
           <>
@@ -210,24 +220,21 @@ const SignUp = () => {
           </>
         )}
 
-        <Typography sx={{ margin: 2 }}>{t("or")}</Typography>
-        <Button
-          variant="contained"
-          onClick={signInWithGoogle}
-          disabled={loadingGoogle}
-          sx={{ width: "100%", gap: 1, background: "#2E67F8" }}
-        >
-          {loadingGoogle ? (
-            <CircularProgress size={24} style={{ color: "white" }} />
-          ) : (
-            <>
-              <Google />
-              {t("google")}
-            </>
-          )}
-        </Button>
-      </Box>
-    </Box>
+          <Typography align="center" style={{ marginTop: "20px" }}>
+            {t("or")}
+          </Typography>
+          <Button
+            variant="contained"
+            color="secondary"
+            style={buttonStyle}
+            onClick={signInWithGoogle}
+          >
+            <Google style={{ marginRight: "5px" }} />
+            {t("google")}
+          </Button>
+        </Paper>
+      </Grid2>
+    </div>
   );
 };
 

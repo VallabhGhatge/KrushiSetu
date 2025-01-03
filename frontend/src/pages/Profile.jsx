@@ -5,7 +5,6 @@ import {
   Button,
   Paper,
   Box,
-  CircularProgress,
   Skeleton,
   Stack,
   TextField,
@@ -26,13 +25,18 @@ const Profile = () => {
   useEffect(() => {
     const user = auth.currentUser;
     if (user) {
+      const identifier = user.email || user.phoneNumber;
+
       setUserDetails({
         username: user.displayName || "User",
-        email: user.email,
+        email: user.email || "N/A",
+        phoneNumber: user.phoneNumber || "N/A",
         photoURL: user.photoURL,
       });
 
-      fetch(`http://localhost:5000/api/user-data/${user.email}`)
+      fetch(
+        `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
+      )
         .then((response) => {
           if (response.ok) {
             return response.json();
@@ -48,7 +52,9 @@ const Profile = () => {
   const handleSignOut = async () => {
     try {
       await signOut(auth);
-      navigate("/signup");
+      window.location.reload();
+
+      navigate("/home");
     } catch (error) {
       console.error("Error signing out:", error.message);
     }
@@ -83,13 +89,6 @@ const Profile = () => {
             variant="rectangular"
             width="100%"
             height={60}
-            sx={{ mt: 2 }}
-          />
-          <Skeleton variant="rounded" width="100%" height={60} sx={{ mt: 2 }} />
-          <Skeleton
-            variant="rectangular"
-            width="50%"
-            height={40}
             sx={{ mt: 2 }}
           />
         </Paper>
