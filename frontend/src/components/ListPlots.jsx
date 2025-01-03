@@ -232,12 +232,6 @@ const ListPlots = () => {
             label="Village"
             size="small"
           />
-
-          <CitySelect
-            placeHolder="Add Village"
-            onClick={handleChange}
-            name="village"
-          />
         </Box>
       </Box>
 
