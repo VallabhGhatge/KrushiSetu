@@ -1,14 +1,15 @@
+/* eslint-disable jsx-a11y/img-redundant-alt */
 import React, { useState, useEffect } from "react";
 import { Box } from "@mui/material";
 import Button from "@mui/material/Button";
 import ListPlots from "../components/ListPlots";
 import Card from "@mui/material/Card";
-import CardMedia from "@mui/material/CardMedia";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
+import Carousel from "react-material-ui-carousel";
 
 const ListProperty = () => {
   const [showPlots, setShowPlots] = useState(false);
@@ -34,8 +35,7 @@ const ListProperty = () => {
       })
       .then((data) => {
         setPlots(data);
-        console.log("Plots fetched");
-        console.log(data);
+        console.log("Plots fetched", data);
       })
       .catch((error) => console.error(error));
   }, []);
@@ -75,15 +75,59 @@ const ListProperty = () => {
                 boxShadow: "1px solid black",
               }}
             >
-              <CardMedia
-                component="img"
-                height="194"
-                image={
-                  plot.photos?.[0]
-                    ? `http://localhost:5000/${plot.photos[0]}`
-                    : "default-placeholder.jpg"
-                }
-              />
+              <Box sx={{ position: "relative" }}>
+                {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                  plot.photos.length > 1 ? (
+                    <Carousel
+                      autoPlay={false}
+                      indicators={false}
+                      navButtonsAlwaysVisible
+                      navButtonsProps={{
+                        style: {
+                          backgroundColor: "rgba(0,0,0,0.5)",
+                          color: "white",
+                        },
+                      }}
+                    >
+                      {plot.photos.map((photo, idx) => (
+                        <img
+                          key={idx}
+                          src={`http://localhost:5000/${photo}`}
+                          alt={`Plot ${index} - Image ${idx}`}
+                          style={{
+                            width: "100%",
+                            height: "200px",
+                            objectFit: "cover",
+                            borderRadius: "8px",
+                          }}
+                        />
+                      ))}
+                    </Carousel>
+                  ) : (
+                    <img
+                      src={`http://localhost:5000/${plot.photos[0]}`}
+                      alt={`Plot ${index} - Image`}
+                      style={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "8px",
+                      }}
+                    />
+                  )
+                ) : (
+                  <img
+                    src="default-placeholder.jpg"
+                    alt="Default Placeholder"
+                    style={{
+                      width: "100%",
+                      height: "200px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                )}
+              </Box>
 
               <Box>
                 <CardContent>
@@ -115,8 +159,8 @@ const ListProperty = () => {
                     <LocationOnIcon size="small" />
                     <Typography sx={{ fontSize: 13 }}>
                       {plot.state || "Unknown State"},{" "}
-                      {plot.taluka || "Unknown taluka"},{" "}
-                      {plot.village || "Unknownvillage"}
+                      {plot.taluka || "Unknown Taluka"},{" "}
+                      {plot.village || "Unknown Village"}
                     </Typography>
                   </Box>
                   <Box

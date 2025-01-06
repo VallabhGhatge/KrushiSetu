@@ -1,7 +1,7 @@
 import React from "react";
 
 const ListBuyers = () => {
-  return <div>buyers</div>;
+  return <div>List Buyers</div>;
 };
 
 export default ListBuyers;

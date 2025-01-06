@@ -215,6 +215,7 @@ const ListPlots = () => {
                 placeHolder="Select Country"
                 defaultValue={{ id: 101, name: "India" }}
                 value={"India"}
+                required
               />
 
               <StateSelect
@@ -224,6 +225,7 @@ const ListPlots = () => {
                   setstateid(e.id);
                 }}
                 placeHolder="Select State"
+                required
               />
 
               <CitySelect
@@ -233,6 +235,7 @@ const ListPlots = () => {
                   setTaluka(e.name);
                 }}
                 placeHolder="Select City"
+                required
               />
 
               {/* <CitySelect
@@ -246,6 +249,7 @@ const ListPlots = () => {
                 name="village"
                 label="Village"
                 size="small"
+                required
               />
             </Box>
           </Box>

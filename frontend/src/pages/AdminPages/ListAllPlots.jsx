@@ -1,7 +1,7 @@
 import React from "react";
 
 const ListAllPlots = () => {
-  return <div>list all plots</div>;
+  return <div>List All Plots</div>;
 };
 
 export default ListAllPlots;
