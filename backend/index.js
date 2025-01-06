@@ -39,7 +39,7 @@ const User = mongoose.model("User", userSchema);
 const plotSchema = new mongoose.Schema({
   country: String,
   state: String,
-  tahsil: String,
+  taluka: String,
   village: String,
   category: [String],
   area: String,
@@ -75,6 +75,16 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
     res.status(201).send({ message: "Plot details saved successfully!" });
   } catch (err) {
     res.status(500).send({ error: "Failed to save plot details" });
+  }
+});
+
+app.get("/api/plots", async (req, res) => {
+  try {
+    const plots = await Plot.find();
+    res.json(plots);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error.message });
   }
 });
 

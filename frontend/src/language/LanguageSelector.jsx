@@ -10,40 +10,97 @@ const LanguageSelector = () => {
 
   const changeLanguage = (language) => {
     i18n.changeLanguage(language);
-    navigate("/signup");
+    navigate("/home");
   };
 
   return (
-
-    <Box sx={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:"center",height:"100vh", marginRight:20}}>
-      <Box >
-        <Typography sx={{ fontSize: 30, fontWeight: 600, marginBottom: 3,  marginLeft:20 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+        marginRight: 20,
+      }}
+    >
+      <Box>
+        <Typography
+          sx={{
+            fontSize: 30,
+            fontWeight: 600,
+            marginBottom: 3,
+            marginLeft: 20,
+          }}
+        >
           Select Language/भाषा चुनें/भाषा निवडा
         </Typography>
-        <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', marginLeft:20, gap:3}}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            marginLeft: 20,
+            gap: 3,
+          }}
+        >
           <Button
-          variant="contained"
-          onClick={() => changeLanguage("en")}
-          sx={{width:'80%', background:'#01AA4F' , display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+            variant="contained"
+            onClick={() => changeLanguage("en")}
+            sx={{
+              width: "80%",
+              background: "#01AA4F",
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 20,
+              padding: 2,
+            }}
           >
-            <img src="letter-aa.png" alt="" style={{width:40, marginBottom:5}} />
+            <img
+              src="letter-aa.png"
+              alt=""
+              style={{ width: 40, marginBottom: 5 }}
+            />
             {t("english")}
           </Button>
           <Button
-          variant="contained"
-          onClick={() => changeLanguage("hin")}
-          sx={{width:'80%', background:'#01AA4F', display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+            variant="contained"
+            onClick={() => changeLanguage("hin")}
+            sx={{
+              width: "80%",
+              background: "#01AA4F",
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 20,
+              padding: 2,
+            }}
           >
-            <img src="letter-a.png" alt="" style={{width:40, marginBottom:5, borderRadius:15,}} />
+            <img
+              src="letter-a.png"
+              alt=""
+              style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
+            />
             {t("हिन्दी")}
           </Button>
 
           <Button
-          variant="contained"
+            variant="contained"
             onClick={() => changeLanguage("mar")}
-            sx={{width:'80%', background:'#01AA4F', display:'flex', flexDirection:'column', fontSize:20, padding:2}}
+            sx={{
+              width: "80%",
+              background: "#01AA4F",
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 20,
+              padding: 2,
+            }}
           >
-            <img src="letter-k.png" alt="" style={{width:40, marginBottom:5, borderRadius:15}} />
+            <img
+              src="letter-k.png"
+              alt=""
+              style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
+            />
             {t("मराठी")}
           </Button>
         </Box>
