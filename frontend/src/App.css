@@ -61,3 +61,11 @@ body {
     transform: rotate(360deg);
   }
 }
+
+
+/*CSS Manual*/
+.stsearch-box input {
+  border: 0px!important;
+}
+
+

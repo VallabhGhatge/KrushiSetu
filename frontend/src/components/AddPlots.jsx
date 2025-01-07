@@ -6,22 +6,23 @@ import TextField from "@mui/material/TextField";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
-import { Box, Typography } from "@mui/material";
+import { Box, Divider, Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { styled } from "@mui/material/styles";
 import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
 import Chip from "@mui/material/Chip";
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   CitySelect,
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
-import {colors, fonts} from "../ColorFont/color"
-import ListProperty from "../pages/ListProperty";
+import { colors, fonts, size } from "../ColorFont/color";
+import ListPlots from "../pages/ListPlots";
+import ClearIcon from "@mui/icons-material/Clear";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -46,7 +47,7 @@ const MenuProps = {
   },
 };
 
-const names = ["Pomegranate Farm", "Apple Farm", "Ornage Farm"];
+const defaultCategory = ["Pomegranate Farm", "Apple Farm", "Orange Farm"];
 
 function getStyles(name, plotCategory, theme) {
   return {
@@ -56,7 +57,7 @@ function getStyles(name, plotCategory, theme) {
   };
 }
 
-const ListPlots = () => {
+const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
@@ -149,12 +150,14 @@ const ListPlots = () => {
       console.error("Error submitting plot details:", error);
       alert("An error occurred while submitting the plot details.");
     }
-    setShowForm(false);
-    setShowCards(true);
+    setAddPlots(false);
+    setShowBtn(true);
+    setShowCard(true);
   };
   const handleCancelButton = () => {
-    setShowForm(false);
-    setShowCards(true);
+    setAddPlots(false);
+    setShowBtn(true);
+    setShowCard(true);
   };
 
   const handleChangeEvent = (event) => {
@@ -166,49 +169,50 @@ const ListPlots = () => {
 
   return (
     <Box>
-      <Box>{showCards && <ListProperty />}</Box>
-
-      {showForm && (
-        <Box>
+      <Box>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <Typography
             sx={{
-              color: "#01AA4F",
-              fontSize: 20,
+              color: colors.primary_dark,
+              fontSize: size.subtitle,
               fontWeight: 600,
-              marginBottom: 5,
-              borderBottom: "1px solid gray",
+              marginBottom: 1,
             }}
           >
             Plot Details
           </Typography>
+          <ClearIcon sx={{ color: colors.red }} onClick={handleCancelButton} />
+        </Box>
+        <Divider />
 
-          <Typography
-            sx={{ m: 1, marginBottom: 1, fontSize: 15, fontWeight: 500 }}
+        <Box sx={{ marginTop: 2 }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              marginBottom: 2,
+            }}
           >
-            Add Photos*
-          </Typography>
-          <Button
-            component="label"
-            variant="contained"
-            startIcon={<CloudUploadIcon />}
-            sx={{ m: 1, marginBottom: 4 }}
-          >
-            Upload files
-            <VisuallyHiddenInput
-              type="file"
-              onChange={(event) => setSelectedFiles([...event.target.files])}
-              multiple
-              accept="image/*"
-            />
-          </Button>
-
-          <Box>
-            <Typography
-              sx={{ m: 1, fontSize: 15, fontWeight: 500, marginBottom: 2 }}
-            >
-              Select Country, State, City & Village*
-            </Typography>
-            <Box sx={{ display: "flex", flexDirection: "row", m: 1, gap: 5 }}>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
+                }}
+              >
+                Country
+              </Typography>
               <CountrySelect
                 onChange={(e) => {
                   setCountry(e.name);
@@ -219,6 +223,19 @@ const ListPlots = () => {
                 value={"India"}
                 required
               />
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
+                }}
+              >
+                State
+              </Typography>
 
               <StateSelect
                 countryid={countryid}
@@ -229,7 +246,19 @@ const ListPlots = () => {
                 placeHolder="Select State"
                 required
               />
-
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
+                }}
+              >
+                Tehsil
+              </Typography>
               <CitySelect
                 countryid={countryid}
                 stateid={stateid}
@@ -239,47 +268,56 @@ const ListPlots = () => {
                 placeHolder="Select City"
                 required
               />
-
-              {/* <CitySelect
-             placeHolder="Add Village"
-             onClick={handleChange}
-             name="village"
-           /> */}
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              marginBottom: 2,
+            }}
+          >
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
+                }}
+              >
+                Village
+              </Typography>
               <TextField
-                placeholder="Add Village"
+                placeholder="Enter Village"
                 onChange={(event) => setVillage(event.target.value)}
                 name="village"
-                label="Village"
                 size="small"
                 required
               />
             </Box>
-          </Box>
-
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 15 }}>
-            <Box>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <Typography
                 sx={{
-                  m: 1,
-                  marginTop: 4,
-                  fontSize: 15,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
                   fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
                 }}
               >
-                Select Category*
+                Select Category
               </Typography>
-              <FormControl sx={{ m: 1, width: 250 }} size="small">
-                <InputLabel id="demo-multiple-chip-label">Category</InputLabel>
+              <FormControl size="small">
                 <Select
-                  labelId="demo-multiple-chip-label"
                   id="demo-multiple-chip"
                   multiple
                   value={plotCategory}
                   onChange={handleChangeEvent}
                   name="plotCategory"
-                  input={
-                    <OutlinedInput id="select-multiple-chip" label="category" />
-                  }
+                  input={<OutlinedInput id="select-multiple-chip" />}
                   renderValue={(selected) => (
                     <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
                       {selected.map((value) => (
@@ -289,65 +327,71 @@ const ListPlots = () => {
                   )}
                   MenuProps={MenuProps}
                 >
-                  {names.map((name) => (
-                    <MenuItem
-                      key={name}
-                      value={name}
-                      style={getStyles(name, plotCategory, theme)}
-                    >
-                      {name}
-                    </MenuItem>
+                  {defaultCategory.map((name) => (
+                    <>
+                      <MenuItem
+                        key={name}
+                        value={name}
+                        style={getStyles(name, plotCategory, theme)}
+                      >
+                        {name}
+                      </MenuItem>
+                    </>
                   ))}
                 </Select>
               </FormControl>
             </Box>
 
-            <Box>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <Typography
                 sx={{
-                  m: 1,
-                  marginTop: 4,
-                  fontSize: 15,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
                   fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
                 }}
               >
                 Plot Area*
               </Typography>
-              <FormControl
-                sx={{ m: 1, width: "25ch" }}
-                variant="outlined"
-                size="small"
-              >
+              <FormControl variant="outlined" size="small">
                 <OutlinedInput
                   id="outlined-adornment-weight"
                   endAdornment={
-                    <InputAdornment position="end">Sq.ft</InputAdornment>
+                    <InputAdornment position="end">Gunthas</InputAdornment>
                   }
                   aria-describedby="outlined-weight-helper-text"
                   inputProps={{
                     "aria-label": "area",
                   }}
-                  placeholder="Area in Sq.ft"
+                  placeholder="Area in Gunthas"
                   onChange={handleChange}
                   name="area"
                 />
               </FormControl>
             </Box>
           </Box>
-
-          <Box sx={{ display: "flex", gap: 16 }}>
-            <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              marginBottom: 2,
+            }}
+          >
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <Typography
                 sx={{
-                  m: 1,
-                  marginTop: 4,
-                  fontSize: 15,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
                   fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
                 }}
               >
-                Amount*
+                Amount
               </Typography>
-              <FormControl sx={{ m: 1 }} size="small">
+              <FormControl size="small">
                 <OutlinedInput
                   id="outlined-adornment-amount"
                   startAdornment={
@@ -359,16 +403,17 @@ const ListPlots = () => {
               </FormControl>
             </Box>
 
-            <Box sx={{ marginBottom: 5 }}>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <Typography
                 sx={{
-                  marginTop: 4,
-                  marginBottom: 2,
-                  fontSize: 15,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
                   fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
                 }}
               >
-                Contact no*
+                Contact No
               </Typography>
               <TextField
                 id="outlined-basic"
@@ -377,31 +422,73 @@ const ListPlots = () => {
                 name="contactNumber"
               />
             </Box>
+            <Box
+              sx={{ display: "flex", flexDirection: "column", flex: 1 }}
+            ></Box>
           </Box>
+        </Box>
 
-          <Box sx={{ margin: 1 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            gap: 2,
+            marginBottom: 2,
+          }}
+        >
+          <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                fontWeight: 500,
+                marginBottom: "4px",
+                color: colors.text,
+              }}
+            >
+              Add Photos*
+            </Typography>
             <Button
-              sx={{ background: "#01AA4F" }}
+              component="label"
+              variant="contained"
+              startIcon={<CloudUploadIcon />}
+            >
+              Upload files
+              <VisuallyHiddenInput
+                type="file"
+                onChange={(event) => setSelectedFiles([...event.target.files])}
+                multiple
+                accept="image/*"
+              />
+            </Button>
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            gap: 2,
+            marginTop: 4,
+            marginBottom: 1,
+          }}
+        >
+          <Box sx={{ flex: 1 }}></Box>
+          <Box sx={{ flex: 1 }}>
+            <Button
+              sx={{ backgroundImage: colors.button, width: "100%" }}
               variant="contained"
               onClick={handleSubmit}
             >
               Submit
             </Button>
-
-            {/* button to go back to the display card page */}
-
-            <Button
-              sx={{ marginLeft: 5, background: "#d15a40" }}
-              variant="contained"
-              onClick={handleCancelButton}
-            >
-              Cancel
-            </Button>
           </Box>
+
+          <Box sx={{ flex: 1 }}></Box>
         </Box>
-      )}
+      </Box>
     </Box>
   );
 };
 
-export default ListPlots;
+export default AddPlots;

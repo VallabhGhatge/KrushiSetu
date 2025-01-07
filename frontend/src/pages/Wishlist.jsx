@@ -46,7 +46,7 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color:'black' , fontWeight: 600, fontFamily:fonts.heading }}>
+              <Typography sx={{ color:'black' , fontWeight: 600, fontFamily:fonts.poppins }}>
                 Pomegranate Farm
               </Typography>
               <Chip
@@ -63,7 +63,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -76,8 +76,8 @@ const Wishlist = () => {
                 gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.heading }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.poppins }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -90,11 +90,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
             >
               View Details
             </Button>
@@ -126,7 +126,7 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ fontFamily:fonts.heading, color:'black' , fontWeight: 600 }}>
+              <Typography sx={{ fontFamily:fonts.poppins, color:'black' , fontWeight: 600 }}>
                 Pomegranate Farm
               </Typography>
               <Chip
@@ -143,7 +143,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -156,8 +156,8 @@ const Wishlist = () => {
                 gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600,fontFamily:fonts.poppins }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -170,11 +170,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography sx={{fontFamily:fonts.heading,fontWeight:600}}>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.poppins,fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
             >
               View Details
             </Button>
@@ -206,7 +206,7 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color:'black', fontWeight: 600,fontFamily:fonts.heading }}>
+              <Typography sx={{ color:'black', fontWeight: 600,fontFamily:fonts.poppins }}>
                 Pomegranate Farm
               </Typography>
               <Chip
@@ -223,7 +223,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -236,8 +236,8 @@ const Wishlist = () => {
                 gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600,fontFamily:fonts.poppins }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -250,11 +250,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
             >
               View Details
             </Button>

@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 
-const ListProperty = () => {
+const ListPlots = () => {
   const [showPlots, setShowPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
@@ -149,4 +149,4 @@ const ListProperty = () => {
   );
 };
 
-export default ListProperty;
+export default ListPlots;
