@@ -59,7 +59,7 @@ const ListProperty = () => {
   };
 
   return (
-    <Box>
+    <>
       <Box sx={{ margin: 5 }}>
         {showBtn && (
           <Button
@@ -229,7 +229,7 @@ const ListProperty = () => {
           ))}
         </Box>
       )}
-    </Box>
+    </>
   );
 };
 
