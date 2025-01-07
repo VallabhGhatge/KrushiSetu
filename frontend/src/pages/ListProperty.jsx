@@ -10,7 +10,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
-
+import {colors,fonts} from "../ColorFont/color"
 const ListProperty = () => {
   const [showPlots, setShowPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
@@ -27,7 +27,7 @@ const ListProperty = () => {
         {showBtn && (
           <Button
             variant="contained"
-            sx={{ marginBottom: 5, background: "#01AA4F" }}
+            sx={{ marginBottom: 5,  backgroundImage:colors.button }}
             onClick={handleAddPlotClick}
           >
             Add Plot
@@ -38,7 +38,16 @@ const ListProperty = () => {
       </Box>
 
       {showCard && (
-        <Box sx={{ display: "flex", alignItems: "center", flexDirection:'row',justifyContent:'space-between', margin: 5 }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            margin: 5,
+            gap:5
+          }}
+        >
           <Card
             sx={{
               maxWidth: 345,
@@ -46,13 +55,6 @@ const ListProperty = () => {
               boxShadow: "1px solid black",
             }}
           >
-            {/* <CardHeader
-            action={
-              <IconButton aria-label="settings">
-                <EditIcon />
-              </IconButton>
-            }
-          /> */}
             <CardMedia
               component="img"
               height="194"
@@ -70,13 +72,13 @@ const ListProperty = () => {
                     marginBottom: 2,
                   }}
                 >
-                  <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+                  <Typography sx={{ color:'black', fontWeight: 600,fontFamily:fonts.heading }}>
                     Pomegranate Farm
                   </Typography>
                   <Chip
                     size="small"
                     label="For Sale"
-                    sx={{ background: "#01AA4F", color: "white" }}
+                    sx={{ background:colors.primary, color: "black" }}
                   />
                 </Box>
                 <Box
@@ -87,7 +89,7 @@ const ListProperty = () => {
                   }}
                 >
                   <LocationOnIcon size="small" />
-                  <Typography sx={{ fontSize: 13 }}>
+                  <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                     India,Maharashtra,Kolhapur,Gadhinglaj
                   </Typography>
                 </Box>
@@ -100,8 +102,8 @@ const ListProperty = () => {
                     gap: 2,
                   }}
                 >
-                  <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                  <Typography>2000 Sq.ft</Typography>
+                  <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
+                  <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
                 </Box>
               </CardContent>
               <CardActions
@@ -114,11 +116,12 @@ const ListProperty = () => {
                   borderTop: "0.5px  solid gray",
                 }}
               >
-                <Typography>$500.00</Typography>
+                <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
+
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ background: "#01AA4F" }}
+                  sx={{backgroundImage:colors.button}}
                 >
                   View Details
                 </Button>
@@ -133,13 +136,6 @@ const ListProperty = () => {
               boxShadow: "1px solid black",
             }}
           >
-            {/* <CardHeader
-            action={
-              <IconButton aria-label="settings">
-                <EditIcon />
-              </IconButton>
-            }
-          /> */}
             <CardMedia
               component="img"
               height="194"
@@ -157,13 +153,13 @@ const ListProperty = () => {
                     marginBottom: 2,
                   }}
                 >
-                  <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+                  <Typography sx={{ color:'balck', fontWeight: 600,fontFamily:fonts.heading }}>
                     Pomegranate Farm
                   </Typography>
                   <Chip
                     size="small"
                     label="For Sale"
-                    sx={{ background: "#01AA4F", color: "white" }}
+                    sx={{ background:colors.primary, color: "black" }}
                   />
                 </Box>
                 <Box
@@ -174,7 +170,7 @@ const ListProperty = () => {
                   }}
                 >
                   <LocationOnIcon size="small" />
-                  <Typography sx={{ fontSize: 13 }}>
+                  <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                     India,Maharashtra,Kolhapur,Gadhinglaj
                   </Typography>
                 </Box>
@@ -187,8 +183,8 @@ const ListProperty = () => {
                     gap: 2,
                   }}
                 >
-                  <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                  <Typography>2000 Sq.ft</Typography>
+                  <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
+                  <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
                 </Box>
               </CardContent>
               <CardActions
@@ -201,11 +197,11 @@ const ListProperty = () => {
                   borderTop: "0.5px  solid gray",
                 }}
               >
-                <Typography>$500.00</Typography>
+                <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ background: "#01AA4F" }}
+                  sx={{backgroundImage:colors.button}}
                 >
                   View Details
                 </Button>
@@ -220,13 +216,6 @@ const ListProperty = () => {
               boxShadow: "1px solid black",
             }}
           >
-            {/* <CardHeader
-            action={
-              <IconButton aria-label="settings">
-                <EditIcon />
-              </IconButton>
-            }
-          /> */}
             <CardMedia
               component="img"
               height="194"
@@ -244,13 +233,13 @@ const ListProperty = () => {
                     marginBottom: 2,
                   }}
                 >
-                  <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+                  <Typography sx={{ color:'balck', fontWeight: 600,fontFamily:fonts.heading }}>
                     Pomegranate Farm
                   </Typography>
                   <Chip
                     size="small"
                     label="For Sale"
-                    sx={{ background: "#01AA4F", color: "white" }}
+                    sx={{ background:colors.primary, color: "black" }}
                   />
                 </Box>
                 <Box
@@ -261,7 +250,7 @@ const ListProperty = () => {
                   }}
                 >
                   <LocationOnIcon size="small" />
-                  <Typography sx={{ fontSize: 13 }}>
+                  <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                     India,Maharashtra,Kolhapur,Gadhinglaj
                   </Typography>
                 </Box>
@@ -274,8 +263,8 @@ const ListProperty = () => {
                     gap: 2,
                   }}
                 >
-                  <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                  <Typography>2000 Sq.ft</Typography>
+                  <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
+                  <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
                 </Box>
               </CardContent>
               <CardActions
@@ -288,11 +277,11 @@ const ListProperty = () => {
                   borderTop: "0.5px  solid gray",
                 }}
               >
-                <Typography>$500.00</Typography>
+                <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ background: "#01AA4F" }}
+                  sx={{backgroundImage:colors.button}}
                 >
                   View Details
                 </Button>

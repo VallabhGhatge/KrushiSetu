@@ -20,7 +20,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { Avatar, Button } from "@mui/material";
+import { Avatar, Box, Button } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
 import ListProperty from "./ListProperty";
@@ -35,6 +35,7 @@ import {
   FeaturedPlayListOutlined,
   FeaturedPlayListRounded,
   Language,
+  StyleTwoTone,
   WindowSharp,
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
@@ -43,12 +44,18 @@ import ManagePlans from "./AdminPages/ManagePlans";
 import ListBuyers from "./AdminPages/ListBuyers";
 import ListSellers from "./AdminPages/ListSellers";
 import ListAllPlots from "./AdminPages/ListAllPlots";
+import ViewDetails from "./ViewDetails";
+import Popover from "@mui/material/Popover";
+import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
+import { fonts, colors } from "../ColorFont/color";
+import LogoutIcon from "@mui/icons-material/Logout";
+import { signOut } from "firebase/auth";
 
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
   gap: "8px",
-  background: "#01AA4F",
+  backgroundImage:colors.button
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
@@ -113,6 +120,17 @@ function ToolbarActionsSearch() {
 
     return () => unsubscribe();
   }, []);
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      window.location.reload();
+
+      navigate("/home");
+    } catch (error) {
+      console.error("Error signing out:", error.message);
+    }
+  };
 
   if (!userDetails) {
     return (
@@ -228,12 +246,87 @@ function ToolbarActionsSearch() {
             </StyledButton>
           </>
         )}
-        <Avatar
-          src={userDetails.photoURL}
-          sx={{ width: 40, height: 40, mb: 2 }}
-        >
-          {userDetails.username.charAt(0).toUpperCase()}
-        </Avatar>
+        <PopupState variant="popover" popupId="demo-popup-popover">
+          {(popupState) => (
+            <div>
+              <Avatar
+                src={userDetails.photoURL}
+                sx={{
+                  width: 40,
+                  height: 40,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+                {...bindTrigger(popupState)}
+              >
+                {userDetails.username.charAt(0).toUpperCase()}
+              </Avatar>
+              <Popover
+                {...bindPopover(popupState)}
+                anchorOrigin={{
+                  vertical: "bottom",
+                  horizontal: "center",
+                }}
+                transformOrigin={{
+                  vertical: "top",
+                  horizontal: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    padding: 2,
+                    background: colors.background3,
+                  }}
+                >
+                  <Avatar
+                    src={userDetails.photoURL}
+                    sx={{
+                      width: 60,
+                      height: 60,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {userDetails.username.charAt(0).toUpperCase()}
+                  </Avatar>
+                  <Typography sx={{ fontFamily: fonts.heading }}>
+                    {userDetails.username}
+                  </Typography>
+                  <Typography sx={{ fontFamily: fonts.heading, fontSize: 13, marginBottom:3 }}>
+                    {userDetails.email}
+                  </Typography>
+
+                  <StyledButton variant="contained">
+                    {t("upgrade")}
+                    <img
+                      src="crown.png"
+                      alt="logo"
+                      height={"20px"}
+                      width={"20px"}
+                    />
+                  </StyledButton>
+
+                  <Button
+                    variant="contained"
+                    color="error"
+                    sx={{ mt: 2 }}
+                    onClick={handleSignOut}
+                    size="small"
+                  >
+                    {t("signout")}
+                    <LogoutIcon sx={{ width: 16 }} />
+                  </Button>
+                </Box>
+              </Popover>
+            </div>
+          )}
+        </PopupState>
       </Stack>
     </Stack>
   );
@@ -269,6 +362,7 @@ const demoTheme = extendTheme({
   },
 });
 
+
 const Dashboard = (props) => {
   const { window } = props;
   const { t } = useTranslation();
@@ -287,6 +381,9 @@ const Dashboard = (props) => {
       }
     });
   }, []);
+
+
+
 
   // navigation
   const NAVIGATION = [
@@ -395,6 +492,8 @@ const Dashboard = (props) => {
         return <About />;
       case "/support":
         return <Support />;
+      case "/viewDetails":
+        return <ViewDetails />;
       default:
         return <Home />;
     }

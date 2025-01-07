@@ -8,6 +8,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
+import {colors, fonts} from "../ColorFont/color"
 
 const Wishlist = () => {
   return (
@@ -16,7 +17,8 @@ const Wishlist = () => {
         display: "flex",
         alignItems: "center",
         flexDirection: "row",
-        justifyContent: "space-between",
+        justifyContent: "center",
+        gap:5,
         margin: 5,
       }}
     >
@@ -44,13 +46,13 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+              <Typography sx={{ color:'black' , fontWeight: 600, fontFamily:fonts.heading }}>
                 Pomegranate Farm
               </Typography>
               <Chip
                 size="small"
                 label="For Sale"
-                sx={{ background: "#01AA4F", color: "white" }}
+                sx={{background:colors.primary, color: "black" }}
               />
             </Box>
             <Box
@@ -61,7 +63,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13 }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -71,11 +73,11 @@ const Wishlist = () => {
                 flexDirection: "row",
                 alignItems: "center",
                 marginTop: 2,
-                gap: 2,
+                gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-              <Typography>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.heading }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -88,11 +90,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{ background: "#01AA4F" }}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
             >
               View Details
             </Button>
@@ -124,13 +126,13 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+              <Typography sx={{ fontFamily:fonts.heading, color:'black' , fontWeight: 600 }}>
                 Pomegranate Farm
               </Typography>
               <Chip
                 size="small"
                 label="For Sale"
-                sx={{ background: "#01AA4F", color: "white" }}
+                sx={{background:colors.primary, color: "black" }}
               />
             </Box>
             <Box
@@ -141,7 +143,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13 }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -151,11 +153,11 @@ const Wishlist = () => {
                 flexDirection: "row",
                 alignItems: "center",
                 marginTop: 2,
-                gap: 2,
+                gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-              <Typography>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -168,11 +170,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.heading,fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{ background: "#01AA4F" }}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
             >
               View Details
             </Button>
@@ -204,13 +206,13 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
+              <Typography sx={{ color:'black', fontWeight: 600,fontFamily:fonts.heading }}>
                 Pomegranate Farm
               </Typography>
               <Chip
                 size="small"
                 label="For Sale"
-                sx={{ background: "#01AA4F", color: "white" }}
+                sx={{background:colors.primary, color: "black" }}
               />
             </Box>
             <Box
@@ -221,7 +223,7 @@ const Wishlist = () => {
               }}
             >
               <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13 }}>
+              <Typography sx={{ fontSize: 13,fontFamily:fonts.heading }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -231,11 +233,11 @@ const Wishlist = () => {
                 flexDirection: "row",
                 alignItems: "center",
                 marginTop: 2,
-                gap: 2,
+                gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-              <Typography>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600,fontFamily:fonts.heading }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.heading}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -248,11 +250,11 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.heading, fontWeight:600}}>$500.00</Typography>
             <Button
               variant="contained"
               size="small"
-              sx={{ background: "#01AA4F" }}
+              sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
             >
               View Details
             </Button>

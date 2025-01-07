@@ -13,12 +13,14 @@ import { styled } from "@mui/material/styles";
 import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
 import Chip from "@mui/material/Chip";
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import {
   CitySelect,
   CountrySelect,
   StateSelect,
 } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
+import {colors, fonts} from "../ColorFont/color"
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -162,19 +164,20 @@ const ListPlots = () => {
           fontWeight: 600,
           marginBottom: 5,
           borderBottom: "1px solid gray",
+          fontFamily:fonts.heading
         }}
       >
         Plot Details
       </Typography>
 
-      <Typography sx={{ m: 1, marginBottom: 1, fontSize: 15, fontWeight: 500 }}>
+      <Typography sx={{ m: 1, marginBottom: 1, fontSize: 15, fontWeight: 500 ,fontFamily:fonts.heading }}>
         Add Photos*
       </Typography>
       <Button
         component="label"
         variant="contained"
         startIcon={<CloudUploadIcon />}
-        sx={{ m: 1, marginBottom: 4 }}
+        sx={{ m: 1, marginBottom: 4,backgroundImage:colors.button,fontFamily:fonts.heading}}
       >
         Upload files
         <VisuallyHiddenInput
@@ -187,7 +190,7 @@ const ListPlots = () => {
 
       <Box>
         <Typography
-          sx={{ m: 1, fontSize: 15, fontWeight: 500, marginBottom: 2 }}
+          sx={{ m: 1, fontSize: 15, fontWeight: 500, marginBottom: 2 ,fontFamily:fonts.heading}}
         >
           Select Country, State, City & Village*
         </Typography>
@@ -243,6 +246,7 @@ const ListPlots = () => {
               marginTop: 4,
               fontSize: 15,
               fontWeight: 500,
+              fontFamily:fonts.heading
             }}
           >
             Select Category*
@@ -288,6 +292,7 @@ const ListPlots = () => {
               marginTop: 4,
               fontSize: 15,
               fontWeight: 500,
+              fontFamily:fonts.heading
             }}
           >
             Plot Area*
@@ -322,6 +327,7 @@ const ListPlots = () => {
               marginTop: 4,
               fontSize: 15,
               fontWeight: 500,
+              fontFamily:fonts.heading
             }}
           >
             Amount*
@@ -345,6 +351,7 @@ const ListPlots = () => {
               marginBottom: 2,
               fontSize: 15,
               fontWeight: 500,
+              fontFamily:fonts.heading
             }}
           >
             Contact no*
@@ -358,9 +365,9 @@ const ListPlots = () => {
         </Box>
       </Box>
 
-      <Box sx={{ margin: 1 }}>
+      <Box sx={{ margin: 1, display:'flex', flexDirection:'row', justifyContent:'space-between',  alignItems:'center' }}>
         <Button
-          sx={{ background: "#01AA4F" }}
+          sx={{backgroundImage:colors.button,fontFamily:fonts.heading}}
           variant="contained"
           onClick={handleSubmit}
         >
