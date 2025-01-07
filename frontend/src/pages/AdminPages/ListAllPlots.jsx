@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Box } from "@mui/material";
 import Button from "@mui/material/Button";
-import ListPlots from "../../components/ListPlots";
+import ListPlots from "../../components/AddPlots";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";

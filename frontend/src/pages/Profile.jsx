@@ -17,18 +17,15 @@ import EditIcon from "@mui/icons-material/Edit";
 import LogoutIcon from '@mui/icons-material/Logout';
 import { colors,fonts } from '../ColorFont/color';
 
-const Profile = () => {
+const Profile = ({userData}) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [userDetails, setUserDetails] = useState(null);
-  const [userData, setUserData] = useState(null);
 
   useEffect(() => {
     const user = auth.currentUser;
     if (user) {
-      const identifier = user.email || user.phoneNumber;
-
       setUserDetails({
         username: user.displayName || "User",
         email: user.email || "N/A",
@@ -36,18 +33,6 @@ const Profile = () => {
         photoURL: user.photoURL,
       });
 
-      fetch(
-        `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-      )
-        .then((response) => {
-          if (response.ok) {
-            return response.json();
-          } else {
-            throw new Error("Failed to fetch user data.");
-          }
-        })
-        .then((data) => setUserData(data))
-        .catch((error) => console.error("Error:", error));
     }
   }, []);
 
@@ -156,7 +141,7 @@ const Profile = () => {
               </Button>
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <Typography
-                  sx={{ fontSize: 20, color:colors.primary_dark, fontWeight: 600,fontFamily:fonts.heading }}
+                  sx={{ fontSize: 20, color:colors.primary_dark, fontWeight: 600,fontFamily:fonts.poppins }}
                 >
                   {t("welcome")}, {userDetails.username}
                 </Typography>

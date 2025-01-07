@@ -88,6 +88,28 @@ app.get("/api/plots", async (req, res) => {
   }
 });
 
+app.get("/api/plots/:category?/:state?/:tehsil?", async (req, res) => {
+  const category = req.params.category;
+  const state = req.params.state;
+  const tehsil = req.params.tehsil;
+
+  try {
+    const query = {};
+
+    if (category) query.category = category;
+    if (state) query.state = state;
+    if (tehsil) query.taluka = tehsil; 
+
+    console.log("Query: ", query);
+
+    const plots = await Plot.find(query);
+    res.json(plots);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // Delete
 
 app.delete("/api/plots/:id", async (req, res) => {

@@ -11,12 +11,12 @@ const PlansPricing = () => {
   return (
     <Box>
       <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', padding:5}}>
-        <Typography sx={{ fontFamily: fonts.heading, fontSize:35, fontWeight:600,  }}>
+        <Typography sx={{ fontFamily: fonts.poppins, fontSize:35, fontWeight:600,  }}>
           Pick your perfect plan
         </Typography>
       </Box>
       <Box sx={{display:'flex', justifyContent:'center', alignItems:'center'}}>
-      <Typography sx={{ fontFamily: fonts.heading, fontSize:15, fontWeight:500, marginBottom:4, color:colors.primary_dark }}>Get started in complete confidence. Our 30-day money-back guarantee means it's risk-free.</Typography>
+      <Typography sx={{ fontFamily: fonts.poppins, fontSize:15, fontWeight:500, marginBottom:4, color:colors.primary_dark }}>Get started in complete confidence. Our 30-day money-back guarantee means it's risk-free.</Typography>
       </Box>
       <Box
         sx={{
@@ -43,7 +43,7 @@ const PlansPricing = () => {
         >
           <Typography
             sx={{
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               fontSize: 25,
               fontWeight: 600,
               marginBottom: 3,
@@ -58,11 +58,11 @@ const PlansPricing = () => {
               display: "flex",
               flexDirection: "column",
               gap: 2,
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.heading, color:colors.primary_dark }}
+              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.poppins, color:colors.primary_dark }}
             >
               Number of Contacts upto 15
             </Typography>
@@ -71,7 +71,7 @@ const PlansPricing = () => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
               color:'gray'
@@ -94,12 +94,12 @@ const PlansPricing = () => {
                 alignItems: "center",
                 gap: 1,
                 marginTop: 1,
-                fontFamily: fonts.heading,
+                fontFamily: fonts.poppins,
                 color:colors.primary_dark 
               }}
             >
               99.00
-              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+              <Typography sx={{ fontFamily: fonts.poppins }}>/Month</Typography>
             </Typography>
           </Box>
           <Box
@@ -126,7 +126,7 @@ const PlansPricing = () => {
               fontSize: 14,
               marginTop: 3,
               color: "gray",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <CurrencyRupeeIcon sx={{ width: 16 }} />
@@ -148,7 +148,7 @@ const PlansPricing = () => {
         >
           <Typography
             sx={{
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               fontSize: 25,
               fontWeight: 600,
               marginBottom: 3,
@@ -163,11 +163,11 @@ const PlansPricing = () => {
               display: "flex",
               flexDirection: "column",
               gap: 2,
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 590, fontFamily: fonts.heading, color:colors.primary_dark }}
+              sx={{ fontSize: 15, fontWeight: 590, fontFamily: fonts.poppins, color:colors.primary_dark }}
             >
               Number of Contacts upto 25
             </Typography>
@@ -176,7 +176,7 @@ const PlansPricing = () => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
               color:'gray'
@@ -199,12 +199,12 @@ const PlansPricing = () => {
                 alignItems: "center",
                 gap: 1,
                 marginTop: 1,
-                fontFamily: fonts.heading,
+                fontFamily: fonts.poppins,
                 color:colors.primary_dark
               }}
             >
               199.00
-              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+              <Typography sx={{ fontFamily: fonts.poppins }}>/Month</Typography>
             </Typography>
           </Box>
           <Box
@@ -231,7 +231,7 @@ const PlansPricing = () => {
               fontSize: 14,
               marginTop: 3,
               color: "gray",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <CurrencyRupeeIcon sx={{ width: 16 }} />
@@ -254,7 +254,7 @@ const PlansPricing = () => {
           
           <Typography
             sx={{
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               fontSize: 25,
               fontWeight: 600,
               marginBottom: 3,
@@ -270,11 +270,11 @@ const PlansPricing = () => {
               display: "flex",
               flexDirection: "column",
               gap: 2,
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.heading, color:colors.primary_dark }}
+              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.poppins, color:colors.primary_dark }}
             >
               Number of Contacts upto 50
             </Typography>
@@ -283,7 +283,7 @@ const PlansPricing = () => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
               color:'gray'
@@ -306,12 +306,12 @@ const PlansPricing = () => {
                 alignItems: "center",
                 gap: 1,
                 marginTop: 1,
-                fontFamily: fonts.heading,
+                fontFamily: fonts.poppins,
                 color:colors.primary_dark
               }}
             >
               299.00
-              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+              <Typography sx={{ fontFamily: fonts.poppins }}>/Month</Typography>
             </Typography>
           </Box>
           <Box
@@ -338,7 +338,7 @@ const PlansPricing = () => {
               fontSize: 14,
               marginTop: 3,
               color: "gray",
-              fontFamily: fonts.heading,
+              fontFamily: fonts.poppins,
             }}
           >
             <CurrencyRupeeIcon sx={{ width: 16 }} />

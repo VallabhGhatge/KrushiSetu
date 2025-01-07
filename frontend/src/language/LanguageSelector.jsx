@@ -32,7 +32,7 @@ const LanguageSelector = () => {
             fontWeight: 600,
             marginBottom: 3,
             marginLeft: 20,
-            fontFamily: fonts.heading,
+            fontFamily: fonts.poppins,
           }}
         >
           Select Language/भाषा चुनें/भाषा निवडा
@@ -64,7 +64,7 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, marginBottom: 5 }}
             />
-            <Typography sx={{fontFamily:fonts.heading}}>{t("english")}</Typography>
+            <Typography sx={{fontFamily:fonts.poppins}}>{t("english")}</Typography>
           </Button>
           <Button
             variant="contained"
@@ -83,7 +83,7 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
             />
-            <Typography sx={{fontFamily:fonts.heading}}>{t("हिन्दी")}</Typography>
+            <Typography sx={{fontFamily:fonts.poppins}}>{t("हिन्दी")}</Typography>
           </Button>
 
           <Button

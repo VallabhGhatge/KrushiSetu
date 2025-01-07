@@ -23,7 +23,7 @@ import PropTypes from "prop-types";
 import { Avatar, Box, Button } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
-import ListProperty from "./ListProperty";
+import ListPlots from "./ListPlots";
 import PlansPricing from "./PlansPricing";
 import Profile from "./Profile";
 import Wishlist from "./Wishlist";
@@ -50,12 +50,13 @@ import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
 import { fonts, colors } from "../ColorFont/color";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
+import "../assets/css/style.css";
 
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
   gap: "8px",
-  backgroundImage:colors.button
+  backgroundImage: colors.button,
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
@@ -85,34 +86,20 @@ function ToolbarActionsSearch() {
   const { t } = useTranslation();
 
   const [userDetails, setUserDetails] = useState(null);
-  const [userData, setUserData] = useState(null);
+  const [userDataMongoDb, setUserDataMongoDb] = useState(null);
 
-  const adminEmail = "iampratik70@gmail.com";
+  const adminEmail = "iampratik70@gmail.com"; //set up for admin email
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
-        const identifier = user.email || user.phoneNumber;
-
+        //userdetails have Firebase data
         setUserDetails({
           username: user.displayName || "User",
           email: user.email || "N/A",
           phoneNumber: user.phoneNumber || "N/A",
           photoURL: user.photoURL,
         });
-
-        fetch(
-          `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-        )
-          .then((response) => {
-            if (response.ok) {
-              return response.json();
-            } else {
-              throw new Error("Failed to fetch user data.");
-            }
-          })
-          .then((data) => setUserData(data))
-          .catch((error) => console.error("Error:", error));
       } else {
         setUserDetails(null);
       }
@@ -135,7 +122,6 @@ function ToolbarActionsSearch() {
   if (!userDetails) {
     return (
       <Stack direction="row" alignItems="center" spacing={2}>
-        {" "}
         <Tooltip title="Search" enterDelay={1000}>
           <div>
             <IconButton
@@ -295,10 +281,16 @@ function ToolbarActionsSearch() {
                   >
                     {userDetails.username.charAt(0).toUpperCase()}
                   </Avatar>
-                  <Typography sx={{ fontFamily: fonts.heading }}>
+                  <Typography sx={{ fontFamily: fonts.poppins }}>
                     {userDetails.username}
                   </Typography>
-                  <Typography sx={{ fontFamily: fonts.heading, fontSize: 13, marginBottom:3 }}>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: 13,
+                      marginBottom: 3,
+                    }}
+                  >
                     {userDetails.email}
                   </Typography>
 
@@ -362,14 +354,13 @@ const demoTheme = extendTheme({
   },
 });
 
-
 const Dashboard = (props) => {
   const { window } = props;
   const { t } = useTranslation();
 
   const router = useDemoRouter("/home");
   const activePage = useActivePage();
-
+  const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   // if user is an admin
   useEffect(() => {
@@ -379,11 +370,26 @@ const Dashboard = (props) => {
       } else {
         setIsAdmin(false);
       }
+
+      const identifier = user?.email || user?.phoneNumber;
+
+      //Mongodb API Call for getting user details
+      fetch(
+        `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
+      )
+        .then((response) => {
+          if (response.ok) {
+            return response.json();
+          } else {
+            throw new Error("Failed to fetch user data.");
+          }
+        })
+        .then((data) => {
+          setUserDataMongoDb(data);
+        })
+        .catch((error) => console.error("Error:", error));
     });
   }, []);
-
-
-
 
   // navigation
   const NAVIGATION = [
@@ -470,7 +476,7 @@ const Dashboard = (props) => {
       case "/search":
         return <Search />;
       case "/list-property":
-        return <ListProperty />;
+        return <ListPlots userData={userDataMongoDb} />;
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
       case "/list-buyers":
@@ -483,7 +489,7 @@ const Dashboard = (props) => {
       case "/plans-pricing":
         return <PlansPricing />;
       case "/profile":
-        return <Profile />;
+        return <Profile userData={userDataMongoDb} />;
       case "/wishlist":
         return <Wishlist />;
       case "/settings":
