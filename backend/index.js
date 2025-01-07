@@ -88,6 +88,22 @@ app.get("/api/plots", async (req, res) => {
   }
 });
 
+// Delete
+
+app.delete("/api/plots/:id", async (req, res) => {
+  const userId = req.params.id;
+
+  try {
+    const deletedUser = await User.deleteOne({ _id: userId });
+
+    res.json({ message: "User deleted successfully", deletedUser });
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({ error: "Error deleting user" });
+  }
+});
+
 // API for saving user data
 app.post("/api/user-data", async (req, res) => {
   try {
@@ -146,6 +162,17 @@ app.get("/api/check-user-by-phone/:phoneNumber", async (req, res) => {
     }
   } catch (error) {
     res.status(500).json({ error: "Server error while checking user." });
+  }
+});
+
+// Endpoint to fetch all users with role "buyer"
+app.get("/api/users/:role", async (req, res) => {
+  try {
+    const buyers = await User.find({ role: "buyer" });
+    res.status(200).json(buyers);
+  } catch (error) {
+    console.error("Error fetching buyers:", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 

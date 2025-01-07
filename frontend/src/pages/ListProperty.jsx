@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import Carousel from "react-material-ui-carousel";
-
+import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 const ListProperty = () => {
   const [showPlots, setShowPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
@@ -39,6 +39,23 @@ const ListProperty = () => {
       })
       .catch((error) => console.error(error));
   }, []);
+  const handleDelete = (id) => {
+    fetch(`http://localhost:5000/api/plots/${id}`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error("Failed to delete plot.");
+        }
+      })
+      .then(() => {
+        console.log("Plot deleted successfully");
+        setPlots(plots.filter((plot) => plot.id !== id));
+      })
+      .catch((error) => console.error(error));
+  };
 
   return (
     <Box>
@@ -187,6 +204,7 @@ const ListProperty = () => {
                   }}
                 >
                   <Typography>${plot.amount || "N/A"}</Typography>
+
                   <Button
                     variant="contained"
                     size="small"
@@ -194,6 +212,16 @@ const ListProperty = () => {
                   >
                     View Details
                   </Button>
+                  {/* <Button
+                    variant="contained"
+                    size="small"
+                    sx={{
+                      background: "#d15a40",
+                    }}
+                    onClick={() => handleDelete(plot._id)}
+                  >
+                    Remove
+                  </Button> */}
                 </CardActions>
               </Box>
             </Card>
