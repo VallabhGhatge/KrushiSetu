@@ -9,6 +9,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
+import {colors,fonts} from "../ColorFont/color"
 import Carousel from "react-material-ui-carousel";
 import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 const ListProperty = () => {
@@ -58,12 +59,12 @@ const ListProperty = () => {
   };
 
   return (
-    <Box>
+    <>
       <Box sx={{ margin: 5 }}>
         {showBtn && (
           <Button
             variant="contained"
-            sx={{ marginBottom: 5, background: "#01AA4F" }}
+            sx={{ marginBottom: 5,  backgroundImage:colors.button }}
             onClick={handleAddPlotClick}
           >
             Add Plot
@@ -228,7 +229,7 @@ const ListProperty = () => {
           ))}
         </Box>
       )}
-    </Box>
+    </>
   );
 };
 

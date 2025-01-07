@@ -1,238 +1,351 @@
 import React from "react";
-import { Box } from "@mui/material";
-import Card from "@mui/material/Card";
-import CardMedia from "@mui/material/CardMedia";
-import CardContent from "@mui/material/CardContent";
-import CardActions from "@mui/material/CardActions";
+import { Box, Paper } from "@mui/material";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
+import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
+import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
+import SellIcon from "@mui/icons-material/Sell";
+import { fonts,colors } from "../ColorFont/color";
 
 const PlansPricing = () => {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "row",
-        gap: 10,
-        justifyContent: "center",
-        alignItems: "center",
-        marginTop: 10,
-      }}
-    >
-      <Card
+    <Box>
+      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', padding:5}}>
+        <Typography sx={{ fontFamily: fonts.heading, fontSize:35, fontWeight:600,  }}>
+          Pick your perfect plan
+        </Typography>
+      </Box>
+      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center'}}>
+      <Typography sx={{ fontFamily: fonts.heading, fontSize:15, fontWeight:500, marginBottom:4, color:colors.primary_dark }}>Get started in complete confidence. Our 30-day money-back guarantee means it's risk-free.</Typography>
+      </Box>
+      <Box
         sx={{
-          maxWidth: 500,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 3,
+          margin: 4,
+          marginTop: 5,
         }}
       >
-        <CardMedia
-          component="img"
-          height="194"
-          image="D.jpg"
-          alt="Paella dish"
-          sx={{ borderEndEndRadius: 10, borderEndStartRadius: 10 }}
-        />
-        <Box>
-          <CardContent>
-            <Box
+        <Paper
+          sx={{
+            padding: 2,
+            width: "30%",
+            display: "flex",
+            flexDirection: "column",
+            padding: 4,
+            borderRadius: 5,
+            border: "1px solid green",
+            background: "#F5F7F9",
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.heading,
+              fontSize: 25,
+              fontWeight: 600,
+              marginBottom: 3,
+              color: colors.primary_dark,
+            }}
+          >
+            Basic
+          </Typography>
+          <Box
+            sx={{
+              marginBottom: 2,
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              fontFamily: fonts.heading,
+            }}
+          >
+            <Typography
+              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.heading, color:colors.primary_dark }}
+            >
+              Number of Contacts upto 15
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              fontFamily: fonts.heading,
+              textDecoration: "line-through",
+              marginTop: 3,
+              color:'gray'
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 15,color:'gray' }} />
+            499.00
+            <SellIcon sx={{ width: 15 }} />
+          </Typography>
+          <Box
+            sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
+          >
+            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <Typography
               sx={{
+                fontSize: 45,
+                fontWeight: 600,
                 display: "flex",
                 flexDirection: "row",
-                justifyContent: "center",
                 alignItems: "center",
-                marginBottom: 1,
+                gap: 1,
+                marginTop: 1,
+                fontFamily: fonts.heading,
+                color:colors.primary_dark 
               }}
             >
-              <Typography
-                sx={{ fontSize: 35, fontWeight: 600, color: "#01AA4F" }}
-              >
-                Basic
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                marginBottom: 4,
-              }}
+              99.00
+              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+            }}
+          >
+            <Button
+              variant="contained"
+              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
             >
-              <Typography>
-                <ul>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                </ul>
-              </Typography>
-            </Box>
+              Choose plan
+            </Button>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              fontSize: 14,
+              marginTop: 3,
+              color: "gray",
+              fontFamily: fonts.heading,
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            199/mo when you renew
+          </Typography>
+        </Paper>
 
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
+        <Paper
+          sx={{
+            padding: 2,
+            width: "30%",
+            display: "flex",
+            flexDirection: "column",
+            padding: 4,
+            borderRadius: 5,
+            border: "1px solid green",
+            background: "#F5F7F9",
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.heading,
+              fontSize: 25,
+              fontWeight: 600,
+              marginBottom: 3,
+              color: colors.primary_dark,
+            }}
+          >
+            Advanced
+          </Typography>
+          <Box
+            sx={{
+              marginBottom: 2,
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              fontFamily: fonts.heading,
+            }}
+          >
+            <Typography
+              sx={{ fontSize: 15, fontWeight: 590, fontFamily: fonts.heading, color:colors.primary_dark }}
             >
-              <Button
-                variant="contained"
-                sx={{ width: "80%", background: "#01AA4F" }}
-              >
-                Buy
-              </Button>
-            </Box>
-          </CardContent>
-        </Box>
-      </Card>
-
-      <Card
-        sx={{
-          maxWidth: 345,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
-        }}
-      >
-        <CardMedia
-          component="img"
-          height="194"
-          image="Ddd.jpg"
-          alt="Paella dish"
-          sx={{ borderEndEndRadius: 10, borderEndStartRadius: 10 }}
-        />
-        <Box>
-          <CardContent>
-            <Box
+              Number of Contacts upto 25
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              fontFamily: fonts.heading,
+              textDecoration: "line-through",
+              marginTop: 3,
+              color:'gray'
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 15 }} />
+            799.00
+            <SellIcon sx={{ width: 15 }} />
+          </Typography>
+          <Box
+            sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
+          >
+            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <Typography
               sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-                marginBottom: 1,
-              }}
-            >
-              <Typography
-                sx={{ fontSize: 35, fontWeight: 600, color: "#01AA4F" }}
-              >
-                Advanced
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                marginBottom: 4,
-              }}
-            >
-              <Typography>
-                <ul>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                </ul>
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
+                fontSize: 45,
+                fontWeight: 600,
                 display: "flex",
                 flexDirection: "row",
-                justifyContent: "center",
                 alignItems: "center",
+                gap: 1,
+                marginTop: 1,
+                fontFamily: fonts.heading,
+                color:colors.primary_dark
               }}
             >
-              <Button
-                variant="contained"
-                sx={{ width: "80%", background: "#01AA4F" }}
-              >
-                Buy
-              </Button>
-            </Box>
-          </CardContent>
-        </Box>
-      </Card>
+              199.00
+              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+            }}
+          >
+            <Button
+              variant="contained"
+              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
+            >
+              Choose plan
+            </Button>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              fontSize: 14,
+              marginTop: 3,
+              color: "gray",
+              fontFamily: fonts.heading,
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            299/mo when you renew
+          </Typography>
+        </Paper>
 
-      <Card
-        sx={{
-          maxWidth: 345,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
-        }}
-      >
-        <CardMedia
-          component="img"
-          height="194"
-          image="Dd.jpg"
-          alt="Paella dish"
-          sx={{ borderEndEndRadius: 10, borderEndStartRadius: 10 }}
-        />
-        <Box>
-          <CardContent>
-            <Box
+        <Paper
+          sx={{
+            padding: 2,
+            width: "30%",
+            display: "flex",
+            flexDirection: "column",
+            padding: 4,
+            borderRadius: 5,
+            border: "1px solid green",
+            background: "#F5F7F9",
+          }}
+        >
+          
+          <Typography
+            sx={{
+              fontFamily: fonts.heading,
+              fontSize: 25,
+              fontWeight: 600,
+              marginBottom: 3,
+              color: colors.primary_dark,
+            }}
+          >
+            Premium
+            <WorkspacePremiumIcon />
+          </Typography>
+          <Box
+            sx={{
+              marginBottom: 2,
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+              fontFamily: fonts.heading,
+            }}
+          >
+            <Typography
+              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.heading, color:colors.primary_dark }}
+            >
+              Number of Contacts upto 50
+            </Typography>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              fontFamily: fonts.heading,
+              textDecoration: "line-through",
+              marginTop: 3,
+              color:'gray'
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 15 }} />
+            999.00
+            <SellIcon sx={{ width: 15 }} />
+          </Typography>
+          <Box
+            sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
+          >
+            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <Typography
               sx={{
+                fontSize: 45,
+                fontWeight: 600,
                 display: "flex",
                 flexDirection: "row",
-                justifyContent: "center",
                 alignItems: "center",
-                marginBottom: 1,
+                gap: 1,
+                marginTop: 1,
+                fontFamily: fonts.heading,
+                color:colors.primary_dark
               }}
             >
-              <Typography
-                sx={{ fontSize: 35, fontWeight: 600, color: "#01AA4F" }}
-              >
-                Premium
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                marginBottom: 4,
-              }}
+              299.00
+              <Typography sx={{ fontFamily: fonts.heading }}>/Month</Typography>
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+            }}
+          >
+            <Button
+              variant="contained"
+              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
             >
-              <Typography>
-                <ul>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                  <li>10 calls only</li>
-                </ul>
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Button
-                variant="contained"
-                sx={{ width: "80%", background: "#01AA4F" }}
-              >
-                Buy
-              </Button>
-            </Box>
-          </CardContent>
-        </Box>
-      </Card>
+              Choose plan
+            </Button>
+          </Box>
+          <Typography
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              fontSize: 14,
+              marginTop: 3,
+              color: "gray",
+              fontFamily: fonts.heading,
+            }}
+          >
+            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            349/mo when you renew
+          </Typography>
+        </Paper>
+      </Box>
     </Box>
   );
 };

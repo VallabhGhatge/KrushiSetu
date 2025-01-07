@@ -14,6 +14,8 @@ import { signOut } from "firebase/auth";
 import { auth } from "../auth/firebase-config/firebase";
 import { useTranslation } from "react-i18next";
 import EditIcon from "@mui/icons-material/Edit";
+import LogoutIcon from '@mui/icons-material/Logout';
+import { colors,fonts } from '../ColorFont/color';
 
 const Profile = () => {
   const { t } = useTranslation();
@@ -147,16 +149,16 @@ const Profile = () => {
             >
               <Button
                 variant="contained"
-                sx={{ background: "#01AA4F", gap: 1 }}
+                sx={{   backgroundImage:colors.button, gap: 1 }}
               >
                 Edit
                 <EditIcon sx={{ width: 20 }} />
               </Button>
               <Box sx={{ display: "flex", flexDirection: "column" }}>
                 <Typography
-                  sx={{ fontSize: 20, color: "#01AA4F", fontWeight: 600 }}
+                  sx={{ fontSize: 20, color:colors.primary_dark, fontWeight: 600,fontFamily:fonts.heading }}
                 >
-                  {t("welcome")}, {userDetails.username}!
+                  {t("welcome")}, {userDetails.username}
                 </Typography>
                 <Typography sx={{ fontSize: 13 }}>
                   {t("email")}: {userDetails.email}
@@ -291,9 +293,9 @@ const Profile = () => {
           color="error"
           sx={{ mt: 2 }}
           onClick={handleSignOut}
-          style={{ marginRight: 750 }}
+          style={{ marginRight: 710, gap:5 }}
         >
-          {t("signout")}
+          {t("signout")}<LogoutIcon/>
         </Button>
       </Paper>
     </Box>

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import "./LanguageSelector.css";
 import { Box, Button, Typography } from "@mui/material";
+import { fonts, colors } from "../ColorFont/color";
 
 const LanguageSelector = () => {
   const { t, i18n } = useTranslation();
@@ -31,6 +32,7 @@ const LanguageSelector = () => {
             fontWeight: 600,
             marginBottom: 3,
             marginLeft: 20,
+            fontFamily: fonts.heading,
           }}
         >
           Select Language/भाषा चुनें/भाषा निवडा
@@ -50,7 +52,7 @@ const LanguageSelector = () => {
             onClick={() => changeLanguage("en")}
             sx={{
               width: "80%",
-              background: "#01AA4F",
+              backgroundImage: colors.button,
               display: "flex",
               flexDirection: "column",
               fontSize: 20,
@@ -62,14 +64,14 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, marginBottom: 5 }}
             />
-            {t("english")}
+            <Typography sx={{fontFamily:fonts.heading}}>{t("english")}</Typography>
           </Button>
           <Button
             variant="contained"
             onClick={() => changeLanguage("hin")}
             sx={{
               width: "80%",
-              background: "#01AA4F",
+              backgroundImage: colors.button,
               display: "flex",
               flexDirection: "column",
               fontSize: 20,
@@ -81,7 +83,7 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
             />
-            {t("हिन्दी")}
+            <Typography sx={{fontFamily:fonts.heading}}>{t("हिन्दी")}</Typography>
           </Button>
 
           <Button
@@ -89,7 +91,7 @@ const LanguageSelector = () => {
             onClick={() => changeLanguage("mar")}
             sx={{
               width: "80%",
-              background: "#01AA4F",
+              backgroundImage: colors.button,
               display: "flex",
               flexDirection: "column",
               fontSize: 20,
@@ -101,7 +103,7 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
             />
-            {t("मराठी")}
+            <Typography>{t("मराठी")}</Typography>
           </Button>
         </Box>
       </Box>
