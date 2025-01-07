@@ -39,7 +39,7 @@ const User = mongoose.model("User", userSchema);
 const plotSchema = new mongoose.Schema({
   country: String,
   state: String,
-  tahsil: String,
+  taluka: String,
   village: String,
   category: [String],
   area: String,
@@ -75,6 +75,32 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
     res.status(201).send({ message: "Plot details saved successfully!" });
   } catch (err) {
     res.status(500).send({ error: "Failed to save plot details" });
+  }
+});
+
+app.get("/api/plots", async (req, res) => {
+  try {
+    const plots = await Plot.find();
+    res.json(plots);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Delete
+
+app.delete("/api/plots/:id", async (req, res) => {
+  const userId = req.params.id;
+
+  try {
+    const deletedUser = await User.deleteOne({ _id: userId });
+
+    res.json({ message: "User deleted successfully", deletedUser });
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({ error: "Error deleting user" });
   }
 });
 
@@ -136,6 +162,17 @@ app.get("/api/check-user-by-phone/:phoneNumber", async (req, res) => {
     }
   } catch (error) {
     res.status(500).json({ error: "Server error while checking user." });
+  }
+});
+
+// Endpoint to fetch all users with role "buyer"
+app.get("/api/users/:role", async (req, res) => {
+  try {
+    const buyers = await User.find({ role: "buyer" });
+    res.status(200).json(buyers);
+  } catch (error) {
+    console.error("Error fetching buyers:", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 
