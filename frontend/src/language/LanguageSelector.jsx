@@ -11,7 +11,7 @@ const LanguageSelector = () => {
 
   const changeLanguage = (language) => {
     i18n.changeLanguage(language);
-    navigate("/signup");
+    navigate("/home");
   };
 
   return (
