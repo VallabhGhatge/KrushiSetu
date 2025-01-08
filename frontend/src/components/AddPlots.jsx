@@ -6,7 +6,13 @@ import TextField from "@mui/material/TextField";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
-import { Box, Divider, Typography } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  Divider,
+  ListItemText,
+  Typography,
+} from "@mui/material";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { styled } from "@mui/material/styles";
@@ -47,7 +53,7 @@ const MenuProps = {
   },
 };
 
-const defaultCategory = ["Pomegranate Farm", "Apple Farm", "Orange Farm"];
+const categories = ["Pomegranate Farm", "Apple Farm", "Orange Farm"];
 
 function getStyles(name, plotCategory, theme) {
   return {
@@ -120,16 +126,19 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    console.log("Plot category", plotCategory);
+
     const formData = new FormData();
     formData.append("country", country);
     formData.append("state", state);
     formData.append("taluka", taluka);
     formData.append("village", village);
-    formData.append("category", plotCategory.join(","));
     formData.append("area", area);
     formData.append("amount", amount);
     formData.append("contactNumber", contactNumber);
-
+    plotCategory.forEach((category) => {
+      formData.append("category", category);
+    });
     selectedFiles.forEach((file) => {
       formData.append("photos", file);
     });
@@ -160,10 +169,13 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
     setShowCard(true);
   };
 
-  const handleChangeEvent = (event) => {
+  const handleChangeCategory = (event) => {
+    console.log("target value changed");
+
     const {
       target: { value },
     } = event;
+
     setplotCategory(typeof value === "string" ? value.split(",") : value);
   };
 
@@ -312,31 +324,20 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
               </Typography>
               <FormControl size="small">
                 <Select
-                  id="demo-multiple-chip"
+                  labelId="demo-multiple-checkbox-label"
+                  id="demo-multiple-checkbox"
                   multiple
                   value={plotCategory}
-                  onChange={handleChangeEvent}
-                  name="plotCategory"
-                  input={<OutlinedInput id="select-multiple-chip" />}
-                  renderValue={(selected) => (
-                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                      {selected.map((value) => (
-                        <Chip key={value} label={value} />
-                      ))}
-                    </Box>
-                  )}
+                  onChange={handleChangeCategory}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => selected.join(", ")}
                   MenuProps={MenuProps}
                 >
-                  {defaultCategory.map((name) => (
-                    <>
-                      <MenuItem
-                        key={name}
-                        value={name}
-                        style={getStyles(name, plotCategory, theme)}
-                      >
-                        {name}
-                      </MenuItem>
-                    </>
+                  {categories.map((name) => (
+                    <MenuItem key={name} value={name}>
+                      <Checkbox checked={plotCategory.includes(name)} />
+                      <ListItemText primary={name} />
+                    </MenuItem>
                   ))}
                 </Select>
               </FormControl>
