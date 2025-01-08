@@ -1,6 +1,12 @@
 /* eslint-disable jsx-a11y/img-redundant-alt */
 import React, { useState, useEffect } from "react";
-import { Box, FormControl } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  FormControl,
+  ListItemText,
+  Pagination,
+} from "@mui/material";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -17,43 +23,51 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import {
-  CitySelect,
-  StateSelect,
-} from "react-country-state-city";
+import TuneIcon from "@mui/icons-material/Tune";
+import { CitySelect, StateSelect } from "react-country-state-city";
 
-const category = [
-  'Apple Farm',
-  'Pomegranate Farm',
-  'Orange Farm'
+const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
+const sorting = [
+  "Default",
+  "Area:Low To High",
+  "Area:High To Low",
+  "Amount:Low to High",
+  "Amount:High to Low",
 ];
 
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
 const ListPlots = ({ userData }) => {
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
-  const [showFilter, setShowFilter] = useState(true);
   const [plots, setPlots] = useState([]);
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
-    const [countryid, setCountryid] = useState(101);
-    const [stateid, setstateid] = useState(0);
-      const [state, setState] = useState("");
-      const [taluka, setTaluka] = useState("");
 
-  const handleChangeCat = (event) => {
-    const {
-      target: { value },
-    } = event;
-    setFilterCategory(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const [state, setState] = useState("");
+  const [tehsil, setTehsil] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageData, setPageData] = useState(null);
+  const [sortBy, setSortBy] = useState("");
+
+  const handleClearFilter = (event) => {
+    setFilterCategory([]);
+    setState("");
+    setTehsil("");
+    setPage(1);
   };
-
- 
 
   const role = userData?.role;
 
@@ -61,7 +75,6 @@ const ListPlots = ({ userData }) => {
     setAddPlots(true);
     setShowBtn(false);
     setShowCard(false);
-    setShowFilter(false);
   };
 
   // Fetch data from the backend
@@ -75,26 +88,8 @@ const ListPlots = ({ userData }) => {
       setIsBuyer(true);
     }
 
-    fetch(`http://localhost:5000/api/plots`)
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          throw new Error("Failed to fetch plots.");
-        }
-      })
-      .then((data) => {
-        setPlots(data);
-        console.log("Plots fetched", data);
-      })
-      .catch((error) => console.error(error));
-
-    const categories = ["Apple Farm"];
-    const state = "";
-    const tehsil = "";
-
     // Construct the URL dynamically
-    let url = `http://localhost:5000/api/plots?category=${categories.join(",")}&state=${state}&tehsil=${tehsil}`;
+    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     console.log("Url: " + url);
     //filter data according to category
@@ -107,28 +102,55 @@ const ListPlots = ({ userData }) => {
         }
       })
       .then((data) => {
-        console.log("Filtered", data);
+        setPlots(data.paginatedPlots);
+        setPageData(data);
+        console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, []);
+  }, [filterCategory, state, tehsil, page, sortBy]);
 
   // delete btn
-  const handleDelete = (id) => {
-    fetch(`http://localhost:5000/api/plots/${id}`, {
-      method: "DELETE",
-    })
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          throw new Error("Failed to delete plot.");
-        }
-      })
-      .then(() => {
-        console.log("Plot deleted successfully");
-        setPlots(plots.filter((plot) => plot.id !== id));
-      })
-      .catch((error) => console.error(error));
+  // const handleDelete = (id) => {
+  //   fetch(`http://localhost:5000/api/plots/${id}`, {
+  //     method: "DELETE",
+  //   })
+  //     .then((response) => {
+  //       if (response.ok) {
+  //         return response.json();
+  //       } else {
+  //         throw new Error("Failed to delete plot.");
+  //       }
+  //     })
+  //     .then(() => {
+  //       console.log("Plot deleted successfully");
+  //       setPlots(plots.filter((plot) => plot.id !== id));
+  //     })
+  //     .catch((error) => console.error(error));
+  // };
+
+  // pagination
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    console.log("Page changed", value);
+  };
+
+  const handleChangeCat = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setFilterCategory(
+      // On autofill we get a stringified value.
+      typeof value === "string" ? value.split(",") : value
+    );
+    setPage(1);
+  };
+  const handleSort = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setSortBy(value);
+    setPage(1);
   };
 
   return (
@@ -158,121 +180,170 @@ const ListPlots = ({ userData }) => {
             setShowBtn={setShowBtn}
             setShowCard={setShowCard}
             setAddPlots={setAddPlots}
-            setShowFilter={setShowFilter}
           />
         )}
       </Box>
 
-      {showFilter && (
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            margin: "20px",
-            gap: 2,
-          }}
-        >
-          <FilterAltIcon/>
-          <Box>
-          <StateSelect
-                countryid={countryid}
-                onChange={(e) => {
-                  setState(e.name);
-                  setstateid(e.id);
-                }}
-                placeHolder="Select State"
-                required
-              />
-          </Box>
-
-          <Box>
-          <CitySelect
-                countryid={countryid}
-                stateid={stateid}
-                onChange={(e) => {
-                  setTaluka(e.name);
-                }}
-                placeHolder="Select City"
-                required
-              />
-          </Box>
-
-            <Box sx={{ display: "flex", flexDirection: "row", }}>
-              <FormControl sx={{width:200}}>
-              <InputLabel id="demo-multiple-name-label" size="small">Category</InputLabel>
-              <Select
-                labelId="demo-multiple-name-label"
-                id="demo-multiple-name"
-                multiple
-                value={filterCategory}
-                onChange={handleChangeCat}
-                input={<OutlinedInput label="Category" />}
-                size="small"
-              >
-                {category.map((name) => (
-                  <MenuItem key={name} value={name}>
-                    {name}
-                  </MenuItem>
-                ))}
-              </Select>
-              </FormControl>
-            </Box>
-          </Box>
-      )}
-
       {showCard && (
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 3,
-            justifyContent: "space-between",
-            margin: "20px",
-            marginTop: 0,
-          }}
-        >
-          {plots.map((plot, index) => (
-            <Card
-              key={index}
+        <>
+          <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+            <Box
               sx={{
-                width: 320,
-                borderRadius: 3,
-                boxShadow: "1px solid black",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                margin: "20px",
+                gap: 2,
               }}
             >
-              <Box sx={{ position: "relative" }}>
-                {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
-                  plot.photos.length > 1 ? (
-                    <Carousel
-                      autoPlay={false}
-                      indicators={false}
-                      navButtonsAlwaysVisible
-                      navButtonsProps={{
-                        style: {
-                          backgroundColor: "rgba(0,0,0,0.5)",
-                          color: "white",
-                        },
-                      }}
-                    >
-                      {plot.photos.map((photo, idx) => (
-                        <img
-                          key={idx}
-                          src={`http://localhost:5000/${photo}`}
-                          alt={`Plot ${index} - Image ${idx}`}
-                          style={{
-                            width: "100%",
-                            height: "200px",
-                            objectFit: "cover",
-                            borderRadius: "8px",
-                          }}
-                        />
-                      ))}
-                    </Carousel>
+              <TuneIcon />
+              <Box>
+                <StateSelect
+                  countryid={countryid}
+                  onChange={(e) => {
+                    setState(e.name);
+                    setstateid(e.id);
+                    setPage(1);
+                  }}
+                  placeHolder="Select State"
+                  required
+                />
+              </Box>
+
+              <Box>
+                <CitySelect
+                  countryid={countryid}
+                  stateid={stateid}
+                  onChange={(e) => {
+                    setTehsil(e.name);
+                    setPage(1);
+                  }}
+                  placeHolder="Select City"
+                  required
+                />
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "row" }}>
+                <FormControl size="small" sx={{ width: 200 }}>
+                  <Select
+                    labelId="demo-multiple-checkbox-label"
+                    id="demo-multiple-checkbox"
+                    multiple
+                    value={filterCategory}
+                    onChange={handleChangeCat}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => selected.join(", ")}
+                    MenuProps={MenuProps}
+                  >
+                    {categories.map((name) => (
+                      <MenuItem key={name} value={name}>
+                        <Checkbox checked={filterCategory.includes(name)} />
+                        <ListItemText primary={name} />
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: "row" }}>
+                <Button
+                  sx={{ background: "transparent", color: colors.red }}
+                  onClick={handleClearFilter}
+                >
+                  Clear Filter
+                </Button>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                margin: "20px",
+                gap: 2,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "row" }}>
+                <FormControl size="small" sx={{ width: 200 }}>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={sortBy}
+                    onChange={handleSort}
+                    placeHolder="Select"
+                  >
+                    <MenuItem value={""}>Default</MenuItem>
+                    <MenuItem value={"area"}>Area:Low To High</MenuItem>
+                    <MenuItem value={"-area"}>Area:High To Low </MenuItem>
+                    <MenuItem value={"amount"}>Amount: Low To High</MenuItem>
+                    <MenuItem value={"-amount"}>Amount: High To Low </MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 3,
+              justifyContent: "space-between",
+              margin: "20px",
+              marginTop: 0,
+            }}
+          >
+            {plots.map((plot, index) => (
+              <Card
+                key={index}
+                sx={{
+                  width: 320,
+                  borderRadius: 3,
+                  boxShadow: "1px solid black",
+                }}
+              >
+                <Box sx={{ position: "relative" }}>
+                  {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                    plot.photos.length > 1 ? (
+                      <Carousel
+                        autoPlay={false}
+                        indicators={false}
+                        navButtonsAlwaysVisible
+                        navButtonsProps={{
+                          style: {
+                            backgroundColor: "rgba(0,0,0,0.5)",
+                            color: "white",
+                          },
+                        }}
+                      >
+                        {plot.photos.map((photo, idx) => (
+                          <img
+                            key={idx}
+                            src={`http://localhost:5000/${photo}`}
+                            alt={`Plot ${index} - Image ${idx}`}
+                            style={{
+                              width: "100%",
+                              height: "200px",
+                              objectFit: "cover",
+                              borderRadius: "8px",
+                            }}
+                          />
+                        ))}
+                      </Carousel>
+                    ) : (
+                      <img
+                        src={`http://localhost:5000/${plot.photos[0]}`}
+                        alt={`Plot ${index} - Image`}
+                        style={{
+                          width: "100%",
+                          height: "200px",
+                          objectFit: "cover",
+                          borderRadius: "8px",
+                        }}
+                      />
+                    )
                   ) : (
                     <img
-                      src={`http://localhost:5000/${plot.photos[0]}`}
-                      alt={`Plot ${index} - Image`}
+                      src="default-placeholder.jpg"
+                      alt="Default Placeholder"
                       style={{
                         width: "100%",
                         height: "200px",
@@ -280,102 +351,90 @@ const ListPlots = ({ userData }) => {
                         borderRadius: "8px",
                       }}
                     />
-                  )
-                ) : (
-                  <img
-                    src="default-placeholder.jpg"
-                    alt="Default Placeholder"
-                    style={{
-                      width: "100%",
-                      height: "200px",
-                      objectFit: "cover",
-                      borderRadius: "8px",
-                    }}
-                  />
-                )}
-              </Box>
+                  )}
+                </Box>
 
-              <Box>
-                <CardContent>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
-                    }}
-                  >
-                    <Typography
+                <Box>
+                  <CardContent>
+                    <Box
                       sx={{
-                        color: "#01AA4F",
-                        fontWeight: 550,
-                        display: "inline",
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: 2,
                       }}
                     >
-                      {plot.category.map((category, i) => {
-                        return (
-                          <>
-                            {category}
-                            {i < plot.category.length - 1 && ", "}{" "}
-                          </>
-                        );
-                      })}
-                    </Typography>
+                      <Typography
+                        sx={{
+                          color: "#01AA4F",
+                          fontWeight: 550,
+                          display: "inline",
+                        }}
+                      >
+                        {plot.category.map((category, i) => {
+                          return (
+                            <>
+                              {category}
+                              {i < plot.category.length - 1 && ", "}{" "}
+                            </>
+                          );
+                        })}
+                      </Typography>
 
-                    <Chip
+                      <Chip
+                        size="small"
+                        label="For Sale"
+                        sx={{ background: "#01AA4F", color: "white" }}
+                      />
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <LocationOnIcon size="small" />
+                      <Typography sx={{ fontSize: 13 }}>
+                        {plot.state || "Unknown State"},{" "}
+                        {plot.taluka || "Unknown Taluka"},{" "}
+                        {plot.village || "Unknown Village"}
+                      </Typography>
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        marginTop: 2,
+                        gap: 2,
+                      }}
+                    >
+                      <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
+                      <Typography>{plot.area || "N/A"} Ghuntas</Typography>
+                    </Box>
+                  </CardContent>
+                  <CardActions
+                    disableSpacing
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      borderTop: "0.5px solid gray",
+                    }}
+                  >
+                    <Typography>${plot.amount || "N/A"}</Typography>
+
+                    <Button
+                      variant="contained"
                       size="small"
-                      label="For Sale"
-                      sx={{ background: "#01AA4F", color: "white" }}
-                    />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <LocationOnIcon size="small" />
-                    <Typography sx={{ fontSize: 13 }}>
-                      {plot.state || "Unknown State"},{" "}
-                      {plot.taluka || "Unknown Taluka"},{" "}
-                      {plot.village || "Unknown Village"}
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      marginTop: 2,
-                      gap: 2,
-                    }}
-                  >
-                    <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                    <Typography>{plot.area || "N/A"} Sq.ft</Typography>
-                  </Box>
-                </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Typography>${plot.amount || "N/A"}</Typography>
-
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ background: "#01AA4F" }}
-                  >
-                    View Details
-                  </Button>
-                  {/* <Button
+                      sx={{ background: "#01AA4F" }}
+                    >
+                      View Details
+                    </Button>
+                    {/* <Button
                     variant="contained"
                     size="small"
                     sx={{
@@ -385,11 +444,19 @@ const ListPlots = ({ userData }) => {
                   >
                     Remove
                   </Button> */}
-                </CardActions>
-              </Box>
-            </Card>
-          ))}
-        </Box>
+                  </CardActions>
+                </Box>
+              </Card>
+            ))}
+          </Box>
+          <Pagination
+            count={pageData?.pageCount}
+            variant="outlined"
+            shape="rounded"
+            onChange={handleChange}
+            page={page}
+          />
+        </>
       )}
     </>
   );
