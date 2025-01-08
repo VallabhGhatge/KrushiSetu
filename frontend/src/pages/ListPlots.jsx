@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/img-redundant-alt */
 import React, { useState, useEffect } from "react";
-import { Box } from "@mui/material";
+import { Box, FormControl } from "@mui/material";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -13,24 +13,55 @@ import Carousel from "react-material-ui-carousel";
 import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
-import Autocomplete from "@mui/material/Autocomplete";
-import TextField from "@mui/material/TextField";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import InputLabel from "@mui/material/InputLabel";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import {
+  CitySelect,
+  StateSelect,
+} from "react-country-state-city";
 
-const top100Films = [{ title: "Taluka" }];
+const category = [
+  'Apple Farm',
+  'Pomegranate Farm',
+  'Orange Farm'
+];
 
 const ListPlots = ({ userData }) => {
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
+  const [showFilter, setShowFilter] = useState(true);
   const [plots, setPlots] = useState([]);
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
+  const [filterCategory, setFilterCategory] = useState([]);
+    const [countryid, setCountryid] = useState(101);
+    const [stateid, setstateid] = useState(0);
+      const [state, setState] = useState("");
+      const [taluka, setTaluka] = useState("");
+
+  const handleChangeCat = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setFilterCategory(
+      // On autofill we get a stringified value.
+      typeof value === "string" ? value.split(",") : value
+    );
+  };
+
+ 
+
   const role = userData?.role;
 
   const handleAddPlotClick = () => {
     setAddPlots(true);
     setShowBtn(false);
     setShowCard(false);
+    setShowFilter(false);
   };
 
   // Fetch data from the backend
@@ -127,10 +158,68 @@ const ListPlots = ({ userData }) => {
             setShowBtn={setShowBtn}
             setShowCard={setShowCard}
             setAddPlots={setAddPlots}
+            setShowFilter={setShowFilter}
           />
         )}
       </Box>
-      <Box></Box>
+
+      {showFilter && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            margin: "20px",
+            gap: 2,
+          }}
+        >
+          <FilterAltIcon/>
+          <Box>
+          <StateSelect
+                countryid={countryid}
+                onChange={(e) => {
+                  setState(e.name);
+                  setstateid(e.id);
+                }}
+                placeHolder="Select State"
+                required
+              />
+          </Box>
+
+          <Box>
+          <CitySelect
+                countryid={countryid}
+                stateid={stateid}
+                onChange={(e) => {
+                  setTaluka(e.name);
+                }}
+                placeHolder="Select City"
+                required
+              />
+          </Box>
+
+            <Box sx={{ display: "flex", flexDirection: "row", }}>
+              <FormControl sx={{width:200}}>
+              <InputLabel id="demo-multiple-name-label" size="small">Category</InputLabel>
+              <Select
+                labelId="demo-multiple-name-label"
+                id="demo-multiple-name"
+                multiple
+                value={filterCategory}
+                onChange={handleChangeCat}
+                input={<OutlinedInput label="Category" />}
+                size="small"
+              >
+                {category.map((name) => (
+                  <MenuItem key={name} value={name}>
+                    {name}
+                  </MenuItem>
+                ))}
+              </Select>
+              </FormControl>
+            </Box>
+          </Box>
+      )}
 
       {showCard && (
         <Box
