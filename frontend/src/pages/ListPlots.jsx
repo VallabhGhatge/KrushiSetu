@@ -89,25 +89,14 @@ const ListPlots = ({ userData }) => {
       })
       .catch((error) => console.error(error));
 
-    const cat = "";
-    const state = "Maharashtra";
-    const tehsil = "Gadhinglaj";
+    const categories = ["Apple Farm"];
+    const state = "";
+    const tehsil = "";
 
     // Construct the URL dynamically
-    let url = "http://localhost:5000/api/plots/";
+    let url = `http://localhost:5000/api/plots?category=${categories.join(",")}&state=${state}&tehsil=${tehsil}`;
 
-    if (cat) {
-      url += cat + "/";
-    }
-
-    if (state) {
-      url += state + "/";
-    }
-
-    if (tehsil) {
-      url += tehsil;
-    }
-
+    console.log("Url: " + url);
     //filter data according to category
     fetch(url)
       .then((response) => {
@@ -247,7 +236,7 @@ const ListPlots = ({ userData }) => {
             <Card
               key={index}
               sx={{
-                maxWidth: 320,
+                width: 320,
                 borderRadius: 3,
                 boxShadow: "1px solid black",
               }}
@@ -317,9 +306,23 @@ const ListPlots = ({ userData }) => {
                       marginBottom: 2,
                     }}
                   >
-                    <Typography sx={{ color: "#01AA4F", fontWeight: 550 }}>
-                      {plot.category}
+                    <Typography
+                      sx={{
+                        color: "#01AA4F",
+                        fontWeight: 550,
+                        display: "inline",
+                      }}
+                    >
+                      {plot.category.map((category, i) => {
+                        return (
+                          <>
+                            {category}
+                            {i < plot.category.length - 1 && ", "}{" "}
+                          </>
+                        );
+                      })}
                     </Typography>
+
                     <Chip
                       size="small"
                       label="For Sale"
