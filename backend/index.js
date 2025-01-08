@@ -79,26 +79,25 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 });
 
 app.get("/api/plots", async (req, res) => {
-  try {
-    const plots = await Plot.find();
-    res.json(plots);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: error.message });
-  }
-});
-
-app.get("/api/plots/:category?/:state?/:tehsil?", async (req, res) => {
-  const category = req.params.category;
-  const state = req.params.state;
-  const tehsil = req.params.tehsil;
+  console.log("GET Filter api", req.query);
+  const { category, state, tehsil } = req.query;
 
   try {
     const query = {};
 
-    if (category) query.category = category;
+    // Handle category as an array
+    if (category) {
+      // If category is a string (single value), convert it to an array
+      if (typeof category === "string") {
+        query.category = { $in: [category] };
+      } else if (Array.isArray(category) && category.length > 0) {
+        // If category is an array with values, use $in for matching
+        query.category = { $in: category };
+      }
+    }
+
     if (state) query.state = state;
-    if (tehsil) query.taluka = tehsil; 
+    if (tehsil) query.taluka = tehsil;
 
     console.log("Query: ", query);
 
