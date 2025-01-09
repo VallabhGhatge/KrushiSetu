@@ -7,58 +7,247 @@ import {
   Typography,
   Button,
   Chip,
+  TextField,
+  IconButton,
+  FormControl,
+  Select,
+  MenuItem,
+  Checkbox,
+  ListItemText,
+  Pagination,
 } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
+import TuneIcon from "@mui/icons-material/Tune";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import { colors, fonts } from "../ColorFont/color";
+
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
-
-const Search = () => {
+import { CitySelect, StateSelect } from "react-country-state-city";
+const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
+const Search = ({ userData }) => {
   const [keyword, setKeyword] = useState("");
   const [plots, setPlots] = useState([]);
   const location = useLocation();
+  const [filterCategory, setFilterCategory] = useState([]);
+  const [state, setState] = useState("");
+  const [tehsil, setTehsil] = useState("");
+  const [page, setPage] = useState(1);
+  const [sortBy, setSortBy] = useState("");
+  const [isSeller, setIsSeller] = useState(false);
+  const [isBuyer, setIsBuyer] = useState(false);
+  const [pageData, setPageData] = useState(null);
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const role = userData?.role;
 
   const handleSearch = async () => {
+    if (keyword.trim() === "") {
+      setPlots([]);
+      setPageData(null);
+      return;
+    }
+
     try {
-      const response = await fetch(`http://localhost:5000/search/${keyword}`);
+      let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
+
+      const response = await fetch(url);
+
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
       }
+
       const data = await response.json();
-      setPlots(data);
+      setPlots(data.paginatedPlots);
+      setPageData(data);
+      console.log("Output of API CALL", data);
     } catch (error) {
       console.error("Error fetching search results:", error);
     }
   };
+
   useEffect(() => {
-    // Extract the keyword from the URL query parameters
-    const params = new URLSearchParams(location.search);
-    const searchKeyword = params.get("keyword");
-    if (searchKeyword) {
-      setKeyword(searchKeyword); // Update the state with the keyword
-      handleSearch(searchKeyword); // Perform the search
+    console.log("User Role: ", role);
+
+    if (role == "Seller") {
+      setIsSeller(true);
+    } else if (role == "Buyer") {
+      setIsBuyer(true);
     }
-  }, [location]);
+
+    handleSearch();
+  }, [keyword, filterCategory, state, tehsil, page, sortBy]);
+
+  const handleSort = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setSortBy(value);
+    setPage(1);
+  };
+
+  const handleChangeCat = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setFilterCategory(
+      // On autofill we get a stringified value.
+      typeof value === "string" ? value.split(",") : value
+    );
+    setPage(1);
+  };
+
+  const handleClearFilter = (event) => {
+    setFilterCategory([]);
+    setState("");
+    setTehsil("");
+    setPage(1);
+  };
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    console.log("Page changed", value);
+  };
 
   return (
     <div style={{ padding: "20px" }}>
-      <input
-        type="text"
-        placeholder="Enter keyword"
-        value={keyword}
-        onChange={(e) => setKeyword(e.target.value)}
-        style={{ padding: "10px", width: "300px", marginRight: "10px" }}
-      />
+      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            margin: "20px",
+            gap: 2,
+          }}
+        >
+          <TuneIcon />
+          <Box>
+            <StateSelect
+              countryid={countryid}
+              onChange={(e) => {
+                setState(e.name);
+                setstateid(e.id);
+                setPage(1);
+              }}
+              placeHolder="Select State"
+              required
+            />
+          </Box>
 
-      <Button
-        variant="contained"
-        onClick={handleSearch}
-        style={{ padding: "10px" }}
+          <Box>
+            <CitySelect
+              countryid={countryid}
+              stateid={stateid}
+              onChange={(e) => {
+                setTehsil(e.name);
+                setPage(1);
+              }}
+              placeHolder="Select City"
+              required
+            />
+          </Box>
+
+          <Box sx={{ display: "flex", flexDirection: "row" }}>
+            <FormControl size="small" sx={{ width: 200 }}>
+              <Select
+                labelId="demo-multiple-checkbox-label"
+                id="demo-multiple-checkbox"
+                multiple
+                value={filterCategory}
+                onChange={handleChangeCat}
+                input={<OutlinedInput />}
+                renderValue={(selected) => selected.join(", ")}
+                MenuProps={MenuProps}
+              >
+                {categories.map((name) => (
+                  <MenuItem key={name} value={name}>
+                    <Checkbox checked={filterCategory.includes(name)} />
+                    <ListItemText primary={name} />
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "row" }}>
+            <Button
+              sx={{ background: "transparent", color: colors.red }}
+              onClick={handleClearFilter}
+            >
+              Clear Filter
+            </Button>
+          </Box>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            margin: "20px",
+            gap: 2,
+          }}
+        >
+          <Box sx={{ display: "flex", flexDirection: "row" }}>
+            <FormControl size="small" sx={{ width: 200 }}>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={sortBy}
+                onChange={handleSort}
+                placeHolder="Select"
+              >
+                <MenuItem value={""}>Default</MenuItem>
+                <MenuItem value={"area"}>Area:Low To High</MenuItem>
+                <MenuItem value={"-area"}>Area:High To Low </MenuItem>
+                <MenuItem value={"amount"}>Amount: Low To High</MenuItem>
+                <MenuItem value={"-amount"}>Amount: High To Low </MenuItem>
+              </Select>
+            </FormControl>
+          </Box>
+        </Box>
+      </Box>
+
+      <TextField
+        label="search"
+        variant="outlined"
         size="small"
-      >
-        Search
-      </Button>
-      {/* button for clear search result */}
-      <Button onClick={() => setPlots([])}>Clear Search Results</Button>
+        color="#01AA4F"
+        value={keyword}
+        onChange={(e) => {
+          setKeyword(e.target.value);
+          handleSearch();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            handleSearch();
+          }
+        }}
+        slotProps={{
+          input: {
+            endAdornment: (
+              <IconButton type="button" aria-label="search" size="small">
+                <SearchIcon />
+              </IconButton>
+            ),
+            sx: { pr: 0.5, width: "500px" },
+          },
+        }}
+        sx={{
+          display: { xs: "none", md: "inline-block", width: "68ch" },
+          mr: 1,
+        }}
+      />
 
       <Box
         sx={{
@@ -218,6 +407,13 @@ const Search = () => {
           </Card>
         ))}
       </Box>
+      <Pagination
+        count={pageData?.pageCount}
+        variant="outlined"
+        shape="rounded"
+        onChange={handleChange}
+        page={page}
+      />
     </div>
   );
 };

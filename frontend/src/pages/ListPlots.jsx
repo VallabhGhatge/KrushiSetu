@@ -57,7 +57,7 @@ const ListPlots = ({ userData }) => {
   const [state, setState] = useState("");
   const [taluka, setTaluka] = useState("");
   const [showDetails, setShowDetails] = useState(false);
-
+  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -91,7 +91,7 @@ const ListPlots = ({ userData }) => {
     }
 
     // Construct the URL dynamically
-    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${search}`;
 
     console.log("Url: " + url);
     //filter data according to category

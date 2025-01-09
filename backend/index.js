@@ -6,15 +6,14 @@ const multer = require("multer");
 const app = express();
 const path = require("path");
 
+require("dotenv").config();
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
 // MongoDB connection
-const mongoURI =
-  "mongodb+srv://iampratik70:pratik8766@cluster0.awjym.mongodb.net/ssww-krushisetu?retryWrites=true&w=majority&appName=Cluster0";
 
+const mongoURI = process.env.MONGODB_URI;
 mongoose
   .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log("MongoDB connected"))
@@ -88,9 +87,29 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
   }
 });
 
+app.use(express.json());
+
+app.get("/search/:key", async (req, res) => {
+  try {
+    const keyword = req.params.key;
+    const searchData = await Plot.find({
+      $or: [
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+      ],
+    });
+    res.status(200).send(searchData);
+  } catch (error) {
+    console.error("Error in search API:", error);
+    res.status(500).send({ message: "Server error. Please try again later." });
+  }
+});
+
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby } = req.query;
+  const { category, state, tehsil, page, sortby, search } = req.query;
   const limit = 3;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -110,6 +129,16 @@ app.get("/api/plots", async (req, res) => {
     if (state) query.state = state;
     if (tehsil) query.taluka = tehsil;
     if (sortby) sorting = sortby;
+
+    if (search) {
+      const keyword = search;
+      query.$or = [
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+      ];
+    }
 
     console.log("Query: ", query);
 
@@ -228,27 +257,6 @@ app.get("/api/users/:role", async (req, res) => {
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
     res.status(500).json({ message: "Internal Server Error" });
-  }
-});
-
-app.use(express.json());
-
-app.get("/search/:key", async (req, res) => {
-  try {
-    const keyword = req.params.key;
-    const searchData = await Plot.find({
-      $or: [
-        { country: { $regex: keyword, $options: "i" } },
-        { state: { $regex: keyword, $options: "i" } },
-        { taluka: { $regex: keyword, $options: "i" } },
-        { village: { $regex: keyword, $options: "i" } },
-        { category: { $regex: keyword, $options: "i" } },
-      ],
-    });
-    res.status(200).send(searchData);
-  } catch (error) {
-    console.error("Error in search API:", error);
-    res.status(500).send({ message: "Server error. Please try again later." });
   }
 });
 
