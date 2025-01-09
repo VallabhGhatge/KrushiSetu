@@ -10,3 +10,6 @@
 div#demo-multiple-name {
     padding: 8px;
 }
+element.style {
+  padding: 0px;
+}

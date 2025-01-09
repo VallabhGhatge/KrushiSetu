@@ -20,7 +20,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { Avatar, Box, Button } from "@mui/material";
+import { Avatar, Box, Button, Divider } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
 import ListPlots from "./ListPlots";
@@ -32,11 +32,14 @@ import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
 import {
+  AccountCircle,
   FeaturedPlayListOutlined,
   FeaturedPlayListRounded,
   Language,
   StyleTwoTone,
+  SupportAgent,
   WindowSharp,
+  Logout
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -119,6 +122,10 @@ function ToolbarActionsSearch() {
     }
   };
 
+  const handleSearchClick = () => {
+    navigate("/search");
+  };
+
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -129,6 +136,7 @@ function ToolbarActionsSearch() {
             sx={{
               display: { xs: "inline", md: "none" },
             }}
+            onClick={handleSearchClick}
           >
             <SearchIcon />
           </IconButton>
@@ -209,55 +217,108 @@ function ToolbarActionsSearch() {
                       flexDirection: "column",
                       justifyContent: "center",
                       alignItems: "center",
-                      padding: 2,
+                      padding: 3,
                       background: colors.background3,
                     }}
                   >
                     <Avatar
                       src={userDetails?.photoURL}
                       sx={{
-                        width: 60,
-                        height: 60,
+                        width: 40,
+                        height: 40,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
+                        marginBottom: 1,
                       }}
                     >
                       {userDetails?.username.charAt(0).toUpperCase()}
                     </Avatar>
-                    <Typography sx={{ fontFamily: fonts.poppins }}>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                        fontWeight: 600,
+                      }}
+                    >
                       {userDetails?.username}
                     </Typography>
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: 13,
-                        marginBottom: 3,
+                        color: "gray",
                       }}
                     >
                       {userDetails?.email}
                     </Typography>
+                  </Box>
+                  <Divider />
 
-                    <StyledButton variant="contained">
-                      {t("upgrade")}
-                      <img
-                        src="crown.png"
-                        alt="logo"
-                        height={"20px"}
-                        width={"20px"}
-                      />
-                    </StyledButton>
-
-                    <Button
-                      variant="contained"
-                      color="error"
-                      sx={{ mt: 2 }}
-                      onClick={handleSignOut}
-                      size="small"
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      padding: 2,
+                      gap: 2,
+                      background: colors.background3,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
                     >
-                      {t("signout")}
-                      <LogoutIcon sx={{ width: 16 }} />
-                    </Button>
+                      <AccountCircle sx={{ color: "gray" }} />
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins, color: "gray" }}
+                      >
+                        Profile
+                      </Typography>
+                    </Box>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <SupportAgent sx={{ color: "gray" }} />
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins, color: "gray" }}
+                      >
+                        Support
+                      </Typography>
+                    </Box>
+                    <Divider />
+
+                    <Box>
+                      <StyledButton variant="contained">
+                        {t("upgrade")}
+                        <img
+                          src="crown.png"
+                          alt="logo"
+                          height={"20px"}
+                          width={"20px"}
+                        />
+                      </StyledButton>
+                    </Box>
+                    <Divider />
+                    <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1}}>
+                    <Logout sx={{color:'gray'}} />
+                      <Button
+                        onClick={handleSignOut}
+                        sx={{color:'gray', fontFamily:fonts.poppins, fontSize:16}}
+                      >
+                        {t("signout")} 
+                      </Button>
+                    </Box>
                   </Box>
                 </Popover>
               </div>
