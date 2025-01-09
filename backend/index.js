@@ -37,15 +37,27 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model("User", userSchema);
 
 const plotSchema = new mongoose.Schema({
-  country: String,
-  state: String,
-  taluka: String,
-  village: String,
-  category: [String],
-  area: String,
-  amount: String,
-  contactNumber: String,
-  photos: [String],
+  country: { type: String, required: true },
+  state: { type: String, required: true },
+  taluka: { type: String, required: true },
+  village: { type: String, required: true },
+  category: { type: [String], required: true },
+  area: {
+    type: Number,
+    required: true,
+    validate: {
+      validator: Number.isInteger,
+      message: "{VALUE} is not an integer value",
+    },
+  },
+  amount: {
+    type: Number,
+    required: true,
+    get: (v) => parseFloat(v.toFixed(2)),
+    set: (v) => parseFloat(v),
+  },
+  contactNumber: { type: String, required: true },
+  photos: { type: [String] },
 });
 
 const Plot = mongoose.model("Plot", plotSchema);
@@ -80,29 +92,53 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil } = req.query;
-
+  const { category, state, tehsil, page, sortby } = req.query;
+  const limit = 3;
+  const intPage = parseInt(page);
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
   try {
     const query = {};
+    var sorting;
 
-    // Handle category as an array
     if (category) {
-      // If category is a string (single value), convert it to an array
-      if (typeof category === "string") {
-        query.category = { $in: [category] };
-      } else if (Array.isArray(category) && category.length > 0) {
-        // If category is an array with values, use $in for matching
-        query.category = { $in: category };
+      const categories = category.split(","); // Split the category string by comma
+
+      if (categories.length > 0) {
+        query.category = { $in: categories };
       }
     }
 
     if (state) query.state = state;
     if (tehsil) query.taluka = tehsil;
+    if (sortby) sorting = sortby;
 
     console.log("Query: ", query);
 
-    const plots = await Plot.find(query);
-    res.json(plots);
+    const plots = await Plot.find(query).sort(sorting);
+
+    const result = {};
+    result.totalPlot = plots.length;
+    result.plotsPerPage = limit;
+
+    result.pageCount = Math.ceil(plots.length / limit);
+
+    if (endIndex < plots.length) {
+      result.next = {
+        page: intPage + 1,
+      };
+    }
+
+    if (startIndex > 0) {
+      result.prev = {
+        page: intPage - 1,
+        limit,
+      };
+    }
+
+    result.paginatedPlots = plots.slice(startIndex, endIndex);
+
+    res.json(result);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error.message });
@@ -195,6 +231,35 @@ app.get("/api/users/:role", async (req, res) => {
     console.error("Error fetching buyers:", error.message);
     res.status(500).json({ message: "Internal Server Error" });
   }
+});
+
+app.get("/pagination", async (req, res) => {
+  const allPlots = await Plot.find({}).sort("-area");
+  const page = parseInt(req.query.page);
+  const limit = parseInt(req.query.limit);
+  const startIndex = (page - 1) * limit;
+  const endIndex = page * limit;
+
+  const result = {};
+  result.totalPlot = allPlots.length;
+
+  result.pageCount = Math.ceil(allPlots.length / limit);
+
+  if (endIndex < allPlots.length) {
+    result.next = {
+      page: page + 1,
+    };
+  }
+
+  if (startIndex > 0) {
+    result.prev = {
+      page: page - 1,
+      limit,
+    };
+  }
+
+  result.paginatedPlots = allPlots.slice(startIndex, endIndex);
+  res.json(result);
 });
 
 // Start the server

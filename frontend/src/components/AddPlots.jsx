@@ -93,19 +93,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
     const value = target.value;
     const name = target.name;
     // setSelectedFiles([...event.target.files]);
-
-    console.log("data submited", name, value);
-
     switch (name) {
-      case "country":
-        setCountry(value);
-        break;
-      case "state":
-        setState(value);
-        break;
-      case "taluka":
-        setTaluka(value);
-        break;
       case "village":
         setVillage(value);
         break;
