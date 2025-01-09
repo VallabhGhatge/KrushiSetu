@@ -29,6 +29,9 @@ import "react-country-state-city/dist/react-country-state-city.css";
 import { colors, fonts, size } from "../ColorFont/color";
 import ListPlots from "../pages/ListPlots";
 import ClearIcon from "@mui/icons-material/Clear";
+import IconButton from "@mui/material/IconButton";
+import CloseIcon from "@mui/icons-material/Close";
+
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -165,6 +168,39 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
     } = event;
 
     setplotCategory(typeof value === "string" ? value.split(",") : value);
+  };
+
+  const handleFileChange = (event) => {
+    setSelectedFiles([...event.target.files]);
+  };
+
+  const handleCancelFile = (index) => {
+    const newSelectedFiles = [...selectedFiles];
+    newSelectedFiles.splice(index, 1);
+    setSelectedFiles(newSelectedFiles);
+  };
+
+  const renderUploadedFiles = () => {
+    if (selectedFiles.length === 0) {
+      return null;
+    }
+
+    return (
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+        {selectedFiles.map((file, index) => (
+          <Box key={index} sx={{ display: "flex", alignItems: "center" }}>
+            <Typography sx={{ fontSize: 12 }}>{file.name}</Typography>
+            <IconButton
+              aria-label="delete"
+              onClick={() => handleCancelFile(index)}
+              sx={{ marginLeft: 1 }}
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          </Box>
+        ))}
+      </Box>
+    );
   };
 
   return (
@@ -425,7 +461,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
             marginBottom: 2,
           }}
         >
-          <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <Box sx={{ display: "flex", flexDirection: "column", }}>
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
@@ -437,6 +473,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
             >
               Add Photos*
             </Typography>
+            <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center'}}>
             <Button
               component="label"
               variant="contained"
@@ -445,11 +482,13 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
               Upload files
               <VisuallyHiddenInput
                 type="file"
-                onChange={(event) => setSelectedFiles([...event.target.files])}
+                onChange={handleFileChange}
                 multiple
                 accept="image/*"
               />
             </Button>
+            {renderUploadedFiles()}
+            </Box>
           </Box>
         </Box>
 

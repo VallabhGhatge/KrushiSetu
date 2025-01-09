@@ -52,10 +52,12 @@ const ListPlots = ({ userData }) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
-
-  const [countryid, setCountryid] = useState(101);
-  const [stateid, setstateid] = useState(0);
-  const [state, setState] = useState("");
+    const [countryid, setCountryid] = useState(101);
+    const [stateid, setstateid] = useState(0);
+      const [state, setState] = useState("");
+      const [taluka, setTaluka] = useState("");
+      const [showDetails, setShowDetails] = useState(false)
+  
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -74,6 +76,7 @@ const ListPlots = ({ userData }) => {
     setAddPlots(true);
     setShowBtn(false);
     setShowCard(false);
+    setShowDetails(true);
   };
 
   // Fetch data from the backend
@@ -414,21 +417,26 @@ const ListPlots = ({ userData }) => {
                       <Typography>{plot.area || "N/A"} Ghuntas</Typography>
                     </Box>
                   </CardContent>
-                  <CardActions
-                    disableSpacing
-                    sx={{
-                      fontWeight: 600,
-                      display: "flex",
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                      borderTop: "0.5px solid gray",
-                    }}
+                <CardActions
+                  disableSpacing
+                  sx={{
+                    fontWeight: 600,
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    borderTop: "0.5px solid gray",
+                  }}
+                >
+                  <Typography>₹{plot.amount || "N/A"}</Typography>
+                  
+                  <Button
+                    variant="contained"
+                    size="small"
+                    sx={{ background: "#01AA4F" }}
                   >
-                    <Typography>${plot.amount || "N/A"}</Typography>
-
-                    <Button
-                      variant="contained"
-                      size="small"
+                    View Details
+                  </Button>
+                  {/* <Button
                       sx={{ background: "#01AA4F" }}
                     >
                       View Details
@@ -446,6 +454,7 @@ const ListPlots = ({ userData }) => {
                   </CardActions>
                 </Box>
               </Card>
+              
             ))}
           </Box>
           <Pagination
