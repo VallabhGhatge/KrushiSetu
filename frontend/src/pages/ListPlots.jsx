@@ -52,12 +52,12 @@ const ListPlots = ({ userData }) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
-    const [countryid, setCountryid] = useState(101);
-    const [stateid, setstateid] = useState(0);
-      const [state, setState] = useState("");
-      const [taluka, setTaluka] = useState("");
-      const [showDetails, setShowDetails] = useState(false)
-  
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const [state, setState] = useState("");
+  const [taluka, setTaluka] = useState("");
+  const [showDetails, setShowDetails] = useState(false);
+
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -111,26 +111,6 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy]);
 
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`http://localhost:5000/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
-  // pagination
   const handleChange = (event, value) => {
     setPage(value);
 
@@ -417,44 +397,28 @@ const ListPlots = ({ userData }) => {
                       <Typography>{plot.area || "N/A"} Ghuntas</Typography>
                     </Box>
                   </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Typography>₹{plot.amount || "N/A"}</Typography>
-                  
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ background: "#01AA4F" }}
+                  <CardActions
+                    disableSpacing
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      borderTop: "0.5px solid gray",
+                    }}
                   >
-                    View Details
-                  </Button>
-                  {/* <Button
+                    <Typography>₹{plot.amount || "N/A"}</Typography>
+
+                    <Button
+                      variant="contained"
+                      size="small"
                       sx={{ background: "#01AA4F" }}
                     >
                       View Details
                     </Button>
-                    {/* <Button
-                    variant="contained"
-                    size="small"
-                    sx={{
-                      background: "#d15a40",
-                    }}
-                    onClick={() => handleDelete(plot._id)}
-                  >
-                    Remove
-                  </Button> */}
                   </CardActions>
                 </Box>
               </Card>
-              
             ))}
           </Box>
           <Pagination

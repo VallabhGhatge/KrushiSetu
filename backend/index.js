@@ -51,10 +51,8 @@ const plotSchema = new mongoose.Schema({
     },
   },
   amount: {
-    type: Number,
+    type: String,
     required: true,
-    get: (v) => parseFloat(v.toFixed(2)),
-    set: (v) => parseFloat(v),
   },
   contactNumber: { type: String, required: true },
   photos: { type: [String], required: true },
@@ -233,33 +231,25 @@ app.get("/api/users/:role", async (req, res) => {
   }
 });
 
-app.get("/pagination", async (req, res) => {
-  const allPlots = await Plot.find({}).sort("-area");
-  const page = parseInt(req.query.page);
-  const limit = parseInt(req.query.limit);
-  const startIndex = (page - 1) * limit;
-  const endIndex = page * limit;
+app.use(express.json());
 
-  const result = {};
-  result.totalPlot = allPlots.length;
-
-  result.pageCount = Math.ceil(allPlots.length / limit);
-
-  if (endIndex < allPlots.length) {
-    result.next = {
-      page: page + 1,
-    };
+app.get("/search/:key", async (req, res) => {
+  try {
+    const keyword = req.params.key;
+    const searchData = await Plot.find({
+      $or: [
+        { country: { $regex: keyword, $options: "i" } },
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+      ],
+    });
+    res.status(200).send(searchData);
+  } catch (error) {
+    console.error("Error in search API:", error);
+    res.status(500).send({ message: "Server error. Please try again later." });
   }
-
-  if (startIndex > 0) {
-    result.prev = {
-      page: page - 1,
-      limit,
-    };
-  }
-
-  result.paginatedPlots = allPlots.slice(startIndex, endIndex);
-  res.json(result);
 });
 
 // Start the server
