@@ -57,7 +57,7 @@ const plotSchema = new mongoose.Schema({
     set: (v) => parseFloat(v),
   },
   contactNumber: { type: String, required: true },
-  photos: { type: [String] },
+  photos: { type: [String], required: true },
 });
 
 const Plot = mongoose.model("Plot", plotSchema);
