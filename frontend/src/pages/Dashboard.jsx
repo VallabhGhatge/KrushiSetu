@@ -39,7 +39,8 @@ import {
   StyleTwoTone,
   SupportAgent,
   WindowSharp,
-  Logout
+  Logout,
+  Moving
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -54,6 +55,7 @@ import { fonts, colors } from "../ColorFont/color";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
+import { dark } from "@mui/material/styles/createPalette";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -84,7 +86,7 @@ function useDemoRouter(initialPath) {
   return router;
 }
 
-function ToolbarActionsSearch() {
+function ToolbarActionsSearch({onSearchInputClick }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -122,10 +124,6 @@ function ToolbarActionsSearch() {
     }
   };
 
-  const handleSearchClick = () => {
-    navigate("/search");
-  };
-
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -136,7 +134,6 @@ function ToolbarActionsSearch() {
             sx={{
               display: { xs: "inline", md: "none" },
             }}
-            onClick={handleSearchClick}
           >
             <SearchIcon />
           </IconButton>
@@ -147,6 +144,7 @@ function ToolbarActionsSearch() {
         variant="outlined"
         size="small"
         color="#01AA4F"
+        onClick={onSearchInputClick} // Call the passed callback function
         slotProps={{
           input: {
             endAdornment: (
@@ -217,8 +215,8 @@ function ToolbarActionsSearch() {
                       flexDirection: "column",
                       justifyContent: "center",
                       alignItems: "center",
-                      padding: 3,
-                      background: colors.background3,
+                      padding: 4,
+                      background: colors.background,
                     }}
                   >
                     <Avatar
@@ -247,7 +245,7 @@ function ToolbarActionsSearch() {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: 13,
-                        color: "gray",
+                        color:colors.primary_dark,
                       }}
                     >
                       {userDetails?.email}
@@ -260,9 +258,9 @@ function ToolbarActionsSearch() {
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "flex-start",
-                      padding: 2,
-                      gap: 2,
-                      background: colors.background3,
+                      padding: 3,
+                      gap: 2.5,
+                      background: colors.background,
                     }}
                   >
                     <Box
@@ -273,9 +271,9 @@ function ToolbarActionsSearch() {
                         gap: 1,
                       }}
                     >
-                      <AccountCircle sx={{ color: "gray" }} />
+                      <AccountCircle sx={{ color:colors.primary_dark}} />
                       <Typography
-                        sx={{ fontFamily: fonts.poppins, color: "gray" }}
+                        sx={{ fontFamily: fonts.poppins, color:colors.primary_dark }}
                       >
                         Profile
                       </Typography>
@@ -289,32 +287,44 @@ function ToolbarActionsSearch() {
                         gap: 1,
                       }}
                     >
-                      <SupportAgent sx={{ color: "gray" }} />
+                      <SupportAgent sx={{ color:colors.primary_dark}} />
                       <Typography
-                        sx={{ fontFamily: fonts.poppins, color: "gray" }}
+                        sx={{ fontFamily: fonts.poppins,color:colors.primary_dark }}
                       >
                         Support
                       </Typography>
                     </Box>
-                    <Divider />
-
-                    <Box>
-                      <StyledButton variant="contained">
+                    
+                  </Box>
+                  <Divider />
+                  <Box sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background,
+                      paddingLeft:3
+                    }}>
+                  <Box sx={{display:'flex', flexDirection:'row', alignItems:'center'}}>
+                      <Moving sx={{color:colors.primary_dark}}/>
+                      <Button sx={{color:colors.primary_dark , fontFamily:fonts.poppins, fontSize:16}}>
                         {t("upgrade")}
-                        <img
-                          src="crown.png"
-                          alt="logo"
-                          height={"20px"}
-                          width={"20px"}
-                        />
-                      </StyledButton>
+                      </Button>
                     </Box>
-                    <Divider />
-                    <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1}}>
-                    <Logout sx={{color:'gray'}} />
+                  </Box>
+                  <Divider />
+
+                  <Box sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background,
+                      paddingLeft:2
+                    }}>
+                  <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1, padding:1}}>
+                    <Logout sx={{color:colors.primary_dark}} />
                       <Button
                         onClick={handleSignOut}
-                        sx={{color:'gray', fontFamily:fonts.poppins, fontSize:16}}
+                        sx={{color:colors.primary_dark, fontFamily:fonts.poppins, fontSize:16}}
                       >
                         {t("signout")} 
                       </Button>
@@ -374,6 +384,12 @@ const Dashboard = (props) => {
   const activePage = useActivePage();
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
+
+// Define a function to update the router's pathname to "/search"
+const handleSearchInputClick = () => {
+  router.navigate("/search");
+};
+
   // if user is an admin
   useEffect(() => {
     auth.onAuthStateChanged((user) => {
@@ -540,7 +556,9 @@ const Dashboard = (props) => {
     >
       <DashboardLayout
         slots={{
-          toolbarActions: ToolbarActionsSearch,
+          toolbarActions: () => (
+            <ToolbarActionsSearch onSearchInputClick={handleSearchInputClick} />
+          ),
           sidebarFooter: SidebarFooter,
         }}
       >
