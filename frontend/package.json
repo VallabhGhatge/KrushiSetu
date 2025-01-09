@@ -52,6 +52,7 @@
     "react-country-state-city": "^1.1.7",
     "react-i18next": "^15.4.0",
     "react-material-ui-carousel": "^3.4.2",
+    "react-paginate": "^8.2.0",
     "react-phone-input-2": "^2.15.1",
     "react-router-dom": "^7.1.1",
     "react-slick": "^0.30.3",
