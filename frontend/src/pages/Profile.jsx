@@ -134,7 +134,7 @@ const Profile = ({userData}) => {
             >
               <Button
                 variant="contained"
-                sx={{   backgroundImage:colors.button, gap: 1 }}
+                sx={{   backgroundImage:colors.button, gap: 1,fontFamily:fonts.poppins }}
               >
                 Edit
                 <EditIcon sx={{ width: 20 }} />
@@ -145,7 +145,7 @@ const Profile = ({userData}) => {
                 >
                   {t("welcome")}, {userDetails.username}
                 </Typography>
-                <Typography sx={{ fontSize: 13 }}>
+                <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
                   {t("email")}: {userDetails.email}
                 </Typography>
               </Box>
@@ -173,7 +173,7 @@ const Profile = ({userData}) => {
                 }}
               >
                 <Typography>
-                  <Typography> {t("firstname")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}> {t("firstname")}</Typography>
                   <Typography>
                     <TextField
                       value={userData.firstName}
@@ -184,7 +184,7 @@ const Profile = ({userData}) => {
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("lastname")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("lastname")}</Typography>
                   <Typography>
                     <TextField
                       value={userData.lastName}
@@ -195,7 +195,7 @@ const Profile = ({userData}) => {
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("phone")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("phone")}</Typography>
                   <Typography>
                     <TextField
                       value={userData.phoneNumber}
@@ -217,21 +217,21 @@ const Profile = ({userData}) => {
                 }}
               >
                 <Typography>
-                  <Typography>{t("country")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("country")}</Typography>
                   <Typography>
                     <TextField value={userData.country} disabled size="small" />
                   </Typography>
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("state")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("state")}</Typography>
                   <Typography>
                     <TextField value={userData.state} disabled size="small" />
                   </Typography>
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("tahsil")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("tahsil")}</Typography>
                   <Typography>
                     <TextField value={userData.tahsil} disabled size="small" />
                   </Typography>
@@ -249,21 +249,21 @@ const Profile = ({userData}) => {
                 }}
               >
                 <Typography>
-                  <Typography>{t("gender")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("gender")}</Typography>
                   <Typography>
                     <TextField value={userData.gender} disabled size="small" />
                   </Typography>
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("role")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("role")}</Typography>
                   <Typography>
                     <TextField value={userData.role} disabled size="small" />
                   </Typography>
                 </Typography>
 
                 <Typography>
-                  <Typography>{t("age")}</Typography>
+                  <Typography sx={{fontFamily:fonts.poppins, color:colors.text}}>{t("age")}</Typography>
                   <Typography>
                     <TextField value={userData.age} disabled size="small" />
                   </Typography>
@@ -278,7 +278,7 @@ const Profile = ({userData}) => {
           color="error"
           sx={{ mt: 2 }}
           onClick={handleSignOut}
-          style={{ marginRight: 710, gap:5 }}
+          style={{ marginRight: 710, gap:5,fontFamily:fonts.poppins }}
         >
           {t("signout")}<LogoutIcon/>
         </Button>
