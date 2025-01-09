@@ -42,6 +42,8 @@ const ListPlots = ({ userData }) => {
     const [stateid, setstateid] = useState(0);
       const [state, setState] = useState("");
       const [taluka, setTaluka] = useState("");
+      const [showDetails, setShowDetails] = useState(false)
+    
 
   const handleChangeCat = (event) => {
     const {
@@ -62,6 +64,7 @@ const ListPlots = ({ userData }) => {
     setShowBtn(false);
     setShowCard(false);
     setShowFilter(false);
+    setShowDetails(true);
   };
 
   // Fetch data from the backend
@@ -367,7 +370,7 @@ const ListPlots = ({ userData }) => {
                   }}
                 >
                   <Typography>${plot.amount || "N/A"}</Typography>
-
+                  
                   <Button
                     variant="contained"
                     size="small"
