@@ -119,64 +119,6 @@ function ToolbarActionsSearch() {
     }
   };
 
-  if (!userDetails) {
-    return (
-      <Stack direction="row" alignItems="center" spacing={2}>
-        <Tooltip title="Search" enterDelay={1000}>
-          <div>
-            <IconButton
-              type="button"
-              aria-label="search"
-              sx={{
-                display: { xs: "inline", md: "none" },
-              }}
-            >
-              <SearchIcon />
-            </IconButton>{" "}
-          </div>
-        </Tooltip>
-        <TextField
-          label={t("search")}
-          variant="outlined"
-          size="small"
-          color="#01AA4F"
-          slotProps={{
-            input: {
-              endAdornment: (
-                <IconButton type="button" aria-label="search" size="small">
-                  <SearchIcon />
-                </IconButton>
-              ),
-              sx: { pr: 0.5, width: "500px" },
-            },
-          }}
-          sx={{
-            display: { xs: "none", md: "inline-block", width: "68ch" },
-            mr: 1,
-          }}
-        />
-        <Stack direction="row" alignItems="center" spacing={2}>
-          <IconButton
-            style={{ color: "#01AA4F" }}
-            onClick={() => navigate("/")}
-            title={t("changeLanguage")}
-          >
-            <Language fontSize="large" />
-          </IconButton>
-          <StyledFavoriteIcon fontSize="large" color="primary" />
-          <StyledButton variant="contained">
-            {t("upgrade")}
-            <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-          </StyledButton>
-
-          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
-            {t("login")}
-          </StyledButton>
-        </Stack>
-      </Stack>
-    );
-  }
-
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -223,7 +165,7 @@ function ToolbarActionsSearch() {
 
         {/* admin dashboard */}
 
-        {userDetails.email !== adminEmail && (
+        {userDetails?.email !== adminEmail && (
           <>
             <StyledFavoriteIcon fontSize="large" color="primary" />
             <StyledButton variant="contained">
@@ -232,93 +174,102 @@ function ToolbarActionsSearch() {
             </StyledButton>
           </>
         )}
-        <PopupState variant="popover" popupId="demo-popup-popover">
-          {(popupState) => (
-            <div>
-              <Avatar
-                src={userDetails.photoURL}
-                sx={{
-                  width: 40,
-                  height: 40,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-                {...bindTrigger(popupState)}
-              >
-                {userDetails.username.charAt(0).toUpperCase()}
-              </Avatar>
-              <Popover
-                {...bindPopover(popupState)}
-                anchorOrigin={{
-                  vertical: "bottom",
-                  horizontal: "center",
-                }}
-                transformOrigin={{
-                  vertical: "top",
-                  horizontal: "center",
-                }}
-              >
-                <Box
+
+        {userDetails && (
+          <PopupState variant="popover" popupId="demo-popup-popover">
+            {(popupState) => (
+              <div>
+                <Avatar
+                  src={userDetails?.photoURL}
                   sx={{
+                    width: 40,
+                    height: 40,
                     display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
                     alignItems: "center",
-                    padding: 2,
-                    background: colors.background3,
+                    justifyContent: "center",
+                  }}
+                  {...bindTrigger(popupState)}
+                >
+                  {userDetails?.username.charAt(0).toUpperCase()}
+                </Avatar>
+                <Popover
+                  {...bindPopover(popupState)}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "center",
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: "center",
                   }}
                 >
-                  <Avatar
-                    src={userDetails.photoURL}
+                  <Box
                     sx={{
-                      width: 60,
-                      height: 60,
                       display: "flex",
-                      alignItems: "center",
+                      flexDirection: "column",
                       justifyContent: "center",
+                      alignItems: "center",
+                      padding: 2,
+                      background: colors.background3,
                     }}
                   >
-                    {userDetails.username.charAt(0).toUpperCase()}
-                  </Avatar>
-                  <Typography sx={{ fontFamily: fonts.poppins }}>
-                    {userDetails.username}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: 13,
-                      marginBottom: 3,
-                    }}
-                  >
-                    {userDetails.email}
-                  </Typography>
+                    <Avatar
+                      src={userDetails?.photoURL}
+                      sx={{
+                        width: 60,
+                        height: 60,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      {userDetails?.username.charAt(0).toUpperCase()}
+                    </Avatar>
+                    <Typography sx={{ fontFamily: fonts.poppins }}>
+                      {userDetails?.username}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: 13,
+                        marginBottom: 3,
+                      }}
+                    >
+                      {userDetails?.email}
+                    </Typography>
 
-                  <StyledButton variant="contained">
-                    {t("upgrade")}
-                    <img
-                      src="crown.png"
-                      alt="logo"
-                      height={"20px"}
-                      width={"20px"}
-                    />
-                  </StyledButton>
+                    <StyledButton variant="contained">
+                      {t("upgrade")}
+                      <img
+                        src="crown.png"
+                        alt="logo"
+                        height={"20px"}
+                        width={"20px"}
+                      />
+                    </StyledButton>
 
-                  <Button
-                    variant="contained"
-                    color="error"
-                    sx={{ mt: 2 }}
-                    onClick={handleSignOut}
-                    size="small"
-                  >
-                    {t("signout")}
-                    <LogoutIcon sx={{ width: 16 }} />
-                  </Button>
-                </Box>
-              </Popover>
-            </div>
-          )}
-        </PopupState>
+                    <Button
+                      variant="contained"
+                      color="error"
+                      sx={{ mt: 2 }}
+                      onClick={handleSignOut}
+                      size="small"
+                    >
+                      {t("signout")}
+                      <LogoutIcon sx={{ width: 16 }} />
+                    </Button>
+                  </Box>
+                </Popover>
+              </div>
+            )}
+          </PopupState>
+        )}
+
+        {!userDetails && (
+          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+            {t("login")}
+          </StyledButton>
+        )}
       </Stack>
     </Stack>
   );
