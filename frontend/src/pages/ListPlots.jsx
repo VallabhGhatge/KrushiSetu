@@ -16,23 +16,16 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
-import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
+import { RestartAlt } from "@mui/icons-material";
+
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
-const sorting = [
-  "Default",
-  "Area:Low To High",
-  "Area:High To Low",
-  "Amount:Low to High",
-  "Amount:High to Low",
-];
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -44,7 +37,12 @@ const MenuProps = {
     },
   },
 };
+
 const ListPlots = ({ userData }) => {
+
+  const role = userData?.role;
+  const URI =  "http://localhost:5000";
+
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
@@ -52,12 +50,10 @@ const ListPlots = ({ userData }) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
-    const [countryid, setCountryid] = useState(101);
-    const [stateid, setstateid] = useState(0);
-      const [state, setState] = useState("");
-      const [taluka, setTaluka] = useState("");
-      const [showDetails, setShowDetails] = useState(false)
-  
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const [state, setState] = useState("");
+  const [showDetails, setShowDetails] = useState(false);
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -70,8 +66,6 @@ const ListPlots = ({ userData }) => {
     setPage(1);
   };
 
-  const role = userData?.role;
-
   const handleAddPlotClick = () => {
     setAddPlots(true);
     setShowBtn(false);
@@ -81,7 +75,7 @@ const ListPlots = ({ userData }) => {
 
   // Fetch data from the backend
   useEffect(() => {
-    console.log("User Role: ", role);
+    // console.log("User Role: ", role);
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
@@ -91,9 +85,9 @@ const ListPlots = ({ userData }) => {
     }
 
     // Construct the URL dynamically
-    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let url = `${URI}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
-    console.log("Url: " + url);
+    // console.log("Url: " + url);
     //filter data according to category
     fetch(url)
       .then((response) => {
@@ -106,14 +100,14 @@ const ListPlots = ({ userData }) => {
       .then((data) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
-        console.log("Output of API CALL", data);
+        // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy]);
 
   // delete btn
   // const handleDelete = (id) => {
-  //   fetch(`http://localhost:5000/api/plots/${id}`, {
+  //   fetch(`${URI}/api/plots/${id}`, {
   //     method: "DELETE",
   //   })
   //     .then((response) => {
@@ -134,7 +128,7 @@ const ListPlots = ({ userData }) => {
   const handleChange = (event, value) => {
     setPage(value);
 
-    console.log("Page changed", value);
+    // console.log("Page changed", value);
   };
 
   const handleChangeCat = (event) => {
@@ -168,7 +162,7 @@ const ListPlots = ({ userData }) => {
           >
             <Button
               variant="contained"
-              sx={{ backgroundImage: colors.button }}
+              sx={{ backgroundImage: colors.button,fontFamily:fonts.poppins }}
               startIcon={<AddIcon />}
               onClick={handleAddPlotClick}
             >
@@ -196,9 +190,10 @@ const ListPlots = ({ userData }) => {
                 alignItems: "center",
                 margin: "20px",
                 gap: 2,
+                marginBottom:5
               }}
             >
-              <TuneIcon />
+              <TuneIcon sx={{color:colors.primary_dark}}/>
               <Box>
                 <StateSelect
                   countryid={countryid}
@@ -207,6 +202,7 @@ const ListPlots = ({ userData }) => {
                     setstateid(e.id);
                     setPage(1);
                   }}
+                  style={{fontFamily:fonts.poppins}}
                   placeHolder="Select State"
                   required
                 />
@@ -220,6 +216,7 @@ const ListPlots = ({ userData }) => {
                     setTehsil(e.name);
                     setPage(1);
                   }}
+                  style={{fontFamily:fonts.poppins}}
                   placeHolder="Select City"
                   required
                 />
@@ -246,12 +243,12 @@ const ListPlots = ({ userData }) => {
                   </Select>
                 </FormControl>
               </Box>
-              <Box sx={{ display: "flex", flexDirection: "row" }}>
+              <Box>
                 <Button
-                  sx={{ background: "transparent", color: colors.red }}
+                  sx={{ background: "transparent", color: colors.primary_dark }}
                   onClick={handleClearFilter}
                 >
-                  Clear Filter
+                  <RestartAlt sx={{size:200}}/>
                 </Button>
               </Box>
             </Box>
@@ -264,7 +261,7 @@ const ListPlots = ({ userData }) => {
                 gap: 2,
               }}
             >
-              <Box sx={{ display: "flex", flexDirection: "row" }}>
+              <Box sx={{ display: "flex", flexDirection: "row", marginBottom:3}}>
                 <FormControl size="small" sx={{ width: 200 }}>
                   <Select
                     labelId="demo-simple-select-label"
@@ -417,26 +414,26 @@ const ListPlots = ({ userData }) => {
                       <Typography>{plot.area || "N/A"} Ghuntas</Typography>
                     </Box>
                   </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Typography>₹{plot.amount || "N/A"}</Typography>
-                  
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ background: "#01AA4F" }}
+                  <CardActions
+                    disableSpacing
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      borderTop: "0.5px solid gray",
+                    }}
                   >
-                    View Details
-                  </Button>
-                  {/* <Button
+                    <Typography>₹{plot.amount || "N/A"}</Typography>
+
+                    <Button
+                      variant="contained"
+                      size="small"
+                      sx={{ background: "#01AA4F" }}
+                    >
+                      View Details
+                    </Button>
+                    {/* <Button
                       sx={{ background: "#01AA4F" }}
                     >
                       View Details
@@ -454,7 +451,6 @@ const ListPlots = ({ userData }) => {
                   </CardActions>
                 </Box>
               </Card>
-              
             ))}
           </Box>
           <Pagination

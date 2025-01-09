@@ -216,7 +216,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       justifyContent: "center",
                       alignItems: "center",
                       padding: 4,
-                      background: colors.background,
+                      background: colors.background3,
                     }}
                   >
                     <Avatar
@@ -260,7 +260,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       justifyContent: "flex-start",
                       padding: 3,
                       gap: 2.5,
-                      background: colors.background,
+                      background: colors.background3,
                     }}
                   >
                     <Box
@@ -301,7 +301,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "flex-start",
-                      background: colors.background,
+                      background: colors.background3,
                       paddingLeft:3
                     }}>
                   <Box sx={{display:'flex', flexDirection:'row', alignItems:'center'}}>
@@ -317,7 +317,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "flex-start",
-                      background: colors.background,
+                      background: colors.background3,
                       paddingLeft:2
                     }}>
                   <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1, padding:1}}>
