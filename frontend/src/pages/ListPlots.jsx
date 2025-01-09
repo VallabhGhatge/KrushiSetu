@@ -25,7 +25,6 @@ import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
-
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const sorting = [
   "Default",
@@ -342,7 +341,7 @@ const ListPlots = ({ userData }) => {
                     )
                   ) : (
                     <img
-                      src="default-placeholder.jpg"
+                      src="default/default.png"
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
