@@ -16,23 +16,14 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
-import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
-const sorting = [
-  "Default",
-  "Area:Low To High",
-  "Area:High To Low",
-  "Amount:Low to High",
-  "Amount:High to Low",
-];
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -52,12 +43,11 @@ const ListPlots = ({ userData }) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
-    const [countryid, setCountryid] = useState(101);
-    const [stateid, setstateid] = useState(0);
-      const [state, setState] = useState("");
-      const [taluka, setTaluka] = useState("");
-      const [showDetails, setShowDetails] = useState(false)
-  
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const [state, setState] = useState("");
+  const [showDetails, setShowDetails] = useState(false);
+  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -91,7 +81,7 @@ const ListPlots = ({ userData }) => {
     }
 
     // Construct the URL dynamically
-    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${search}`;
 
     console.log("Url: " + url);
     //filter data according to category
@@ -111,26 +101,6 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy]);
 
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`http://localhost:5000/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
-  // pagination
   const handleChange = (event, value) => {
     setPage(value);
 
@@ -417,44 +387,28 @@ const ListPlots = ({ userData }) => {
                       <Typography>{plot.area || "N/A"} Ghuntas</Typography>
                     </Box>
                   </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Typography>₹{plot.amount || "N/A"}</Typography>
-                  
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ background: "#01AA4F" }}
+                  <CardActions
+                    disableSpacing
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      borderTop: "0.5px solid gray",
+                    }}
                   >
-                    View Details
-                  </Button>
-                  {/* <Button
+                    <Typography>₹{plot.amount || "N/A"}</Typography>
+
+                    <Button
+                      variant="contained"
+                      size="small"
                       sx={{ background: "#01AA4F" }}
                     >
                       View Details
                     </Button>
-                    {/* <Button
-                    variant="contained"
-                    size="small"
-                    sx={{
-                      background: "#d15a40",
-                    }}
-                    onClick={() => handleDelete(plot._id)}
-                  >
-                    Remove
-                  </Button> */}
                   </CardActions>
                 </Box>
               </Card>
-              
             ))}
           </Box>
           <Pagination
