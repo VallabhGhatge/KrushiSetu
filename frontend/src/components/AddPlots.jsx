@@ -344,13 +344,12 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
                   color: colors.text,
                 }}
               >
-                Select Category
+                Select Crop
               </Typography>
               <FormControl size="small">
                 <Select
                   labelId="demo-multiple-checkbox-label"
                   id="demo-multiple-checkbox"
-                  multiple
                   value={plotCategory}
                   onChange={handleChangeCategory}
                   input={<OutlinedInput />}
@@ -359,7 +358,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
                 >
                   {categories.map((name) => (
                     <MenuItem key={name} value={name}>
-                      <Checkbox checked={plotCategory.includes(name)} />
+                      {/* <Checkbox checked={plotCategory.includes(name)} /> */}
                       <ListItemText primary={name} />
                     </MenuItem>
                   ))}
@@ -420,7 +419,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
                 <OutlinedInput
                   id="outlined-adornment-amount"
                   startAdornment={
-                    <InputAdornment position="start">Rs</InputAdornment>
+                    <InputAdornment position="start" sx={{fontFamily:fonts.poppins}}>₹</InputAdornment>
                   }
                   onChange={handleChange}
                   name="amount"

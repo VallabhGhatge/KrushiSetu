@@ -215,7 +215,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       flexDirection: "column",
                       justifyContent: "center",
                       alignItems: "center",
-                      padding: 4,
+                      padding: 3,
                       background: colors.background3,
                     }}
                   >

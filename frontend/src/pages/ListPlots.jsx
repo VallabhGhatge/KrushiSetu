@@ -14,7 +14,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
-import { colors, fonts } from "../ColorFont/color";
+import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
@@ -23,7 +23,7 @@ import Select from "@mui/material/Select";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
-import { RestartAlt } from "@mui/icons-material";
+import { Favorite, FavoriteBorder, RestartAlt, SwapVert } from "@mui/icons-material";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -245,8 +245,9 @@ const ListPlots = ({ userData }) => {
               </Box>
               <Box>
                 <Button
-                  sx={{ background: "transparent", color: colors.primary_dark }}
+                  sx={{  background: "transparent", backgroundImage:colors.button, borderRadius:6 }}
                   onClick={handleClearFilter}
+                  variant="contained"
                 >
                   <RestartAlt sx={{size:200}}/>
                 </Button>
@@ -261,7 +262,8 @@ const ListPlots = ({ userData }) => {
                 gap: 2,
               }}
             >
-              <Box sx={{ display: "flex", flexDirection: "row", marginBottom:3}}>
+              <Box sx={{ display: "flex", flexDirection: "row", marginBottom:3, alignItems:'center', gap:1.5 }}>
+              <SwapVert sx={{color:colors.primary_dark, width:24, height:24 }}/>
                 <FormControl size="small" sx={{ width: 200 }}>
                   <Select
                     labelId="demo-simple-select-label"
@@ -296,7 +298,8 @@ const ListPlots = ({ userData }) => {
                 sx={{
                   width: 320,
                   borderRadius: 3,
-                  boxShadow: "1px solid black",
+                  background:colors.background3,
+                  border:'1px solid gray',
                 }}
               >
                 <Box sx={{ position: "relative" }}>
@@ -308,8 +311,9 @@ const ListPlots = ({ userData }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor: "rgba(0,0,0,0.5)",
-                            color: "white",
+                            backgroundColor:colors.primary_dark,
+                            opacity:'50%',
+                            color:colors.background,
                           },
                         }}
                       >
@@ -366,8 +370,9 @@ const ListPlots = ({ userData }) => {
                     >
                       <Typography
                         sx={{
-                          color: "#01AA4F",
-                          fontWeight: 550,
+                          color:colors.primary_dark,
+                          fontWeight: 600,
+                          fontFamily:fonts.poppins,
                           display: "inline",
                         }}
                       >
@@ -384,7 +389,7 @@ const ListPlots = ({ userData }) => {
                       <Chip
                         size="small"
                         label="For Sale"
-                        sx={{ background: "#01AA4F", color: "white" }}
+                        sx={{ background:colors.primary, color:"black", fontFamily:fonts.poppins }}
                       />
                     </Box>
                     <Box
@@ -394,8 +399,8 @@ const ListPlots = ({ userData }) => {
                         alignItems: "center",
                       }}
                     >
-                      <LocationOnIcon size="small" />
-                      <Typography sx={{ fontSize: 13 }}>
+                      <LocationOnIcon sx={{width:18, color:colors.primary_dark}} />
+                      <Typography sx={{ fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark  }}>
                         {plot.state || "Unknown State"},{" "}
                         {plot.taluka || "Unknown Taluka"},{" "}
                         {plot.village || "Unknown Village"}
@@ -407,11 +412,11 @@ const ListPlots = ({ userData }) => {
                         flexDirection: "row",
                         alignItems: "center",
                         marginTop: 2,
-                        gap: 2,
+                        gap: 1,
                       }}
                     >
-                      <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                      <Typography>{plot.area || "N/A"} Ghuntas</Typography>
+                      <Typography sx={{ fontWeight:600, color:colors.primary_dark, fontFamily:fonts.poppins }}>Area:</Typography>
+                      <Typography sx={{fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark}}>{plot.area || "N/A"} Ghuntas</Typography>
                     </Box>
                   </CardContent>
                   <CardActions
@@ -424,12 +429,12 @@ const ListPlots = ({ userData }) => {
                       borderTop: "0.5px solid gray",
                     }}
                   >
-                    <Typography>₹{plot.amount || "N/A"}</Typography>
+                    <Typography sx={{fontFamily:fonts.poppins, color:colors.primary_dark, fontWeight:600}}>₹{plot.amount || "N/A"}</Typography>
 
                     <Button
                       variant="contained"
                       size="small"
-                      sx={{ background: "#01AA4F" }}
+                      sx={{ backgroundImage:colors.button }}
                     >
                       View Details
                     </Button>
@@ -453,6 +458,7 @@ const ListPlots = ({ userData }) => {
               </Card>
             ))}
           </Box>
+          <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', margin:4,}}>
           <Pagination
             count={pageData?.pageCount}
             variant="outlined"
@@ -460,6 +466,7 @@ const ListPlots = ({ userData }) => {
             onChange={handleChange}
             page={page}
           />
+          </Box>
         </>
       )}
     </>
