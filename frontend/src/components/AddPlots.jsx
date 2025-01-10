@@ -32,7 +32,6 @@ import ClearIcon from "@mui/icons-material/Clear";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 
-
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
   clipPath: "inset(50%)",
@@ -460,7 +459,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
             marginBottom: 2,
           }}
         >
-          <Box sx={{ display: "flex", flexDirection: "column", }}>
+          <Box sx={{ display: "flex", flexDirection: "column" }}>
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
@@ -472,21 +471,28 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
             >
               Add Photos*
             </Typography>
-            <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center'}}>
-            <Button
-              component="label"
-              variant="contained"
-              startIcon={<CloudUploadIcon />}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
             >
-              Upload files
-              <VisuallyHiddenInput
-                type="file"
-                onChange={handleFileChange}
-                multiple
-                accept="image/*"
-              />
-            </Button>
-            {renderUploadedFiles()}
+              <Button
+                component="label"
+                variant="contained"
+                startIcon={<CloudUploadIcon />}
+              >
+                Upload files
+                <VisuallyHiddenInput
+                  type="file"
+                  onChange={handleFileChange}
+                  multiple
+                  accept="image/*"
+                />
+              </Button>
+              {renderUploadedFiles()}
             </Box>
           </Box>
         </Box>

@@ -54,6 +54,7 @@ const ListPlots = ({ userData }) => {
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
   const [showDetails, setShowDetails] = useState(false);
+  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -298,8 +299,8 @@ const ListPlots = ({ userData }) => {
                 sx={{
                   width: 320,
                   borderRadius: 3,
-                  background:colors.background3,
-                  border:'1px solid gray',
+                  background:colors.background,
+                  boxShadow: 1,
                 }}
               >
                 <Box sx={{ position: "relative" }}>
@@ -438,21 +439,6 @@ const ListPlots = ({ userData }) => {
                     >
                       View Details
                     </Button>
-                    {/* <Button
-                      sx={{ background: "#01AA4F" }}
-                    >
-                      View Details
-                    </Button>
-                    {/* <Button
-                    variant="contained"
-                    size="small"
-                    sx={{
-                      background: "#d15a40",
-                    }}
-                    onClick={() => handleDelete(plot._id)}
-                  >
-                    Remove
-                  </Button> */}
                   </CardActions>
                 </Box>
               </Card>

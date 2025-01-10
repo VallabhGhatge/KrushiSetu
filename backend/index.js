@@ -6,15 +6,14 @@ const multer = require("multer");
 const app = express();
 const path = require("path");
 
+require("dotenv").config();
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
 // MongoDB connection
-const mongoURI =
-  "mongodb+srv://iampratik70:pratik8766@cluster0.awjym.mongodb.net/ssww-krushisetu?retryWrites=true&w=majority&appName=Cluster0";
 
+const mongoURI = process.env.MONGODB_URI;
 mongoose
   .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log("MongoDB connected"))
@@ -51,13 +50,11 @@ const plotSchema = new mongoose.Schema({
     },
   },
   amount: {
-    type: Number,
+    type: String,
     required: true,
-    get: (v) => parseFloat(v.toFixed(2)),
-    set: (v) => parseFloat(v),
   },
   contactNumber: { type: String, required: true },
-  photos: { type: [String] },
+  photos: { type: [String], required: true },
 });
 
 const Plot = mongoose.model("Plot", plotSchema);
@@ -90,10 +87,30 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
   }
 });
 
+app.use(express.json());
+
+app.get("/search/:key", async (req, res) => {
+  try {
+    const keyword = req.params.key;
+    const searchData = await Plot.find({
+      $or: [
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+      ],
+    });
+    res.status(200).send(searchData);
+  } catch (error) {
+    console.error("Error in search API:", error);
+    res.status(500).send({ message: "Server error. Please try again later." });
+  }
+});
+
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby } = req.query;
-  const limit = 3;
+  const { category, state, tehsil, page, sortby, search } = req.query;
+  const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
@@ -112,6 +129,16 @@ app.get("/api/plots", async (req, res) => {
     if (state) query.state = state;
     if (tehsil) query.taluka = tehsil;
     if (sortby) sorting = sortby;
+
+    if (search) {
+      const keyword = search;
+      query.$or = [
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+      ];
+    }
 
     console.log("Query: ", query);
 
@@ -233,33 +260,52 @@ app.get("/api/users/:role", async (req, res) => {
   }
 });
 
-app.get("/pagination", async (req, res) => {
-  const allPlots = await Plot.find({}).sort("-area");
-  const page = parseInt(req.query.page);
-  const limit = parseInt(req.query.limit);
-  const startIndex = (page - 1) * limit;
-  const endIndex = page * limit;
+// Plan Schema
+const planSchemaBuyer = new mongoose.Schema({
+  name: String,
+  originalPrice: Number,
+  discountedPrice: Number,
+  contacts: Number,
+});
 
-  const result = {};
-  result.totalPlot = allPlots.length;
+const Plan = mongoose.model("Plan", planSchemaBuyer);
 
-  result.pageCount = Math.ceil(allPlots.length / limit);
-
-  if (endIndex < allPlots.length) {
-    result.next = {
-      page: page + 1,
-    };
+// Fetch all plans
+app.get("/api/plans", async (req, res) => {
+  try {
+    const plans = await Plan.find();
+    res.status(200).json(plans);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching plans", error });
   }
+});
 
-  if (startIndex > 0) {
-    result.prev = {
-      page: page - 1,
-      limit,
-    };
+// Add a new plan
+app.post("/api/plans", async (req, res) => {
+  const {
+    name,
+    description,
+    originalPrice,
+    discountedPrice,
+    renewalPrice,
+    contacts,
+  } = req.body;
+
+  const newPlan = new Plan({
+    name,
+    description,
+    originalPrice,
+    discountedPrice,
+    renewalPrice,
+    contacts,
+  });
+
+  try {
+    const savedPlan = await newPlan.save();
+    res.status(201).json(savedPlan);
+  } catch (error) {
+    res.status(500).json({ message: "Error adding plan", error });
   }
-
-  result.paginatedPlots = allPlots.slice(startIndex, endIndex);
-  res.json(result);
 });
 
 // Start the server
