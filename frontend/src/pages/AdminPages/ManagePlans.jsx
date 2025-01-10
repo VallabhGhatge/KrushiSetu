@@ -1,7 +1,7 @@
 import React from "react";
 
 const ManagePlans = () => {
-  return <div>manage plans</div>;
+  return <div>plans</div>;
 };
 
 export default ManagePlans;

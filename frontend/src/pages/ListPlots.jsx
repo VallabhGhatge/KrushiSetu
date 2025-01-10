@@ -23,7 +23,12 @@ import Select from "@mui/material/Select";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
-import { Favorite, FavoriteBorder, RestartAlt, SwapVert } from "@mui/icons-material";
+import {
+  Favorite,
+  FavoriteBorder,
+  RestartAlt,
+  SwapVert,
+} from "@mui/icons-material";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -39,9 +44,9 @@ const MenuProps = {
 };
 
 const ListPlots = ({ userData }) => {
-
   const role = userData?.role;
-  const URI =  "http://localhost:5000";
+  const URI = "http://localhost:5000";
+  const [wishlist, setWishlist] = useState([]);
 
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
@@ -106,6 +111,42 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy]);
 
+  // ******for testing purposes ****
+  useEffect(() => {
+    if (userData?._id) {
+      fetch(`http://localhost:5000/api/user-data/${userData._id}`)
+        .then((response) => response.json())
+        .then((data) => setWishlist(data.wishlist || []))
+        .catch((error) => console.error(error));
+    }
+  }, [userData]);
+
+  const handleWishlist = (plotId) => {
+    const action = wishlist.includes(plotId) ? "remove" : "add";
+    fetch("http://localhost:5000/api/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: userData._id,
+        plotId,
+        action,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (action === "add") {
+          setWishlist([...wishlist, plotId]);
+        } else {
+          setWishlist(wishlist.filter((id) => id !== plotId));
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  // ********************
+
   // delete btn
   // const handleDelete = (id) => {
   //   fetch(`${URI}/api/plots/${id}`, {
@@ -163,7 +204,7 @@ const ListPlots = ({ userData }) => {
           >
             <Button
               variant="contained"
-              sx={{ backgroundImage: colors.button,fontFamily:fonts.poppins }}
+              sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
               startIcon={<AddIcon />}
               onClick={handleAddPlotClick}
             >
@@ -191,10 +232,10 @@ const ListPlots = ({ userData }) => {
                 alignItems: "center",
                 margin: "20px",
                 gap: 2,
-                marginBottom:5
+                marginBottom: 5,
               }}
             >
-              <TuneIcon sx={{color:colors.primary_dark}}/>
+              <TuneIcon sx={{ color: colors.primary_dark }} />
               <Box>
                 <StateSelect
                   countryid={countryid}
@@ -203,7 +244,7 @@ const ListPlots = ({ userData }) => {
                     setstateid(e.id);
                     setPage(1);
                   }}
-                  style={{fontFamily:fonts.poppins}}
+                  style={{ fontFamily: fonts.poppins }}
                   placeHolder="Select State"
                   required
                 />
@@ -217,7 +258,7 @@ const ListPlots = ({ userData }) => {
                     setTehsil(e.name);
                     setPage(1);
                   }}
-                  style={{fontFamily:fonts.poppins}}
+                  style={{ fontFamily: fonts.poppins }}
                   placeHolder="Select City"
                   required
                 />
@@ -246,11 +287,15 @@ const ListPlots = ({ userData }) => {
               </Box>
               <Box>
                 <Button
-                  sx={{  background: "transparent", backgroundImage:colors.button, borderRadius:6 }}
+                  sx={{
+                    background: "transparent",
+                    backgroundImage: colors.button,
+                    borderRadius: 6,
+                  }}
                   onClick={handleClearFilter}
                   variant="contained"
                 >
-                  <RestartAlt sx={{size:200}}/>
+                  <RestartAlt sx={{ size: 200 }} />
                 </Button>
               </Box>
             </Box>
@@ -263,8 +308,18 @@ const ListPlots = ({ userData }) => {
                 gap: 2,
               }}
             >
-              <Box sx={{ display: "flex", flexDirection: "row", marginBottom:3, alignItems:'center', gap:1.5 }}>
-              <SwapVert sx={{color:colors.primary_dark, width:24, height:24 }}/>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  marginBottom: 3,
+                  alignItems: "center",
+                  gap: 1.5,
+                }}
+              >
+                <SwapVert
+                  sx={{ color: colors.primary_dark, width: 24, height: 24 }}
+                />
                 <FormControl size="small" sx={{ width: 200 }}>
                   <Select
                     labelId="demo-simple-select-label"
@@ -299,7 +354,7 @@ const ListPlots = ({ userData }) => {
                 sx={{
                   width: 320,
                   borderRadius: 3,
-                  background:colors.background,
+                  background: colors.background,
                   boxShadow: 1,
                 }}
               >
@@ -312,9 +367,9 @@ const ListPlots = ({ userData }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor:colors.primary_dark,
-                            opacity:'50%',
-                            color:colors.background,
+                            backgroundColor: colors.primary_dark,
+                            opacity: "50%",
+                            color: colors.background,
                           },
                         }}
                       >
@@ -371,9 +426,9 @@ const ListPlots = ({ userData }) => {
                     >
                       <Typography
                         sx={{
-                          color:colors.primary_dark,
+                          color: colors.primary_dark,
                           fontWeight: 600,
-                          fontFamily:fonts.poppins,
+                          fontFamily: fonts.poppins,
                           display: "inline",
                         }}
                       >
@@ -390,7 +445,11 @@ const ListPlots = ({ userData }) => {
                       <Chip
                         size="small"
                         label="For Sale"
-                        sx={{ background:colors.primary, color:"black", fontFamily:fonts.poppins }}
+                        sx={{
+                          background: colors.primary,
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                        }}
                       />
                     </Box>
                     <Box
@@ -400,8 +459,16 @@ const ListPlots = ({ userData }) => {
                         alignItems: "center",
                       }}
                     >
-                      <LocationOnIcon sx={{width:18, color:colors.primary_dark}} />
-                      <Typography sx={{ fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark  }}>
+                      <LocationOnIcon
+                        sx={{ width: 18, color: colors.primary_dark }}
+                      />
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                        }}
+                      >
                         {plot.state || "Unknown State"},{" "}
                         {plot.taluka || "Unknown Taluka"},{" "}
                         {plot.village || "Unknown Village"}
@@ -416,8 +483,24 @@ const ListPlots = ({ userData }) => {
                         gap: 1,
                       }}
                     >
-                      <Typography sx={{ fontWeight:600, color:colors.primary_dark, fontFamily:fonts.poppins }}>Area:</Typography>
-                      <Typography sx={{fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark}}>{plot.area || "N/A"} Ghuntas</Typography>
+                      <Typography
+                        sx={{
+                          fontWeight: 600,
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        Area:
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        {plot.area || "N/A"} Ghuntas
+                      </Typography>
                     </Box>
                   </CardContent>
                   <CardActions
@@ -430,28 +513,54 @@ const ListPlots = ({ userData }) => {
                       borderTop: "0.5px solid gray",
                     }}
                   >
-                    <Typography sx={{fontFamily:fonts.poppins, color:colors.primary_dark, fontWeight:600}}>₹{plot.amount || "N/A"}</Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                        fontWeight: 600,
+                      }}
+                    >
+                      ₹{plot.amount || "N/A"}
+                    </Typography>
 
                     <Button
                       variant="contained"
                       size="small"
-                      sx={{ backgroundImage:colors.button }}
+                      sx={{ backgroundImage: colors.button }}
                     >
                       View Details
+                    </Button>
+                    <Button
+                      onClick={() => handleWishlist(plot._id)}
+                      sx={{ minWidth: 0, padding: 0.5 }}
+                    >
+                      {wishlist.includes(plot._id) ? (
+                        <Favorite sx={{ color: "red" }} />
+                      ) : (
+                        <FavoriteBorder sx={{ color: "green" }} />
+                      )}
                     </Button>
                   </CardActions>
                 </Box>
               </Card>
             ))}
           </Box>
-          <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', margin:4,}}>
-          <Pagination
-            count={pageData?.pageCount}
-            variant="outlined"
-            shape="rounded"
-            onChange={handleChange}
-            page={page}
-          />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              margin: 4,
+            }}
+          >
+            <Pagination
+              count={pageData?.pageCount}
+              variant="outlined"
+              shape="rounded"
+              onChange={handleChange}
+              page={page}
+            />
           </Box>
         </>
       )}

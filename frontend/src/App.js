@@ -5,6 +5,7 @@ import Signup from "./auth/SignUp.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./auth/ProfileForm.jsx";
 import LanguageSelector from "./language/LanguageSelector.jsx";
+import Wishlist from "./pages/Wishlist.jsx";
 
 const App = () => {
   return (
