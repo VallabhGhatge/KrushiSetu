@@ -2,21 +2,48 @@ import React from "react";
 import { Box, Paper } from "@mui/material";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import CurrencyRupeeIcon from "@mui/icons-material/CurrencyRupee";
-import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import SellIcon from "@mui/icons-material/Sell";
-import { fonts,colors } from "../ColorFont/color";
+import { colors, fonts } from "../ColorFont/color";
+
+import { CurrencyRupee, WorkspacePremium } from "@mui/icons-material";
 
 const PlansPricing = () => {
   return (
     <Box>
-      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center', padding:5}}>
-        <Typography sx={{ fontFamily: fonts.poppins, fontSize:35, fontWeight:600,  }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: 5,
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: 35,
+            fontWeight: 600,
+            color: colors.primary_dark,
+          }}
+        >
           Pick your perfect plan
         </Typography>
       </Box>
-      <Box sx={{display:'flex', justifyContent:'center', alignItems:'center'}}>
-      <Typography sx={{ fontFamily: fonts.poppins, fontSize:15, fontWeight:500, marginBottom:4, color:colors.primary_dark }}>Get started in complete confidence. Our 30-day money-back guarantee means it's risk-free.</Typography>
+      <Box
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      >
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: 15,
+            fontWeight: 500,
+            marginBottom: 4,
+            color: colors.primary_dark,
+          }}
+        >
+          Get started in complete confidence. Our 30-day money-back guarantee
+          means it's risk-free.
+        </Typography>
       </Box>
       <Box
         sx={{
@@ -38,7 +65,7 @@ const PlansPricing = () => {
             padding: 4,
             borderRadius: 5,
             border: "1px solid green",
-            background: "#F5F7F9",
+            background: colors.background3,
           }}
         >
           <Typography
@@ -62,7 +89,12 @@ const PlansPricing = () => {
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.poppins, color:colors.primary_dark }}
+              sx={{
+                fontSize: 15,
+                fontWeight: 500,
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+              }}
             >
               Number of Contacts upto 15
             </Typography>
@@ -74,17 +106,17 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
-              color:'gray'
+              color: "gray",
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 15,color:'gray' }} />
+            <CurrencyRupee sx={{ width: 15, color: "gray" }} />
             499.00
             <SellIcon sx={{ width: 15 }} />
           </Typography>
           <Box
             sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
           >
-            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <CurrencyRupee sx={{ color: colors.primary_dark }} />
             <Typography
               sx={{
                 fontSize: 45,
@@ -95,7 +127,7 @@ const PlansPricing = () => {
                 gap: 1,
                 marginTop: 1,
                 fontFamily: fonts.poppins,
-                color:colors.primary_dark 
+                color: colors.primary_dark,
               }}
             >
               99.00
@@ -113,7 +145,11 @@ const PlansPricing = () => {
           >
             <Button
               variant="contained"
-              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
+              sx={{
+                width: "100%",
+                backgroundImage: colors.button,
+                borderRadius: 2,
+              }}
             >
               Choose plan
             </Button>
@@ -129,7 +165,7 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            <CurrencyRupee sx={{ width: 16 }} />
             199/mo when you renew
           </Typography>
         </Paper>
@@ -143,7 +179,7 @@ const PlansPricing = () => {
             padding: 4,
             borderRadius: 5,
             border: "1px solid green",
-            background: "#F5F7F9",
+            background: colors.background3,
           }}
         >
           <Typography
@@ -167,7 +203,12 @@ const PlansPricing = () => {
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 590, fontFamily: fonts.poppins, color:colors.primary_dark }}
+              sx={{
+                fontSize: 15,
+                fontWeight: 590,
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+              }}
             >
               Number of Contacts upto 25
             </Typography>
@@ -179,17 +220,17 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
-              color:'gray'
+              color: "gray",
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 15 }} />
+            <CurrencyRupee sx={{ width: 15 }} />
             799.00
             <SellIcon sx={{ width: 15 }} />
           </Typography>
           <Box
             sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
           >
-            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <CurrencyRupee sx={{ color: colors.primary_dark }} />
             <Typography
               sx={{
                 fontSize: 45,
@@ -200,7 +241,7 @@ const PlansPricing = () => {
                 gap: 1,
                 marginTop: 1,
                 fontFamily: fonts.poppins,
-                color:colors.primary_dark
+                color: colors.primary_dark,
               }}
             >
               199.00
@@ -218,7 +259,11 @@ const PlansPricing = () => {
           >
             <Button
               variant="contained"
-              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
+              sx={{
+                width: "100%",
+                backgroundImage: colors.button,
+                borderRadius: 2,
+              }}
             >
               Choose plan
             </Button>
@@ -234,7 +279,7 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            <CurrencyRupee sx={{ width: 16 }} />
             299/mo when you renew
           </Typography>
         </Paper>
@@ -248,10 +293,9 @@ const PlansPricing = () => {
             padding: 4,
             borderRadius: 5,
             border: "1px solid green",
-            background: "#F5F7F9",
+            background: colors.background3,
           }}
         >
-          
           <Typography
             sx={{
               fontFamily: fonts.poppins,
@@ -262,7 +306,7 @@ const PlansPricing = () => {
             }}
           >
             Premium
-            <WorkspacePremiumIcon />
+            <WorkspacePremium />
           </Typography>
           <Box
             sx={{
@@ -274,7 +318,12 @@ const PlansPricing = () => {
             }}
           >
             <Typography
-              sx={{ fontSize: 15, fontWeight: 500, fontFamily: fonts.poppins, color:colors.primary_dark }}
+              sx={{
+                fontSize: 15,
+                fontWeight: 500,
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+              }}
             >
               Number of Contacts upto 50
             </Typography>
@@ -286,17 +335,17 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
               textDecoration: "line-through",
               marginTop: 3,
-              color:'gray'
+              color: "gray",
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 15 }} />
+            <CurrencyRupee sx={{ width: 15 }} />
             999.00
             <SellIcon sx={{ width: 15 }} />
           </Typography>
           <Box
             sx={{ display: "flex", alignItems: "center", flexDirection: "row" }}
           >
-            <CurrencyRupeeIcon sx={{color:colors.primary_dark}} />
+            <CurrencyRupee sx={{ color: colors.primary_dark }} />
             <Typography
               sx={{
                 fontSize: 45,
@@ -307,7 +356,7 @@ const PlansPricing = () => {
                 gap: 1,
                 marginTop: 1,
                 fontFamily: fonts.poppins,
-                color:colors.primary_dark
+                color: colors.primary_dark,
               }}
             >
               299.00
@@ -325,7 +374,11 @@ const PlansPricing = () => {
           >
             <Button
               variant="contained"
-              sx={{ width: "100%", backgroundImage:colors.button, borderRadius: 2 }}
+              sx={{
+                width: "100%",
+                backgroundImage: colors.button,
+                borderRadius: 2,
+              }}
             >
               Choose plan
             </Button>
@@ -341,7 +394,7 @@ const PlansPricing = () => {
               fontFamily: fonts.poppins,
             }}
           >
-            <CurrencyRupeeIcon sx={{ width: 16 }} />
+            <CurrencyRupee sx={{ width: 16 }} />
             349/mo when you renew
           </Typography>
         </Paper>

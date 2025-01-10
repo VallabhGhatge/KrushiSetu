@@ -20,7 +20,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { Avatar, Box, Button } from "@mui/material";
+import { Avatar, Box, Button, Divider } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
 import ListPlots from "./ListPlots";
@@ -32,11 +32,15 @@ import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
 import {
+  AccountCircle,
   FeaturedPlayListOutlined,
   FeaturedPlayListRounded,
   Language,
   StyleTwoTone,
+  SupportAgent,
   WindowSharp,
+  Logout,
+  Moving
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -51,6 +55,7 @@ import { fonts, colors } from "../ColorFont/color";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
+import { dark } from "@mui/material/styles/createPalette";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -81,7 +86,7 @@ function useDemoRouter(initialPath) {
   return router;
 }
 
-function ToolbarActionsSearch() {
+function ToolbarActionsSearch({onSearchInputClick }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -119,64 +124,6 @@ function ToolbarActionsSearch() {
     }
   };
 
-  if (!userDetails) {
-    return (
-      <Stack direction="row" alignItems="center" spacing={2}>
-        <Tooltip title="Search" enterDelay={1000}>
-          <div>
-            <IconButton
-              type="button"
-              aria-label="search"
-              sx={{
-                display: { xs: "inline", md: "none" },
-              }}
-            >
-              <SearchIcon />
-            </IconButton>{" "}
-          </div>
-        </Tooltip>
-        <TextField
-          label={t("search")}
-          variant="outlined"
-          size="small"
-          color="#01AA4F"
-          slotProps={{
-            input: {
-              endAdornment: (
-                <IconButton type="button" aria-label="search" size="small">
-                  <SearchIcon />
-                </IconButton>
-              ),
-              sx: { pr: 0.5, width: "500px" },
-            },
-          }}
-          sx={{
-            display: { xs: "none", md: "inline-block", width: "68ch" },
-            mr: 1,
-          }}
-        />
-        <Stack direction="row" alignItems="center" spacing={2}>
-          <IconButton
-            style={{ color: "#01AA4F" }}
-            onClick={() => navigate("/")}
-            title={t("changeLanguage")}
-          >
-            <Language fontSize="large" />
-          </IconButton>
-          <StyledFavoriteIcon fontSize="large" color="primary" />
-          <StyledButton variant="contained">
-            {t("upgrade")}
-            <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-          </StyledButton>
-
-          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
-            {t("login")}
-          </StyledButton>
-        </Stack>
-      </Stack>
-    );
-  }
-
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -197,6 +144,7 @@ function ToolbarActionsSearch() {
         variant="outlined"
         size="small"
         color="#01AA4F"
+        onClick={onSearchInputClick} // Call the passed callback function
         slotProps={{
           input: {
             endAdornment: (
@@ -223,7 +171,7 @@ function ToolbarActionsSearch() {
 
         {/* admin dashboard */}
 
-        {userDetails.email !== adminEmail && (
+        {userDetails?.email !== adminEmail && (
           <>
             <StyledFavoriteIcon fontSize="large" color="primary" />
             <StyledButton variant="contained">
@@ -232,93 +180,167 @@ function ToolbarActionsSearch() {
             </StyledButton>
           </>
         )}
-        <PopupState variant="popover" popupId="demo-popup-popover">
-          {(popupState) => (
-            <div>
-              <Avatar
-                src={userDetails.photoURL}
-                sx={{
-                  width: 40,
-                  height: 40,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-                {...bindTrigger(popupState)}
-              >
-                {userDetails.username.charAt(0).toUpperCase()}
-              </Avatar>
-              <Popover
-                {...bindPopover(popupState)}
-                anchorOrigin={{
-                  vertical: "bottom",
-                  horizontal: "center",
-                }}
-                transformOrigin={{
-                  vertical: "top",
-                  horizontal: "center",
-                }}
-              >
-                <Box
+
+        {userDetails && (
+          <PopupState variant="popover" popupId="demo-popup-popover">
+            {(popupState) => (
+              <div>
+                <Avatar
+                  src={userDetails?.photoURL}
                   sx={{
+                    width: 40,
+                    height: 40,
                     display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
                     alignItems: "center",
-                    padding: 2,
-                    background: colors.background3,
+                    justifyContent: "center",
+                  }}
+                  {...bindTrigger(popupState)}
+                >
+                  {userDetails?.username.charAt(0).toUpperCase()}
+                </Avatar>
+                <Popover
+                  {...bindPopover(popupState)}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "center",
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: "center",
                   }}
                 >
-                  <Avatar
-                    src={userDetails.photoURL}
+                  <Box
                     sx={{
-                      width: 60,
-                      height: 60,
                       display: "flex",
-                      alignItems: "center",
+                      flexDirection: "column",
                       justifyContent: "center",
+                      alignItems: "center",
+                      padding: 3,
+                      background: colors.background3,
                     }}
                   >
-                    {userDetails.username.charAt(0).toUpperCase()}
-                  </Avatar>
-                  <Typography sx={{ fontFamily: fonts.poppins }}>
-                    {userDetails.username}
-                  </Typography>
-                  <Typography
+                    <Avatar
+                      src={userDetails?.photoURL}
+                      sx={{
+                        width: 40,
+                        height: 40,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginBottom: 1,
+                      }}
+                    >
+                      {userDetails?.username.charAt(0).toUpperCase()}
+                    </Avatar>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {userDetails?.username}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: 13,
+                        color:colors.primary_dark,
+                      }}
+                    >
+                      {userDetails?.email}
+                    </Typography>
+                  </Box>
+                  <Divider />
+
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: 13,
-                      marginBottom: 3,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      padding: 3,
+                      gap: 2.5,
+                      background: colors.background3,
                     }}
                   >
-                    {userDetails.email}
-                  </Typography>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <AccountCircle sx={{ color:colors.primary_dark}} />
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins, color:colors.primary_dark }}
+                      >
+                        Profile
+                      </Typography>
+                    </Box>
 
-                  <StyledButton variant="contained">
-                    {t("upgrade")}
-                    <img
-                      src="crown.png"
-                      alt="logo"
-                      height={"20px"}
-                      width={"20px"}
-                    />
-                  </StyledButton>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <SupportAgent sx={{ color:colors.primary_dark}} />
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins,color:colors.primary_dark }}
+                      >
+                        Support
+                      </Typography>
+                    </Box>
+                    
+                  </Box>
+                  <Divider />
+                  <Box sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background3,
+                      paddingLeft:3
+                    }}>
+                  <Box sx={{display:'flex', flexDirection:'row', alignItems:'center'}}>
+                      <Moving sx={{color:colors.primary_dark}}/>
+                      <Button sx={{color:colors.primary_dark , fontFamily:fonts.poppins, fontSize:16}}>
+                        {t("upgrade")}
+                      </Button>
+                    </Box>
+                  </Box>
+                  <Divider />
 
-                  <Button
-                    variant="contained"
-                    color="error"
-                    sx={{ mt: 2 }}
-                    onClick={handleSignOut}
-                    size="small"
-                  >
-                    {t("signout")}
-                    <LogoutIcon sx={{ width: 16 }} />
-                  </Button>
-                </Box>
-              </Popover>
-            </div>
-          )}
-        </PopupState>
+                  <Box sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background3,
+                      paddingLeft:2
+                    }}>
+                  <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1, padding:1}}>
+                    <Logout sx={{color:colors.primary_dark}} />
+                      <Button
+                        onClick={handleSignOut}
+                        sx={{color:colors.primary_dark, fontFamily:fonts.poppins, fontSize:16}}
+                      >
+                        {t("signout")} 
+                      </Button>
+                    </Box>
+                  </Box>
+                </Popover>
+              </div>
+            )}
+          </PopupState>
+        )}
+
+        {!userDetails && (
+          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+            {t("login")}
+          </StyledButton>
+        )}
       </Stack>
     </Stack>
   );
@@ -362,6 +384,12 @@ const Dashboard = (props) => {
   const activePage = useActivePage();
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
+
+// Define a function to update the router's pathname to "/search"
+const handleSearchInputClick = () => {
+  router.navigate("/search");
+};
+
   // if user is an admin
   useEffect(() => {
     auth.onAuthStateChanged((user) => {
@@ -528,7 +556,9 @@ const Dashboard = (props) => {
     >
       <DashboardLayout
         slots={{
-          toolbarActions: ToolbarActionsSearch,
+          toolbarActions: () => (
+            <ToolbarActionsSearch onSearchInputClick={handleSearchInputClick} />
+          ),
           sidebarFooter: SidebarFooter,
         }}
       >
