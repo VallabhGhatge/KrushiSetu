@@ -16,23 +16,14 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
-import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
 import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import InputLabel from "@mui/material/InputLabel";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
-const sorting = [
-  "Default",
-  "Area:Low To High",
-  "Area:High To Low",
-  "Amount:Low to High",
-  "Amount:High to Low",
-];
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -55,7 +46,6 @@ const ListPlots = ({ userData }) => {
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
-  const [taluka, setTaluka] = useState("");
   const [showDetails, setShowDetails] = useState(false);
   const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");

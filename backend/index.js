@@ -110,7 +110,7 @@ app.get("/search/:key", async (req, res) => {
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
   const { category, state, tehsil, page, sortby, search } = req.query;
-  const limit = 3;
+  const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
@@ -257,6 +257,54 @@ app.get("/api/users/:role", async (req, res) => {
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
     res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+// Plan Schema
+const planSchemaBuyer = new mongoose.Schema({
+  name: String,
+  originalPrice: Number,
+  discountedPrice: Number,
+  contacts: Number,
+});
+
+const Plan = mongoose.model("Plan", planSchemaBuyer);
+
+// Fetch all plans
+app.get("/api/plans", async (req, res) => {
+  try {
+    const plans = await Plan.find();
+    res.status(200).json(plans);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching plans", error });
+  }
+});
+
+// Add a new plan
+app.post("/api/plans", async (req, res) => {
+  const {
+    name,
+    description,
+    originalPrice,
+    discountedPrice,
+    renewalPrice,
+    contacts,
+  } = req.body;
+
+  const newPlan = new Plan({
+    name,
+    description,
+    originalPrice,
+    discountedPrice,
+    renewalPrice,
+    contacts,
+  });
+
+  try {
+    const savedPlan = await newPlan.save();
+    res.status(201).json(savedPlan);
+  } catch (error) {
+    res.status(500).json({ message: "Error adding plan", error });
   }
 });
 
