@@ -36,8 +36,7 @@ const MenuProps = {
     },
   },
 };
-const Search = ({ userData }) => {
-  const [keyword, setKeyword] = useState("");
+const Search = ({ userData, keyword }) => {
   const [plots, setPlots] = useState([]);
   const location = useLocation();
   const [filterCategory, setFilterCategory] = useState([]);
@@ -53,11 +52,11 @@ const Search = ({ userData }) => {
   const role = userData?.role;
 
   const handleSearch = async () => {
-    if (keyword.trim() === "") {
-      setPlots([]);
-      setPageData(null);
-      return;
-    }
+    // if (keyword.trim() === "") {
+    //   setPlots([]);
+    //   setPageData(null);
+    //   return;
+    // }
 
     try {
       let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
@@ -85,7 +84,6 @@ const Search = ({ userData }) => {
     } else if (role == "Buyer") {
       setIsBuyer(true);
     }
-
     handleSearch();
   }, [keyword, filterCategory, state, tehsil, page, sortBy]);
 
@@ -142,6 +140,7 @@ const Search = ({ userData }) => {
                 setPage(1);
               }}
               placeHolder="Select State"
+              
               required
             />
           </Box>
@@ -218,7 +217,7 @@ const Search = ({ userData }) => {
         </Box>
       </Box>
 
-      <TextField
+      {/* <TextField
         label="search"
         variant="outlined"
         size="small"
@@ -247,7 +246,7 @@ const Search = ({ userData }) => {
           display: { xs: "none", md: "inline-block", width: "68ch" },
           mr: 1,
         }}
-      />
+      /> */}
 
       <Box
         sx={{
