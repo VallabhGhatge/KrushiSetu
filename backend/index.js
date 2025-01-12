@@ -337,10 +337,21 @@ app.get("/api/check-user-by-phone/:phoneNumber", async (req, res) => {
   }
 });
 
-// Endpoint to fetch all users with role "buyer"
-app.get("/api/users/:role", async (req, res) => {
+// Endpoint to fetch all users with role "seller"
+app.get("/api/users/seller", async (req, res) => {
   try {
-    const buyers = await User.find({ role: "buyer" });
+    const sellers = await User.find({ role: "Seller" });
+    res.status(200).json(sellers);
+  } catch (error) {
+    console.error("Error fetching sellers:", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+// Endpoint to fetch all users with role "buyer"
+app.get("/api/users/buyer", async (req, res) => {
+  try {
+    const buyers = await User.find({ role: "Buyer" });
     res.status(200).json(buyers);
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
@@ -353,6 +364,7 @@ const plansBuyer = new mongoose.Schema({
   name: String,
   originalPrice: Number,
   discountedPrice: Number,
+  renewalPrice: Number,
   contacts: Number,
 });
 
@@ -368,7 +380,7 @@ app.get("/api/plans", async (req, res) => {
   }
 });
 
-// Add a new plan
+// Add a new plan// Add a new plan
 app.post("/api/plans", async (req, res) => {
   const { name, originalPrice, discountedPrice, renewalPrice, contacts } =
     req.body;
@@ -388,8 +400,46 @@ app.post("/api/plans", async (req, res) => {
     res.status(500).json({ message: "Error adding plan", error });
   }
 });
-
 // Update a plan
+app.put("/api/plans/:id", async (req, res) => {
+  const { id } = req.params;
+  const { name, originalPrice, discountedPrice, renewalPrice, contacts } =
+    req.body;
+
+  try {
+    const updatedPlan = await Plan.findByIdAndUpdate(
+      id,
+      { name, originalPrice, discountedPrice, renewalPrice, contacts },
+      { new: true }
+    );
+
+    if (!updatedPlan) {
+      return res.status(404).json({ message: "Plan not found" });
+    }
+
+    res.status(200).json(updatedPlan);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating plan", error });
+  }
+});
+
+// Delete a plan
+app.delete("/api/plans/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const deletedPlan = await Plan.findByIdAndDelete(id);
+
+    if (!deletedPlan) {
+      return res.status(404).json({ message: "Plan not found" });
+    }
+
+    res.status(200).json({ message: "Plan deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Error deleting plan", error });
+  }
+});
+
 // API endpoint to handle plan purchases
 app.post("/api/buy-plan", async (req, res) => {
   try {

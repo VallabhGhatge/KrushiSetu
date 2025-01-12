@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Paper, Typography, Box, List, ListItem, Divider } from "@mui/material";
 
 const ListBuyers = () => {
   const [buyers, setBuyers] = useState([]);
@@ -9,14 +8,14 @@ const ListBuyers = () => {
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/:role");
+        const response = await fetch("http://localhost:5000/api/users/buyer");
         if (!response.ok) {
-          throw new Error("Failed to fetch buyers.");
+          throw new Error("Failed to fetch buyers");
         }
         const data = await response.json();
         setBuyers(data);
-      } catch (err) {
-        setError(err.message);
+      } catch (error) {
+        setError(error.message);
       } finally {
         setLoading(false);
       }
@@ -26,43 +25,35 @@ const ListBuyers = () => {
   }, []);
 
   if (loading) {
-    return <Typography>Loading...</Typography>;
+    return <div>Loading buyers...</div>;
   }
 
   if (error) {
-    return <Typography color="error">{error}</Typography>;
+    return <div>Error: {error}</div>;
   }
 
   return (
-    <Box sx={{ padding: "20px" }}>
-      <Paper elevation={3} sx={{ padding: "20px", borderRadius: "12px" }}>
-        <Typography variant="h5" gutterBottom>
-          Buyers List
-        </Typography>
-        <List>
-          {buyers.length > 0 ? (
-            buyers.map((buyer) => (
-              <React.Fragment key={buyer._id}>
-                <ListItem>
-                  <Typography variant="body1">
-                    <strong>Name:</strong> {buyer.firstName} {buyer.lastName}
-                  </Typography>
-                  <Typography variant="body2">
-                    <strong>Email:</strong> {buyer.email}
-                  </Typography>
-                  <Typography variant="body2">
-                    <strong>Phone:</strong> {buyer.phoneNumber}
-                  </Typography>
-                </ListItem>
-                <Divider />
-              </React.Fragment>
-            ))
-          ) : (
-            <Typography>No buyers found.</Typography>
-          )}
-        </List>
-      </Paper>
-    </Box>
+    <div>
+      <h1>Buyers List</h1>
+      {buyers.length > 0 ? (
+        <ul>
+          {buyers.map((buyer) => (
+            <li key={buyer._id}>
+              <strong>
+                {buyer.firstName} {buyer.lastName}
+              </strong>
+              <p>Email: {buyer.email}</p>
+              <p>Phone: {buyer.phoneNumber}</p>
+              <p>
+                Location: {buyer.state}, {buyer.country}
+              </p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No buyers found.</p>
+      )}
+    </div>
   );
 };
 
