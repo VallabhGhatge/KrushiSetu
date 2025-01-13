@@ -40,7 +40,7 @@ import {
   SupportAgent,
   WindowSharp,
   Logout,
-  Moving
+  Moving,
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -51,11 +51,12 @@ import ListAllPlots from "./AdminPages/ListAllPlots";
 import ViewDetails from "./ViewDetails";
 import Popover from "@mui/material/Popover";
 import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
-import { fonts, colors } from "../ColorFont/color";
+import { fonts, colors, size } from "../ColorFont/color";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
 import { dark } from "@mui/material/styles/createPalette";
+import { changeLanguage } from "i18next";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -65,7 +66,7 @@ const StyledButton = styled(Button)({
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
-  color: "#01AA4F",
+  color:colors.button,
 });
 
 const StyledPersonIcon = styled(PersonIcon)({
@@ -86,15 +87,14 @@ function useDemoRouter(initialPath) {
   return router;
 }
 
-function ToolbarActionsSearch({onSearchInputClick }) {
+function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoFocusSearchOn }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-
   const [userDetails, setUserDetails] = useState(null);
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
 
+  const inputRef = React.useRef(null);
   const adminEmail = "iampratik70@gmail.com"; //set up for admin email
-
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -109,7 +109,6 @@ function ToolbarActionsSearch({onSearchInputClick }) {
         setUserDetails(null);
       }
     });
-
     return () => unsubscribe();
   }, []);
 
@@ -140,11 +139,19 @@ function ToolbarActionsSearch({onSearchInputClick }) {
         </div>
       </Tooltip>
       <TextField
-        label={t("search")}
+        label="Search for Plots"
         variant="outlined"
         size="small"
         color="#01AA4F"
-        onClick={onSearchInputClick} // Call the passed callback function
+        value={keyword}
+        onClick={() => {
+          onSearchInputClick();        }}
+        autoFocus ={isAutoFocusSearchOn}
+        onChange={(e) => {
+          onSearchInputClick();
+          setKeyword(e.target.value);
+        }}
+        inputRef={inputRef}
         slotProps={{
           input: {
             endAdornment: (
@@ -160,9 +167,9 @@ function ToolbarActionsSearch({onSearchInputClick }) {
           mr: 1,
         }}
       />
-      <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:1.5}}>
         <IconButton
-          style={{ color: "#01AA4F" }}
+          style={{ color:colors.primary_dark }}
           onClick={() => navigate("/")}
           title={t("changeLanguage")}
         >
@@ -173,11 +180,11 @@ function ToolbarActionsSearch({onSearchInputClick }) {
 
         {userDetails?.email !== adminEmail && (
           <>
-            <StyledFavoriteIcon fontSize="large" color="primary" />
-            <StyledButton variant="contained">
+            <FavoriteIcon fontSize="large" sx={{color:colors.primary_dark}} />
+            <Button variant="contained" sx={{backgroundImage:colors.button, gap:1, fontFamily:fonts.poppins}} >
               {t("upgrade")}
               <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-            </StyledButton>
+            </Button>
           </>
         )}
 
@@ -245,7 +252,7 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: 13,
-                        color:colors.primary_dark,
+                        color: colors.primary_dark,
                       }}
                     >
                       {userDetails?.email}
@@ -271,9 +278,12 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                         gap: 1,
                       }}
                     >
-                      <AccountCircle sx={{ color:colors.primary_dark}} />
+                      <AccountCircle sx={{ color: colors.primary_dark }} />
                       <Typography
-                        sx={{ fontFamily: fonts.poppins, color:colors.primary_dark }}
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                        }}
                       >
                         Profile
                       </Typography>
@@ -287,46 +297,77 @@ function ToolbarActionsSearch({onSearchInputClick }) {
                         gap: 1,
                       }}
                     >
-                      <SupportAgent sx={{ color:colors.primary_dark}} />
+                      <SupportAgent sx={{ color: colors.primary_dark }} />
                       <Typography
-                        sx={{ fontFamily: fonts.poppins,color:colors.primary_dark }}
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                        }}
                       >
                         Support
                       </Typography>
                     </Box>
-                    
                   </Box>
                   <Divider />
-                  <Box sx={{
+                  <Box
+                    sx={{
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "flex-start",
                       background: colors.background3,
-                      paddingLeft:3
-                    }}>
-                  <Box sx={{display:'flex', flexDirection:'row', alignItems:'center'}}>
-                      <Moving sx={{color:colors.primary_dark}}/>
-                      <Button sx={{color:colors.primary_dark , fontFamily:fonts.poppins, fontSize:16}}>
+                      paddingLeft: 3,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Moving sx={{ color: colors.primary_dark }} />
+                      <Button
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: 16,
+                        }}
+                      >
                         {t("upgrade")}
                       </Button>
                     </Box>
                   </Box>
                   <Divider />
 
-                  <Box sx={{
+                  <Box
+                    sx={{
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "flex-start",
                       background: colors.background3,
-                      paddingLeft:2
-                    }}>
-                  <Box sx={{display:'flex', flexDirection:'row', justifyContent:'flex-start', alignItems:'center', gap:1, padding:1}}>
-                    <Logout sx={{color:colors.primary_dark}} />
+                      paddingLeft: 2,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "flex-start",
+                        alignItems: "center",
+                        gap: 1,
+                        padding: 1,
+                      }}
+                    >
+                      <Logout sx={{ color: colors.primary_dark }} />
                       <Button
                         onClick={handleSignOut}
-                        sx={{color:colors.primary_dark, fontFamily:fonts.poppins, fontSize:16}}
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: 16,
+                        }}
                       >
-                        {t("signout")} 
+                        {t("signout")}
                       </Button>
                     </Box>
                   </Box>
@@ -337,9 +378,9 @@ function ToolbarActionsSearch({onSearchInputClick }) {
         )}
 
         {!userDetails && (
-          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+          <Button variant="contained" sx={{backgroundImage:colors.button, fontFamily:fonts.poppins,}} onClick={() => navigate("/signup")}>
             {t("login")}
-          </StyledButton>
+          </Button>
         )}
       </Stack>
     </Stack>
@@ -384,11 +425,23 @@ const Dashboard = (props) => {
   const activePage = useActivePage();
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [keyword, setKeyword] = useState("");
+  const [isAutoFocusSearchOn, setIsAutoFocusSearchOn] = useState(false);
 
-// Define a function to update the router's pathname to "/search"
-const handleSearchInputClick = () => {
-  router.navigate("/search");
-};
+  // Define a function to update the router's pathname to "/search"
+  const handleSearchInputClick = () => {
+    if (router.pathname !== "/search") {
+      router.navigate("/search");
+    }
+  };
+
+  useEffect(()=>{
+    if(router.pathname == "/search"){
+      setIsAutoFocusSearchOn(true);
+    }else{
+      setIsAutoFocusSearchOn(false);
+    }
+  },[router.pathname])
 
   // if user is an admin
   useEffect(() => {
@@ -502,7 +555,7 @@ const handleSearchInputClick = () => {
       case "/home":
         return <Home />;
       case "/search":
-        return <Search />;
+        return <Search keyword={keyword} />;
       case "/list-property":
         return <ListPlots userData={userDataMongoDb} />;
       case "/manage-plans":
@@ -548,7 +601,7 @@ const handleSearchInputClick = () => {
           />
         ),
         title: (
-          <Typography fontSize={"20px"} fontWeight={750} color="#01AA4F">
+          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title, color:colors.primary_dark}}>
             {t("krushiSetu")}
           </Typography>
         ),
@@ -557,7 +610,12 @@ const handleSearchInputClick = () => {
       <DashboardLayout
         slots={{
           toolbarActions: () => (
-            <ToolbarActionsSearch onSearchInputClick={handleSearchInputClick} />
+            <ToolbarActionsSearch
+              onSearchInputClick={handleSearchInputClick}
+              keyword={keyword}
+              setKeyword={setKeyword}
+              isAutoFocusSearchOn={isAutoFocusSearchOn}
+            />
           ),
           sidebarFooter: SidebarFooter,
         }}
