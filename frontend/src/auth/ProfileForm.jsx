@@ -25,6 +25,7 @@ import {
   StateSelect,
 } from "react-country-state-city";
 import { fonts, colors, size } from "../ColorFont/color";
+import { Logout } from "@mui/icons-material";
 
 const profileStyles = {
   container: {
@@ -173,26 +174,24 @@ const Profile = () => {
         display: "flex",
         flexDirection: "row",
         alignItems: "start",
-        justifyContent: "space-between",
+        justifyContent: 'space-between',
+        margin:10,
         // backgroundImage: "url(background.jpg)"
       }}
     >
-      <Box
-        sx={{
-          margin: 20,
-        }}
-      >
+      <Box>
         <Box
           sx={{
             position: "fixed",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            marginTop:5
+            // justifyContent: "center",
           }}
         >
-          <img src="KrushiSetu.png" alt="" style={{ width: 200 }} />
-          <Avatar src={userDetails.photoURL} style={profileStyles.avatar}>
+          <img src="KrushiSetu.png" alt="" style={{ width: 200, marginBottom:10 }} />
+          <Avatar src={userDetails.photoURL} sx={{width:90, height:90,backgroundImage:colors.button, marginBottom:2, fontSize:40, fontFamily:fonts.poppins}}>
             {userDetails.username.charAt(0).toUpperCase()}
           </Avatar>
           <Typography sx={{fontSize:30, fontFamily:fonts.poppins, color:colors.primary_dark}}>
@@ -208,8 +207,10 @@ const Profile = () => {
             color="error"
             style={profileStyles.button}
             onClick={handleSignOut}
+            sx={{gap:1, fontFamily:fonts.poppins,}}
           >
             {t("signout")}
+            <Logout/>
           </Button>
         </Box>
       </Box>
@@ -217,12 +218,9 @@ const Profile = () => {
         elevation={3}
         sx={{
           padding: "20px",
-          marginTop: "30px",
           borderRadius: "12px",
           maxWidth: "450px",
           // marginRight:15,
-          marginLeft: 50,
-          marginBottom: 5,
         }}
       >
         {/* <Box
@@ -243,7 +241,8 @@ const Profile = () => {
           variant="h6"
           gutterBottom
           sx={{
-            color: "#01AA4F",
+            color:colors.primary_dark,
+            fontFamily:fonts.poppins,
             fontWeight: 600,
             fontSize: 25,
             display: "flex",
@@ -253,7 +252,7 @@ const Profile = () => {
         >
           {t("updateDetails")}
         </Typography>
-        <form onSubmit={handleFormSubmit} style={profileStyles.form}>
+        <Box onSubmit={handleFormSubmit} >
           <TextField
             label={t("firstname")}
             name="firstName"
@@ -297,7 +296,7 @@ const Profile = () => {
 
           <div>
             <FormControl fullWidth margin="normal">
-              <FormLabel>{t("country")}</FormLabel>
+              <FormLabel sx={{fontFamily:fonts.poppins}}>{t("country")}</FormLabel>
               <CountrySelect
                 onChange={(e) => {
                   setCountryid(e.id);
@@ -324,7 +323,7 @@ const Profile = () => {
             </FormControl>
 
             <FormControl fullWidth margin="normal">
-              <FormLabel>{t("state")}</FormLabel>
+              <FormLabel sx={{fontFamily:fonts.poppins}}>{t("state")}</FormLabel>
               <StateSelect
                 countryid={countryid}
                 onChange={(e) => {
@@ -349,7 +348,7 @@ const Profile = () => {
             </FormControl>
 
             <FormControl fullWidth margin="normal">
-              <FormLabel>{t("tahsil")}</FormLabel>
+              <FormLabel sx={{fontFamily:fonts.poppins}}>{t("tahsil")}</FormLabel>
               <CitySelect
                 countryid={countryid}
                 stateid={stateid}
@@ -374,7 +373,7 @@ const Profile = () => {
             </FormControl>
           </div>
           <FormControl component="fieldset" margin="normal" fullWidth>
-            <FormLabel component="legend">{t("gender")}</FormLabel>
+            <FormLabel component="legend" sx={{fontFamily:fonts.poppins}}>{t("gender")}</FormLabel>
             <RadioGroup
               row
               name="gender"
@@ -436,22 +435,20 @@ const Profile = () => {
           >
             <Button
               variant="contained"
-              color="#01AA4F"
               type="submit"
               sx={{
-                background: "#01AA4F",
+                backgroundImage:colors.button,
                 marginTop: 4,
                 color: "white",
-                fontWeight: 600,
                 width: "100%",
+                fontFamily:fonts.poppins
               }}
             >
               {t("submit")}
             </Button>
           </Box>
-        </form>
+        </Box>
       </Paper>
-      //{" "}
     </Box>
   );
 };

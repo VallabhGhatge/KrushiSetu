@@ -54,7 +54,7 @@ const Profile = ({userData}) => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          padding: "20px",
+          width: "100%",
         }}
       >
         <Paper
@@ -63,21 +63,129 @@ const Profile = ({userData}) => {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            padding: "20px",
-            borderRadius: "12px",
-            maxWidth: "450px",
+            padding: 5,
+            borderBottom: "1px solid gray",
             width: "100%",
+            height: "100%",
           }}
         >
-          <Skeleton variant="circular" width={90} height={90} sx={{ mb: 2 }} />
-          <Skeleton variant="text" width="60%" height={40} />
-          <Skeleton variant="text" width="80%" height={30} sx={{ mt: 2 }} />
-          <Skeleton
-            variant="rectangular"
-            width="100%"
-            height={60}
-            sx={{ mt: 2 }}
-          />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 50,
+              width: "100%",
+              marginBottom: 5,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 2,
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 50,
+                }}
+              >
+                <Button>
+                <Skeleton variant="text" sx={{width:80, height:40}}/>
+                </Button>
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <Skeleton variant="text" sx={{width:200, height:50}}/>
+                <Skeleton variant="text" sx={{width:200, height:50}}/>
+                </Box>
+              </Box>
+              <Avatar>
+               <Skeleton variant="circular" sx={{ width: 60, height: 60 }}/>
+              </Avatar>
+            </Box>
+          </Box>
+            <>
+              <Box sx={{ display: "flex", flexDirection: "column" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: 10,
+                    marginBottom: 5,
+                  }}
+                >
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+                </Box>
+  
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: 10,
+                    marginBottom: 5,
+                  }}
+                >
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+                </Box>
+  
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    gap: 10,
+                    marginBottom: 5,
+                  }}
+                >
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+  
+                  <Box>
+                    <Skeleton sx={{width:200,height:100}}/>
+                  </Box>
+                </Box>
+              </Box>
+            </>
+  
+          <Button>
+           <Skeleton sx={{width:100, height:50}}/>
+          </Button>
         </Paper>
       </Box>
     );
