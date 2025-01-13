@@ -273,7 +273,7 @@ function ToolbarActionsSearch({
         {userDetails && (
           <PopupState variant="popover" popupId="demo-popup-popover">
             {(popupState) => (
-              <div>
+              <>
                 <Avatar
                   src={userDetails.photoURL}
                   sx={{
@@ -304,7 +304,7 @@ function ToolbarActionsSearch({
                       flexDirection: "column",
                       justifyContent: "center",
                       alignItems: "center",
-                      padding: 2,
+                      padding: 3,
                       background: colors.background3,
                     }}
                   >
@@ -344,9 +344,12 @@ function ToolbarActionsSearch({
 
                   <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: 13,
-                      marginBottom: 3,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      padding: 3,
+                      gap: 2.5,
+                      background: colors.background3,
                     }}
                   >
                     <Box
@@ -451,7 +454,7 @@ function ToolbarActionsSearch({
                     </Box>
                   </Box>
                 </Popover>
-              </div>
+              </>
             )}
           </PopupState>
         )}
