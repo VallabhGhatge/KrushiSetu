@@ -487,7 +487,7 @@ const Dashboard = (props) => {
         return isAdmin ? <ListAllPlots /> : <Home />;
       case "/signup":
       case "/plans-pricing":
-        return <PlansPricing />;
+        return <PlansPricing userData={userDataMongoDb} />;
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":

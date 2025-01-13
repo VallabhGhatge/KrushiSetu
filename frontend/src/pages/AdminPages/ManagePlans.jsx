@@ -23,7 +23,7 @@ const ManagePlans = () => {
     contacts: "",
   });
 
-  const updateFormRef = useRef(null); // Create a reference to the update form
+  const updateFormRef = useRef(null);
 
   // Fetch all plans
   useEffect(() => {
@@ -42,19 +42,17 @@ const ManagePlans = () => {
 
   // Handle editing a plan
   const handleEdit = (plan) => {
-    setEditingPlan({ ...plan }); // Set the plan to be edited
+    setEditingPlan({ ...plan });
     setTimeout(() => {
-      updateFormRef.current.scrollIntoView({ behavior: "smooth" }); // Move focus to the update form
+      updateFormRef.current.scrollIntoView({ behavior: "smooth" });
     }, 100);
   };
 
-  // Handle input change for editing a plan
   const handleEditChange = (e) => {
     const { name, value } = e.target;
-    setEditingPlan({ ...editingPlan, [name]: value }); // Update the editing plan state
+    setEditingPlan({ ...editingPlan, [name]: value });
   };
 
-  // Handle saving an edited plan
   const handleSave = async () => {
     try {
       const response = await fetch(
@@ -69,15 +67,14 @@ const ManagePlans = () => {
       );
 
       if (response.ok) {
-        fetchPlans(); // Refresh the list
-        setEditingPlan(null); // Exit edit mode
+        fetchPlans();
+        setEditingPlan(null);
       }
     } catch (error) {
       console.error("Error updating plan:", error);
     }
   };
 
-  // Handle deleting a plan
   const handleDelete = async (id) => {
     try {
       const response = await fetch(`http://localhost:5000/api/plans/${id}`, {
@@ -85,20 +82,20 @@ const ManagePlans = () => {
       });
 
       if (response.ok) {
-        fetchPlans(); // Refresh the list after deletion
+        fetchPlans();
       }
     } catch (error) {
       console.error("Error deleting plan:", error);
     }
   };
 
-  // Handle input change for new plan
+  //  input change for new plan
   const handleChange = (e) => {
     const { name, value } = e.target;
     setNewPlan({ ...newPlan, [name]: value });
   };
 
-  // Handle adding a new plan
+  //  adding a new plan
   const handleAdd = async () => {
     try {
       const response = await fetch("http://localhost:5000/api/plans", {
@@ -110,14 +107,14 @@ const ManagePlans = () => {
       });
 
       if (response.ok) {
-        fetchPlans(); // Refresh the list
+        fetchPlans();
         setNewPlan({
           name: "",
           originalPrice: "",
           discountedPrice: "",
           renewalPrice: "",
           contacts: "",
-        }); // Reset form
+        });
       }
     } catch (error) {
       console.error("Error adding plan:", error);

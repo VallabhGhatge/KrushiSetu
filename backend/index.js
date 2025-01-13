@@ -440,14 +440,17 @@ app.delete("/api/plans/:id", async (req, res) => {
   }
 });
 
-// API endpoint to handle plan purchases
+// api fgor nuying contact no.
 app.post("/api/buy-plan", async (req, res) => {
   try {
     const { userId, planId } = req.body;
+    console.log("Request Body:", req.body); // Debugging
+
     const user = await User.findById(userId);
     const plan = await Plan.findById(planId);
 
     if (!user || !plan) {
+      console.log("User  or Plan not found"); // Debugging
       return res.status(404).json({ message: "User  or plan not found" });
     }
 
@@ -459,8 +462,10 @@ app.post("/api/buy-plan", async (req, res) => {
     user.plans.push(planId);
     await user.save();
 
+    console.log("Plan purchased successfully for user:", user._id); // Debugging
     res.status(201).json({ message: "Plan purchased successfully" });
   } catch (error) {
+    console.error("Error purchasing plan:", error); // Debugging
     res.status(500).json({ message: "Error purchasing plan", error });
   }
 });

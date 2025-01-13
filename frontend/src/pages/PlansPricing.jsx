@@ -4,7 +4,7 @@ import { CurrencyRupee, WorkspacePremium } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
 
-const PlansPricing = () => {
+const PlansPricing = (userData) => {
   const [plans, setPlans] = useState([]);
 
   // Fetch plans data from the API
@@ -21,6 +21,31 @@ const PlansPricing = () => {
 
     fetchPlans();
   }, []);
+
+  const handleChoosePlan = async (planId, userData) => {
+    const userId = userData?._id;
+
+    try {
+      console.log("userId", userId);
+      const response = await fetch("http://localhost:5000/api/buy-plan", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ userId, planId }),
+      });
+
+      if (response.ok) {
+        alert("Plan purchased successfully!");
+        // Optionally, you can update the UI or fetch the updated user data
+      } else {
+        alert("Failed to purchase the plan.");
+      }
+    } catch (error) {
+      console.error("Error purchasing plan:", error);
+      alert("An error occurred while purchasing the plan.");
+    }
+  };
 
   return (
     <Box>
@@ -171,6 +196,7 @@ const PlansPricing = () => {
                   backgroundImage: colors.button,
                   borderRadius: 2,
                 }}
+                onClick={() => handleChoosePlan(plan._id)}
               >
                 Choose plan
               </Button>

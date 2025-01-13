@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import {
   Box,
   Checkbox,
+  CircularProgress,
   FormControl,
   ListItemText,
   Pagination,
@@ -116,7 +117,9 @@ const ListPlots = ({ userData }) => {
     if (userData?._id) {
       fetch(`http://localhost:5000/api/user-data/${userData._id}`)
         .then((response) => response.json())
-        .then((data) => setWishlist(data.wishlist || []))
+        .then((data) => {
+          setWishlist(data.wishlist || []); // Update wishlist state
+        })
         .catch((error) => console.error(error));
     }
   }, [userData]);
@@ -144,6 +147,30 @@ const ListPlots = ({ userData }) => {
       })
       .catch((error) => console.error(error));
   };
+
+  // const handleWishlist = (plotId) => {
+  //   const action = wishlist.includes(plotId) ? "remove" : "add";
+  //   fetch("http://localhost:5000/api/wishlist", {
+  //     method: "POST",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //     body: JSON.stringify({
+  //       userId: userData._id,
+  //       plotId,
+  //       action,
+  //     }),
+  //   })
+  //     .then((response) => response.json())
+  //     .then((data) => {
+  //       if (action === "add") {
+  //         setWishlist([...wishlist, plotId]);
+  //       } else {
+  //         setWishlist(wishlist.filter((id) => id !== plotId));
+  //       }
+  //     })
+  //     .catch((error) => console.error(error));
+  // };
 
   // ********************
 
@@ -190,6 +217,15 @@ const ListPlots = ({ userData }) => {
     setSortBy(value);
     setPage(1);
   };
+  if (!pageData) {
+    return (
+      <Box
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
 
   return (
     <>
@@ -535,9 +571,9 @@ const ListPlots = ({ userData }) => {
                       sx={{ minWidth: 0, padding: 0.5 }}
                     >
                       {wishlist.includes(plot._id) ? (
-                        <Favorite sx={{ color: "red" }} />
+                        <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
                       ) : (
-                        <FavoriteBorder sx={{ color: "green" }} />
+                        <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
                       )}
                     </Button>
                   </CardActions>
