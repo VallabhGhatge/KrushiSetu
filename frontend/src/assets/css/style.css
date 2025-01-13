@@ -13,3 +13,16 @@ div#demo-multiple-name {
 element.style {
   padding: 0px;
 }
+
+
+/* /sidebar icons */
+.MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg {
+  color: rgb(58, 58, 58); /* Color for icons without hover*/
+}
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
+  color: #007506!important; /* Color for icons with hover*/
+}
+
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected{
+  background-color: rgba(148, 255, 148, 0.349)!important; /* Color for background when active*/
+}
