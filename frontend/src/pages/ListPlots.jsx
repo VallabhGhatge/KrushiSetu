@@ -5,9 +5,12 @@ import {
   Checkbox,
   CircularProgress,
   FormControl,
+  FormControlLabel,
   ListItemText,
   Pagination,
   Skeleton,
+  styled,
+  Switch,
 } from "@mui/material";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -45,10 +48,44 @@ const MenuProps = {
   },
 };
 
+const Android12Switch = styled(Switch)(({ theme }) => ({
+  padding: 8,
+  "& .MuiSwitch-track": {
+    borderRadius: 22 / 2,
+    "&::before, &::after": {
+      content: '""',
+      position: "absolute",
+      top: "50%",
+      transform: "translateY(-50%)",
+      width: 16,
+      height: 16,
+    },
+    "&::before": {
+      backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+        theme.palette.getContrastText(theme.palette.primary.main)
+      )}" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/></svg>')`,
+      left: 12,
+    },
+    "&::after": {
+      backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+        theme.palette.getContrastText(theme.palette.primary.main)
+      )}" d="M19,13H5V11H19V13Z" /></svg>')`,
+      right: 12,
+    },
+  },
+  "& .MuiSwitch-thumb": {
+    boxShadow: "none",
+    width: 16,
+    height: 16,
+    margin: 2,
+  },
+}));
+
 const ListPlots = ({ userData }) => {
   const role = userData?.role;
+  const userId = userData?._id;
   const URI = "http://localhost:5000";
-  const [wishlist, setWishlist] = useState([]);
+  const [wishlist, setWishlist] = useState(userData?.wishlist);
 
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
@@ -66,6 +103,7 @@ const ListPlots = ({ userData }) => {
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
   const [sortBy, setSortBy] = useState("");
+  const [available, setAvailable] = useState(false);
 
   const handleClearFilter = (event) => {
     setFilterCategory([]);
@@ -83,17 +121,16 @@ const ListPlots = ({ userData }) => {
 
   // Fetch data from the backend
   useEffect(() => {
-    // console.log("User Role: ", role);
+    // Construct the URL dynamically
+    let url = `${URI}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
       setIsSeller(true);
+      url += `&user=${userId}`;
     } else if (role == "Buyer") {
       setIsBuyer(true);
     }
-
-    // Construct the URL dynamically
-    let url = `${URI}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     // console.log("Url: " + url);
     //filter data according to category
@@ -111,19 +148,19 @@ const ListPlots = ({ userData }) => {
         // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy]);
+  }, [filterCategory, state, tehsil, page, sortBy,available]);
 
   // ******for testing purposes ****
-  useEffect(() => {
-    if (userData?._id) {
-      fetch(`http://localhost:5000/api/user-data/${userData._id}`)
-        .then((response) => response.json())
-        .then((data) => {
-          setWishlist(data.wishlist || []); // Update wishlist state
-        })
-        .catch((error) => console.error(error));
-    }
-  }, [userData]);
+  // useEffect(() => {
+  //   if (userData?._id) {
+  //     fetch(`http://localhost:5000/api/user-data/${userData._id}`)
+  //       .then((response) => response.json())
+  //       .then((data) => {
+  //         setWishlist(data.wishlist || []); // Update wishlist state
+  //       })
+  //       .catch((error) => console.error(error));
+  //   }
+  // }, [userData]);
 
   const handleWishlist = (plotId) => {
     const action = wishlist.includes(plotId) ? "remove" : "add";
@@ -149,31 +186,24 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   };
 
-  // const handleWishlist = (plotId) => {
-  //   const action = wishlist.includes(plotId) ? "remove" : "add";
-  //   fetch("http://localhost:5000/api/wishlist", {
-  //     method: "POST",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //     },
-  //     body: JSON.stringify({
-  //       userId: userData._id,
-  //       plotId,
-  //       action,
-  //     }),
-  //   })
-  //     .then((response) => response.json())
-  //     .then((data) => {
-  //       if (action === "add") {
-  //         setWishlist([...wishlist, plotId]);
-  //       } else {
-  //         setWishlist(wishlist.filter((id) => id !== plotId));
-  //       }
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
-  // ********************
+  const handleActivePlot = (plotId, isAvailable) => {        
+    fetch("http://localhost:5000/api/update-plot", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user: userData._id,
+        plotId,
+        isAvailable: !isAvailable,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setAvailable(!available);
+      })
+      .catch((error) => console.error(error));
+  };
 
   // delete btn
   // const handleDelete = (id) => {
@@ -493,6 +523,7 @@ const ListPlots = ({ userData }) => {
             setShowBtn={setShowBtn}
             setShowCard={setShowCard}
             setAddPlots={setAddPlots}
+            userData={userData}
           />
         )}
       </Box>
@@ -717,15 +748,23 @@ const ListPlots = ({ userData }) => {
                         })}
                       </Typography>
 
-                      <Chip
-                        size="small"
-                        label="For Sale"
-                        sx={{
-                          background: colors.primary,
-                          color: "black",
-                          fontFamily: fonts.poppins,
-                        }}
-                      />
+                      {isSeller ? (
+                        <FormControlLabel
+                          control={<Android12Switch onChange={()=>handleActivePlot(plot._id, plot?.isAvailable)} checked={plot?.isAvailable} />}
+                          label= {plot?.isAvailable ? "For Sale" : "Sold"}
+                          onBeforeInput={"New"}
+                        />
+                      ) : (
+                        <Chip
+                          size="small"
+                          label="For Sale"
+                          sx={{
+                            background: colors.primary,
+                            color: "black",
+                            fontFamily: fonts.poppins,
+                          }}
+                        />
+                      )}
                     </Box>
                     <Box
                       sx={{
@@ -745,8 +784,7 @@ const ListPlots = ({ userData }) => {
                         }}
                       >
                         {plot.state || "Unknown State"},{" "}
-                        {plot.taluka || "Unknown Taluka"},{" "}
-                        {plot.village || "Unknown Village"}
+                        {plot.taluka || "Unknown Taluka"}
                       </Typography>
                     </Box>
                     <Box
@@ -754,28 +792,48 @@ const ListPlots = ({ userData }) => {
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
+                        justifyContent: "space-between",
                         marginTop: 2,
                         gap: 1,
                       }}
                     >
-                      <Typography
+                      <Box
                         sx={{
-                          fontWeight: 600,
-                          color: colors.primary_dark,
-                          fontFamily: fonts.poppins,
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: 1,
                         }}
                       >
-                        Area:
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontSize: size.formLabel,
-                          fontFamily: fonts.poppins,
-                          color: colors.primary_dark,
-                        }}
+                        <Typography
+                          sx={{
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Area:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: size.formLabel,
+                            fontFamily: fonts.poppins,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          {plot.area || "N/A"} Ghuntas
+                        </Typography>
+                      </Box>
+                      <Button
+                        onClick={() => handleWishlist(plot._id)}
+                        sx={{ minWidth: 0, padding: 0.5 }}
                       >
-                        {plot.area || "N/A"} Ghuntas
-                      </Typography>
+                        {wishlist.includes(plot._id) ? (
+                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                        ) : (
+                          <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                        )}
+                      </Button>
                     </Box>
                   </CardContent>
                   <CardActions
@@ -786,6 +844,7 @@ const ListPlots = ({ userData }) => {
                       flexDirection: "row",
                       justifyContent: "space-between",
                       borderTop: "0.5px solid gray",
+                      p: 2,
                     }}
                   >
                     <Typography
@@ -804,16 +863,6 @@ const ListPlots = ({ userData }) => {
                       sx={{ backgroundImage: colors.button }}
                     >
                       View Details
-                    </Button>
-                    <Button
-                      onClick={() => handleWishlist(plot._id)}
-                      sx={{ minWidth: 0, padding: 0.5 }}
-                    >
-                      {wishlist.includes(plot._id) ? (
-                        <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                      ) : (
-                        <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                      )}
                     </Button>
                   </CardActions>
                 </Box>

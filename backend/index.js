@@ -138,6 +138,7 @@ const plotSchema = new mongoose.Schema({
   photos: { type: [String], required: true },
   isAvailable: { type: Boolean, default: true },
   isOnSale: { type: Boolean, default: false },
+  user: String,
 });
 
 const Plot = mongoose.model("Plot", plotSchema);
@@ -197,7 +198,7 @@ app.get("/search/:key", async (req, res) => {
 
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby, search } = req.query;
+  const { category, state, tehsil, page, sortby, search,user } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -227,6 +228,8 @@ app.get("/api/plots", async (req, res) => {
         { category: { $regex: keyword, $options: "i" } },
       ];
     }
+
+    if(user) query.user = user;
 
     console.log("Query: ", query);
 
@@ -467,6 +470,26 @@ app.post("/api/buy-plan", async (req, res) => {
   } catch (error) {
     console.error("Error purchasing plan:", error); // Debugging
     res.status(500).json({ message: "Error purchasing plan", error });
+  }
+});
+
+
+
+// API to add/remove plot from wishlist
+app.post("/api/update-plot", async (req, res) => {
+  const { user, plotId, isAvailable } = req.body;
+
+  try {
+    const plot = await Plot.findById(plotId);
+    if (!plot) {
+      return res.status(404).json({ message: "Plot  not found" });
+    }
+   
+    plot.isAvailable = isAvailable;
+    await plot.save();
+    res.status(200).json({ message: "Plot Details updated successfully", user });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating Plot Details", error });
   }
 });
 

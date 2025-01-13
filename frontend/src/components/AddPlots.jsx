@@ -65,7 +65,7 @@ function getStyles(name, plotCategory, theme) {
   };
 }
 
-const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
+const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
@@ -126,6 +126,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots }) => {
     formData.append("area", area);
     formData.append("amount", amount);
     formData.append("contactNumber", contactNumber);
+    formData.append("user", userData?._id);
     plotCategory.forEach((category) => {
       formData.append("category", category);
     });
