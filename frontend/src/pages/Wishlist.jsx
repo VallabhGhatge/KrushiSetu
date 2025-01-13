@@ -10,6 +10,7 @@ import {
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
+import Chip from "@mui/material/Chip";
 
 const Wishlist = ({ userData }) => {
   console.log("user data for wishlist", userData);

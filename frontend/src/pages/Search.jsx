@@ -15,16 +15,18 @@ import {
   Checkbox,
   ListItemText,
   Pagination,
+  Skeleton,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import { colors, fonts } from "../ColorFont/color";
+import { colors, fonts, size } from "../ColorFont/color";
 
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
+import { RestartAlt, SwapVert } from "@mui/icons-material";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -36,8 +38,7 @@ const MenuProps = {
     },
   },
 };
-const Search = ({ userData }) => {
-  const [keyword, setKeyword] = useState("");
+const Search = ({ userData, keyword }) => {
   const [plots, setPlots] = useState([]);
   const location = useLocation();
   const [filterCategory, setFilterCategory] = useState([]);
@@ -53,11 +54,11 @@ const Search = ({ userData }) => {
   const role = userData?.role;
 
   const handleSearch = async () => {
-    if (keyword.trim() === "") {
-      setPlots([]);
-      setPageData(null);
-      return;
-    }
+    // if (keyword.trim() === "") {
+    //   setPlots([]);
+    //   setPageData(null);
+    //   return;
+    // }
 
     try {
       let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
@@ -85,7 +86,6 @@ const Search = ({ userData }) => {
     } else if (role == "Buyer") {
       setIsBuyer(true);
     }
-
     handleSearch();
   }, [keyword, filterCategory, state, tehsil, page, sortBy]);
 
@@ -120,9 +120,235 @@ const Search = ({ userData }) => {
     console.log("Page changed", value);
   };
 
+
+  if (!pageData) {
+    return (
+      <Box sx={{ margin: "20px" }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            margin: "20px",
+            gap: 2,
+            marginBottom: 5,
+          }}
+        >
+          <Box>
+            <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+          </Box>
+
+          <Box>
+            <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+          </Box>
+
+          <Box sx={{ display: "flex", flexDirection: "row" }}>
+            <FormControl size="small" sx={{ width: 200 }}>
+              <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+            </FormControl>
+          </Box>
+          <Box>
+            <Button sx={{ borderRadius: 6 }}>
+              <Skeleton sx={{ width: 80, height: 40 }} />
+            </Button>
+          </Box>
+        </Box>
+
+        <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:4}}>
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{width:200, height:100}} />
+                <Button>
+                  <Skeleton sx={{width:100, height: 50}} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{width:200, height:100}} />
+                <Button>
+                  <Skeleton sx={{width:100, height: 50}} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{width:200, height:100}} />
+                <Button>
+                  <Skeleton sx={{width:100, height: 50}} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+        </Box>
+      </Box>
+    );
+  }
+
   return (
-    <div style={{ padding: "20px" }}>
-      <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+    <div>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: 4,
+          marginTop: 2,
+        }}
+      >
         <Box
           sx={{
             display: "flex",
@@ -132,7 +358,7 @@ const Search = ({ userData }) => {
             gap: 2,
           }}
         >
-          <TuneIcon />
+          <TuneIcon sx={{ color: colors.primary_dark }} />
           <Box>
             <StateSelect
               countryid={countryid}
@@ -141,6 +367,7 @@ const Search = ({ userData }) => {
                 setstateid(e.id);
                 setPage(1);
               }}
+              style={{ fontFamily: fonts.poppins }}
               placeHolder="Select State"
               required
             />
@@ -154,6 +381,7 @@ const Search = ({ userData }) => {
                 setTehsil(e.name);
                 setPage(1);
               }}
+              style={{ fontFamily: fonts.poppins }}
               placeHolder="Select City"
               required
             />
@@ -182,10 +410,15 @@ const Search = ({ userData }) => {
           </Box>
           <Box sx={{ display: "flex", flexDirection: "row" }}>
             <Button
-              sx={{ background: "transparent", color: colors.red }}
+              sx={{
+                background: "transparent",
+                backgroundImage: colors.button,
+                borderRadius: 6,
+              }}
               onClick={handleClearFilter}
+              variant="contained"
             >
-              Clear Filter
+              <RestartAlt sx={{ size: 200 }} />
             </Button>
           </Box>
         </Box>
@@ -198,7 +431,17 @@ const Search = ({ userData }) => {
             gap: 2,
           }}
         >
-          <Box sx={{ display: "flex", flexDirection: "row" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 1.5,
+            }}
+          >
+            <SwapVert
+              sx={{ color: colors.primary_dark, width: 24, height: 24 }}
+            />
             <FormControl size="small" sx={{ width: 200 }}>
               <Select
                 labelId="demo-simple-select-label"
@@ -218,7 +461,7 @@ const Search = ({ userData }) => {
         </Box>
       </Box>
 
-      <TextField
+      {/* <TextField
         label="search"
         variant="outlined"
         size="small"
@@ -247,7 +490,7 @@ const Search = ({ userData }) => {
           display: { xs: "none", md: "inline-block", width: "68ch" },
           mr: 1,
         }}
-      />
+      /> */}
 
       <Box
         sx={{
@@ -264,8 +507,8 @@ const Search = ({ userData }) => {
             key={index}
             sx={{
               width: 320,
-              borderRadius: 3,
-              boxShadow: "1px solid black",
+              background: colors.background,
+              boxShadow: 1,
             }}
           >
             <Box sx={{ position: "relative" }}>
@@ -276,10 +519,11 @@ const Search = ({ userData }) => {
                     indicators={false}
                     navButtonsAlwaysVisible
                     navButtonsProps={{
-                      style: {
-                        backgroundColor: "rgba(0,0,0,0.5)",
-                        color: "white",
-                      },
+                        style: {
+                          backgroundColor: colors.primary_dark,
+                          opacity: "70%",
+                          color: colors.background,
+                        },
                     }}
                   >
                     {plot.photos.map((photo, idx) => (
@@ -335,9 +579,10 @@ const Search = ({ userData }) => {
                 >
                   <Typography
                     sx={{
-                      color: "#01AA4F",
-                      fontWeight: 550,
+                      color:colors.primary_dark,
+                      fontWeight: 600,
                       display: "inline",
+                      fontFamily:fonts.poppins
                     }}
                   >
                     {plot.category.map((category, i) => {
@@ -353,7 +598,7 @@ const Search = ({ userData }) => {
                   <Chip
                     size="small"
                     label="For Sale"
-                    sx={{ background: "#01AA4F", color: "white" }}
+                    sx={{ background:colors.primary, color: "black", fontFamily:fonts.poppins }}
                   />
                 </Box>
                 <Box
@@ -363,8 +608,8 @@ const Search = ({ userData }) => {
                     alignItems: "center",
                   }}
                 >
-                  <LocationOnIcon size="small" />
-                  <Typography sx={{ fontSize: 13 }}>
+                  <LocationOnIcon sx={{width:18, color:colors.primary_dark}}/>
+                  <Typography sx={{ fontSize:size.formLabel, color:colors.primary_dark, fontFamily:fonts.poppins }}>
                     {plot.state || "Unknown State"},{" "}
                     {plot.taluka || "Unknown Taluka"},{" "}
                     {plot.village || "Unknown Village"}
@@ -376,11 +621,11 @@ const Search = ({ userData }) => {
                     flexDirection: "row",
                     alignItems: "center",
                     marginTop: 2,
-                    gap: 2,
+                    gap: 1,
                   }}
                 >
-                  <Typography sx={{ fontWeight: 550 }}>Area:</Typography>
-                  <Typography>{plot.area || "N/A"} Ghuntas</Typography>
+                  <Typography sx={{ fontWeight:600, color:colors.primary_dark, fontFamily:fonts.poppins }}>Area:</Typography>
+                  <Typography sx={{fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark}}>{plot.area || "N/A"} Ghuntas</Typography>
                 </Box>
               </CardContent>
               <CardActions
@@ -393,12 +638,12 @@ const Search = ({ userData }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Typography>₹{plot.amount || "N/A"}</Typography>
+                <Typography sx={{fontFamily:fonts.poppins, color:colors.primary_dark, fontWeight:600}}>₹{plot.amount || "N/A"}</Typography>
 
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ background: "#01AA4F" }}
+                  sx={{ backgroundImage:colors.button }}
                 >
                   View Details
                 </Button>
@@ -407,13 +652,24 @@ const Search = ({ userData }) => {
           </Card>
         ))}
       </Box>
-      <Pagination
-        count={pageData?.pageCount}
-        variant="outlined"
-        shape="rounded"
-        onChange={handleChange}
-        page={page}
-      />
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          margin: 4,
+        }}
+      >
+        <Pagination
+          count={pageData?.pageCount}
+          variant="outlined"
+          shape="rounded"
+          onChange={handleChange}
+          page={page}
+        />
+      </Box>
     </div>
   );
 };
