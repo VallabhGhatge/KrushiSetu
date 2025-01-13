@@ -11,6 +11,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
+import { Favorite } from "@mui/icons-material";
 
 const Wishlist = ({ userData }) => {
   console.log("user data for wishlist", userData);
@@ -49,12 +50,12 @@ const Wishlist = ({ userData }) => {
   return (
     <Box sx={{ margin: "20px" }}>
       <Typography
-        variant="h4"
         sx={{
           fontFamily: fonts.poppins,
           color: colors.primary_dark,
           fontWeight: 600,
           marginBottom: 3,
+          fontSize: size.title,
         }}
       >
         My Wishlist
@@ -171,7 +172,7 @@ const Wishlist = ({ userData }) => {
                   color="primary"
                   onClick={() => handleRemoveFromWishlist(plot._id)}
                 >
-                  Remove from Wishlist
+                  <Favorite/>
                 </Button>
               </CardActions>
             </Card>

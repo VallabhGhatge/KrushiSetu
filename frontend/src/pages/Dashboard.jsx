@@ -149,6 +149,16 @@ function ToolbarActionsSearch({
           variant="outlined"
           size="small"
           color="#01AA4F"
+          value={keyword}
+          onClick={() => {
+            onSearchInputClick();
+          }}
+          autoFocus={isAutoFocusSearchOn}
+          onChange={(e) => {
+            onSearchInputClick();
+            setKeyword(e.target.value);
+          }}
+          inputRef={inputRef}
           slotProps={{
             input: {
               endAdornment: (
@@ -271,7 +281,11 @@ function ToolbarActionsSearch({
         )}
 
         {userDetails && (
-          <PopupState variant="popover" popupId="demo-popup-popover">
+          <PopupState
+            variant="popover"
+            popupId="demo-popup-popover"
+            width="100%"
+          >
             {(popupState) => (
               <>
                 <Avatar

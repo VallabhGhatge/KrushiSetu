@@ -163,14 +163,14 @@ const ListPlots = ({ userData }) => {
   // }, [userData]);
 
   const handleWishlist = (plotId) => {
-    const action = wishlist.includes(plotId) ? "remove" : "add";
+    const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        userId: userData._id,
+        userId: userData?._id,
         plotId,
         action,
       }),
@@ -504,9 +504,10 @@ const ListPlots = ({ userData }) => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: "flex-end",
+              justifyContent: 'space-between',
             }}
           >
+            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title,fontWeight:600,color:colors.primary_dark}}>Your Plots</Typography>
             <Button
               variant="contained"
               sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
@@ -673,9 +674,9 @@ const ListPlots = ({ userData }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor: colors.primary_dark,
-                            opacity: "70%",
-                            color: colors.background,
+                            backgroundColor: colors.background,
+                            opacity: "30%",
+                            color: colors.primary_dark,
                           },
                         }}
                       >
@@ -750,9 +751,9 @@ const ListPlots = ({ userData }) => {
 
                       {isSeller ? (
                         <FormControlLabel
-                          control={<Android12Switch onChange={()=>handleActivePlot(plot._id, plot?.isAvailable)} checked={plot?.isAvailable} />}
-                          label= {plot?.isAvailable ? "For Sale" : "Sold"}
-                          onBeforeInput={"New"}
+                        label= {plot?.isAvailable ? "For Sale" : "Sold"}
+                        onBeforeInput={"New"}
+                          control={<Android12Switch onChange={()=>handleActivePlot(plot._id, plot?.isAvailable)} checked={plot?.isAvailable} />} 
                         />
                       ) : (
                         <Chip
@@ -828,7 +829,7 @@ const ListPlots = ({ userData }) => {
                         onClick={() => handleWishlist(plot._id)}
                         sx={{ minWidth: 0, padding: 0.5 }}
                       >
-                        {wishlist.includes(plot._id) ? (
+                        {wishlist?.includes(plot._id) ? (
                           <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
                         ) : (
                           <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
