@@ -1,106 +1,183 @@
-import React from "react";
-import { Box } from "@mui/material";
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardMedia from "@mui/material/CardMedia";
-import CardContent from "@mui/material/CardContent";
-import CardActions from "@mui/material/CardActions";
-import Typography from "@mui/material/Typography";
+import React, { useEffect, useState } from "react";
+import {
+  Box,
+  Typography,
+  Card,
+  CardContent,
+  CardActions,
+  Button,
+} from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import { useParams } from "react-router-dom";
+import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
-import {colors, fonts, size} from "../ColorFont/color"
 
-const Wishlist = () => {
+const Wishlist = ({ userData }) => {
+  console.log("user data for wishlist", userData);
+  const userId = userData?._id;
+  const [wishlistPlots, setWishlistPlots] = useState([]);
+
+  console.log("userId:", userId);
+
+  useEffect(() => {
+    if (userId) {
+      fetch(`http://localhost:5000/api/wishlist/${userId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("Wishlist data:", data);
+          setWishlistPlots(data.wishlist || []);
+        })
+        .catch((error) => console.error("Error fetching wishlist:", error));
+    }
+  }, [userId]);
+  const handleRemoveFromWishlist = (plotId) => {
+    fetch(`http://localhost:5000/api/wishlist/${userId}/${plotId}`, {
+      method: "DELETE",
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          // Remove the plot from the state
+          setWishlistPlots((prevPlots) =>
+            prevPlots.filter((plot) => plot._id !== plotId)
+          );
+        }
+      })
+      .catch((error) => console.error("Error removing from wishlist:", error));
+  };
+
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        flexDirection: "row",
-        justifyContent: "center",
-        gap:5,
-        margin: 5,
-      }}
-    >
-      <Card
+    <Box sx={{ margin: "20px" }}>
+      <Typography
+        variant="h4"
         sx={{
-          maxWidth: 345,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
+          fontFamily: fonts.poppins,
+          color: colors.primary_dark,
+          fontWeight: 600,
+          marginBottom: 3,
         }}
       >
-        <CardMedia
-          component="img"
-          height="194"
-          image="fruitfarm.jpg"
-          alt="Paella dish"
-        />
-        <Box>
-          <CardContent>
-            <Box
+        My Wishlist
+      </Typography>
+
+      {wishlistPlots.length === 0 ? (
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            color: colors.primary_dark,
+            fontSize: size.formLabel,
+          }}
+        >
+          Your wishlist is empty.
+        </Typography>
+      ) : (
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 3,
+            justifyContent: "space-between",
+          }}
+        >
+          {wishlistPlots.map((plot, index) => (
+            <Card
+              key={index}
               sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 2,
+                width: 320,
+                borderRadius: 3,
+                background: colors.background,
+                boxShadow: 1,
               }}
             >
-              <Typography sx={{ color:colors.primary_dark , fontWeight: 600, fontFamily:fonts.poppins, display:'inline' }}>
-                Pomegranate Farm
-              </Typography>
-              <Chip
-                size="small"
-                label="For Sale"
-                sx={{background:colors.primary, color: "black",fontFamily:fonts.poppins }}
-              />
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-              }}
-            >
-              <LocationOnIcon sx={{width:18, color:colors.primary_dark}} />
-              <Typography sx={{ fontSize:size.formLabel,fontFamily:fonts.poppins,color:colors.poppins }}>
-                India,Maharashtra,Kolhapur,Gadhinglaj
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                marginTop: 2,
-                gap: 1,
-              }}
-            >
-              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.poppins,color:colors.primary_dark }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.poppins,color:colors.primary_dark,fontSize:size.formLabel}}>2000 Sq.ft</Typography>
-            </Box>
-          </CardContent>
-          <CardActions
-            disableSpacing
-            sx={{
-              fontWeight: 600,
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              borderTop: "0.5px  solid gray",
-            }}
-          >
-            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.primary_dark}}>₹500.00</Typography>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
-            >
-              View Details
-            </Button>
-          </CardActions>
+              <Box>
+                <img
+                  src={`http://localhost:5000/${plot.photos[0]}`}
+                  alt={`Plot ${index} - Image`}
+                  style={{
+                    width: "100%",
+                    height: "200px",
+                    objectFit: "cover",
+                    borderRadius: "8px",
+                  }}
+                />
+              </Box>
+
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      color: colors.primary_dark,
+                      fontWeight: 600,
+                      fontFamily: fonts.poppins,
+                    }}
+                  >
+                    {plot.category.join(", ")}
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <LocationOnIcon
+                    sx={{ width: 18, color: colors.primary_dark }}
+                  />
+                  <Typography
+                    sx={{
+                      fontSize: size.formLabel,
+                      fontFamily: fonts.poppins,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    {plot.state}, {plot.taluka}, {plot.village}
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: 600,
+                      fontFamily: fonts.poppins,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    Price: ${plot.amount}
+                  </Typography>
+                </Box>
+              </CardContent>
+
+              <CardActions>
+                <Button
+                  size="small"
+                  color="primary"
+                  onClick={() => handleRemoveFromWishlist(plot._id)}
+                >
+                  Remove from Wishlist
+                </Button>
+              </CardActions>
+            </Card>
+          ))}
         </Box>
-      </Card>
+      )}
     </Box>
   );
 };

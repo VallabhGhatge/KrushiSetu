@@ -1,7 +1,279 @@
-import React from "react";
+import React, { useEffect, useState, useRef } from "react";
+import {
+  Box,
+  Paper,
+  Typography,
+  Button,
+  TextField,
+  Grid,
+  IconButton,
+} from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import SaveIcon from "@mui/icons-material/Save";
 
 const ManagePlans = () => {
-  return <div>manage plans</div>;
+  const [plans, setPlans] = useState([]);
+  const [editingPlan, setEditingPlan] = useState(null);
+  const [newPlan, setNewPlan] = useState({
+    name: "",
+    originalPrice: "",
+    discountedPrice: "",
+    renewalPrice: "",
+    contacts: "",
+  });
+
+  const updateFormRef = useRef(null);
+
+  // Fetch all plans
+  useEffect(() => {
+    fetchPlans();
+  }, []);
+
+  const fetchPlans = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/plans");
+      const data = await response.json();
+      setPlans(data);
+    } catch (error) {
+      console.error("Error fetching plans:", error);
+    }
+  };
+
+  // Handle editing a plan
+  const handleEdit = (plan) => {
+    setEditingPlan({ ...plan });
+    setTimeout(() => {
+      updateFormRef.current.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
+
+  const handleEditChange = (e) => {
+    const { name, value } = e.target;
+    setEditingPlan({ ...editingPlan, [name]: value });
+  };
+
+  const handleSave = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/plans/${editingPlan._id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(editingPlan),
+        }
+      );
+
+      if (response.ok) {
+        fetchPlans();
+        setEditingPlan(null);
+      }
+    } catch (error) {
+      console.error("Error updating plan:", error);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      const response = await fetch(`http://localhost:5000/api/plans/${id}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok) {
+        fetchPlans();
+      }
+    } catch (error) {
+      console.error("Error deleting plan:", error);
+    }
+  };
+
+  //  input change for new plan
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setNewPlan({ ...newPlan, [name]: value });
+  };
+
+  //  adding a new plan
+  const handleAdd = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/plans", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newPlan),
+      });
+
+      if (response.ok) {
+        fetchPlans();
+        setNewPlan({
+          name: "",
+          originalPrice: "",
+          discountedPrice: "",
+          renewalPrice: "",
+          contacts: "",
+        });
+      }
+    } catch (error) {
+      console.error("Error adding plan:", error);
+    }
+  };
+
+  return (
+    <Box sx={{ padding: 2 }}>
+      <Typography variant="h4">Manage Plans For Buyer</Typography>
+      <Paper sx={{ padding: 2, marginTop: 2 }}>
+        <Typography variant="h6">Add New Plan</Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}>
+            <TextField
+              label="Plan Name"
+              name="name"
+              value={newPlan.name}
+              onChange={handleChange}
+              fullWidth
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <TextField
+              label="Original Price"
+              name="originalPrice"
+              value={newPlan.originalPrice}
+              onChange={handleChange}
+              fullWidth
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <TextField
+              label="Discounted Price"
+              name="discountedPrice"
+              value={newPlan.discountedPrice}
+              onChange={handleChange}
+              fullWidth
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <TextField
+              label="Renewal Price"
+              name="renewalPrice"
+              value={newPlan.renewalPrice}
+              onChange={handleChange}
+              fullWidth
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              label="Contacts"
+              name="contacts"
+              value={newPlan.contacts}
+              onChange={handleChange}
+              fullWidth
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleAdd}
+              startIcon={<SaveIcon />}
+            >
+              Add Plan
+            </Button>
+          </Grid>
+        </Grid>
+      </Paper>
+
+      <Paper sx={{ padding: 2, marginTop: 2 }}>
+        <Typography variant="h6">Existing Plans</Typography>
+        {plans.map((plan) => (
+          <Box
+            key={plan._id}
+            sx={{ marginBottom: 2, padding: 2, border: "1px solid #ccc" }}
+          >
+            <Typography variant="h6">{plan.name}</Typography>
+            <Typography>Original Price: {plan.originalPrice}</Typography>
+            <Typography>Discounted Price: {plan.discountedPrice}</Typography>
+            <Typography>Renewal Price: {plan.renewalPrice}</Typography>
+            <Typography>Contacts: {plan.contacts}</Typography>
+            <IconButton onClick={() => handleEdit(plan)} color="primary">
+              <EditIcon />
+            </IconButton>
+            <IconButton
+              onClick={() => handleDelete(plan._id)}
+              color="secondary"
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Box>
+        ))}
+      </Paper>
+
+      {editingPlan && (
+        <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2 }}>
+          <Typography variant="h6">Edit Plan</Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Plan Name"
+                name="name"
+                value={editingPlan.name}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Original Price"
+                name="originalPrice"
+                value={editingPlan.originalPrice}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Discounted Price"
+                name="discountedPrice"
+                value={editingPlan.discountedPrice}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Renewal Price"
+                name="renewalPrice"
+                value={editingPlan.renewalPrice}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <TextField
+                label="Contacts"
+                name="contacts"
+                value={editingPlan.contacts}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={handleSave}
+                startIcon={<SaveIcon />}
+              >
+                Update Plan
+              </Button>
+            </Grid>
+          </Grid>
+        </Paper>
+      )}
+    </Box>
+  );
 };
 
 export default ManagePlans;

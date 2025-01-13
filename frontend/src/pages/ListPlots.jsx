@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import {
   Box,
   Checkbox,
+  CircularProgress,
   FormControl,
   ListItemText,
   Pagination,
@@ -47,6 +48,7 @@ const MenuProps = {
 const ListPlots = ({ userData }) => {
   const role = userData?.role;
   const URI = "http://localhost:5000";
+  const [wishlist, setWishlist] = useState([]);
 
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
@@ -111,6 +113,68 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy]);
 
+  // ******for testing purposes ****
+  useEffect(() => {
+    if (userData?._id) {
+      fetch(`http://localhost:5000/api/user-data/${userData._id}`)
+        .then((response) => response.json())
+        .then((data) => {
+          setWishlist(data.wishlist || []); // Update wishlist state
+        })
+        .catch((error) => console.error(error));
+    }
+  }, [userData]);
+
+  const handleWishlist = (plotId) => {
+    const action = wishlist.includes(plotId) ? "remove" : "add";
+    fetch("http://localhost:5000/api/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: userData._id,
+        plotId,
+        action,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (action === "add") {
+          setWishlist([...wishlist, plotId]);
+        } else {
+          setWishlist(wishlist.filter((id) => id !== plotId));
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  // const handleWishlist = (plotId) => {
+  //   const action = wishlist.includes(plotId) ? "remove" : "add";
+  //   fetch("http://localhost:5000/api/wishlist", {
+  //     method: "POST",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //     body: JSON.stringify({
+  //       userId: userData._id,
+  //       plotId,
+  //       action,
+  //     }),
+  //   })
+  //     .then((response) => response.json())
+  //     .then((data) => {
+  //       if (action === "add") {
+  //         setWishlist([...wishlist, plotId]);
+  //       } else {
+  //         setWishlist(wishlist.filter((id) => id !== plotId));
+  //       }
+  //     })
+  //     .catch((error) => console.error(error));
+  // };
+
+  // ********************
+
   // delete btn
   // const handleDelete = (id) => {
   //   fetch(`${URI}/api/plots/${id}`, {
@@ -154,6 +218,15 @@ const ListPlots = ({ userData }) => {
     setSortBy(value);
     setPage(1);
   };
+  if (!pageData) {
+    return (
+      <Box
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
 
   if (!pageData) {
     return (
@@ -200,7 +273,15 @@ const ListPlots = ({ userData }) => {
           </Box>
         </Box>
 
-        <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:4}}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 4,
+          }}
+        >
           <Card
             sx={{
               width: 320,
@@ -220,7 +301,7 @@ const ListPlots = ({ userData }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -229,7 +310,7 @@ const ListPlots = ({ userData }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -253,9 +334,9 @@ const ListPlots = ({ userData }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -280,7 +361,7 @@ const ListPlots = ({ userData }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -289,7 +370,7 @@ const ListPlots = ({ userData }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -313,9 +394,9 @@ const ListPlots = ({ userData }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -340,7 +421,7 @@ const ListPlots = ({ userData }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -349,7 +430,7 @@ const ListPlots = ({ userData }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -373,9 +454,9 @@ const ListPlots = ({ userData }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -723,6 +804,16 @@ const ListPlots = ({ userData }) => {
                       sx={{ backgroundImage: colors.button }}
                     >
                       View Details
+                    </Button>
+                    <Button
+                      onClick={() => handleWishlist(plot._id)}
+                      sx={{ minWidth: 0, padding: 0.5 }}
+                    >
+                      {wishlist.includes(plot._id) ? (
+                        <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                      ) : (
+                        <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                      )}
                     </Button>
                   </CardActions>
                 </Box>

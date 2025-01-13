@@ -19,8 +19,8 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log(err));
 
-// Define schemas and models
-const userSchema = new mongoose.Schema({
+// Define schemas and modelsconst
+userSchema = new mongoose.Schema({
   firstName: String,
   lastName: String,
   gender: String,
@@ -31,9 +31,90 @@ const userSchema = new mongoose.Schema({
   country: String,
   state: String,
   tahsil: String,
+  wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+  noOfContact: { type: Number, default: 0 },
+  purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
 });
 
 const User = mongoose.model("User", userSchema);
+
+// API to add/remove plot from wishlist
+app.post("/api/wishlist", async (req, res) => {
+  const { userId, plotId, action } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    if (action === "add") {
+      if (!user.wishlist.includes(plotId)) {
+        user.wishlist.push(plotId);
+      }
+    } else if (action === "remove") {
+      user.wishlist = user.wishlist.filter((id) => id.toString() !== plotId);
+    }
+
+    await user.save();
+    res.status(200).json({ message: "Wishlist updated successfully", user });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating wishlist", error });
+  }
+});
+
+// API to fetch user's wishlist
+app.get("/api/wishlist/:userId", async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId).populate("wishlist");
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    res.status(200).json({ wishlist: user.wishlist });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching wishlist", error });
+  }
+});
+
+app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
+  const { userId, plotId } = req.params;
+
+  try {
+    // Find the user by userId
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res
+        .status(404)
+        .json({ success: false, message: "User   not found" });
+    }
+
+    // Check if the plot exists in the user's wishlist
+    const plotIndex = user.wishlist.indexOf(plotId);
+    if (plotIndex === -1) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Plot not found in wishlist" });
+    }
+
+    // Remove the plot from the wishlist
+    user.wishlist.splice(plotIndex, 1);
+
+    // Save the updated user document
+    await user.save();
+
+    // Return success response
+    res
+      .status(200)
+      .json({ success: true, message: "Plot removed from wishlist" });
+  } catch (error) {
+    console.error("Error removing plot from wishlist:", error);
+    res.status(500).json({ success: false, message: "Internal server error" });
+  }
+});
 
 const plotSchema = new mongoose.Schema({
   country: { type: String, required: true },
@@ -55,9 +136,16 @@ const plotSchema = new mongoose.Schema({
   },
   contactNumber: { type: String, required: true },
   photos: { type: [String], required: true },
+  isAvailable: { type: Boolean, default: true },
+  isOnSale: { type: Boolean, default: false },
 });
 
 const Plot = mongoose.model("Plot", plotSchema);
+
+// schema for crops categories
+const cropSchema = new mongoose.Schema({
+  cropType: { type: String, required: true },
+});
 
 // Configure Multer for file uploads
 const storage = multer.diskStorage({
@@ -249,10 +337,21 @@ app.get("/api/check-user-by-phone/:phoneNumber", async (req, res) => {
   }
 });
 
-// Endpoint to fetch all users with role "buyer"
-app.get("/api/users/:role", async (req, res) => {
+// Endpoint to fetch all users with role "seller"
+app.get("/api/users/seller", async (req, res) => {
   try {
-    const buyers = await User.find({ role: "buyer" });
+    const sellers = await User.find({ role: "Seller" });
+    res.status(200).json(sellers);
+  } catch (error) {
+    console.error("Error fetching sellers:", error.message);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+// Endpoint to fetch all users with role "buyer"
+app.get("/api/users/buyer", async (req, res) => {
+  try {
+    const buyers = await User.find({ role: "Buyer" });
     res.status(200).json(buyers);
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
@@ -261,14 +360,15 @@ app.get("/api/users/:role", async (req, res) => {
 });
 
 // Plan Schema
-const planSchemaBuyer = new mongoose.Schema({
+const plansBuyer = new mongoose.Schema({
   name: String,
   originalPrice: Number,
   discountedPrice: Number,
+  renewalPrice: Number,
   contacts: Number,
 });
 
-const Plan = mongoose.model("Plan", planSchemaBuyer);
+const Plan = mongoose.model("Plan", plansBuyer);
 
 // Fetch all plans
 app.get("/api/plans", async (req, res) => {
@@ -280,20 +380,13 @@ app.get("/api/plans", async (req, res) => {
   }
 });
 
-// Add a new plan
+// Add a new plan// Add a new plan
 app.post("/api/plans", async (req, res) => {
-  const {
-    name,
-    description,
-    originalPrice,
-    discountedPrice,
-    renewalPrice,
-    contacts,
-  } = req.body;
+  const { name, originalPrice, discountedPrice, renewalPrice, contacts } =
+    req.body;
 
   const newPlan = new Plan({
     name,
-    description,
     originalPrice,
     discountedPrice,
     renewalPrice,
@@ -305,6 +398,75 @@ app.post("/api/plans", async (req, res) => {
     res.status(201).json(savedPlan);
   } catch (error) {
     res.status(500).json({ message: "Error adding plan", error });
+  }
+});
+// Update a plan
+app.put("/api/plans/:id", async (req, res) => {
+  const { id } = req.params;
+  const { name, originalPrice, discountedPrice, renewalPrice, contacts } =
+    req.body;
+
+  try {
+    const updatedPlan = await Plan.findByIdAndUpdate(
+      id,
+      { name, originalPrice, discountedPrice, renewalPrice, contacts },
+      { new: true }
+    );
+
+    if (!updatedPlan) {
+      return res.status(404).json({ message: "Plan not found" });
+    }
+
+    res.status(200).json(updatedPlan);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating plan", error });
+  }
+});
+
+// Delete a plan
+app.delete("/api/plans/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const deletedPlan = await Plan.findByIdAndDelete(id);
+
+    if (!deletedPlan) {
+      return res.status(404).json({ message: "Plan not found" });
+    }
+
+    res.status(200).json({ message: "Plan deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Error deleting plan", error });
+  }
+});
+
+// api fgor nuying contact no.
+app.post("/api/buy-plan", async (req, res) => {
+  try {
+    const { userId, planId } = req.body;
+    console.log("Request Body:", req.body); // Debugging
+
+    const user = await User.findById(userId);
+    const plan = await Plan.findById(planId);
+
+    if (!user || !plan) {
+      console.log("User  or Plan not found"); // Debugging
+      return res.status(404).json({ message: "User  or plan not found" });
+    }
+
+    // Update noOfContact field
+    user.noOfContact = plan.contacts;
+    await user.save();
+
+    // Add the plan to the user's plans array
+    user.plans.push(planId);
+    await user.save();
+
+    console.log("Plan purchased successfully for user:", user._id); // Debugging
+    res.status(201).json({ message: "Plan purchased successfully" });
+  } catch (error) {
+    console.error("Error purchasing plan:", error); // Debugging
+    res.status(500).json({ message: "Error purchasing plan", error });
   }
 });
 

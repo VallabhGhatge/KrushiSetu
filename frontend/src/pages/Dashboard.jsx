@@ -32,15 +32,15 @@ import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
 import {
-  AccountCircle,
   FeaturedPlayListOutlined,
   FeaturedPlayListRounded,
   Language,
   StyleTwoTone,
-  SupportAgent,
   WindowSharp,
   Logout,
   Moving,
+  AccountCircle,
+  SupportAgent,
 } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -66,7 +66,7 @@ const StyledButton = styled(Button)({
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
-  color:colors.button,
+  color: colors.button,
 });
 
 const StyledPersonIcon = styled(PersonIcon)({
@@ -87,7 +87,12 @@ function useDemoRouter(initialPath) {
   return router;
 }
 
-function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoFocusSearchOn }) {
+function ToolbarActionsSearch({
+  onSearchInputClick,
+  keyword,
+  setKeyword,
+  isAutoFocusSearchOn,
+}) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [userDetails, setUserDetails] = useState(null);
@@ -123,6 +128,64 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
     }
   };
 
+  if (!userDetails) {
+    return (
+      <Stack direction="row" alignItems="center" spacing={2}>
+        <Tooltip title="Search" enterDelay={1000}>
+          <div>
+            <IconButton
+              type="button"
+              aria-label="search"
+              sx={{
+                display: { xs: "inline", md: "none" },
+              }}
+            >
+              <SearchIcon />
+            </IconButton>{" "}
+          </div>
+        </Tooltip>
+        <TextField
+          label={t("search")}
+          variant="outlined"
+          size="small"
+          color="#01AA4F"
+          slotProps={{
+            input: {
+              endAdornment: (
+                <IconButton type="button" aria-label="search" size="small">
+                  <SearchIcon />
+                </IconButton>
+              ),
+              sx: { pr: 0.5, width: "500px" },
+            },
+          }}
+          sx={{
+            display: { xs: "none", md: "inline-block", width: "68ch" },
+            mr: 1,
+          }}
+        />
+        <Stack direction="row" alignItems="center" spacing={2}>
+          <IconButton
+            style={{ color: "#01AA4F" }}
+            onClick={() => navigate("/")}
+            title={t("changeLanguage")}
+          >
+            <Language fontSize="large" />
+          </IconButton>
+          <StyledFavoriteIcon fontSize="large" color="primary" />
+          <StyledButton variant="contained">
+            {t("upgrade")}
+            <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+          </StyledButton>
+
+          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+            {t("login")}
+          </StyledButton>
+        </Stack>
+      </Stack>
+    );
+  }
+
   return (
     <Stack direction="row" alignItems="center" spacing={2}>
       <Tooltip title="Search" enterDelay={1000}>
@@ -145,8 +208,9 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
         color="#01AA4F"
         value={keyword}
         onClick={() => {
-          onSearchInputClick();        }}
-        autoFocus ={isAutoFocusSearchOn}
+          onSearchInputClick();
+        }}
+        autoFocus={isAutoFocusSearchOn}
         onChange={(e) => {
           onSearchInputClick();
           setKeyword(e.target.value);
@@ -167,9 +231,17 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
           mr: 1,
         }}
       />
-      <Stack sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:1.5}}>
+      <Stack
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 1.5,
+        }}
+      >
         <IconButton
-          style={{ color:colors.primary_dark }}
+          style={{ color: colors.primary_dark }}
           onClick={() => navigate("/")}
           title={t("changeLanguage")}
         >
@@ -178,10 +250,20 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
 
         {/* admin dashboard */}
 
-        {userDetails?.email !== adminEmail && (
+        {userDetails.email !== adminEmail && (
           <>
-            <FavoriteIcon fontSize="large" sx={{color:colors.primary_dark}} />
-            <Button variant="contained" sx={{backgroundImage:colors.button, gap:1, fontFamily:fonts.poppins}} >
+            <FavoriteIcon
+              fontSize="large"
+              sx={{ color: colors.primary_dark }}
+            />
+            <Button
+              variant="contained"
+              sx={{
+                backgroundImage: colors.button,
+                gap: 1,
+                fontFamily: fonts.poppins,
+              }}
+            >
               {t("upgrade")}
               <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
             </Button>
@@ -191,9 +273,9 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
         {userDetails && (
           <PopupState variant="popover" popupId="demo-popup-popover">
             {(popupState) => (
-              <div>
+              <>
                 <Avatar
-                  src={userDetails?.photoURL}
+                  src={userDetails.photoURL}
                   sx={{
                     width: 40,
                     height: 40,
@@ -203,7 +285,7 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
                   }}
                   {...bindTrigger(popupState)}
                 >
-                  {userDetails?.username.charAt(0).toUpperCase()}
+                  {userDetails.username.charAt(0).toUpperCase()}
                 </Avatar>
                 <Popover
                   {...bindPopover(popupState)}
@@ -372,13 +454,17 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
                     </Box>
                   </Box>
                 </Popover>
-              </div>
+              </>
             )}
           </PopupState>
         )}
 
         {!userDetails && (
-          <Button variant="contained" sx={{backgroundImage:colors.button, fontFamily:fonts.poppins,}} onClick={() => navigate("/signup")}>
+          <Button
+            variant="contained"
+            sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
+            onClick={() => navigate("/signup")}
+          >
             {t("login")}
           </Button>
         )}
@@ -435,13 +521,13 @@ const Dashboard = (props) => {
     }
   };
 
-  useEffect(()=>{
-    if(router.pathname == "/search"){
+  useEffect(() => {
+    if (router.pathname == "/search") {
       setIsAutoFocusSearchOn(true);
-    }else{
+    } else {
       setIsAutoFocusSearchOn(false);
     }
-  },[router.pathname])
+  }, [router.pathname]);
 
   // if user is an admin
   useEffect(() => {
@@ -526,7 +612,7 @@ const Dashboard = (props) => {
             icon: <CardMembershipIcon />,
           },
           {
-            segment: "wishlist",
+            segment: "wishlist/:userId",
             title: t("wishlist"),
             icon: <FavoriteIcon />,
           },
@@ -568,11 +654,11 @@ const Dashboard = (props) => {
         return isAdmin ? <ListAllPlots /> : <Home />;
       case "/signup":
       case "/plans-pricing":
-        return <PlansPricing />;
+        return <PlansPricing userData={userDataMongoDb} />;
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
-      case "/wishlist":
-        return <Wishlist />;
+      case "/wishlist/:userId":
+        return <Wishlist userData={userDataMongoDb} />;
       case "/settings":
         return <Settings />;
       case "/about":
@@ -601,7 +687,14 @@ const Dashboard = (props) => {
           />
         ),
         title: (
-          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title, color:colors.primary_dark}}>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: size.title,
+              color: colors.primary_dark,
+            }}
+          >
             {t("krushiSetu")}
           </Typography>
         ),
