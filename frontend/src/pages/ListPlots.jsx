@@ -148,7 +148,7 @@ const ListPlots = ({ userData }) => {
         // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy,available]);
+  }, [filterCategory, state, tehsil, page, sortBy, available]);
 
   // ******for testing purposes ****
   // useEffect(() => {
@@ -163,7 +163,7 @@ const ListPlots = ({ userData }) => {
   // }, [userData]);
 
   const handleWishlist = (plotId) => {
-    const action = wishlist.includes(plotId) ? "remove" : "add";
+    const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
       method: "POST",
       headers: {
@@ -186,7 +186,7 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   };
 
-  const handleActivePlot = (plotId, isAvailable) => {        
+  const handleActivePlot = (plotId, isAvailable) => {
     fetch("http://localhost:5000/api/update-plot", {
       method: "POST",
       headers: {
@@ -750,8 +750,15 @@ const ListPlots = ({ userData }) => {
 
                       {isSeller ? (
                         <FormControlLabel
-                          control={<Android12Switch onChange={()=>handleActivePlot(plot._id, plot?.isAvailable)} checked={plot?.isAvailable} />}
-                          label= {plot?.isAvailable ? "For Sale" : "Sold"}
+                          control={
+                            <Android12Switch
+                              onChange={() =>
+                                handleActivePlot(plot._id, plot?.isAvailable)
+                              }
+                              checked={plot?.isAvailable}
+                            />
+                          }
+                          label={plot?.isAvailable ? "For Sale" : "Sold"}
                           onBeforeInput={"New"}
                         />
                       ) : (
@@ -828,7 +835,7 @@ const ListPlots = ({ userData }) => {
                         onClick={() => handleWishlist(plot._id)}
                         sx={{ minWidth: 0, padding: 0.5 }}
                       >
-                        {wishlist.includes(plot._id) ? (
+                        {wishlist?.includes(plot._id) ? (
                           <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
                         ) : (
                           <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist

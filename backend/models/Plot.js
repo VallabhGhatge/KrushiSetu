@@ -19,6 +19,7 @@ const plotSchema = new mongoose.Schema({
   photos: { type: [String], required: true },
   isAvailable: { type: Boolean, default: true },
   isOnSale: { type: Boolean, default: false },
+  user: String,
 });
 
 module.exports = mongoose.model("Plot", plotSchema);

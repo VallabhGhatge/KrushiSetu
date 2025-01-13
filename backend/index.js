@@ -5,6 +5,7 @@ const cors = require("cors");
 const multer = require("multer");
 const app = express();
 const path = require("path");
+const Razorpay = require("razorpay");
 
 require("dotenv").config();
 // Middleware
@@ -198,7 +199,7 @@ app.get("/search/:key", async (req, res) => {
 
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby, search,user } = req.query;
+  const { category, state, tehsil, page, sortby, search, user } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -229,7 +230,7 @@ app.get("/api/plots", async (req, res) => {
       ];
     }
 
-    if(user) query.user = user;
+    if (user) query.user = user;
 
     console.log("Query: ", query);
 
@@ -473,8 +474,6 @@ app.post("/api/buy-plan", async (req, res) => {
   }
 });
 
-
-
 // API to add/remove plot from wishlist
 app.post("/api/update-plot", async (req, res) => {
   const { user, plotId, isAvailable } = req.body;
@@ -484,12 +483,71 @@ app.post("/api/update-plot", async (req, res) => {
     if (!plot) {
       return res.status(404).json({ message: "Plot  not found" });
     }
-   
+
     plot.isAvailable = isAvailable;
     await plot.save();
-    res.status(200).json({ message: "Plot Details updated successfully", user });
+    res
+      .status(200)
+      .json({ message: "Plot Details updated successfully", user });
   } catch (error) {
     res.status(500).json({ message: "Error updating Plot Details", error });
+  }
+});
+
+// payment gateway usign razorpay
+app.post("/orders", async (req, res) => {
+  const razorpay = new razorpay({
+    key_id: "",
+    key_secret: "",
+  });
+
+  const options = {
+    amount: req.body.amount,
+    currency: req.body.currency,
+    receipt: "receipt#1",
+    payment_capture: 1,
+  };
+
+  try {
+    const response = await razorpayment.orders.create(options);
+
+    res.json({
+      order_id: response.id,
+      currency: response.currency,
+      amount: response.amount,
+      // payment_url: response.payment_url,
+    });
+  } catch (error) {
+    console.error("Error creating order:", error);
+    res.status(500).json({ message: "Error creating order", error });
+  }
+});
+
+app.get("/payment/:paymentId", async (req, res) => {
+  const { paymentId } = req.params;
+
+  const razorpay = new razorpay({
+    key_id: "",
+    key_secret: "",
+  });
+
+  try {
+    const payment = await razorpay.payment(paymentId);
+
+    if (!payment) {
+      return res.status(404).json({ message: "Payment not found" });
+    }
+    res.json({
+      // id: payment.id,
+      status: payment.status,
+      method: payment.method,
+      currency: payment.currency,
+      amount: payment.amount,
+      // description: payment.description,
+    });
+  } catch (error) {
+    console.error("Error fetching payment:", error);
+    res.status(500).json({ message: "Error fetching payment", error });
   }
 });
 
