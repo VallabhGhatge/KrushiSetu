@@ -51,7 +51,7 @@ import ListAllPlots from "./AdminPages/ListAllPlots";
 import ViewDetails from "./ViewDetails";
 import Popover from "@mui/material/Popover";
 import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
-import { fonts, colors } from "../ColorFont/color";
+import { fonts, colors, size } from "../ColorFont/color";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
@@ -66,7 +66,7 @@ const StyledButton = styled(Button)({
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
-  color: "#01AA4F",
+  color:colors.button,
 });
 
 const StyledPersonIcon = styled(PersonIcon)({
@@ -139,7 +139,7 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
         </div>
       </Tooltip>
       <TextField
-        label="search"
+        label="Search for Plots"
         variant="outlined"
         size="small"
         color="#01AA4F"
@@ -167,9 +167,9 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
           mr: 1,
         }}
       />
-      <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:1.5}}>
         <IconButton
-          style={{ color: "#01AA4F" }}
+          style={{ color:colors.primary_dark }}
           onClick={() => navigate("/")}
           title={t("changeLanguage")}
         >
@@ -180,11 +180,11 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
 
         {userDetails?.email !== adminEmail && (
           <>
-            <StyledFavoriteIcon fontSize="large" color="primary" />
-            <StyledButton variant="contained">
+            <FavoriteIcon fontSize="large" sx={{color:colors.primary_dark}} />
+            <Button variant="contained" sx={{backgroundImage:colors.button, gap:1, fontFamily:fonts.poppins}} >
               {t("upgrade")}
               <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-            </StyledButton>
+            </Button>
           </>
         )}
 
@@ -378,9 +378,9 @@ function ToolbarActionsSearch({ onSearchInputClick, keyword, setKeyword, isAutoF
         )}
 
         {!userDetails && (
-          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
+          <Button variant="contained" sx={{backgroundImage:colors.button, fontFamily:fonts.poppins,}} onClick={() => navigate("/signup")}>
             {t("login")}
-          </StyledButton>
+          </Button>
         )}
       </Stack>
     </Stack>
@@ -601,7 +601,7 @@ const Dashboard = (props) => {
           />
         ),
         title: (
-          <Typography fontSize={"20px"} fontWeight={750} color="#01AA4F">
+          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title, color:colors.primary_dark}}>
             {t("krushiSetu")}
           </Typography>
         ),

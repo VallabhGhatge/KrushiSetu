@@ -8,7 +8,7 @@ import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
-import {colors, fonts} from "../ColorFont/color"
+import {colors, fonts, size} from "../ColorFont/color"
 
 const Wishlist = () => {
   return (
@@ -46,13 +46,13 @@ const Wishlist = () => {
                 marginBottom: 2,
               }}
             >
-              <Typography sx={{ color:'black' , fontWeight: 600, fontFamily:fonts.poppins }}>
+              <Typography sx={{ color:colors.primary_dark , fontWeight: 600, fontFamily:fonts.poppins, display:'inline' }}>
                 Pomegranate Farm
               </Typography>
               <Chip
                 size="small"
                 label="For Sale"
-                sx={{background:colors.primary, color: "black" }}
+                sx={{background:colors.primary, color: "black",fontFamily:fonts.poppins }}
               />
             </Box>
             <Box
@@ -62,8 +62,8 @@ const Wishlist = () => {
                 alignItems: "center",
               }}
             >
-              <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
+              <LocationOnIcon sx={{width:18, color:colors.primary_dark}} />
+              <Typography sx={{ fontSize:size.formLabel,fontFamily:fonts.poppins,color:colors.poppins }}>
                 India,Maharashtra,Kolhapur,Gadhinglaj
               </Typography>
             </Box>
@@ -76,8 +76,8 @@ const Wishlist = () => {
                 gap: 1,
               }}
             >
-              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.poppins }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
+              <Typography sx={{ fontWeight: 600 ,fontFamily:fonts.poppins,color:colors.primary_dark }}>Area:</Typography>
+              <Typography sx={{fontFamily:fonts.poppins,color:colors.primary_dark,fontSize:size.formLabel}}>2000 Sq.ft</Typography>
             </Box>
           </CardContent>
           <CardActions
@@ -90,167 +90,7 @@ const Wishlist = () => {
               borderTop: "0.5px  solid gray",
             }}
           >
-            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>$500.00</Typography>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
-            >
-              View Details
-            </Button>
-          </CardActions>
-        </Box>
-      </Card>
-
-      <Card
-        sx={{
-          maxWidth: 345,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
-        }}
-      >
-        <CardMedia
-          component="img"
-          height="194"
-          image="fruitfarm.jpg"
-          alt="Paella dish"
-        />
-        <Box>
-          <CardContent>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 2,
-              }}
-            >
-              <Typography sx={{ fontFamily:fonts.poppins, color:'black' , fontWeight: 600 }}>
-                Pomegranate Farm
-              </Typography>
-              <Chip
-                size="small"
-                label="For Sale"
-                sx={{background:colors.primary, color: "black" }}
-              />
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-              }}
-            >
-              <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
-                India,Maharashtra,Kolhapur,Gadhinglaj
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                marginTop: 2,
-                gap: 1,
-              }}
-            >
-              <Typography sx={{ fontWeight: 600,fontFamily:fonts.poppins }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
-            </Box>
-          </CardContent>
-          <CardActions
-            disableSpacing
-            sx={{
-              fontWeight: 600,
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              borderTop: "0.5px  solid gray",
-            }}
-          >
-            <Typography sx={{fontFamily:fonts.poppins,fontWeight:600}}>$500.00</Typography>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{backgroundImage:colors.button,fontFamily:fonts.poppins}}
-            >
-              View Details
-            </Button>
-          </CardActions>
-        </Box>
-      </Card>
-
-      <Card
-        sx={{
-          maxWidth: 345,
-          borderRadius: 3,
-          boxShadow: "1px solid black",
-        }}
-      >
-        <CardMedia
-          component="img"
-          height="194"
-          image="fruitfarm.jpg"
-          alt="Paella dish"
-        />
-        <Box>
-          <CardContent>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                marginBottom: 2,
-              }}
-            >
-              <Typography sx={{ color:'black', fontWeight: 600,fontFamily:fonts.poppins }}>
-                Pomegranate Farm
-              </Typography>
-              <Chip
-                size="small"
-                label="For Sale"
-                sx={{background:colors.primary, color: "black" }}
-              />
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-              }}
-            >
-              <LocationOnIcon size="small" />
-              <Typography sx={{ fontSize: 13,fontFamily:fonts.poppins }}>
-                India,Maharashtra,Kolhapur,Gadhinglaj
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                marginTop: 2,
-                gap: 1,
-              }}
-            >
-              <Typography sx={{ fontWeight: 600,fontFamily:fonts.poppins }}>Area:</Typography>
-              <Typography sx={{fontFamily:fonts.poppins}}>2000 Sq.ft</Typography>
-            </Box>
-          </CardContent>
-          <CardActions
-            disableSpacing
-            sx={{
-              fontWeight: 600,
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              borderTop: "0.5px  solid gray",
-            }}
-          >
-            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>$500.00</Typography>
+            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.primary_dark}}>₹500.00</Typography>
             <Button
               variant="contained"
               size="small"
