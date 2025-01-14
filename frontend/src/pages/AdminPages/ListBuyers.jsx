@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { Box, Typography } from "@mui/material";
+import { colors, fonts, size } from "../../ColorFont/color";
 
 const ListBuyers = () => {
   const [buyers, setBuyers] = useState([]);
@@ -33,27 +35,85 @@ const ListBuyers = () => {
   }
 
   return (
-    <div>
-      <h1>Buyers List</h1>
-      {buyers.length > 0 ? (
-        <ul>
-          {buyers.map((buyer) => (
-            <li key={buyer._id}>
-              <strong>
-                {buyer.firstName} {buyer.lastName}
-              </strong>
-              <p>Email: {buyer.email}</p>
-              <p>Phone: {buyer.phoneNumber}</p>
-              <p>
-                Location: {buyer.state}, {buyer.country}
-              </p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No buyers found.</p>
-      )}
-    </div>
+    <>
+      <Box sx={{ margin: "20px" }}>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            fontSize: size.title,
+            color: colors.primary_dark,
+            marginBottom: 4,
+          }}
+        >
+          Buyer Lists
+        </Typography>
+        {buyers.length > 0 ? (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              flexWrap: "wrap",
+            }}
+          >
+            {buyers.map((buyer) => (
+              <Box key={buyer._id} sx={{ width: "20%" }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.subtitle,
+                    color: colors.primary_dark,
+                    marginBottom: 1,
+                  }}
+                >
+                  {buyer.firstName} {buyer.lastName}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Email: {buyer.email}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Phone: {buyer.phoneNumber}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Location: {buyer.state}, {buyer.country}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        ) : (
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              color: colors.primary_dark,
+            }}
+          >
+            No buyer found.
+          </Typography>
+        )}
+      </Box>
+    </>
   );
 };
 

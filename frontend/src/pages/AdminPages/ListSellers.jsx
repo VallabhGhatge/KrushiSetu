@@ -1,4 +1,6 @@
+import { Box, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { colors, fonts, size } from "../../ColorFont/color";
 
 const ListSellers = () => {
   const [sellers, setSellers] = useState([]); // State to store the list of sellers
@@ -37,27 +39,75 @@ const ListSellers = () => {
 
   // Display the list of sellers
   return (
-    <div>
-      <h1>Sellers List</h1>
+    <Box sx={{ margin: "20px" }}>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: size.title,
+          color: colors.primary_dark,
+          fontWeight: 600,
+          marginBottom: 4,
+        }}
+      >
+        Seller Lists
+      </Typography>
       {sellers.length > 0 ? (
-        <ul>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
           {sellers.map((seller) => (
-            <li key={seller._id}>
-              <strong>
+            <Box key={seller._id} sx={{ width: "20%" }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                  marginBottom: 1,
+                }}
+              >
                 {seller.firstName} {seller.lastName}
-              </strong>
-              <p>Email: {seller.email}</p>
-              <p>Phone: {seller.phoneNumber}</p>
-              <p>
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  marginBottom: 1,
+                }}
+              >
+                Email: {seller.email}
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  marginBottom: 1,
+                }}
+              >
+                Phone: {seller.phoneNumber}
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  marginBottom: 1,
+                }}
+              >
                 Location: {seller.state}, {seller.country}
-              </p>
-            </li>
+              </Typography>
+            </Box>
           ))}
-        </ul>
+        </Box>
       ) : (
-        <p>No sellers found.</p>
+        <Typography>No sellers found.</Typography>
       )}
-    </div>
+    </Box>
   );
 };
 
