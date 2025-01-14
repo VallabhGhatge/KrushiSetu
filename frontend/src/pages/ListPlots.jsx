@@ -7,6 +7,7 @@ import {
   FormControl,
   FormControlLabel,
   ListItemText,
+  Modal,
   Pagination,
   Skeleton,
   styled,
@@ -106,6 +107,8 @@ const ListPlots = ({ userData, setUserData }) => {
   const [available, setAvailable] = useState(false);
   const [openPopup, setOpenPopup] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState(null);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
+
   const handleClearFilter = (event) => {
     setFilterCategory([]);
     setState("");
@@ -195,9 +198,17 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   // Handle View Details button click
-  const handleViewDetails = (plot) => {
+  const handleGetContact = (plot) => {
     const userId = userData._id;
     const plotId = plot._id;
+
+    if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (!userData?.purchasedPlots?.includes(plotId)) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
 
     fetch("http://localhost:5000/api/view-plot-details", {
       method: "POST",
@@ -222,7 +233,6 @@ const ListPlots = ({ userData, setUserData }) => {
       })
       .catch((error) => console.error(error));
   };
-
   // delete btn
   // const handleDelete = (id) => {
   //   fetch(`${URI}/api/plots/${id}`, {
@@ -514,18 +524,66 @@ const ListPlots = ({ userData, setUserData }) => {
     );
   }
 
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={style}>
+          <Typography id="modal-modal-title" variant="h6" component="h2">
+            Upgrade Your Plan
+          </Typography>
+          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+            You need to purchase a plan to view plot contact details.
+          </Typography>
+          <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+            <Button variant="contained" onClick={onClose}>
+              Close
+            </Button>
+            <Button variant="contained" color="primary" sx={{ ml: 2 }}>
+              Upgrade Plan
+            </Button>
+          </Box>
+        </Box>
+      </Modal>
+    );
+  };
   return (
     <>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
       <Box sx={{ margin: "20px" }}>
         {isSeller && showBtn && (
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: 'space-between',
+              justifyContent: "space-between",
             }}
           >
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title,fontWeight:600,color:colors.primary_dark}}>Your Plots</Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.title,
+                fontWeight: 600,
+                color: colors.primary_dark,
+              }}
+            >
+              Your Plots
+            </Typography>
             <Button
               variant="contained"
               sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
@@ -886,9 +944,9 @@ const ListPlots = ({ userData, setUserData }) => {
                       variant="contained"
                       size="small"
                       sx={{ backgroundImage: colors.button }}
-                      onClick={() => handleViewDetails(plot)}
+                      onClick={() => handleGetContact(plot)}
                     >
-                      View Details
+                      Get Contact
                     </Button>
                   </CardActions>
                 </Box>

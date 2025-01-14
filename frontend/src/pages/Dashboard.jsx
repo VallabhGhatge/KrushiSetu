@@ -42,8 +42,8 @@ import {
   AccountCircle,
   SupportAgent,
 } from "@mui/icons-material";
-import LocalMallIcon from '@mui/icons-material/LocalMall';
-import StorefrontIcon from '@mui/icons-material/Storefront';
+import LocalMallIcon from "@mui/icons-material/LocalMall";
+import StorefrontIcon from "@mui/icons-material/Storefront";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ManagePlans from "./AdminPages/ManagePlans";
@@ -283,10 +283,7 @@ function ToolbarActionsSearch({
         )}
 
         {userDetails && (
-          <PopupState
-            variant="popover"
-            popupId="demo-popup-popover"
-          >
+          <PopupState variant="popover" popupId="demo-popup-popover">
             {(popupState) => (
               <>
                 <Avatar
@@ -673,7 +670,12 @@ const Dashboard = (props) => {
         return isAdmin ? <ListAllPlots /> : <Home />;
       case "/signup":
       case "/plans-pricing":
-        return <PlansPricing userData={userDataMongoDb} />;
+        return (
+          <PlansPricing
+            userData={userDataMongoDb}
+            serUserData={setUserDataMongoDb}
+          />
+        );
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":

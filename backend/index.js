@@ -377,7 +377,7 @@ const Plan = mongoose.model("Plan", plansBuyer);
 // Fetch all plans
 app.get("/api/plans", async (req, res) => {
   try {
-    const plans = await Plan.find();
+    const plans = await Plan.find().sort({ discountedPrice: 1 });
     res.status(200).json(plans);
   } catch (error) {
     res.status(500).json({ message: "Error fetching plans", error });
