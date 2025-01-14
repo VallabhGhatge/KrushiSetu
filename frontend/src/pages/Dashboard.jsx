@@ -643,7 +643,12 @@ const Dashboard = (props) => {
       case "/search":
         return <Search keyword={keyword} />;
       case "/list-property":
-        return <ListPlots userData={userDataMongoDb} />;
+        return (
+          <ListPlots
+            userData={userDataMongoDb}
+            serUserData={setUserDataMongoDb}
+          />
+        );
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
       case "/list-buyers":

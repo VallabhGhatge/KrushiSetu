@@ -34,7 +34,7 @@ import {
   RestartAlt,
   SwapVert,
 } from "@mui/icons-material";
-
+import ContactPopup from "../components/ViewDetails";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -81,7 +81,7 @@ const Android12Switch = styled(Switch)(({ theme }) => ({
   },
 }));
 
-const ListPlots = ({ userData }) => {
+const ListPlots = ({ userData, setUserData }) => {
   const role = userData?.role;
   const userId = userData?._id;
   const URI = "http://localhost:5000";
@@ -104,7 +104,8 @@ const ListPlots = ({ userData }) => {
   const [pageData, setPageData] = useState(null);
   const [sortBy, setSortBy] = useState("");
   const [available, setAvailable] = useState(false);
-
+  const [openPopup, setOpenPopup] = useState(false);
+  const [selectedPlot, setSelectedPlot] = useState(null);
   const handleClearFilter = (event) => {
     setFilterCategory([]);
     setState("");
@@ -148,7 +149,7 @@ const ListPlots = ({ userData }) => {
         // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy,available]);
+  }, [filterCategory, state, tehsil, page, sortBy, available]);
 
   // ******for testing purposes ****
   // useEffect(() => {
@@ -163,7 +164,7 @@ const ListPlots = ({ userData }) => {
   // }, [userData]);
 
   const handleWishlist = (plotId) => {
-    const action = wishlist.includes(plotId) ? "remove" : "add";
+    const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
       method: "POST",
       headers: {
@@ -186,7 +187,7 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   };
 
-  const handleActivePlot = (plotId, isAvailable) => {        
+  const handleActivePlot = (plotId, isAvailable) => {
     fetch("http://localhost:5000/api/update-plot", {
       method: "POST",
       headers: {
@@ -201,6 +202,35 @@ const ListPlots = ({ userData }) => {
       .then((response) => response.json())
       .then((data) => {
         setAvailable(!available);
+      })
+      .catch((error) => console.error(error));
+  };
+
+  // Handle View Details button click
+  const handleViewDetails = (plot) => {
+    const userId = userData._id;
+    const plotId = plot._id;
+
+    fetch("http://localhost:5000/api/view-plot-details", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        } else {
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+          setUserData(data.user);
+        }
       })
       .catch((error) => console.error(error));
   };
@@ -750,8 +780,15 @@ const ListPlots = ({ userData }) => {
 
                       {isSeller ? (
                         <FormControlLabel
-                          control={<Android12Switch onChange={()=>handleActivePlot(plot._id, plot?.isAvailable)} checked={plot?.isAvailable} />}
-                          label= {plot?.isAvailable ? "For Sale" : "Sold"}
+                          control={
+                            <Android12Switch
+                              onChange={() =>
+                                handleActivePlot(plot._id, plot?.isAvailable)
+                              }
+                              checked={plot?.isAvailable}
+                            />
+                          }
+                          label={plot?.isAvailable ? "For Sale" : "Sold"}
                           onBeforeInput={"New"}
                         />
                       ) : (
@@ -828,7 +865,7 @@ const ListPlots = ({ userData }) => {
                         onClick={() => handleWishlist(plot._id)}
                         sx={{ minWidth: 0, padding: 0.5 }}
                       >
-                        {wishlist.includes(plot._id) ? (
+                        {wishlist?.includes(plot._id) ? (
                           <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
                         ) : (
                           <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
@@ -861,6 +898,7 @@ const ListPlots = ({ userData }) => {
                       variant="contained"
                       size="small"
                       sx={{ backgroundImage: colors.button }}
+                      onClick={() => handleViewDetails(plot)}
                     >
                       View Details
                     </Button>
@@ -868,6 +906,12 @@ const ListPlots = ({ userData }) => {
                 </Box>
               </Card>
             ))}
+
+            <ContactPopup
+              open={openPopup}
+              onClose={() => setOpenPopup(false)}
+              contactNumber={selectedPlot?.contactNumber}
+            />
           </Box>
           <Box
             sx={{
