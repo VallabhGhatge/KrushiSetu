@@ -185,7 +185,7 @@ const PlansPricing = ({ userData }) => {
           means it's risk-free.
         </Typography>
         {/* display firstname of user from userData */}
-        <Typography>no of contacts left : {userData.noOfContacts}</Typography>
+        <Typography>no of contacts left : {userData?.noOfContacts}</Typography>
       </Box>
       <Box
         sx={{

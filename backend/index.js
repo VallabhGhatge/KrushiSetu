@@ -552,6 +552,44 @@ app.get("/payment/:paymentId", async (req, res) => {
   }
 });
 
+// API endpoint to handle "View Details" button click
+app.post("/api/view-plot-details", async (req, res) => {
+  const { userId, plotId } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User   not found" });
+    }
+
+    const plot = await Plot.findById(plotId);
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+
+    // Check if the user has already viewed the plot details
+    if (user.purchasedPlots.includes(plotId)) {
+      return res.status(200).json({ message: "Plot details already viewed" });
+    }
+
+    // Update the user's database with the plot details
+    user.purchasedPlots.push(plotId);
+    await user.save();
+
+    // Reduce the noOfContacts count
+    if (user.noOfContacts > 0) {
+      user.noOfContacts -= 1;
+      await user.save();
+    }
+
+    // Return the plot details and the updated user data
+    res.status(200).json({ plot, user });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
 // Start the server
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
