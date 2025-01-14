@@ -151,18 +151,6 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy, available]);
 
-  // ******for testing purposes ****
-  // useEffect(() => {
-  //   if (userData?._id) {
-  //     fetch(`http://localhost:5000/api/user-data/${userData._id}`)
-  //       .then((response) => response.json())
-  //       .then((data) => {
-  //         setWishlist(data.wishlist || []); // Update wishlist state
-  //       })
-  //       .catch((error) => console.error(error));
-  //   }
-  // }, [userData]);
-
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
