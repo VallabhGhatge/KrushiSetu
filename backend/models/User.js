@@ -16,4 +16,4 @@ const userSchema = new mongoose.Schema({
   purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
 });
 
-module.exports = mongoose.model("User", userSchema);
+module.exports = mongoose.model("User ", userSchema);

@@ -33,7 +33,7 @@ userSchema = new mongoose.Schema({
   state: String,
   tahsil: String,
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
-  noOfContact: { type: Number, default: 0 },
+  noOfContacts: { type: Number, default: 0 },
   purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
 });
 
@@ -446,31 +446,32 @@ app.delete("/api/plans/:id", async (req, res) => {
 
 // api fgor nuying contact no.
 app.post("/api/buy-plan", async (req, res) => {
+  const { userId, planId } = req.body;
+
   try {
-    const { userId, planId } = req.body;
-    console.log("Request Body:", req.body); // Debugging
-
-    const user = await User.findById(userId);
     const plan = await Plan.findById(planId);
-
-    if (!user || !plan) {
-      console.log("User  or Plan not found"); // Debugging
-      return res.status(404).json({ message: "User  or plan not found" });
+    if (!plan) {
+      return res.status(404).json({ message: "Plan not found" });
     }
 
-    // Update noOfContact field
-    user.noOfContact = plan.contacts;
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    // Log the current number of contacts before updating
+    console.log(` contacts before : ${user.contacts}`);
+
+    user.noOfContacts += plan.contacts; // Increment user's contacts
     await user.save();
 
-    // Add the plan to the user's plans array
-    user.plans.push(planId);
-    await user.save();
+    // Log the updated number of contacts
+    console.log(`  contacts after : ${user.noOfContacts}`);
 
-    console.log("Plan purchased successfully for user:", user._id); // Debugging
-    res.status(201).json({ message: "Plan purchased successfully" });
+    res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
-    console.error("Error purchasing plan:", error); // Debugging
-    res.status(500).json({ message: "Error purchasing plan", error });
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 
