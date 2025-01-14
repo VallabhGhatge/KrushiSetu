@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Box, Paper, Typography, Button } from "@mui/material";
-import { CurrencyRupee, WorkspacePremium } from "@mui/icons-material";
+import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
 
-const PlansPricing = (userData) => {
+const PlansPricing = ({ userData }) => {
   const [plans, setPlans] = useState([]);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
-  // Fetch plans data from the API
   useEffect(() => {
     const fetchPlans = async () => {
       try {
@@ -22,29 +23,129 @@ const PlansPricing = (userData) => {
     fetchPlans();
   }, []);
 
-  const handleChoosePlan = async (planId, userData) => {
-    const userId = userData?._id;
+  const handleChoosePlan = (plan) => {
+    setSelectedPlan(plan);
+    setIsPopupOpen(true);
+  };
 
-    try {
-      console.log("userId", userId);
-      const response = await fetch("http://localhost:5000/api/buy-plan", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ userId, planId }),
-      });
+  const PaymentPopup = ({ plan, onClose, onPayNow }) => {
+    const handlePayNow = async () => {
+      const userId = userData?._id;
+      const planId = plan._id;
 
-      if (response.ok) {
-        alert("Plan purchased successfully!");
-        // Optionally, you can update the UI or fetch the updated user data
-      } else {
-        alert("Failed to purchase the plan.");
+      try {
+        const response = await fetch("http://localhost:5000/api/buy-plan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ userId, planId }),
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log("Plan purchase response:", data);
+          alert("Plan purchased successfully!");
+          setIsPopupOpen(false);
+        } else {
+          const errorData = await response.json();
+          console.error("Failed to purchase the plan:", errorData);
+          alert("Failed to purchase the plan.");
+        }
+      } catch (error) {
+        console.error("Error purchasing plan:", error);
+        alert("An error occurred while purchasing the plan.");
       }
-    } catch (error) {
-      console.error("Error purchasing plan:", error);
-      alert("An error occurred while purchasing the plan.");
-    }
+    };
+
+    return (
+      <Box
+        sx={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          zIndex: 1000,
+        }}
+      >
+        <Paper
+          sx={{
+            padding: 4,
+            width: "30%",
+            borderRadius: 5,
+            background: colors.background3,
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: 25,
+              fontWeight: 600,
+              marginBottom: 3,
+              color: colors.primary_dark,
+            }}
+          >
+            {plan.name}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: 15,
+              fontWeight: 500,
+              fontFamily: fonts.poppins,
+              color: colors.primary_dark,
+            }}
+          >
+            Number of Contacts up to {plan.contacts}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: 45,
+              fontWeight: 600,
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 1,
+              marginTop: 1,
+              fontFamily: fonts.poppins,
+              color: colors.primary_dark,
+            }}
+          >
+            <CurrencyRupee sx={{ color: colors.primary_dark }} />
+            {plan.discountedPrice}
+            <Typography sx={{ fontFamily: fonts.poppins }}>/Month</Typography>
+          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+            }}
+          >
+            <Button
+              variant="contained"
+              sx={{
+                width: "100%",
+                backgroundImage: colors.button,
+                borderRadius: 2,
+              }}
+              onClick={handlePayNow}
+            >
+              Pay Now
+            </Button>
+          </Box>
+          <Button sx={{ marginTop: 2, width: "100%" }} onClick={onClose}>
+            Close
+          </Button>
+        </Paper>
+      </Box>
+    );
   };
 
   return (
@@ -83,13 +184,13 @@ const PlansPricing = (userData) => {
           Get started in complete confidence. Our 30-day money-back guarantee
           means it's risk-free.
         </Typography>
+        {/* display firstname of user from userData */}
+        <Typography>no of contacts left : {userData?.noOfContacts}</Typography>
       </Box>
       <Box
         sx={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
           gap: 3,
           margin: 4,
           marginTop: 5,
@@ -100,7 +201,6 @@ const PlansPricing = (userData) => {
             key={plan._id}
             sx={{
               padding: 4,
-              width: "30%",
               display: "flex",
               flexDirection: "column",
               borderRadius: 5,
@@ -196,7 +296,7 @@ const PlansPricing = (userData) => {
                   backgroundImage: colors.button,
                   borderRadius: 2,
                 }}
-                onClick={() => handleChoosePlan(plan._id)}
+                onClick={() => handleChoosePlan(plan)}
               >
                 Choose plan
               </Button>
@@ -218,6 +318,13 @@ const PlansPricing = (userData) => {
           </Paper>
         ))}
       </Box>
+      {isPopupOpen && selectedPlan && (
+        <PaymentPopup
+          plan={selectedPlan}
+          onClose={() => setIsPopupOpen(false)}
+          onPayNow={() => {}}
+        />
+      )}
     </Box>
   );
 };

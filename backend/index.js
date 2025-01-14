@@ -5,6 +5,7 @@ const cors = require("cors");
 const multer = require("multer");
 const app = express();
 const path = require("path");
+const Razorpay = require("razorpay");
 
 require("dotenv").config();
 // Middleware
@@ -32,7 +33,7 @@ userSchema = new mongoose.Schema({
   state: String,
   tahsil: String,
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
-  noOfContact: { type: Number, default: 0 },
+  noOfContacts: { type: Number, default: 0 },
   purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
 });
 
@@ -198,7 +199,7 @@ app.get("/search/:key", async (req, res) => {
 
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby, search,user } = req.query;
+  const { category, state, tehsil, page, sortby, search, user } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -229,7 +230,7 @@ app.get("/api/plots", async (req, res) => {
       ];
     }
 
-    if(user) query.user = user;
+    if (user) query.user = user;
 
     console.log("Query: ", query);
 
@@ -445,35 +446,34 @@ app.delete("/api/plans/:id", async (req, res) => {
 
 // api fgor nuying contact no.
 app.post("/api/buy-plan", async (req, res) => {
+  const { userId, planId } = req.body;
+
   try {
-    const { userId, planId } = req.body;
-    console.log("Request Body:", req.body); // Debugging
-
-    const user = await User.findById(userId);
     const plan = await Plan.findById(planId);
-
-    if (!user || !plan) {
-      console.log("User  or Plan not found"); // Debugging
-      return res.status(404).json({ message: "User  or plan not found" });
+    if (!plan) {
+      return res.status(404).json({ message: "Plan not found" });
     }
 
-    // Update noOfContact field
-    user.noOfContact = plan.contacts;
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    // Log the current number of contacts before updating
+    console.log(` contacts before : ${user.contacts}`);
+
+    user.noOfContacts += plan.contacts; // Increment user's contacts
     await user.save();
 
-    // Add the plan to the user's plans array
-    user.plans.push(planId);
-    await user.save();
+    // Log the updated number of contacts
+    console.log(`  contacts after : ${user.noOfContacts}`);
 
-    console.log("Plan purchased successfully for user:", user._id); // Debugging
-    res.status(201).json({ message: "Plan purchased successfully" });
+    res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
-    console.error("Error purchasing plan:", error); // Debugging
-    res.status(500).json({ message: "Error purchasing plan", error });
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
-
-
 
 // API to add/remove plot from wishlist
 app.post("/api/update-plot", async (req, res) => {
@@ -484,12 +484,109 @@ app.post("/api/update-plot", async (req, res) => {
     if (!plot) {
       return res.status(404).json({ message: "Plot  not found" });
     }
-   
+
     plot.isAvailable = isAvailable;
     await plot.save();
-    res.status(200).json({ message: "Plot Details updated successfully", user });
+    res
+      .status(200)
+      .json({ message: "Plot Details updated successfully", user });
   } catch (error) {
     res.status(500).json({ message: "Error updating Plot Details", error });
+  }
+});
+
+// payment gateway usign razorpay
+app.post("/orders", async (req, res) => {
+  const razorpay = new razorpay({
+    key_id: "",
+    key_secret: "",
+  });
+
+  const options = {
+    amount: req.body.amount,
+    currency: req.body.currency,
+    receipt: "receipt#1",
+    payment_capture: 1,
+  };
+
+  try {
+    const response = await razorpayment.orders.create(options);
+
+    res.json({
+      order_id: response.id,
+      currency: response.currency,
+      amount: response.amount,
+      // payment_url: response.payment_url,
+    });
+  } catch (error) {
+    console.error("Error creating order:", error);
+    res.status(500).json({ message: "Error creating order", error });
+  }
+});
+
+app.get("/payment/:paymentId", async (req, res) => {
+  const { paymentId } = req.params;
+
+  const razorpay = new razorpay({
+    key_id: "",
+    key_secret: "",
+  });
+
+  try {
+    const payment = await razorpay.payment(paymentId);
+
+    if (!payment) {
+      return res.status(404).json({ message: "Payment not found" });
+    }
+    res.json({
+      // id: payment.id,
+      status: payment.status,
+      method: payment.method,
+      currency: payment.currency,
+      amount: payment.amount,
+      // description: payment.description,
+    });
+  } catch (error) {
+    console.error("Error fetching payment:", error);
+    res.status(500).json({ message: "Error fetching payment", error });
+  }
+});
+
+// API endpoint to handle "View Details" button click
+app.post("/api/view-plot-details", async (req, res) => {
+  const { userId, plotId } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User   not found" });
+    }
+
+    const plot = await Plot.findById(plotId);
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+
+    // Check if the user has already viewed the plot details
+    if (user.purchasedPlots.includes(plotId)) {
+      return res.status(200).json({ message: "Plot details already viewed" });
+    }
+
+    // Update the user's database with the plot details
+    user.purchasedPlots.push(plotId);
+    await user.save();
+
+    // Reduce the noOfContacts count
+    if (user.noOfContacts > 0) {
+      user.noOfContacts -= 1;
+      await user.save();
+    }
+
+    // Return the plot details and the updated user data
+    res.status(200).json({ plot, user });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 
