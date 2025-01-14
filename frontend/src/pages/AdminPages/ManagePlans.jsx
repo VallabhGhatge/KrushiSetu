@@ -11,6 +11,9 @@ import {
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
+import AddIcon from "@mui/icons-material/Add";
+import CachedIcon from '@mui/icons-material/Cached';
+import { fonts, size, colors } from "../../ColorFont/color";
 
 const ManagePlans = () => {
   const [plans, setPlans] = useState([]);
@@ -122,13 +125,32 @@ const ManagePlans = () => {
   };
 
   return (
-    <Box sx={{ padding: 2 }}>
-      <Typography variant="h4">Manage Plans For Buyer</Typography>
-      <Paper sx={{ padding: 2, marginTop: 2 }}>
-        <Typography variant="h6">Add New Plan</Typography>
+    <Box sx={{ margin: "20px" }}>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontWeight: 600,
+          fontSize: size.title,
+          color: colors.primary_dark,
+        }}
+      >
+        Manage Plans For Buyer
+      </Typography>
+      <Paper sx={{ padding: "20px", marginTop: 2, border: "1px solid gray" }}>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.subtitle,
+            color: colors.primary_dark,
+            marginBottom: 2,
+          }}
+        >
+          Add New Plan
+        </Typography>
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6}>
             <TextField
+              size="small"
               label="Plan Name"
               name="name"
               value={newPlan.name}
@@ -138,6 +160,7 @@ const ManagePlans = () => {
           </Grid>
           <Grid item xs={12} sm={6}>
             <TextField
+              size="small"
               label="Original Price"
               name="originalPrice"
               value={newPlan.originalPrice}
@@ -147,6 +170,7 @@ const ManagePlans = () => {
           </Grid>
           <Grid item xs={12} sm={6}>
             <TextField
+              size="small"
               label="Discounted Price"
               name="discountedPrice"
               value={newPlan.discountedPrice}
@@ -156,6 +180,7 @@ const ManagePlans = () => {
           </Grid>
           <Grid item xs={12} sm={6}>
             <TextField
+              size="small"
               label="Renewal Price"
               name="renewalPrice"
               value={newPlan.renewalPrice}
@@ -165,6 +190,7 @@ const ManagePlans = () => {
           </Grid>
           <Grid item xs={12}>
             <TextField
+              size="small"
               label="Contacts"
               name="contacts"
               value={newPlan.contacts}
@@ -172,12 +198,22 @@ const ManagePlans = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid
+            item
+            xs={12}
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "flex-end",
+              alignItems: "center",
+            }}
+          >
             <Button
               variant="contained"
               color="primary"
               onClick={handleAdd}
-              startIcon={<SaveIcon />}
+              startIcon={<AddIcon />}
+              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
             >
               Add Plan
             </Button>
@@ -185,37 +221,72 @@ const ManagePlans = () => {
         </Grid>
       </Paper>
 
-      <Paper sx={{ padding: 2, marginTop: 2 }}>
-        <Typography variant="h6">Existing Plans</Typography>
+      <Paper
+        sx={{
+          padding: 2,
+          marginTop: 2,
+          border: "1px solid gray",
+          marginTop: 8,
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.subtitle,
+            color: colors.primary_dark,
+            marginBottom: 2,
+          }}
+        >
+          Existing Plans
+        </Typography>
         {plans.map((plan) => (
           <Box
             key={plan._id}
             sx={{ marginBottom: 2, padding: 2, border: "1px solid #ccc" }}
           >
-            <Typography variant="h6">{plan.name}</Typography>
-            <Typography>Original Price: {plan.originalPrice}</Typography>
-            <Typography>Discounted Price: {plan.discountedPrice}</Typography>
-            <Typography>Renewal Price: {plan.renewalPrice}</Typography>
-            <Typography>Contacts: {plan.contacts}</Typography>
-            <IconButton onClick={() => handleEdit(plan)} color="primary">
-              <EditIcon />
-            </IconButton>
-            <IconButton
-              onClick={() => handleDelete(plan._id)}
-              color="secondary"
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
             >
-              <DeleteIcon />
-            </IconButton>
+              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle}}>{plan.name}</Typography>
+              <Box>
+                <IconButton onClick={() => handleEdit(plan)} color="primary">
+                  <EditIcon sx={{color:colors.primary_dark}} />
+                </IconButton>
+                <IconButton
+                  onClick={() => handleDelete(plan._id)}
+                  color="secondary"
+                >
+                  <DeleteIcon sx={{color:colors.primary_dark}} />
+                </IconButton>
+              </Box>
+            </Box>
+            <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', gap:10}}>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Original Price: {plan.originalPrice}</Typography>
+              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Discounted Price: {plan.discountedPrice}</Typography>
+              </Box>
+
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Renewal Price: {plan.renewalPrice}</Typography>
+              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Contacts: {plan.contacts}</Typography>
+              </Box>
+            </Box>
           </Box>
         ))}
       </Paper>
 
       {editingPlan && (
-        <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2 }}>
-          <Typography variant="h6">Edit Plan</Typography>
+        <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2, border:'1px solid gray' }}>
+          <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle, color:colors.primary_dark, marginBottom:2}}>Edit Plan</Typography>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
               <TextField
+              size="small"
                 label="Plan Name"
                 name="name"
                 value={editingPlan.name}
@@ -225,6 +296,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
+              size="small"
                 label="Original Price"
                 name="originalPrice"
                 value={editingPlan.originalPrice}
@@ -234,6 +306,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
+                size="small"
                 label="Discounted Price"
                 name="discountedPrice"
                 value={editingPlan.discountedPrice}
@@ -243,6 +316,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
+              size="small"
                 label="Renewal Price"
                 name="renewalPrice"
                 value={editingPlan.renewalPrice}
@@ -252,6 +326,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12}>
               <TextField
+              size="small"
                 label="Contacts"
                 name="contacts"
                 value={editingPlan.contacts}
@@ -259,14 +334,14 @@ const ManagePlans = () => {
                 fullWidth
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sx={{display:'flex', flexDirection:'row', justifyContent:'flex-end', alignItems:'center'}}>
               <Button
                 variant="contained"
-                color="primary"
                 onClick={handleSave}
-                startIcon={<SaveIcon />}
+                endIcon={<CachedIcon/>}
+                sx={{fontFamily:fonts.poppins, backgroundImage:colors.button}}
               >
-                Update Plan
+                Update
               </Button>
             </Grid>
           </Grid>

@@ -11,6 +11,8 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
+import { Favorite } from "@mui/icons-material";
+import Carousel from "react-material-ui-carousel";
 
 const Wishlist = ({ userData }) => {
   console.log("user data for wishlist", userData);
@@ -49,12 +51,12 @@ const Wishlist = ({ userData }) => {
   return (
     <Box sx={{ margin: "20px" }}>
       <Typography
-        variant="h4"
         sx={{
           fontFamily: fonts.poppins,
           color: colors.primary_dark,
           fontWeight: 600,
           marginBottom: 3,
+          fontSize: size.title,
         }}
       >
         My Wishlist
@@ -89,17 +91,59 @@ const Wishlist = ({ userData }) => {
                 boxShadow: 1,
               }}
             >
-              <Box>
-                <img
-                  src={`http://localhost:5000/${plot.photos[0]}`}
-                  alt={`Plot ${index} - Image`}
-                  style={{
-                    width: "100%",
-                    height: "200px",
-                    objectFit: "cover",
-                    borderRadius: "8px",
-                  }}
-                />
+              <Box sx={{ position: "relative" }}>
+                {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                  plot.photos.length > 1 ? (
+                    <Carousel
+                      autoPlay={false}
+                      indicators={false}
+                      navButtonsAlwaysVisible
+                      navButtonsProps={{
+                        style: {
+                          backgroundColor: colors.background,
+                          opacity: "30%",
+                          color: colors.primary_dark,
+                        },
+                      }}
+                    >
+                      {plot.photos.map((photo, idx) => (
+                        <img
+                          key={idx}
+                          src={`http://localhost:5000/${photo}`}
+                          alt={`Plot ${index} - Image ${idx}`}
+                          style={{
+                            width: "100%",
+                            height: "200px",
+                            objectFit: "cover",
+                            borderRadius: "8px",
+                          }}
+                        />
+                      ))}
+                    </Carousel>
+                  ) : (
+                    <img
+                      src={`http://localhost:5000/${plot.photos[0]}`}
+                      alt={`Plot ${index} - Image`}
+                      style={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "8px",
+                      }}
+                    />
+                  )
+                ) : (
+                  <img
+                    src="default/default.png"
+                    alt="Default Placeholder"
+                    style={{
+                      width: "100%",
+                      height: "200px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                    }}
+                  />
+                )}
               </Box>
 
               <CardContent>
@@ -149,8 +193,8 @@ const Wishlist = ({ userData }) => {
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
+                    justifyContent: "space-between",
                     marginTop: 2,
-                    gap: 1,
                   }}
                 >
                   <Typography
@@ -160,20 +204,16 @@ const Wishlist = ({ userData }) => {
                       color: colors.primary_dark,
                     }}
                   >
-                    Price: ${plot.amount}
+                    Price: ₹ {plot.amount}
                   </Typography>
+
+                  <CardActions>
+                    <Button onClick={() => handleRemoveFromWishlist(plot._id)}>
+                      <Favorite />
+                    </Button>
+                  </CardActions>
                 </Box>
               </CardContent>
-
-              <CardActions>
-                <Button
-                  size="small"
-                  color="primary"
-                  onClick={() => handleRemoveFromWishlist(plot._id)}
-                >
-                  Remove from Wishlist
-                </Button>
-              </CardActions>
             </Card>
           ))}
         </Box>

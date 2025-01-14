@@ -151,18 +151,6 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   }, [filterCategory, state, tehsil, page, sortBy, available]);
 
-  // ******for testing purposes ****
-  // useEffect(() => {
-  //   if (userData?._id) {
-  //     fetch(`http://localhost:5000/api/user-data/${userData._id}`)
-  //       .then((response) => response.json())
-  //       .then((data) => {
-  //         setWishlist(data.wishlist || []); // Update wishlist state
-  //       })
-  //       .catch((error) => console.error(error));
-  //   }
-  // }, [userData]);
-
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
@@ -171,7 +159,7 @@ const ListPlots = ({ userData, setUserData }) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        userId: userData._id,
+        userId: userData?._id,
         plotId,
         action,
       }),
@@ -534,9 +522,10 @@ const ListPlots = ({ userData, setUserData }) => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: "flex-end",
+              justifyContent: 'space-between',
             }}
           >
+            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title,fontWeight:600,color:colors.primary_dark}}>Your Plots</Typography>
             <Button
               variant="contained"
               sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
@@ -703,9 +692,9 @@ const ListPlots = ({ userData, setUserData }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor: colors.primary_dark,
-                            opacity: "70%",
-                            color: colors.background,
+                            backgroundColor: colors.background,
+                            opacity: "30%",
+                            color: colors.primary_dark,
                           },
                         }}
                       >
@@ -789,7 +778,6 @@ const ListPlots = ({ userData, setUserData }) => {
                             />
                           }
                           label={plot?.isAvailable ? "For Sale" : "Sold"}
-                          onBeforeInput={"New"}
                         />
                       ) : (
                         <Chip

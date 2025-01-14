@@ -42,6 +42,8 @@ import {
   AccountCircle,
   SupportAgent,
 } from "@mui/icons-material";
+import LocalMallIcon from '@mui/icons-material/LocalMall';
+import StorefrontIcon from '@mui/icons-material/Storefront';
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ManagePlans from "./AdminPages/ManagePlans";
@@ -149,6 +151,16 @@ function ToolbarActionsSearch({
           variant="outlined"
           size="small"
           color="#01AA4F"
+          value={keyword}
+          onClick={() => {
+            onSearchInputClick();
+          }}
+          autoFocus={isAutoFocusSearchOn}
+          onChange={(e) => {
+            onSearchInputClick();
+            setKeyword(e.target.value);
+          }}
+          inputRef={inputRef}
           slotProps={{
             input: {
               endAdornment: (
@@ -271,7 +283,10 @@ function ToolbarActionsSearch({
         )}
 
         {userDetails && (
-          <PopupState variant="popover" popupId="demo-popup-popover">
+          <PopupState
+            variant="popover"
+            popupId="demo-popup-popover"
+          >
             {(popupState) => (
               <>
                 <Avatar
@@ -436,7 +451,6 @@ function ToolbarActionsSearch({
                         flexDirection: "row",
                         justifyContent: "flex-start",
                         alignItems: "center",
-                        gap: 1,
                         padding: 1,
                       }}
                     >
@@ -580,12 +594,12 @@ const Dashboard = (props) => {
           {
             segment: "list-buyers",
             title: t("listBuyers"),
-            icon: <FeaturedPlayListIcon />,
+            icon: <LocalMallIcon />,
           },
           {
             segment: "list-sellers",
             title: t("listSellers"),
-            icon: <FeaturedPlayListIcon />,
+            icon: <StorefrontIcon />,
           },
 
           {

@@ -478,6 +478,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 flexDirection: "row",
                 justifyContent: "center",
                 alignItems: "center",
+                gap:2
               }}
             >
               <Button

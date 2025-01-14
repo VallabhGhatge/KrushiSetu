@@ -520,9 +520,9 @@ const Search = ({ userData, keyword }) => {
                     navButtonsAlwaysVisible
                     navButtonsProps={{
                         style: {
-                          backgroundColor: colors.primary_dark,
-                          opacity: "70%",
-                          color: colors.background,
+                          backgroundColor: colors.background,
+                          opacity: "30%",
+                          color: colors.primary_dark,
                         },
                     }}
                   >
