@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Avatar, Box, Paper, Typography } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
+import { AccountCircle } from "@mui/icons-material";
 
 const ListBuyers = () => {
   const [buyers, setBuyers] = useState([]);
@@ -48,19 +49,24 @@ const ListBuyers = () => {
         >
           Buyer Lists
         </Typography>
+
         {buyers.length > 0 ? (
+          
           <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
               justifyContent: "center",
-              gap: 8,
+              gap: 10,
               flexWrap: "wrap",
             }}
-          >
+            >
             {buyers.map((buyer) => (
-              <Box key={buyer._id} sx={{ width: "20%" }}>
+             
+              <Box key={buyer._id} sx={{ width: "28%" }}>
+                 <Paper elevation={4} sx={{padding:2, display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center'}}>
+                  <Avatar sx={{marginBottom:1}} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
@@ -68,7 +74,7 @@ const ListBuyers = () => {
                     color: colors.primary_dark,
                     marginBottom: 1,
                   }}
-                >
+                  >
                   {buyer.firstName} {buyer.lastName}
                 </Typography>
                 <Typography
@@ -77,8 +83,8 @@ const ListBuyers = () => {
                     fontSize: size.formLabel,
                     marginBottom: 1,
                   }}
-                >
-                  Email: {buyer.email}
+                  >
+                  {buyer.email}
                 </Typography>
                 <Typography
                   sx={{
@@ -86,8 +92,8 @@ const ListBuyers = () => {
                     fontSize: size.formLabel,
                     marginBottom: 1,
                   }}
-                >
-                  Phone: {buyer.phoneNumber}
+                  >
+                  {buyer.phoneNumber}
                 </Typography>
                 <Typography
                   sx={{
@@ -95,23 +101,26 @@ const ListBuyers = () => {
                     fontSize: size.formLabel,
                     marginBottom: 1,
                   }}
-                >
-                  Location: {buyer.state}, {buyer.country}
+                  >
+                  {buyer.state}, {buyer.country}
                 </Typography>
+                </Paper>
               </Box>
             ))}
           </Box>
+          
         ) : (
           <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.formLabel,
-              color: colors.primary_dark,
-            }}
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.formLabel,
+            color: colors.primary_dark,
+          }}
           >
             No buyer found.
           </Typography>
         )}
+        
       </Box>
     </>
   );

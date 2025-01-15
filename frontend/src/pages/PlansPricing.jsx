@@ -66,8 +66,9 @@ const PlansPricing = ({ userData }) => {
           left: 0,
           width: "100%",
           height: "100%",
-          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          backgroundColor: "rgba(95, 90, 90, 0.42)",
           display: "flex",
+          flexDirection:'column',
           justifyContent: "center",
           alignItems: "center",
           zIndex: 1000,
@@ -76,9 +77,10 @@ const PlansPricing = ({ userData }) => {
         <Paper
           sx={{
             padding: 4,
-            width: "30%",
+            width: "25%",
             borderRadius: 5,
             background: colors.background3,
+            marginLeft:20
           }}
         >
           <Typography

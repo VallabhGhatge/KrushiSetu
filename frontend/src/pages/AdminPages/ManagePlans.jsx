@@ -7,6 +7,8 @@ import {
   TextField,
   Grid,
   IconButton,
+  Popper,
+  Fade,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
@@ -14,6 +16,7 @@ import SaveIcon from "@mui/icons-material/Save";
 import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from '@mui/icons-material/Cached';
 import { fonts, size, colors } from "../../ColorFont/color";
+import PopupState, { bindPopper, bindToggle } from "material-ui-popup-state";
 
 const ManagePlans = () => {
   const [plans, setPlans] = useState([]);
@@ -255,7 +258,7 @@ const ManagePlans = () => {
               <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle}}>{plan.name}</Typography>
               <Box>
                 <IconButton onClick={() => handleEdit(plan)} color="primary">
-                  <EditIcon sx={{color:colors.primary_dark}} />
+                  <EditIcon sx={{color:colors.primary_dark}}  />
                 </IconButton>
                 <IconButton
                   onClick={() => handleDelete(plan._id)}

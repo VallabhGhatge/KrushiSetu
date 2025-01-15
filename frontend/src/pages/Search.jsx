@@ -26,7 +26,9 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
-import { RestartAlt, SwapVert } from "@mui/icons-material";
+import { Favorite, FavoriteBorder, RestartAlt, SwapVert } from "@mui/icons-material";
+
+
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -38,7 +40,11 @@ const MenuProps = {
     },
   },
 };
+
+
 const Search = ({ userData, keyword }) => {
+
+
   const [plots, setPlots] = useState([]);
   const location = useLocation();
   const [filterCategory, setFilterCategory] = useState([]);
@@ -52,6 +58,8 @@ const Search = ({ userData, keyword }) => {
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
   const role = userData?.role;
+    const [wishlist, setWishlist] = useState(userData?.wishlist);
+  
 
   const handleSearch = async () => {
     // if (keyword.trim() === "") {
@@ -120,6 +128,29 @@ const Search = ({ userData, keyword }) => {
     console.log("Page changed", value);
   };
 
+  const handleWishlist = (plotId) => {
+    const action = wishlist?.includes(plotId) ? "remove" : "add";
+    fetch("http://localhost:5000/api/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: userData?._id,
+        plotId,
+        action,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (action === "add") {
+          setWishlist([...wishlist, plotId]);
+        } else {
+          setWishlist(wishlist.filter((id) => id !== plotId));
+        }
+      })
+      .catch((error) => console.error(error));
+  };
 
   if (!pageData) {
     return (
@@ -154,7 +185,15 @@ const Search = ({ userData, keyword }) => {
           </Box>
         </Box>
 
-        <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:4}}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 4,
+          }}
+        >
           <Card
             sx={{
               width: 320,
@@ -174,7 +213,7 @@ const Search = ({ userData, keyword }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -183,7 +222,7 @@ const Search = ({ userData, keyword }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -207,9 +246,9 @@ const Search = ({ userData, keyword }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -234,7 +273,7 @@ const Search = ({ userData, keyword }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -243,7 +282,7 @@ const Search = ({ userData, keyword }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -267,9 +306,9 @@ const Search = ({ userData, keyword }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -294,7 +333,7 @@ const Search = ({ userData, keyword }) => {
                     marginBottom: 2,
                   }}
                 >
-                <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
                 </Box>
                 <Box
                   sx={{
@@ -303,7 +342,7 @@ const Search = ({ userData, keyword }) => {
                     alignItems: "center",
                   }}
                 >
-                 <Skeleton variant="text" sx={{ width: 200, height:40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
                 </Box>
                 <Box
                   sx={{
@@ -327,9 +366,9 @@ const Search = ({ userData, keyword }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Skeleton sx={{width:200, height:100}} />
+                <Skeleton sx={{ width: 200, height: 100 }} />
                 <Button>
-                  <Skeleton sx={{width:100, height: 50}} />
+                  <Skeleton sx={{ width: 100, height: 50 }} />
                 </Button>
               </CardActions>
             </Box>
@@ -519,11 +558,11 @@ const Search = ({ userData, keyword }) => {
                     indicators={false}
                     navButtonsAlwaysVisible
                     navButtonsProps={{
-                        style: {
-                          backgroundColor: colors.background,
-                          opacity: "30%",
-                          color: colors.primary_dark,
-                        },
+                      style: {
+                        backgroundColor: colors.background,
+                        opacity: "30%",
+                        color: colors.primary_dark,
+                      },
                     }}
                   >
                     {plot.photos.map((photo, idx) => (
@@ -579,10 +618,10 @@ const Search = ({ userData, keyword }) => {
                 >
                   <Typography
                     sx={{
-                      color:colors.primary_dark,
+                      color: colors.primary_dark,
                       fontWeight: 600,
                       display: "inline",
-                      fontFamily:fonts.poppins
+                      fontFamily: fonts.poppins,
                     }}
                   >
                     {plot.category.map((category, i) => {
@@ -598,7 +637,11 @@ const Search = ({ userData, keyword }) => {
                   <Chip
                     size="small"
                     label="For Sale"
-                    sx={{ background:colors.primary, color: "black", fontFamily:fonts.poppins }}
+                    sx={{
+                      background: colors.primary,
+                      color: "black",
+                      fontFamily: fonts.poppins,
+                    }}
                   />
                 </Box>
                 <Box
@@ -608,8 +651,16 @@ const Search = ({ userData, keyword }) => {
                     alignItems: "center",
                   }}
                 >
-                  <LocationOnIcon sx={{width:18, color:colors.primary_dark}}/>
-                  <Typography sx={{ fontSize:size.formLabel, color:colors.primary_dark, fontFamily:fonts.poppins }}>
+                  <LocationOnIcon
+                    sx={{ width: 18, color: colors.primary_dark }}
+                  />
+                  <Typography
+                    sx={{
+                      fontSize: size.formLabel,
+                      color: colors.primary_dark,
+                      fontFamily: fonts.poppins,
+                    }}
+                  >
                     {plot.state || "Unknown State"},{" "}
                     {plot.taluka || "Unknown Taluka"},{" "}
                     {plot.village || "Unknown Village"}
@@ -620,12 +671,48 @@ const Search = ({ userData, keyword }) => {
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
+                    justifyContent: "space-between",
                     marginTop: 2,
                     gap: 1,
                   }}
                 >
-                  <Typography sx={{ fontWeight:600, color:colors.primary_dark, fontFamily:fonts.poppins }}>Area:</Typography>
-                  <Typography sx={{fontSize:size.formLabel, fontFamily:fonts.poppins, color:colors.primary_dark}}>{plot.area || "N/A"} Ghuntas</Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 1,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                        fontFamily: fonts.poppins,
+                      }}
+                    >
+                      Area:
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: size.formLabel,
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {plot.area || "N/A"} Ghuntas
+                    </Typography>
+                  </Box>
+                  <Button
+                    onClick={() => handleWishlist(plot._id)}
+                    sx={{ minWidth: 0, padding: 0.5 }}
+                  >
+                    {wishlist?.includes(plot._id) ? (
+                      <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                    ) : (
+                      <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                    )}
+                  </Button>
                 </Box>
               </CardContent>
               <CardActions
@@ -638,12 +725,20 @@ const Search = ({ userData, keyword }) => {
                   borderTop: "0.5px solid gray",
                 }}
               >
-                <Typography sx={{fontFamily:fonts.poppins, color:colors.primary_dark, fontWeight:600}}>₹{plot.amount || "N/A"}</Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    color: colors.primary_dark,
+                    fontWeight: 600,
+                  }}
+                >
+                  ₹{plot.amount || "N/A"}
+                </Typography>
 
                 <Button
                   variant="contained"
                   size="small"
-                  sx={{ backgroundImage:colors.button }}
+                  sx={{ backgroundImage: colors.button }}
                 >
                   View Details
                 </Button>

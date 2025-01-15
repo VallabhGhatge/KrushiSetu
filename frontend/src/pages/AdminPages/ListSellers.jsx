@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Avatar, Box, Paper, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
 
@@ -58,12 +58,14 @@ const ListSellers = () => {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            gap: 8,
+            gap: 10,
             flexWrap: "wrap",
           }}
         >
           {sellers.map((seller) => (
-            <Box key={seller._id} sx={{ width: "20%" }}>
+            <Box key={seller._id} sx={{ width: "28%" }}>
+              <Paper elevation={4} sx={{padding:2, display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center'}}>
+                <Avatar sx={{marginBottom:1}}/>
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
@@ -71,7 +73,7 @@ const ListSellers = () => {
                   color: colors.primary_dark,
                   marginBottom: 1,
                 }}
-              >
+                >
                 {seller.firstName} {seller.lastName}
               </Typography>
               <Typography
@@ -81,7 +83,7 @@ const ListSellers = () => {
                   marginBottom: 1,
                 }}
               >
-                Email: {seller.email}
+                {seller.email}
               </Typography>
               <Typography
                 sx={{
@@ -90,7 +92,7 @@ const ListSellers = () => {
                   marginBottom: 1,
                 }}
               >
-                Phone: {seller.phoneNumber}
+                {seller.phoneNumber}
               </Typography>
               <Typography
                 sx={{
@@ -98,9 +100,10 @@ const ListSellers = () => {
                   fontSize: size.formLabel,
                   marginBottom: 1,
                 }}
-              >
-                Location: {seller.state}, {seller.country}
+                >
+                {seller.state}, {seller.country}
               </Typography>
+                </Paper>
             </Box>
           ))}
         </Box>
