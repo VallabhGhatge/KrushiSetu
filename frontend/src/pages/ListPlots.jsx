@@ -86,8 +86,10 @@ const ListPlots = ({ userData, setUserData }) => {
   const role = userData?.role;
   const userId = userData?._id;
   const URI = "http://localhost:5000";
-  const [wishlist, setWishlist] = useState(userData?.wishlist);
 
+  const [editPlot, setEditPlot] = useState(null);
+  const [wishlist, setWishlist] = useState(userData?.wishlist);
+  const [isChange, setIsChange] = useState(false);
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
@@ -152,7 +154,7 @@ const ListPlots = ({ userData, setUserData }) => {
         // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy, available]);
+  }, [filterCategory, state, tehsil, page, sortBy, available, userData]);
 
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
@@ -224,10 +226,14 @@ const ListPlots = ({ userData, setUserData }) => {
     })
       .then((response) => response.json())
       .then((data) => {
+        console.log("userdaata", data);
         if (data.message === "Plot details already viewed") {
           setSelectedPlot(plot);
           setOpenPopup(true);
         } else {
+          // Decrement noOfContacts and update userData
+
+          console.log("before update", data.user);
           setUserData(data.user);
           setSelectedPlot(plot);
           setOpenPopup(true);
@@ -259,6 +265,12 @@ const ListPlots = ({ userData, setUserData }) => {
     setPage(value);
 
     // console.log("Page changed", value);
+  };
+
+  // edit form function
+
+  const handleEditPlot = (plot) => {
+    setEditPlot(plot);
   };
 
   const handleChangeCat = (event) => {
@@ -973,6 +985,7 @@ const ListPlots = ({ userData, setUserData }) => {
             <ContactPopup
               open={openPopup}
               onClose={() => {
+                setIsChange(!isChange);
                 setOpenPopup(false);
                 setSelectedPlot(null);
               }}

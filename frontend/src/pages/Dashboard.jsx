@@ -745,7 +745,7 @@ const Dashboard = (props) => {
         return (
           <ListPlots
             userData={userDataMongoDb}
-            serUserData={setUserDataMongoDb}
+            setUserData={setUserDataMongoDb}
           />
         );
       case "/manage-plans":
@@ -761,7 +761,7 @@ const Dashboard = (props) => {
         return (
           <PlansPricing
             userData={userDataMongoDb}
-            serUserData={setUserDataMongoDb}
+            setUserData={setUserDataMongoDb}
           />
         );
       case "/profile":
