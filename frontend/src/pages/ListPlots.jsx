@@ -108,7 +108,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const [openPopup, setOpenPopup] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
-
+  const [showContact, setShowContact] = useState(false);
   const handleClearFilter = (event) => {
     setFilterCategory([]);
     setState("");
@@ -197,12 +197,14 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  // Handle View Details button click
   const handleGetContact = (plot) => {
-    const userId = userData._id;
-    const plotId = plot._id;
+    const userId = userData?._id;
+    const plotId = plot?._id;
 
-    if (userData.noOfContacts <= 0) {
+    if (!userData) {
+      alert("Please login to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
       if (!userData?.purchasedPlots?.includes(plotId)) {
         setOpenUpgradePopup(true);
@@ -226,9 +228,9 @@ const ListPlots = ({ userData, setUserData }) => {
           setSelectedPlot(plot);
           setOpenPopup(true);
         } else {
+          setUserData(data.user);
           setSelectedPlot(plot);
           setOpenPopup(true);
-          setUserData(data.user);
         }
       })
       .catch((error) => console.error(error));
@@ -840,9 +842,11 @@ const ListPlots = ({ userData, setUserData }) => {
                       ) : (
                         <Chip
                           size="small"
-                          label="For Sale"
+                          label={plot?.isAvailable ? "For Sale" : "Sold"}
                           sx={{
-                            background: colors.primary,
+                            background: plot?.isAvailable
+                              ? colors.primary
+                              : colors.sold,
                             color: "black",
                             fontFamily: fonts.poppins,
                           }}
@@ -907,16 +911,18 @@ const ListPlots = ({ userData, setUserData }) => {
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
                       </Box>
-                      <Button
-                        onClick={() => handleWishlist(plot._id)}
-                        sx={{ minWidth: 0, padding: 0.5 }}
-                      >
-                        {wishlist?.includes(plot._id) ? (
-                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                        ) : (
-                          <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                        )}
-                      </Button>
+                      {isBuyer && (
+                        <Button
+                          onClick={() => handleWishlist(plot._id)}
+                          sx={{ minWidth: 0, padding: 0.5 }}
+                        >
+                          {wishlist?.includes(plot._id) ? (
+                            <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                          ) : (
+                            <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                          )}
+                        </Button>
+                      )}
                     </Box>
                   </CardContent>
                   <CardActions
@@ -940,14 +946,25 @@ const ListPlots = ({ userData, setUserData }) => {
                       ₹{plot.amount || "N/A"}
                     </Typography>
 
-                    <Button
-                      variant="contained"
-                      size="small"
-                      sx={{ backgroundImage: colors.button }}
-                      onClick={() => handleGetContact(plot)}
-                    >
-                      Get Contact
-                    </Button>
+                    {/* Conditional Rendering */}
+
+                    {userData?.role == "Seller" ? (
+                      <>
+                        <p>{plot.contactNumber}</p>
+                        <button>edit</button>
+                      </>
+                    ) : userData?.purchasedPlots?.includes(plot._id) ? (
+                      <p>{plot.contactNumber || "no phone number"}</p>
+                    ) : (
+                      <Button
+                        variant="contained"
+                        size="small"
+                        sx={{ backgroundImage: colors.button }}
+                        onClick={() => handleGetContact(plot)}
+                      >
+                        Get Contact
+                      </Button>
+                    )}
                   </CardActions>
                 </Box>
               </Card>
@@ -955,7 +972,10 @@ const ListPlots = ({ userData, setUserData }) => {
 
             <ContactPopup
               open={openPopup}
-              onClose={() => setOpenPopup(false)}
+              onClose={() => {
+                setOpenPopup(false);
+                setSelectedPlot(null);
+              }}
               contactNumber={selectedPlot?.contactNumber}
             />
           </Box>

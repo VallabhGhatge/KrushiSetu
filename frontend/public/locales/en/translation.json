@@ -43,6 +43,7 @@
   "dashboard": "Dashboard",
   "search": "Search",
   "list-plot": "List Plots",
+  "view-plot": "View Plot",
   "list-all-plots": "List All Plots",
   "plans-pricing": "Plans & Pricing",
   "profile": "Profile",
@@ -51,7 +52,7 @@
   "about": "About",
   "support": "Support",
   "madeWithLove": "© Made with love by Krushi Setu",
-  "changeLanguage":"Change Language",
+  "changeLanguage": "Change Language",
 
   "listBuyers": "Buyers List",
   "listSellers": "Sellers List",
