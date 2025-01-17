@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Box, Paper, Typography, Button } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
 
-const PlansPricing = ({ userData }) => {
+const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
 
   const [plans, setPlans] = useState([]);
@@ -12,6 +12,8 @@ const PlansPricing = ({ userData }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
+  const userDataRef = useRef(userData);
+
   useEffect(() => {
     if (role == "Buyer") {
       setIsBuyer(true);
@@ -31,9 +33,21 @@ const PlansPricing = ({ userData }) => {
       }
     };
 
-    fetchPlans();
-  }, []);
+    const fetchUserData = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/user/${userData?._id}`
+        );
+        const data = await response.json();
+        userDataRef.current = data;
+      } catch (error) {
+        console.error("Error fetching user data:", error);
+      }
+    };
 
+    fetchPlans();
+    fetchUserData();
+  }, [userData]); // Add noOfContacts to the dependency array
   const handleChoosePlan = (plan) => {
     setSelectedPlan(plan);
     setIsPopupOpen(true);
@@ -58,6 +72,11 @@ const PlansPricing = ({ userData }) => {
           console.log("Plan purchase response:", data);
           alert("Plan purchased successfully!");
           setIsPopupOpen(false);
+          // Update the userData with the new number of contacts
+          setUserData(data.user);
+          userData.noOfContact = data.noOfContact;
+          // Update the state with the new userData
+          userData = { ...userData };
         } else {
           const errorData = await response.json();
           console.error("Failed to purchase the plan:", errorData);

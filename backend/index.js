@@ -35,6 +35,7 @@ userSchema = new mongoose.Schema({
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   noOfContacts: { type: Number, default: 0 },
   purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+  purchasedPlans: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plans" }],
 });
 
 const User = mongoose.model("User", userSchema);
@@ -117,6 +118,39 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
   }
 });
 
+// api for purchasedPlots
+
+app.get("/api/purchasedPlots/:userId", async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId).populate("purchasedPlots");
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    res.status(200).json({ purchasedPlots: user.purchasedPlots });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching purchasedPlots", error });
+  }
+});
+
+// api to display purchased plans purchasedPlans
+app.get("/api/purchasedPlans/:userId", async (req, res) => {
+  const { userId } = req.params;
+  try {
+    const user = await User.findById(userId).populate("purchasedPlans");
+    console.log("user data", user);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    res.status(200).json({ purchasedPlans: user.purchasedPlans });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching purchasedPlans", error });
+  }
+});
+
 const plotSchema = new mongoose.Schema({
   country: { type: String, required: true },
   state: { type: String, required: true },
@@ -179,6 +213,49 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 
 app.use(express.json());
 
+// update plot details
+// index.js
+app.put("/api/plots/update/:id", async (req, res) => {
+  const { id } = req.params;
+  const {
+    country,
+    state,
+    taluka,
+    village,
+    area,
+    amount,
+    contactNumber,
+    category,
+  } = req.body;
+
+  try {
+    const plot = await Plot.findByIdAndUpdate(
+      id,
+      {
+        country,
+        state,
+        taluka,
+        village,
+        area,
+        amount,
+        contactNumber,
+        category,
+      },
+      { new: true }
+    );
+
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+
+    res
+      .status(200)
+      .json({ message: "Plot details updated successfully", plot });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating plot details", error });
+  }
+});
+
 app.get("/search/:key", async (req, res) => {
   try {
     const keyword = req.params.key;
@@ -209,8 +286,7 @@ app.get("/api/plots", async (req, res) => {
     var sorting;
 
     if (category) {
-      const categories = category.split(","); // Split the category string by comma
-
+      const categories = category.split(",");
       if (categories.length > 0) {
         query.category = { $in: categories };
       }
@@ -363,6 +439,26 @@ app.get("/api/users/buyer", async (req, res) => {
   }
 });
 
+// Update user details
+app.put("/api/users/:id", async (req, res) => {
+  const { id } = req.params;
+  const { noOfContacts } = req.body;
+
+  try {
+    const user = await User.findByIdAndUpdate(
+      id,
+      { noOfContacts },
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating user details", error });
+  }
+});
+
 // Plan Schema
 const plansBuyer = new mongoose.Schema({
   name: String,
@@ -443,7 +539,6 @@ app.delete("/api/plans/:id", async (req, res) => {
     res.status(500).json({ message: "Error deleting plan", error });
   }
 });
-
 // api fgor nuying contact no.
 app.post("/api/buy-plan", async (req, res) => {
   const { userId, planId } = req.body;
@@ -456,17 +551,23 @@ app.post("/api/buy-plan", async (req, res) => {
 
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User    not found" });
     }
 
-    // Log the current number of contacts before updating
-    console.log(` contacts before : ${user.contacts}`);
+    // Check if the plan is already in the user's purchased plans
+    if (user.purchasedPlans.includes(planId)) {
+      // If plan is already purchased, only add noOfContacts
+      user.noOfContacts += plan.contacts;
+      await user.save();
+      return res
+        .status(200)
+        .json({ message: "Plan already purchased, contacts added", user });
+    }
 
+    // Add the plan to the user's purchased plans
+    user.purchasedPlans.push(planId);
     user.noOfContacts += plan.contacts; // Increment user's contacts
     await user.save();
-
-    // Log the updated number of contacts
-    console.log(`  contacts after : ${user.noOfContacts}`);
 
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {

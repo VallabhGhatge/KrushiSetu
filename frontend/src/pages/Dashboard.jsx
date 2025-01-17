@@ -41,6 +41,7 @@ import {
   Moving,
   AccountCircle,
   SupportAgent,
+  HistoryEduOutlined,
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
@@ -59,6 +60,7 @@ import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
 import { dark } from "@mui/material/styles/createPalette";
 import { changeLanguage } from "i18next";
+import ViewedPlots from "./ViewedPlots";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -215,12 +217,22 @@ function ToolbarActionsSearch({
           >
             <Language fontSize="large" />
           </IconButton>
-          <StyledFavoriteIcon fontSize="large" color="success" />
-          <StyledButton variant="contained">
+          <FavoriteIcon
+            fontSize="large"
+            sx={{ color: colors.primary_dark }}
+            onClick={() => {
+              onWishlistClick();
+            }}
+          />{" "}
+          <StyledButton
+            onClick={() => {
+              onUpgradePlansClick();
+            }}
+            variant="contained"
+          >
             {t("upgrade")}
             <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
           </StyledButton>
-
           <StyledButton variant="contained" onClick={() => navigate("/signup")}>
             {t("login")}
           </StyledButton>
@@ -576,7 +588,7 @@ const Dashboard = (props) => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [isAutoFocusSearchOn, setIsAutoFocusSearchOn] = useState(false);
-  const [isSeller, setIsSeller] = useState(true);
+  const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   // Define a function to update the router's pathname to "/search"
   const handleSearchInputClick = () => {
@@ -685,7 +697,7 @@ const Dashboard = (props) => {
           },
         ]
       : [
-          ...(isBuyer
+          ...(isSeller
             ? [
                 {
                   segment: "list-property",
@@ -712,6 +724,11 @@ const Dashboard = (props) => {
                   segment: "wishlist/:userId",
                   title: t("wishlist"),
                   icon: <FavoriteIcon />,
+                },
+                {
+                  segment: "viewed-plots/:userId",
+                  title: "viewed plots",
+                  icon: <HistoryEduOutlined />,
                 },
               ]
             : []),
@@ -751,7 +768,7 @@ const Dashboard = (props) => {
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
       case "/list-buyers":
-        return isAdmin ? <ListBuyers /> : <Home />;
+        return isAdmin ? <ListBuyers userData={userDataMongoDb} /> : <Home />;
       case "/list-sellers":
         return isAdmin ? <ListSellers /> : <Home />;
       case "/list-all-plots":
@@ -768,6 +785,8 @@ const Dashboard = (props) => {
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
         return <Wishlist userData={userDataMongoDb} />;
+      case "/viewed-plots/:userId":
+        return <ViewedPlots userData={userDataMongoDb} />;
       case "/settings":
         return <Settings />;
       case "/about":

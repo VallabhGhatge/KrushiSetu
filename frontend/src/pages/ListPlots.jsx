@@ -13,6 +13,8 @@ import {
   styled,
   Switch,
 } from "@mui/material";
+import Backdrop from "@mui/material/Backdrop";
+
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -36,6 +38,8 @@ import {
   SwapVert,
 } from "@mui/icons-material";
 import ContactPopup from "../components/ViewDetails";
+import EditPlot from "./EditPlot";
+import { Link } from "react-router-dom";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -110,7 +114,9 @@ const ListPlots = ({ userData, setUserData }) => {
   const [openPopup, setOpenPopup] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
-  const [showContact, setShowContact] = useState(false);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [plotDetails, setPlotDetails] = useState();
+  const [isModalClosed, setIsModalClosed] = useState(false);
   const handleClearFilter = (event) => {
     setFilterCategory([]);
     setState("");
@@ -151,11 +157,27 @@ const ListPlots = ({ userData, setUserData }) => {
       .then((data) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
-        // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy, available, userData]);
+    setIsModalClosed(false);
+  }, [
+    filterCategory,
+    state,
+    tehsil,
+    page,
+    sortBy,
+    available,
+    userData,
+    isModalClosed,
+  ]);
 
+  const handleUpdatePlot = (updatedPlot) => {
+    setPlots((prevPlots) =>
+      prevPlots.map((plot) =>
+        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
+      )
+    );
+  };
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
@@ -229,6 +251,7 @@ const ListPlots = ({ userData, setUserData }) => {
         console.log("userdaata", data);
         if (data.message === "Plot details already viewed") {
           setSelectedPlot(plot);
+
           setOpenPopup(true);
         } else {
           // Decrement noOfContacts and update userData
@@ -236,11 +259,13 @@ const ListPlots = ({ userData, setUserData }) => {
           console.log("before update", data.user);
           setUserData(data.user);
           setSelectedPlot(plot);
+
           setOpenPopup(true);
         }
       })
       .catch((error) => console.error(error));
   };
+
   // delete btn
   // const handleDelete = (id) => {
   //   fetch(`${URI}/api/plots/${id}`, {
@@ -270,7 +295,16 @@ const ListPlots = ({ userData, setUserData }) => {
   // edit form function
 
   const handleEditPlot = (plot) => {
+    console.log("plot details after click on edit plot", plot);
     setEditPlot(plot);
+    setPlotDetails(plot);
+
+    setOpenEditModal(true);
+  };
+
+  const handleCloseEditModal = () => {
+    setOpenEditModal(false);
+    setIsModalClosed((prev) => !prev);
   };
 
   const handleChangeCat = (event) => {
@@ -963,7 +997,38 @@ const ListPlots = ({ userData, setUserData }) => {
                     {userData?.role == "Seller" ? (
                       <>
                         <p>{plot.contactNumber}</p>
-                        <button>edit</button>
+                        <Box>
+                          <button onClick={() => handleEditPlot(plot)}>
+                            edit
+                          </button>
+                          <Modal
+                            open={openEditModal}
+                            onClose={handleCloseEditModal}
+                            aria-labelledby="modal-modal-title"
+                            aria-describedby="modal-modal-description"
+                            slots={{ backdrop: Backdrop }}
+                          >
+                            <Box
+                              sx={{
+                                position: "absolute",
+                                top: "50%",
+                                left: "50%",
+                                transform: "translate(-50%, -50%)",
+                                width: 400,
+                                bgcolor: "background.paper",
+                                border: "2px solid #000",
+                                boxShadow: 24,
+                                p: 4,
+                              }}
+                            >
+                              <EditPlot
+                                plot={editPlot}
+                                onClose={handleCloseEditModal}
+                                onUpdate={handleUpdatePlot}
+                              />
+                            </Box>
+                          </Modal>
+                        </Box>
                       </>
                     ) : userData?.purchasedPlots?.includes(plot._id) ? (
                       <p>{plot.contactNumber || "no phone number"}</p>
