@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Box, Paper, Typography, Button } from "@mui/material";
+import { Box, Paper, Typography, Button, Skeleton } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
@@ -13,6 +13,27 @@ const PlansPricing = ({ userData, setUserData }) => {
   const [isBuyer, setIsBuyer] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
   const userDataRef = useRef(userData);
+  const [loading, setLoading] = useState(true); // State to handle loading state
+  const [error, setError] = useState(null); // State to handle error
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/users/seller");
+        if (!response.ok) {
+          throw new Error("Failed to fetch sellers");
+        }
+        const data = await response.json();
+        setPlans(data); // Update the sellers state with the fetched data
+      } catch (error) {
+        setError(error.message); // Set error message if something goes wrong
+      } finally {
+        setLoading(false); // Set loading to false after the request completes
+      }
+    };
+
+    fetchPlans();
+  }, []);
 
   useEffect(() => {
     if (role == "Buyer") {
@@ -88,6 +109,193 @@ const PlansPricing = ({ userData, setUserData }) => {
       }
     };
 
+    if (!loading) {
+      return (
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: 5,
+            }}
+          >
+            <Skeleton variant="text" sx={{ width: 300, height: 50 }} />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Skeleton variant="text" sx={{ width: 500, height: 30 }} />
+          </Box>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 3,
+              margin: 4,
+              marginTop: 5,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 2,
+              }}
+            >
+              <Paper
+                sx={{
+                  padding: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: 5,
+                }}
+              >
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Box
+                  sx={{
+                    marginBottom: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+                </Box>
+                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginTop: 5,
+                  }}
+                >
+                  <Button>
+                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
+                  </Button>
+                </Box>
+                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+              </Paper>
+
+              <Paper
+                sx={{
+                  padding: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: 5,
+                }}
+              >
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Box
+                  sx={{
+                    marginBottom: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+                </Box>
+                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginTop: 5,
+                  }}
+                >
+                  <Button>
+                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
+                  </Button>
+                </Box>
+                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+              </Paper>
+
+              <Paper
+                sx={{
+                  padding: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: 5,
+                }}
+              >
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Box
+                  sx={{
+                    marginBottom: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+                </Box>
+                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginTop: 5,
+                  }}
+                >
+                  <Button>
+                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
+                  </Button>
+                </Box>
+                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
+              </Paper>
+            </Box>
+          </Box>
+        </Box>
+      );
+    }
+
+    if (error) {
+      return <div>Error: {error}</div>;
+    }
+
     return (
       <Box
         sx={{
@@ -96,8 +304,9 @@ const PlansPricing = ({ userData, setUserData }) => {
           left: 0,
           width: "100%",
           height: "100%",
-          backgroundColor: "rgba(0, 0, 0, 0.5)",
+          backgroundColor: "rgba(95, 90, 90, 0.42)",
           display: "flex",
+          flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
           zIndex: 1000,
@@ -106,9 +315,10 @@ const PlansPricing = ({ userData, setUserData }) => {
         <Paper
           sx={{
             padding: 4,
-            width: "30%",
+            width: "25%",
             borderRadius: 5,
             background: colors.background3,
+            marginLeft: 20,
           }}
         >
           <Typography

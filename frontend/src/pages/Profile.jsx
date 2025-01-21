@@ -274,19 +274,36 @@ const Profile = ({ userData }) => {
               {t("Email")}: {userDetails.email}
             </Typography>
           </Box>
-          <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
             <Avatar
               src={userDetails.photoURL}
               sx={{
                 width: 50,
                 height: 50,
                 display: "flex",
+                flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
               }}
             >
               {userDetails.username.charAt(0).toUpperCase()}
             </Avatar>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                color: colors.primary_dark,
+              }}
+            >
+              {userData.role}
+            </Typography>
           </Box>
         </Box>
       </Box>
@@ -376,6 +393,15 @@ const Profile = ({ userData }) => {
               gap: 2,
             }}
           >
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, color: colors.text }}
+              >
+                {t("gender")}
+              </Typography>
+              <TextField value={userData.gender} disabled size="small" />
+            </Box>
+
             <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
               <Typography
                 sx={{ fontFamily: fonts.poppins, color: colors.text }}

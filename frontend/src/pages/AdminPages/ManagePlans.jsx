@@ -7,17 +7,23 @@ import {
   TextField,
   Grid,
   IconButton,
+  Popper,
+  Fade,
+  Skeleton,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from '@mui/icons-material/Cached';
+import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
+import PopupState, { bindPopper, bindToggle } from "material-ui-popup-state";
 
 const ManagePlans = () => {
   const [plans, setPlans] = useState([]);
   const [editingPlan, setEditingPlan] = useState(null);
+  const [loading, setLoading] = useState(true); // State to handle loading state
+  const [error, setError] = useState(null); // State to handle error
   const [newPlan, setNewPlan] = useState({
     name: "",
     originalPrice: "",
@@ -27,6 +33,25 @@ const ManagePlans = () => {
   });
 
   const updateFormRef = useRef(null);
+
+  useEffect(() => {
+    const fetchPlans = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/users/seller");
+        if (!response.ok) {
+          throw new Error("Failed to fetch sellers");
+        }
+        const data = await response.json();
+        setPlans(data); // Update the sellers state with the fetched data
+      } catch (error) {
+        setError(error.message); // Set error message if something goes wrong
+      } finally {
+        setLoading(false); // Set loading to false after the request completes
+      }
+    };
+
+    fetchPlans();
+  }, []);
 
   // Fetch all plans
   useEffect(() => {
@@ -123,6 +148,141 @@ const ManagePlans = () => {
       console.error("Error adding plan:", error);
     }
   };
+
+  if (loading) {
+    return (
+      <Box sx={{ margin: "20px" }}>
+        <Skeleton variant="text" sx={{ widows: 300, height: 40 }} />
+        <Paper sx={{ padding: "20px", marginTop: 2 }}>
+          <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
+            </Grid>
+            <Grid item xs={12}>
+              <Skeleton variant="text" sx={{ widows: 600, height: 50 }} />
+            </Grid>
+            <Grid
+              item
+              xs={12}
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "flex-end",
+                alignItems: "center",
+              }}
+            >
+              <Button>
+                <Skeleton variant="text" sx={{ widows: 100, height: 50 }} />
+              </Button>
+            </Grid>
+          </Grid>
+        </Paper>
+
+        <Paper
+          sx={{
+            padding: 2,
+            marginTop: 2,
+            marginTop: 8,
+          }}
+        >
+          <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+
+          {plans.map((plan) => (
+            <Box key={plan._id} sx={{ marginBottom: 2, padding: 2 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
+                <Box>
+                  <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+
+                  <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+                </Box>
+
+                <Box>
+                  <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+
+                  <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
+                </Box>
+              </Box>
+            </Box>
+          ))}
+        </Paper>
+
+        {editingPlan && (
+          <Paper
+            ref={updateFormRef}
+            sx={{ padding: 2, marginTop: 2 }}
+          >
+           <Skeleton variant="text" sx={{widows:250,height:40}} />
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{widows:300,height:50}} />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{widows:300,height:50}} />
+
+              </Grid>
+              <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{widows:300,height:50}} />
+
+              </Grid>
+              <Grid item xs={12} sm={6}>
+              <Skeleton variant="text" sx={{widows:300,height:50}} />
+
+              </Grid>
+              <Grid item xs={12}>
+              <Skeleton variant="text" sx={{widows:600,height:50}} />
+
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "flex-end",
+                  alignItems: "center",
+                }}
+              >
+                <Button>
+              <Skeleton variant="text" sx={{widows:100,height:50}} />
+                </Button>
+              </Grid>
+            </Grid>
+          </Paper>
+        )}
+      </Box>
+    );
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   return (
     <Box sx={{ margin: "20px" }}>
@@ -252,28 +412,71 @@ const ManagePlans = () => {
                 alignItems: "center",
               }}
             >
-              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle}}>{plan.name}</Typography>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
+              >
+                {plan.name}
+              </Typography>
               <Box>
                 <IconButton onClick={() => handleEdit(plan)} color="primary">
-                  <EditIcon sx={{color:colors.primary_dark}} />
+                  <EditIcon sx={{ color: colors.primary_dark }} />
                 </IconButton>
                 <IconButton
                   onClick={() => handleDelete(plan._id)}
                   color="secondary"
                 >
-                  <DeleteIcon sx={{color:colors.primary_dark}} />
+                  <DeleteIcon sx={{ color: colors.primary_dark }} />
                 </IconButton>
               </Box>
             </Box>
-            <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', gap:10}}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
               <Box>
-                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Original Price: {plan.originalPrice}</Typography>
-              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Discounted Price: {plan.discountedPrice}</Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Original Price: {plan.originalPrice}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Discounted Price: {plan.discountedPrice}
+                </Typography>
               </Box>
 
               <Box>
-                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Renewal Price: {plan.renewalPrice}</Typography>
-              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, marginBottom:1}}>Contacts: {plan.contacts}</Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Renewal Price: {plan.renewalPrice}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Contacts: {plan.contacts}
+                </Typography>
               </Box>
             </Box>
           </Box>
@@ -281,12 +484,24 @@ const ManagePlans = () => {
       </Paper>
 
       {editingPlan && (
-        <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2, border:'1px solid gray' }}>
-          <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle, color:colors.primary_dark, marginBottom:2}}>Edit Plan</Typography>
+        <Paper
+          ref={updateFormRef}
+          sx={{ padding: 2, marginTop: 2, border: "1px solid gray" }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.subtitle,
+              color: colors.primary_dark,
+              marginBottom: 2,
+            }}
+          >
+            Edit Plan
+          </Typography>
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
               <TextField
-              size="small"
+                size="small"
                 label="Plan Name"
                 name="name"
                 value={editingPlan.name}
@@ -296,7 +511,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-              size="small"
+                size="small"
                 label="Original Price"
                 name="originalPrice"
                 value={editingPlan.originalPrice}
@@ -316,7 +531,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-              size="small"
+                size="small"
                 label="Renewal Price"
                 name="renewalPrice"
                 value={editingPlan.renewalPrice}
@@ -326,7 +541,7 @@ const ManagePlans = () => {
             </Grid>
             <Grid item xs={12}>
               <TextField
-              size="small"
+                size="small"
                 label="Contacts"
                 name="contacts"
                 value={editingPlan.contacts}
@@ -334,12 +549,24 @@ const ManagePlans = () => {
                 fullWidth
               />
             </Grid>
-            <Grid item xs={12} sx={{display:'flex', flexDirection:'row', justifyContent:'flex-end', alignItems:'center'}}>
+            <Grid
+              item
+              xs={12}
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "flex-end",
+                alignItems: "center",
+              }}
+            >
               <Button
                 variant="contained"
                 onClick={handleSave}
-                endIcon={<CachedIcon/>}
-                sx={{fontFamily:fonts.poppins, backgroundImage:colors.button}}
+                endIcon={<CachedIcon />}
+                sx={{
+                  fontFamily: fonts.poppins,
+                  backgroundImage: colors.button,
+                }}
               >
                 Update
               </Button>

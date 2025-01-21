@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Avatar, Box, Paper, Skeleton, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
 
@@ -29,7 +29,79 @@ const ListSellers = () => {
 
   // Display loading state
   if (loading) {
-    return <div>Loading sellers...</div>;
+    return (
+      <Box sx={{ margin: "20px" }}>
+        <Skeleton variant="text" sx={{ width: 300, height: 40, marginBottom:5 }} />
+       
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 10,
+              flexWrap: "wrap",
+            }}
+          >
+  
+              <Box sx={{ width: "28%", display:'flex',flexDirection:'row', justifyContent:'center',alignItems:'center', gap:10 }}>
+                <Paper
+                  elevation={4}
+                  sx={{
+                    padding: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Paper>
+
+                <Paper
+                  elevation={4}
+                  sx={{
+                    padding: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Paper>
+
+
+                <Paper
+                  elevation={4}
+                  sx={{
+                    padding: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Paper>
+              </Box>
+            
+          </Box>
+        
+      </Box>
+    );
   }
 
   // Display error message if there's an error
@@ -58,49 +130,61 @@ const ListSellers = () => {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            gap: 8,
+            gap: 10,
             flexWrap: "wrap",
           }}
         >
           {sellers.map((seller) => (
-            <Box key={seller._id} sx={{ width: "20%" }}>
-              <Typography
+            <Box key={seller._id} sx={{ width: "28%" }}>
+              <Paper
+                elevation={4}
                 sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
+                  padding: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
-                {seller.firstName} {seller.lastName}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  marginBottom: 1,
-                }}
-              >
-                Email: {seller.email}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  marginBottom: 1,
-                }}
-              >
-                Phone: {seller.phoneNumber}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  marginBottom: 1,
-                }}
-              >
-                Location: {seller.state}, {seller.country}
-              </Typography>
+                <Avatar sx={{ marginBottom: 1 }} />
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.subtitle,
+                    color: colors.primary_dark,
+                    marginBottom: 1,
+                  }}
+                >
+                  {seller.firstName} {seller.lastName}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  {seller.email}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  {seller.phoneNumber}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  {seller.state}, {seller.country}
+                </Typography>
+              </Paper>
             </Box>
           ))}
         </Box>
