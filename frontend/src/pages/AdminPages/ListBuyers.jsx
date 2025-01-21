@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Avatar, Box, Paper, Skeleton, Typography } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
+import { AccountCircle } from "@mui/icons-material";
 
 const ListBuyers = () => {
   const [buyers, setBuyers] = useState([]);
@@ -27,7 +28,78 @@ const ListBuyers = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading buyers...</div>;
+    return (
+      <>
+        <Box sx={{ margin: "20px" }}>
+          <Skeleton variant="rectangular" sx={{ width: 300, height: 40, marginBottom:5 }} />
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              flexWrap: "wrap",
+            }}
+          >
+            <Box sx={{ width: "28%", display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:10 }}>
+              <Paper
+                elevation={4}
+                sx={{
+                  padding: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+              </Paper>
+
+              <Paper
+                elevation={4}
+                sx={{
+                  padding: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+              </Paper>
+
+              <Paper
+                elevation={4}
+                sx={{
+                  padding: 2,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Skeleton variant="circular" sx={{ width: 50, height: 50 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+              </Paper>
+            </Box>
+          </Box>
+        </Box>
+        
+      </>
+    );
   }
 
   if (error) {
@@ -48,6 +120,7 @@ const ListBuyers = () => {
         >
           Buyer Lists
         </Typography>
+
         {buyers.length > 0 ? (
           <Box
             sx={{
@@ -55,49 +128,61 @@ const ListBuyers = () => {
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
-              gap: 8,
+              gap: 10,
               flexWrap: "wrap",
             }}
           >
             {buyers.map((buyer) => (
-              <Box key={buyer._id} sx={{ width: "20%" }}>
-                <Typography
+              <Box key={buyer._id} sx={{ width: "28%" }}>
+                <Paper
+                  elevation={4}
                   sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.subtitle,
-                    color: colors.primary_dark,
-                    marginBottom: 1,
+                    padding: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
                   }}
                 >
-                  {buyer.firstName} {buyer.lastName}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
-                  }}
-                >
-                  Email: {buyer.email}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
-                  }}
-                >
-                  Phone: {buyer.phoneNumber}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
-                  }}
-                >
-                  Location: {buyer.state}, {buyer.country}
-                </Typography>
+                  <Avatar sx={{ marginBottom: 1 }} />
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.subtitle,
+                      color: colors.primary_dark,
+                      marginBottom: 1,
+                    }}
+                  >
+                    {buyer.firstName} {buyer.lastName}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      marginBottom: 1,
+                    }}
+                  >
+                    {buyer.email}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      marginBottom: 1,
+                    }}
+                  >
+                    {buyer.phoneNumber}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      marginBottom: 1,
+                    }}
+                  >
+                    {buyer.state}, {buyer.country}
+                  </Typography>
+                </Paper>
               </Box>
             ))}
           </Box>

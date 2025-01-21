@@ -6,6 +6,7 @@ import {
   FormControl,
   ListItemText,
   Pagination,
+  Skeleton,
 } from "@mui/material";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -190,6 +191,183 @@ const ListPlots = ({ userData }) => {
     setSortBy(value);
     setPage(1);
   };
+
+  if (!pageData) {
+    return (
+      <>
+        <Box sx={{ margin: "20px" }}>
+          {isSeller && showBtn && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "flex-end",
+              }}
+            >
+              <Button>
+                <Skeleton variant="text" sx={{ width: 60, height: 30 }} />
+              </Button>
+            </Box>
+          )}
+
+          {addPlots && (
+            <AddPlots
+              setShowBtn={setShowBtn}
+              setShowCard={setShowCard}
+              setAddPlots={setAddPlots}
+            />
+          )}
+        </Box>
+
+        {showCard && (
+          <>
+            <Box sx={{ display: "flex", justifyContent: "space-between" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  margin: "20px",
+                  gap: 2,
+                  marginBottom: 5,
+                }}
+              >
+                <Box>
+                  <Skeleton variant="text" sx={{ width: 200, height: 70 }} />
+                </Box>
+
+                <Box>
+                  <Skeleton variant="text" sx={{ width: 200, height: 70 }} />
+                </Box>
+
+                <Box sx={{ display: "flex", flexDirection: "row" }}>
+                  <Skeleton variant="text" sx={{ width: 200, height: 70 }} />
+                </Box>
+                <Box>
+                  <Button>
+                    <Skeleton
+                      variant="text"
+                      sx={{ width: 60, height: 60, borderRadius: 5 }}
+                    />
+                  </Button>
+                </Box>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  margin: "20px",
+                  gap: 2,
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    marginBottom: 3,
+                    alignItems: "center",
+                    gap: 1.5,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 70 }} />
+                </Box>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 3,
+                justifyContent: "space-between",
+                margin: "20px",
+                marginTop: 0,
+              }}
+            >
+              {plots.map((plot, index) => (
+                <Card>
+                  <Box>
+                    <Skeleton variant="text" sx={{ width: 250, height: 200 }} />
+                  </Box>
+
+                  <Box>
+                    <CardContent>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          marginBottom: 2,
+                        }}
+                      >
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 200, height: 40 }}
+                        />
+
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 50, height: 40 }}
+                        />
+                      </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                        }}
+                      >
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 300, height: 50 }}
+                        />
+                      </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          marginTop: 2,
+                          gap: 1,
+                        }}
+                      >
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 80, height: 30 }}
+                        />
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 80, height: 30 }}
+                        />
+                      </Box>
+                    </CardContent>
+                    <CardActions
+                      sx={{
+                        fontWeight: 600,
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      <Skeleton variant="text" sx={{ width: 50, height: 40 }} />
+
+                      <Button>
+                        <Skeleton
+                          variant="text"
+                          sx={{ width: 100, height: 50 }}
+                        />
+                      </Button>
+                    </CardActions>
+                  </Box>
+                </Card>
+              ))}
+            </Box>
+          </>
+        )}
+      </>
+    );
+  }
 
   return (
     <>
