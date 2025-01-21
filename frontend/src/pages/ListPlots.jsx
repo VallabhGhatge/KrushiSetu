@@ -7,11 +7,14 @@ import {
   FormControl,
   FormControlLabel,
   ListItemText,
+  Modal,
   Pagination,
   Skeleton,
   styled,
   Switch,
 } from "@mui/material";
+import Backdrop from "@mui/material/Backdrop";
+
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -35,6 +38,8 @@ import {
   SwapVert,
 } from "@mui/icons-material";
 import ContactPopup from "../components/ViewDetails";
+import EditPlot from "./EditPlot";
+import { Link } from "react-router-dom";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -85,8 +90,10 @@ const ListPlots = ({ userData, setUserData }) => {
   const role = userData?.role;
   const userId = userData?._id;
   const URI = "http://localhost:5000";
-  const [wishlist, setWishlist] = useState(userData?.wishlist);
 
+  const [editPlot, setEditPlot] = useState(null);
+  const [wishlist, setWishlist] = useState(userData?.wishlist);
+  const [isChange, setIsChange] = useState(false);
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
@@ -106,6 +113,10 @@ const ListPlots = ({ userData, setUserData }) => {
   const [available, setAvailable] = useState(false);
   const [openPopup, setOpenPopup] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState(null);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [plotDetails, setPlotDetails] = useState();
+  const [isModalClosed, setIsModalClosed] = useState(false);
   const handleClearFilter = (event) => {
     setFilterCategory([]);
     setState("");
@@ -146,11 +157,27 @@ const ListPlots = ({ userData, setUserData }) => {
       .then((data) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
-        // console.log("Output of API CALL", data);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy, available]);
+    setIsModalClosed(false);
+  }, [
+    filterCategory,
+    state,
+    tehsil,
+    page,
+    sortBy,
+    available,
+    userData,
+    isModalClosed,
+  ]);
 
+  const handleUpdatePlot = (updatedPlot) => {
+    setPlots((prevPlots) =>
+      prevPlots.map((plot) =>
+        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
+      )
+    );
+  };
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch("http://localhost:5000/api/wishlist", {
@@ -194,10 +221,20 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  // Handle View Details button click
-  const handleViewDetails = (plot) => {
-    const userId = userData._id;
-    const plotId = plot._id;
+  const handleGetContact = (plot) => {
+    const userId = userData?._id;
+    const plotId = plot?._id;
+
+    if (!userData) {
+      alert("Please login to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (!userData?.purchasedPlots?.includes(plotId)) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
 
     fetch("http://localhost:5000/api/view-plot-details", {
       method: "POST",
@@ -211,13 +248,19 @@ const ListPlots = ({ userData, setUserData }) => {
     })
       .then((response) => response.json())
       .then((data) => {
+        console.log("userdaata", data);
         if (data.message === "Plot details already viewed") {
           setSelectedPlot(plot);
+
           setOpenPopup(true);
         } else {
-          setSelectedPlot(plot);
-          setOpenPopup(true);
+          // Decrement noOfContacts and update userData
+
+          console.log("before update", data.user);
           setUserData(data.user);
+          setSelectedPlot(plot);
+
+          setOpenPopup(true);
         }
       })
       .catch((error) => console.error(error));
@@ -249,14 +292,26 @@ const ListPlots = ({ userData, setUserData }) => {
     // console.log("Page changed", value);
   };
 
+  // edit form function
+
+  const handleEditPlot = (plot) => {
+    console.log("plot details after click on edit plot", plot);
+    setEditPlot(plot);
+    setPlotDetails(plot);
+
+    setOpenEditModal(true);
+  };
+
+  const handleCloseEditModal = () => {
+    setOpenEditModal(false);
+    setIsModalClosed((prev) => !prev);
+  };
+
   const handleChangeCat = (event) => {
     const {
       target: { value },
     } = event;
-    setFilterCategory(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
+    setFilterCategory(typeof value === "string" ? value.split(",") : value);
     setPage(1);
   };
   const handleSort = (event) => {
@@ -514,18 +569,66 @@ const ListPlots = ({ userData, setUserData }) => {
     );
   }
 
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={style}>
+          <Typography id="modal-modal-title" variant="h6" component="h2">
+            Upgrade Your Plan
+          </Typography>
+          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+            You need to purchase a plan to view plot contact details.
+          </Typography>
+          <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+            <Button variant="contained" onClick={onClose}>
+              Close
+            </Button>
+            <Button variant="contained" color="primary" sx={{ ml: 2 }}>
+              Upgrade Plan
+            </Button>
+          </Box>
+        </Box>
+      </Modal>
+    );
+  };
   return (
     <>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
       <Box sx={{ margin: "20px" }}>
         {isSeller && showBtn && (
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: 'space-between',
+              justifyContent: "space-between",
             }}
           >
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title,fontWeight:600,color:colors.primary_dark}}>Your Plots</Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.title,
+                fontWeight: 600,
+                color: colors.primary_dark,
+              }}
+            >
+              Your Plots
+            </Typography>
             <Button
               variant="contained"
               sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
@@ -782,9 +885,11 @@ const ListPlots = ({ userData, setUserData }) => {
                       ) : (
                         <Chip
                           size="small"
-                          label="For Sale"
+                          label={plot?.isAvailable ? "For Sale" : "Sold"}
                           sx={{
-                            background: colors.primary,
+                            background: plot?.isAvailable
+                              ? colors.primary
+                              : colors.sold,
                             color: "black",
                             fontFamily: fonts.poppins,
                           }}
@@ -849,16 +954,18 @@ const ListPlots = ({ userData, setUserData }) => {
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
                       </Box>
-                      <Button
-                        onClick={() => handleWishlist(plot._id)}
-                        sx={{ minWidth: 0, padding: 0.5 }}
-                      >
-                        {wishlist?.includes(plot._id) ? (
-                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                        ) : (
-                          <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                        )}
-                      </Button>
+                      {isBuyer && (
+                        <Button
+                          onClick={() => handleWishlist(plot._id)}
+                          sx={{ minWidth: 0, padding: 0.5 }}
+                        >
+                          {wishlist?.includes(plot._id) ? (
+                            <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                          ) : (
+                            <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                          )}
+                        </Button>
+                      )}
                     </Box>
                   </CardContent>
                   <CardActions
@@ -882,14 +989,56 @@ const ListPlots = ({ userData, setUserData }) => {
                       ₹{plot.amount || "N/A"}
                     </Typography>
 
-                    <Button
-                      variant="contained"
-                      size="small"
-                      sx={{ backgroundImage: colors.button }}
-                      onClick={() => handleViewDetails(plot)}
-                    >
-                      View Details
-                    </Button>
+                    {/* Conditional Rendering */}
+
+                    {userData?.role == "Seller" ? (
+                      <>
+                        <p>{plot.contactNumber}</p>
+                        <Box>
+                          <button onClick={() => handleEditPlot(plot)}>
+                            edit
+                          </button>
+                          <Modal
+                            open={openEditModal}
+                            onClose={handleCloseEditModal}
+                            aria-labelledby="modal-modal-title"
+                            aria-describedby="modal-modal-description"
+                            slots={{ backdrop: Backdrop }}
+                          >
+                            <Box
+                              sx={{
+                                position: "absolute",
+                                top: "50%",
+                                left: "50%",
+                                transform: "translate(-50%, -50%)",
+                                width: 400,
+                                bgcolor: "background.paper",
+                                border: "2px solid #000",
+                                boxShadow: 24,
+                                p: 4,
+                              }}
+                            >
+                              <EditPlot
+                                plot={editPlot}
+                                onClose={handleCloseEditModal}
+                                onUpdate={handleUpdatePlot}
+                              />
+                            </Box>
+                          </Modal>
+                        </Box>
+                      </>
+                    ) : userData?.purchasedPlots?.includes(plot._id) ? (
+                      <p>{plot.contactNumber || "no phone number"}</p>
+                    ) : (
+                      <Button
+                        variant="contained"
+                        size="small"
+                        sx={{ backgroundImage: colors.button }}
+                        onClick={() => handleGetContact(plot)}
+                      >
+                        Get Contact
+                      </Button>
+                    )}
                   </CardActions>
                 </Box>
               </Card>
@@ -897,7 +1046,11 @@ const ListPlots = ({ userData, setUserData }) => {
 
             <ContactPopup
               open={openPopup}
-              onClose={() => setOpenPopup(false)}
+              onClose={() => {
+                setIsChange(!isChange);
+                setOpenPopup(false);
+                setSelectedPlot(null);
+              }}
               contactNumber={selectedPlot?.contactNumber}
             />
           </Box>

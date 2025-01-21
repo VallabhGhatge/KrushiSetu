@@ -8,6 +8,9 @@ import {
   Skeleton,
   Stack,
   TextField,
+  Modal,
+  Backdrop,
+  Fade,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -16,12 +19,17 @@ import { useTranslation } from "react-i18next";
 import EditIcon from "@mui/icons-material/Edit";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
+import EditProfile from "./EditProfile";
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [userDetails, setUserDetails] = useState(null);
+  const [purchasedPlans, setPurchasedPlans] = useState([]);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [userDataForEdit, setUserDataForEdit] = useState(null); // Store the data for edit modal
+  const [isModalClosed, setIsModalClosed] = useState(false);
 
   useEffect(() => {
     const user = auth.currentUser;
@@ -33,17 +41,41 @@ const Profile = ({ userData }) => {
         photoURL: user.photoURL,
       });
     }
-  }, []);
+
+    const fetchPurchasedPlans = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/user-data/${userData?._id}`
+        );
+        const data = await response.json();
+        setPurchasedPlans(data.purchasedPlans);
+      } catch (error) {
+        console.error("Error fetching purchased plans:", error);
+      }
+    };
+    fetchPurchasedPlans();
+
+    setIsModalClosed(false);
+  }, [userData, isModalClosed]);
 
   const handleSignOut = async () => {
     try {
       await signOut(auth);
       window.location.reload();
-
       navigate("/home");
     } catch (error) {
       console.error("Error signing out:", error.message);
     }
+  };
+
+  const handleEditClick = () => {
+    setShowEditModal(true);
+    setUserDataForEdit(userData);
+  };
+
+  const closeModal = () => {
+    setShowEditModal(false);
+    setIsModalClosed((prev) => !prev);
   };
 
   if (!userDetails) {
@@ -109,78 +141,74 @@ const Profile = ({ userData }) => {
               </Avatar>
             </Box>
           </Box>
-          <>
-            <Box sx={{ display: "flex", flexDirection: "column" }}>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: 10,
-                  marginBottom: 5,
-                }}
-              >
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
+          <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 10,
+                marginBottom: 5,
+              }}
+            >
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
               </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: 10,
-                  marginBottom: 5,
-                }}
-              >
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
               </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: 10,
-                  marginBottom: 5,
-                }}
-              >
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
-
-                <Box>
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                </Box>
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
               </Box>
             </Box>
-          </>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 10,
+                marginBottom: 5,
+              }}
+            >
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 10,
+                marginBottom: 5,
+              }}
+            >
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+
+              <Box>
+                <Skeleton sx={{ width: 200, height: 100 }} />
+              </Box>
+            </Box>
+          </Box>
 
           <Button>
             <Skeleton sx={{ width: 100, height: 50 }} />
@@ -214,17 +242,7 @@ const Profile = ({ userData }) => {
         }}
       >
         <Box>
-          <Button
-            variant="contained"
-            sx={{
-              backgroundImage: colors.button,
-              gap: 1,
-              fontFamily: fonts.poppins,
-            }}
-          >
-            Edit
-            <EditIcon sx={{ width: 20 }} />
-          </Button>
+          <button onClick={handleEditClick}>Edit Profile</button>
         </Box>
 
         <Box
@@ -256,7 +274,14 @@ const Profile = ({ userData }) => {
               {t("Email")}: {userDetails.email}
             </Typography>
           </Box>
-          <Box sx={{display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center'}}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
             <Avatar
               src={userDetails.photoURL}
               sx={{
@@ -270,7 +295,15 @@ const Profile = ({ userData }) => {
             >
               {userDetails.username.charAt(0).toUpperCase()}
             </Avatar>
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.primary_dark}}>{userData.role}</Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                color: colors.primary_dark,
+              }}
+            >
+              {userData.role}
+            </Typography>
           </Box>
         </Box>
       </Box>
@@ -292,7 +325,6 @@ const Profile = ({ userData }) => {
                 {" "}
                 {t("firstname")}
               </Typography>
-
               <TextField value={userData.firstName} disabled size="small" />
             </Box>
 
@@ -356,7 +388,6 @@ const Profile = ({ userData }) => {
             sx={{
               display: "flex",
               flexDirection: "row",
-
               marginBottom: 3,
               flex: 1,
               gap: 2,
@@ -389,19 +420,55 @@ const Profile = ({ userData }) => {
               <TextField value={userData.age} disabled size="small" />
             </Box>
           </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginTop: 4,
+            }}
+          >
+            <Button
+              variant="outlined"
+              onClick={handleSignOut}
+              sx={{
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+                borderColor: colors.primary_dark,
+                borderRadius: 20,
+                padding: "8px 20px",
+                gap: 1,
+              }}
+            >
+              <LogoutIcon sx={{ fontSize: 20 }} />
+              {t("sign_out")}
+            </Button>
+          </Box>
         </>
       )}
 
-      <Button
-        variant="contained"
-        color="error"
-        sx={{ mt: 2 }}
-        onClick={handleSignOut}
-        style={{ marginRight: 710, gap: 5, fontFamily: fonts.poppins }}
+      {/* Edit Modal */}
+      <Modal
+        open={showEditModal}
+        onClose={closeModal}
+        closeAfterTransition
+        BackdropComponent={Backdrop}
+        BackdropProps={{
+          timeout: 500,
+        }}
       >
-        {t("signout")}
-        <LogoutIcon />
-      </Button>
+        <Fade in={showEditModal}>
+          <Box
+            sx={{ width: 400, background: "#fff", margin: "auto", padding: 3 }}
+          >
+            <EditProfile
+              userData={userDataForEdit} // Pass the data to the edit component
+              closeModal={closeModal}
+            />
+          </Box>
+        </Fade>
+      </Modal>
     </Box>
   );
 };
