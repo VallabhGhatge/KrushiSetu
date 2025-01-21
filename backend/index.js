@@ -214,8 +214,8 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 app.use(express.json());
 
 // update plot details
-// index.js
-app.put("/api/plots/update/:id", async (req, res) => {
+// index.js// Update plot details and photos
+app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
   const { id } = req.params;
   const {
     country,
@@ -229,6 +229,8 @@ app.put("/api/plots/update/:id", async (req, res) => {
   } = req.body;
 
   try {
+    const photos = req.files.map((file) => file.path);
+
     const plot = await Plot.findByIdAndUpdate(
       id,
       {
@@ -240,6 +242,7 @@ app.put("/api/plots/update/:id", async (req, res) => {
         amount,
         contactNumber,
         category,
+        photos,
       },
       { new: true }
     );
@@ -252,10 +255,11 @@ app.put("/api/plots/update/:id", async (req, res) => {
       .status(200)
       .json({ message: "Plot details updated successfully", plot });
   } catch (error) {
+    console.error("Error updating plot details:", error);
     res.status(500).json({ message: "Error updating plot details", error });
   }
 });
-
+// search plots using key
 app.get("/search/:key", async (req, res) => {
   try {
     const keyword = req.params.key;
@@ -274,6 +278,7 @@ app.get("/search/:key", async (req, res) => {
   }
 });
 
+// fetch plots
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
   const { category, state, tehsil, page, sortby, search, user } = req.query;
@@ -340,7 +345,7 @@ app.get("/api/plots", async (req, res) => {
   }
 });
 
-// Delete
+// Delete plots
 
 app.delete("/api/plots/:id", async (req, res) => {
   const userId = req.params.id;
@@ -364,6 +369,52 @@ app.post("/api/user-data", async (req, res) => {
     res.status(201).send({ message: "User details saved successfully!" });
   } catch (err) {
     res.status(500).send({ error: "Failed to save user details" });
+  }
+});
+
+app.put("/api/users/update-profile/:id", async (req, res) => {
+  const { id } = req.params;
+  const {
+    firstName,
+    lastName,
+    gender,
+    age,
+    role,
+    email,
+    phoneNumber,
+    country,
+    state,
+    tahsil,
+  } = req.body;
+
+  try {
+    const updatedUser = await User.findByIdAndUpdate(
+      id,
+      {
+        firstName,
+        lastName,
+        gender,
+        age,
+        role,
+        email,
+        phoneNumber,
+        country,
+        state,
+        tahsil,
+      },
+      { new: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.status(200).json({
+      message: "User profile updated successfully",
+      user: updatedUser,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating user profile", error });
   }
 });
 

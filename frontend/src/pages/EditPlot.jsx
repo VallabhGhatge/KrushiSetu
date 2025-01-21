@@ -6,27 +6,48 @@ import {
   Select,
   MenuItem,
   Button,
+  IconButton,
+  Typography,
 } from "@mui/material";
+import { AddCircleOutline, RemoveCircleOutline } from "@mui/icons-material";
 
 const EditPlot = ({ plot, onClose }) => {
   const [plotDetails, setPlotDetails] = useState(plot);
+  const [photos, setphotos] = useState(plot.photos || []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setPlotDetails({ ...plotDetails, [name]: value });
   };
 
+  const handleRemovephoto = (index) => {
+    const newphotos = [...photos];
+    newphotos.splice(index, 1);
+    setphotos(newphotos);
+  };
+
+  const handlephotoChange = (event) => {
+    const newphotos = Array.from(event.target.files);
+    setphotos([...photos, ...newphotos]);
+  };
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const formData = new FormData();
+
+    Object.entries(plotDetails).forEach(([key, value]) => {
+      formData.append(key, value);
+    });
+
+    for (const photo of photos) {
+      formData.append("photos", photo, photo.name);
+    }
+
     try {
       const response = await fetch(
         `http://localhost:5000/api/plots/update/${plot._id}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(plotDetails),
+          body: formData,
         }
       );
       if (response.ok) {
@@ -57,7 +78,7 @@ const EditPlot = ({ plot, onClose }) => {
             <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
-              value={plotDetails.category} // Ensure strict comparison
+              value={plotDetails.category}
               onChange={handleChange}
               name="category"
             >
@@ -78,6 +99,26 @@ const EditPlot = ({ plot, onClose }) => {
             value={plotDetails.contactNumber}
             onChange={handleChange}
           />
+
+          {/* photo upload section */}
+          <Typography variant="body2">photos</Typography>
+          <input
+            type="file"
+            multiple
+            accept="photo/*"
+            onChange={handlephotoChange}
+          />
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+            {photos.map((photo, index) => (
+              <Box key={index}>
+                {/* <img src={URL.createObjectURL(photo)} alt="Plot" width={100} /> */}
+                <IconButton onClick={() => handleRemovephoto(index)}>
+                  <RemoveCircleOutline fontSize="small" />
+                </IconButton>
+              </Box>
+            ))}
+          </Box>
+
           <Button variant="contained" type="submit">
             Update Plot Details
           </Button>

@@ -311,10 +311,7 @@ const ListPlots = ({ userData, setUserData }) => {
     const {
       target: { value },
     } = event;
-    setFilterCategory(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
+    setFilterCategory(typeof value === "string" ? value.split(",") : value);
     setPage(1);
   };
   const handleSort = (event) => {
