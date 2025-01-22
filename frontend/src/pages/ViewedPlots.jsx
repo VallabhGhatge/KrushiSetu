@@ -185,6 +185,17 @@ const ViewedPlots = ({ userData }) => {
                   </Typography>
                   <p>{plot.contactNumber}</p>
                 </Box>
+                <p>
+                  <strong>Purchase Date:</strong>{" "}
+                  {new Date(plot.purchaseDate).toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "numeric",
+                    minute: "numeric",
+                    hour12: true,
+                  })}
+                </p>
               </CardContent>
             </Card>
           ))}

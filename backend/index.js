@@ -25,8 +25,12 @@ const purchasedPlanSchema = new mongoose.Schema({
   planId: { type: mongoose.Schema.Types.ObjectId, ref: "Plan" },
   purchaseDate: { type: Date, default: Date.now },
 });
+const purchasedPlotSchema = new mongoose.Schema({
+  plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
+  purchaseDate: { type: Date, default: Date.now },
+});
 // Define schemas and modelsconst
-userSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   firstName: String,
   lastName: String,
   gender: String,
@@ -39,7 +43,13 @@ userSchema = new mongoose.Schema({
   tahsil: String,
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   noOfContacts: { type: Number, default: 0 },
-  purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+  // purchasedPlots: [
+  //   {
+  //     plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
+  //     purchaseDate: { type: Date, default: Date.now },
+  //   },
+  // ],
+  purchasedPlots: [purchasedPlotSchema],
   purchasedPlans: [purchasedPlanSchema],
   sponseredHours: { type: Number, default: 0 },
   blocked: { type: Boolean, default: false },
@@ -133,44 +143,65 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
 
   try {
-    const user = await User.findById(userId).populate("purchasedPlots");
+    const user = await User.findById(userId).populate({
+      path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
+      select: "category state taluka village amount photos contactNumber", // Select the required fields from the plot
+    });
+
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    res.status(200).json({ purchasedPlots: user.purchasedPlots });
+    const purchasedPlots = user.purchasedPlots.map((entry) => ({
+      ...entry.plotId._doc,
+      purchaseDate: entry.purchaseDate,
+    }));
+
+    res.status(200).json({ purchasedPlots });
   } catch (error) {
+    console.error("Error fetching purchasedPlots:", error);
     res.status(500).json({ message: "Error fetching purchasedPlots", error });
   }
 });
 
 // api to display purchased plans purchasedPlans
-
-const plotSchema = new mongoose.Schema({
-  country: { type: String, required: true },
-  state: { type: String, required: true },
-  taluka: { type: String, required: true },
-  village: { type: String, required: true },
-  category: { type: [String], required: true },
-  area: {
-    type: Number,
-    required: true,
-    validate: {
-      validator: Number.isInteger,
-      message: "{VALUE} is not an integer value",
-    },
-  },
-  amount: {
-    type: String,
-    required: true,
-  },
-  contactNumber: { type: String, required: true },
-  photos: { type: [String], required: true },
-  isAvailable: { type: Boolean, default: true },
-  isOnSale: { type: Boolean, default: false },
-
-  user: String,
+const purchasedBySchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  purchaseDate: { type: Date, default: Date.now },
 });
+
+const plotSchema = new mongoose.Schema(
+  {
+    country: { type: String, required: true },
+    state: { type: String, required: true },
+    taluka: { type: String, required: true },
+    village: { type: String, required: true },
+    category: { type: [String], required: true },
+    area: {
+      type: Number,
+      required: true,
+      validate: {
+        validator: Number.isInteger,
+        message: "{VALUE} is not an integer value",
+      },
+    },
+    amount: {
+      type: String,
+      required: true,
+    },
+    contactNumber: { type: String, required: true },
+    photos: { type: [String], required: true },
+    isAvailable: { type: Boolean, default: true },
+    isOnSale: { type: Boolean, default: false },
+    purchasedBy: [purchasedBySchema],
+    sponseredForHrs: { type: Number, default: 0 },
+
+    user: String,
+  },
+  {
+    timestamps: true,
+  }
+);
 
 const Plot = mongoose.model("Plot", plotSchema);
 
@@ -743,33 +774,52 @@ app.post("/api/view-plot-details", async (req, res) => {
   const { userId, plotId } = req.body;
 
   try {
+    // Fetch the user
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User   not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
+    // Fetch the plot
     const plot = await Plot.findById(plotId);
     if (!plot) {
       return res.status(404).json({ message: "Plot not found" });
     }
 
     // Check if the user has already viewed the plot details
-    if (user.purchasedPlots.includes(plotId)) {
-      return res.status(200).json({ message: "Plot details already viewed" });
+    const alreadyViewed = plot.purchasedBy.some(
+      (entry) => entry.userId.toString() === userId
+    );
+
+    if (alreadyViewed) {
+      return res
+        .status(200)
+        .json({ message: "Plot details already viewed", plot });
     }
 
-    // Update the user's database with the plot details
-    user.purchasedPlots.push(plotId);
+    // Add user to purchasedBy with current date and time
+    plot.purchasedBy.push({ userId, purchaseDate: new Date() });
+    await plot.save();
+
+    // Update the user's database with the plot details and purchase date
+    user.purchasedPlots.push({
+      plotId: plotId,
+      purchaseDate: new Date(),
+    });
     await user.save();
 
-    // Reduce the noOfContacts count
+    // Reduce the noOfContacts count if available
     if (user.noOfContacts > 0) {
       user.noOfContacts -= 1;
       await user.save();
     }
 
     // Return the plot details and the updated user data
-    res.status(200).json({ plot, user });
+    res.status(200).json({
+      message: "Plot details viewed successfully",
+      plot,
+      user,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
