@@ -6,6 +6,7 @@ const multer = require("multer");
 const app = express();
 const path = require("path");
 const Razorpay = require("razorpay");
+const { timeStamp } = require("console");
 
 require("dotenv").config();
 // Middleware
@@ -20,6 +21,10 @@ mongoose
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log(err));
 
+const purchasedPlanSchema = new mongoose.Schema({
+  planId: { type: mongoose.Schema.Types.ObjectId, ref: "Plan" },
+  purchaseDate: { type: Date, default: Date.now },
+});
 // Define schemas and modelsconst
 userSchema = new mongoose.Schema({
   firstName: String,
@@ -35,7 +40,11 @@ userSchema = new mongoose.Schema({
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   noOfContacts: { type: Number, default: 0 },
   purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
-  purchasedPlans: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plans" }],
+  purchasedPlans: [purchasedPlanSchema],
+  sponseredHours: { type: Number, default: 0 },
+  blocked: { type: Boolean, default: false },
+  referralCode: { type: String },
+  referredBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 });
 
 const User = mongoose.model("User", userSchema);
@@ -136,20 +145,6 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
 });
 
 // api to display purchased plans purchasedPlans
-app.get("/api/purchasedPlans/:userId", async (req, res) => {
-  const { userId } = req.params;
-  try {
-    const user = await User.findById(userId).populate("purchasedPlans");
-    console.log("user data", user);
-    if (!user) {
-      return res.status(404).json({ message: "User  not found" });
-    }
-
-    res.status(200).json({ purchasedPlans: user.purchasedPlans });
-  } catch (error) {
-    res.status(500).json({ message: "Error fetching purchasedPlans", error });
-  }
-});
 
 const plotSchema = new mongoose.Schema({
   country: { type: String, required: true },
@@ -173,6 +168,7 @@ const plotSchema = new mongoose.Schema({
   photos: { type: [String], required: true },
   isAvailable: { type: Boolean, default: true },
   isOnSale: { type: Boolean, default: false },
+
   user: String,
 });
 
@@ -181,6 +177,7 @@ const Plot = mongoose.model("Plot", plotSchema);
 // schema for crops categories
 const cropSchema = new mongoose.Schema({
   cropType: { type: String, required: true },
+  purchaseDate: { type: Date, default: Date.now },
 });
 
 // Configure Multer for file uploads
@@ -602,25 +599,62 @@ app.post("/api/buy-plan", async (req, res) => {
 
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User    not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    // Check if the plan is already in the user's purchased plans
-    if (user.purchasedPlans.includes(planId)) {
-      // If plan is already purchased, only add noOfContacts
-      user.noOfContacts += plan.contacts;
-      await user.save();
-      return res
-        .status(200)
-        .json({ message: "Plan already purchased, contacts added", user });
-    }
+    user.purchasedPlans.find((item) => item.planId.toString() === planId);
 
-    // Add the plan to the user's purchased plans
-    user.purchasedPlans.push(planId);
-    user.noOfContacts += plan.contacts; // Increment user's contacts
+    user.purchasedPlans.push({
+      planId,
+      purchaseDate: new Date(),
+    });
+
+    user.noOfContacts += plan.contacts;
+
     await user.save();
 
     res.status(200).json({ message: "Plan purchased successfully", user });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+// schema for storing purchase date
+
+app.get("/api/user/:userId/purchased-plans-details", async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // Fetch detailed information for all purchased plans
+    const purchasedPlans = await Promise.all(
+      user.purchasedPlans.map(async (planDetails) => {
+        const plan = await Plan.findById(planDetails.planId);
+        if (plan) {
+          return {
+            planId: plan._id,
+            name: plan.name,
+            discountedPrice: plan.discountedPrice,
+            contacts: plan.contacts,
+            purchaseDate: planDetails.purchaseDate, // Include the purchase date
+          };
+        }
+        return null;
+      })
+    );
+
+    // Filter out any null values in case some plans no longer exist
+    const validPlans = purchasedPlans.filter((plan) => plan !== null);
+
+    res.status(200).json({
+      userContacts: user.noOfContacts,
+      purchasedPlans: validPlans,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });

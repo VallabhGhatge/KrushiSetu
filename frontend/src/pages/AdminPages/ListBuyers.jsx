@@ -260,6 +260,14 @@ const ListBuyers = (userData) => {
                   >
                     {buyer.state}, {buyer.country}
                   </Typography>
+                  <p>No Of Contacts : {buyer.noOfContacts}</p>
+                  <button onClick={() => handleEditBuyer(buyer)}>edit</button>
+                  <div key={buyer._id}>
+                    <h3>{buyer.name}</h3>
+                    <button onClick={() => handleViewPurchasedPlots(buyer._id)}>
+                      View Purchased Plots
+                    </button>
+                  </div>
                 </Paper>
               </Box>
             ))}
