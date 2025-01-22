@@ -419,7 +419,12 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 <OutlinedInput
                   id="outlined-adornment-amount"
                   startAdornment={
-                    <InputAdornment position="start" sx={{fontFamily:fonts.poppins}}>₹</InputAdornment>
+                    <InputAdornment
+                      position="start"
+                      sx={{ fontFamily: fonts.poppins }}
+                    >
+                      ₹
+                    </InputAdornment>
                   }
                   onChange={handleChange}
                   name="amount"
@@ -478,7 +483,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 flexDirection: "row",
                 justifyContent: "center",
                 alignItems: "center",
-                gap:2
+                gap: 2,
               }}
             >
               <Button

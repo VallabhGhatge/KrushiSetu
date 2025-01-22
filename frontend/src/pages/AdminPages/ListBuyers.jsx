@@ -1,13 +1,43 @@
 import React, { useEffect, useState } from "react";
-import { Avatar, Box, Paper, Skeleton, Typography } from "@mui/material";
+import { Link } from "react-router-dom";
+import PurchasedPlotsPopup from "./PurchasedPlots.Popup";
+import Backdrop from "@mui/material/Backdrop";
+import {
+  Avatar,
+  Box,
+  Fade,
+  Modal,
+  Paper,
+  Skeleton,
+  Typography,
+} from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import { AccountCircle } from "@mui/icons-material";
 
-const ListBuyers = () => {
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  border: "2px solid #000",
+  boxShadow: 24,
+  p: 4,
+};
+const ListBuyers = (userData) => {
+  const userId = userData?._id;
   const [buyers, setBuyers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedBuyer, setSelectedBuyer] = useState(null);
+  const [newNoOfContacts, setNewNoOfContacts] = useState("");
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [selectedBuyerId, setSelectedBuyerId] = useState(null);
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
@@ -31,7 +61,10 @@ const ListBuyers = () => {
     return (
       <>
         <Box sx={{ margin: "20px" }}>
-          <Skeleton variant="rectangular" sx={{ width: 300, height: 40, marginBottom:5 }} />
+          <Skeleton
+            variant="rectangular"
+            sx={{ width: 300, height: 40, marginBottom: 5 }}
+          />
 
           <Box
             sx={{
@@ -43,7 +76,16 @@ const ListBuyers = () => {
               flexWrap: "wrap",
             }}
           >
-            <Box sx={{ width: "28%", display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:10 }}>
+            <Box
+              sx={{
+                width: "28%",
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
               <Paper
                 elevation={4}
                 sx={{
@@ -97,7 +139,6 @@ const ListBuyers = () => {
             </Box>
           </Box>
         </Box>
-        
       </>
     );
   }
@@ -106,6 +147,43 @@ const ListBuyers = () => {
     return <div>Error: {error}</div>;
   }
 
+  const handleEditBuyer = (buyer) => {
+    setSelectedBuyer(buyer);
+    setIsOpen(true);
+  };
+
+  const handleUpdateNoOfContacts = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/users/${selectedBuyer._id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
+        }
+      );
+      if (response.ok) {
+        setBuyers(
+          buyers.map((b) =>
+            b._id === selectedBuyer._id
+              ? { ...b, noOfContacts: parseInt(newNoOfContacts) }
+              : b
+          )
+        );
+        setIsOpen(false);
+      } else {
+        console.error("Error updating No Of Contacts");
+      }
+    } catch (error) {
+      console.error("Error updating No Of Contacts:", error);
+    }
+  };
+  const handleViewPurchasedPlots = (userId) => {
+    handleOpen();
+    setIsPopupOpen(true);
+    setSelectedBuyerId(userId);
+    // condition if isPopupOpen false then
+  };
   return (
     <>
       <Box sx={{ margin: "20px" }}>
@@ -182,6 +260,14 @@ const ListBuyers = () => {
                   >
                     {buyer.state}, {buyer.country}
                   </Typography>
+                  <p>No Of Contacts : {buyer.noOfContacts}</p>
+                  <button onClick={() => handleEditBuyer(buyer)}>edit</button>
+                  <div key={buyer._id}>
+                    <h3>{buyer.name}</h3>
+                    <button onClick={() => handleViewPurchasedPlots(buyer._id)}>
+                      View Purchased Plots
+                    </button>
+                  </div>
                 </Paper>
               </Box>
             ))}
@@ -198,6 +284,49 @@ const ListBuyers = () => {
           </Typography>
         )}
       </Box>
+
+      {isOpen && (
+        <div>
+          <h2>Edit No Of Contacts</h2>
+          <input
+            type="number"
+            value={newNoOfContacts}
+            onChange={(e) => setNewNoOfContacts(e.target.value)}
+          />
+          <button onClick={handleUpdateNoOfContacts}>Update</button>
+          <button onClick={() => setIsOpen(false)}>Cancel</button>
+        </div>
+      )}
+
+      <div>
+        <Modal
+          aria-labelledby="transition-modal-title"
+          aria-describedby="transition-modal-description"
+          open={open}
+          onClose={handleClose}
+          closeAfterTransition
+          slots={{ backdrop: Backdrop }}
+          slotProps={{
+            backdrop: {
+              timeout: 500,
+            },
+          }}
+        >
+          <Fade in={open}>
+            <Box>
+              <PurchasedPlotsPopup
+                buyerId={selectedBuyerId}
+                isOpen={isPopupOpen}
+                onClose={() => {
+                  handleClose();
+                  setIsPopupOpen(false);
+                  setSelectedBuyerId(null);
+                }}
+              />
+            </Box>
+          </Fade>
+        </Modal>
+      </div>
     </>
   );
 };

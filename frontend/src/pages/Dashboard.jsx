@@ -41,9 +41,10 @@ import {
   Moving,
   AccountCircle,
   SupportAgent,
+  HistoryEduOutlined,
 } from "@mui/icons-material";
-import LocalMallIcon from '@mui/icons-material/LocalMall';
-import StorefrontIcon from '@mui/icons-material/Storefront';
+import LocalMallIcon from "@mui/icons-material/LocalMall";
+import StorefrontIcon from "@mui/icons-material/Storefront";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ManagePlans from "./AdminPages/ManagePlans";
@@ -59,6 +60,8 @@ import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
 import { dark } from "@mui/material/styles/createPalette";
 import { changeLanguage } from "i18next";
+import ViewedPlots from "./ViewedPlots";
+import PurchasedPlans from "./PurchasedPlans";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -94,14 +97,20 @@ function ToolbarActionsSearch({
   keyword,
   setKeyword,
   isAutoFocusSearchOn,
+  onUpgradePlansClick,
+  onWishlistClick,
+  userProfilePage,
+  userSupporPage,
+  userData,
 }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [userDetails, setUserDetails] = useState(null);
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
-
+  const [showFavBtn, setShowFavBtn] = useState(false);
   const inputRef = React.useRef(null);
   const adminEmail = "iampratik70@gmail.com"; //set up for admin email
+  console.log("userdata for fav  ", userData);
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -112,10 +121,35 @@ function ToolbarActionsSearch({
           phoneNumber: user.phoneNumber || "N/A",
           photoURL: user.photoURL,
         });
+        const identifier = user?.email || user?.phoneNumber;
+
+        fetch(
+          `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
+        )
+          .then((response) => {
+            if (response.ok) {
+              return response.json();
+            } else {
+              throw new Error("Failed to fetch user data.");
+            }
+          })
+          .then((data) => {
+            setUserDataMongoDb(data);
+
+            const role = data?.role;
+            console.log("role:", role);
+            if (role == "Buyer") {
+              setShowFavBtn(true);
+            } else if (role == "Seller") {
+              setShowFavBtn(false);
+            }
+          })
+          .catch((error) => console.error("Error:", error));
       } else {
         setUserDetails(null);
       }
     });
+
     return () => unsubscribe();
   }, []);
 
@@ -184,12 +218,22 @@ function ToolbarActionsSearch({
           >
             <Language fontSize="large" />
           </IconButton>
-          <StyledFavoriteIcon fontSize="large" color="primary" />
-          <StyledButton variant="contained">
+          <FavoriteIcon
+            fontSize="large"
+            sx={{ color: colors.primary_dark }}
+            onClick={() => {
+              onWishlistClick();
+            }}
+          />{" "}
+          <StyledButton
+            onClick={() => {
+              onUpgradePlansClick();
+            }}
+            variant="contained"
+          >
             {t("upgrade")}
             <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
           </StyledButton>
-
           <StyledButton variant="contained" onClick={() => navigate("/signup")}>
             {t("login")}
           </StyledButton>
@@ -264,16 +308,25 @@ function ToolbarActionsSearch({
 
         {userDetails.email !== adminEmail && (
           <>
-            <FavoriteIcon
-              fontSize="large"
-              sx={{ color: colors.primary_dark }}
-            />
+            {showFavBtn && (
+              <FavoriteIcon
+                fontSize="large"
+                sx={{ color: colors.primary_dark }}
+                onClick={() => {
+                  onWishlistClick();
+                }}
+              />
+            )}
+
             <Button
               variant="contained"
               sx={{
                 backgroundImage: colors.button,
                 gap: 1,
                 fontFamily: fonts.poppins,
+              }}
+              onClick={() => {
+                onUpgradePlansClick();
               }}
             >
               {t("upgrade")}
@@ -283,10 +336,7 @@ function ToolbarActionsSearch({
         )}
 
         {userDetails && (
-          <PopupState
-            variant="popover"
-            popupId="demo-popup-popover"
-          >
+          <PopupState variant="popover" popupId="demo-popup-popover">
             {(popupState) => (
               <>
                 <Avatar
@@ -380,6 +430,10 @@ function ToolbarActionsSearch({
                         sx={{
                           fontFamily: fonts.poppins,
                           color: colors.primary_dark,
+                          "&:hover": { cursor: "pointer" },
+                        }}
+                        onClick={() => {
+                          userProfilePage();
                         }}
                       >
                         Profile
@@ -399,6 +453,10 @@ function ToolbarActionsSearch({
                         sx={{
                           fontFamily: fonts.poppins,
                           color: colors.primary_dark,
+                          "&:hover": { cursor: "pointer" },
+                        }}
+                        onClick={() => {
+                          userSupporPage();
                         }}
                       >
                         Support
@@ -428,6 +486,10 @@ function ToolbarActionsSearch({
                           color: colors.primary_dark,
                           fontFamily: fonts.poppins,
                           fontSize: 16,
+                          "&:hover": { cursor: "pointer" },
+                        }}
+                        onClick={() => {
+                          onUpgradePlansClick();
                         }}
                       >
                         {t("upgrade")}
@@ -527,12 +589,26 @@ const Dashboard = (props) => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [isAutoFocusSearchOn, setIsAutoFocusSearchOn] = useState(false);
-
+  const [isSeller, setIsSeller] = useState(false);
+  const [isBuyer, setIsBuyer] = useState(false);
   // Define a function to update the router's pathname to "/search"
   const handleSearchInputClick = () => {
     if (router.pathname !== "/search") {
       router.navigate("/search");
     }
+  };
+  // for upgrade plans page router /plans-pricing
+  const handleUpgradePlans = () => {
+    router.navigate("/plans-pricing");
+  };
+  const handleWishlistPage = () => {
+    router.navigate("/wishlist/:userId");
+  };
+  const handleUserProfilePage = () => {
+    router.navigate("/profile");
+  };
+  const handleUserSupporPage = () => {
+    router.navigate("/support");
   };
 
   useEffect(() => {
@@ -554,7 +630,6 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      //Mongodb API Call for getting user details
       fetch(
         `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
       )
@@ -567,8 +642,16 @@ const Dashboard = (props) => {
         })
         .then((data) => {
           setUserDataMongoDb(data);
+
+          const role = data?.role;
+          console.log("role:", role);
+          if (role == "Buyer") {
+            setIsBuyer(true);
+          } else if (role == "Seller") {
+            setIsSeller(true);
+          }
         })
-        .catch((error) => console.error("Error:", error));
+        .catch((error) => console.error("Error:", error)); //Mongodb API Call for getting user details
     });
   }, []);
 
@@ -615,21 +698,46 @@ const Dashboard = (props) => {
           },
         ]
       : [
-          {
-            segment: "list-property",
-            title: t("list-plot"),
-            icon: <FeaturedPlayListIcon />,
-          },
+          ...(isSeller
+            ? [
+                {
+                  segment: "list-property",
+                  title: t("view-plot"),
+                  icon: <FeaturedPlayListIcon />,
+                },
+              ]
+            : [
+                {
+                  segment: "list-property",
+                  title: t("list-plot"),
+                  icon: <FeaturedPlayListIcon />,
+                },
+              ]),
+
           {
             segment: "plans-pricing",
             title: t("plans-pricing"),
             icon: <CardMembershipIcon />,
           },
-          {
-            segment: "wishlist/:userId",
-            title: t("wishlist"),
-            icon: <FavoriteIcon />,
-          },
+          ...(isBuyer
+            ? [
+                {
+                  segment: "wishlist/:userId",
+                  title: t("wishlist"),
+                  icon: <FavoriteIcon />,
+                },
+                {
+                  segment: "viewed-plots/:userId",
+                  title: "viewed plots",
+                  icon: <HistoryEduOutlined />,
+                },
+                {
+                  segment: "buyed-plans",
+                  title: "buyed plans",
+                  icon: <HistoryEduOutlined />,
+                },
+              ]
+            : []),
 
           {
             segment: "settings",
@@ -660,24 +768,33 @@ const Dashboard = (props) => {
         return (
           <ListPlots
             userData={userDataMongoDb}
-            serUserData={setUserDataMongoDb}
+            setUserData={setUserDataMongoDb}
           />
         );
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
       case "/list-buyers":
-        return isAdmin ? <ListBuyers /> : <Home />;
+        return isAdmin ? <ListBuyers userData={userDataMongoDb} /> : <Home />;
       case "/list-sellers":
         return isAdmin ? <ListSellers /> : <Home />;
       case "/list-all-plots":
         return isAdmin ? <ListAllPlots /> : <Home />;
       case "/signup":
       case "/plans-pricing":
-        return <PlansPricing userData={userDataMongoDb} />;
+        return (
+          <PlansPricing
+            userData={userDataMongoDb}
+            setUserData={setUserDataMongoDb}
+          />
+        );
+      case "/buyed-plans":
+        return <PurchasedPlans userData={userDataMongoDb} />;
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
         return <Wishlist userData={userDataMongoDb} />;
+      case "/viewed-plots/:userId":
+        return <ViewedPlots userData={userDataMongoDb} />;
       case "/settings":
         return <Settings />;
       case "/about":
@@ -727,8 +844,13 @@ const Dashboard = (props) => {
               keyword={keyword}
               setKeyword={setKeyword}
               isAutoFocusSearchOn={isAutoFocusSearchOn}
+              onUpgradePlansClick={handleUpgradePlans}
+              onWishlistClick={handleWishlistPage}
+              userProfilePage={handleUserProfilePage}
+              userSupporPage={handleUserSupporPage}
             />
           ),
+
           sidebarFooter: SidebarFooter,
         }}
       >
