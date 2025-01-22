@@ -3,6 +3,7 @@ import { Box, Paper, Typography, Button, Skeleton } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
+import PurchasedPlans from "./PurchasedPlans";
 
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
@@ -69,6 +70,7 @@ const PlansPricing = ({ userData, setUserData }) => {
     fetchPlans();
     fetchUserData();
   }, [userData]); // Add noOfContacts to the dependency array
+
   const handleChoosePlan = (plan) => {
     setSelectedPlan(plan);
     setIsPopupOpen(true);
@@ -92,12 +94,11 @@ const PlansPricing = ({ userData, setUserData }) => {
           const data = await response.json();
           console.log("Plan purchase response:", data);
           alert("Plan purchased successfully!");
+
           setIsPopupOpen(false);
-          // Update the userData with the new number of contacts
+
+          // Update the userData with the new number of contacts and purchased plans
           setUserData(data.user);
-          userData.noOfContact = data.noOfContact;
-          // Update the state with the new userData
-          userData = { ...userData };
         } else {
           const errorData = await response.json();
           console.error("Failed to purchase the plan:", errorData);
@@ -108,189 +109,6 @@ const PlansPricing = ({ userData, setUserData }) => {
         alert("An error occurred while purchasing the plan.");
       }
     };
-
-    if (!loading) {
-      return (
-        <Box>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: 5,
-            }}
-          >
-            <Skeleton variant="text" sx={{ width: 300, height: 50 }} />
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Skeleton variant="text" sx={{ width: 500, height: 30 }} />
-          </Box>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 3,
-              margin: 4,
-              marginTop: 5,
-            }}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-                gap: 2,
-              }}
-            >
-              <Paper
-                sx={{
-                  padding: 4,
-                  display: "flex",
-                  flexDirection: "column",
-                  borderRadius: 5,
-                }}
-              >
-                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                <Box
-                  sx={{
-                    marginBottom: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-                </Box>
-                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexDirection: "row",
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginTop: 5,
-                  }}
-                >
-                  <Button>
-                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
-                  </Button>
-                </Box>
-                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-              </Paper>
-
-              <Paper
-                sx={{
-                  padding: 4,
-                  display: "flex",
-                  flexDirection: "column",
-                  borderRadius: 5,
-                }}
-              >
-                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                <Box
-                  sx={{
-                    marginBottom: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-                </Box>
-                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexDirection: "row",
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginTop: 5,
-                  }}
-                >
-                  <Button>
-                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
-                  </Button>
-                </Box>
-                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-              </Paper>
-
-              <Paper
-                sx={{
-                  padding: 4,
-                  display: "flex",
-                  flexDirection: "column",
-                  borderRadius: 5,
-                }}
-              >
-                <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                <Box
-                  sx={{
-                    marginBottom: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-                </Box>
-                <Skeleton variant="text" sx={{ width: 100, height: 40 }} />
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexDirection: "row",
-                  }}
-                >
-                  <Skeleton variant="text" sx={{ width: 200, height: 60 }} />
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginTop: 5,
-                  }}
-                >
-                  <Button>
-                    <Skeleton variant="text" sx={{ width: 200, height: 50 }} />
-                  </Button>
-                </Box>
-                <Skeleton variant="text" sx={{ width: 300, height: 30 }} />
-              </Paper>
-            </Box>
-          </Box>
-        </Box>
-      );
-    }
 
     if (error) {
       return <div>Error: {error}</div>;

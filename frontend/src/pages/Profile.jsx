@@ -28,7 +28,7 @@ const Profile = ({ userData }) => {
   const [userDetails, setUserDetails] = useState(null);
   const [purchasedPlans, setPurchasedPlans] = useState([]);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [userDataForEdit, setUserDataForEdit] = useState(null); // Store the data for edit modal
+  const [userDataForEdit, setUserDataForEdit] = useState(null);
   const [isModalClosed, setIsModalClosed] = useState(false);
 
   useEffect(() => {

@@ -61,6 +61,7 @@ import "../assets/css/style.css";
 import { dark } from "@mui/material/styles/createPalette";
 import { changeLanguage } from "i18next";
 import ViewedPlots from "./ViewedPlots";
+import PurchasedPlans from "./PurchasedPlans";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -730,6 +731,11 @@ const Dashboard = (props) => {
                   title: "viewed plots",
                   icon: <HistoryEduOutlined />,
                 },
+                {
+                  segment: "buyed-plans",
+                  title: "buyed plans",
+                  icon: <HistoryEduOutlined />,
+                },
               ]
             : []),
 
@@ -781,6 +787,8 @@ const Dashboard = (props) => {
             setUserData={setUserDataMongoDb}
           />
         );
+      case "/buyed-plans":
+        return <PurchasedPlans userData={userDataMongoDb} />;
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
