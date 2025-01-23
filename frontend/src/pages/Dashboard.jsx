@@ -283,7 +283,7 @@ function ToolbarActionsSearch({
           },
         }}
         sx={{
-          display: { xs: "none", md: "inline-block", width: "68ch" },
+          display: { xs: "none", md: "inline-block" },
           mr: 1,
         }}
       />

@@ -16,6 +16,10 @@ import {
   ListItemText,
   Pagination,
   Skeleton,
+  FormControlLabel,
+  styled,
+  Switch,
+  Modal,
 } from "@mui/material";
 import ContactPopup from "../components/ViewDetails";
 import SearchIcon from "@mui/icons-material/Search";
@@ -33,6 +37,11 @@ import {
   RestartAlt,
   SwapVert,
 } from "@mui/icons-material";
+import EditPlot from "./EditPlot";
+import Backdrop from "@mui/material/Backdrop";
+
+
+
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
@@ -66,6 +75,12 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
   const [plotDetails, setPlotDetails] = useState();
   const [isChange, setIsChange] = useState(false);
+    const [available, setAvailable] = useState(false);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [editPlot, setEditPlot] = useState(null);
+    const [isModalClosed, setIsModalClosed] = useState(false);
+  
+
   
 
   const role = userData?.role;
@@ -77,6 +92,40 @@ const Search = ({ userData, keyword, setUserData }) => {
     //   setPageData(null);
     //   return;
     // }
+
+
+    const Android12Switch = styled(Switch)(({ theme }) => ({
+      padding: 8,
+      "& .MuiSwitch-track": {
+        borderRadius: 22 / 2,
+        "&::before, &::after": {
+          content: '""',
+          position: "absolute",
+          top: "50%",
+          transform: "translateY(-50%)",
+          width: 16,
+          height: 16,
+        },
+        "&::before": {
+          backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+            theme.palette.getContrastText(theme.palette.primary.main)
+          )}" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/></svg>')`,
+          left: 12,
+        },
+        "&::after": {
+          backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+            theme.palette.getContrastText(theme.palette.primary.main)
+          )}" d="M19,13H5V11H19V13Z" /></svg>')`,
+          right: 12,
+        },
+      },
+      "& .MuiSwitch-thumb": {
+        boxShadow: "none",
+        width: 16,
+        height: 16,
+        margin: 2,
+      },
+    }));
 
     try {
       let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
@@ -137,6 +186,50 @@ const Search = ({ userData, keyword, setUserData }) => {
 
     console.log("Page changed", value);
   };
+
+  const handleActivePlot = (plotId, isAvailable) => {
+    fetch("http://localhost:5000/api/update-plot", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user: userData._id,
+        plotId,
+        isAvailable: !isAvailable,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setAvailable(!available);
+      })
+      .catch((error) => console.error(error));
+  };
+
+
+  const handleEditPlot = (plot) => {
+    console.log("plot details after click on edit plot", plot);
+    setEditPlot(plot);
+    setPlotDetails(plot);
+
+    setOpenEditModal(true);
+  };
+
+
+  const handleCloseEditModal = () => {
+    setOpenEditModal(false);
+    setIsModalClosed((prev) => !prev);
+  };
+
+
+  const handleUpdatePlot = (updatedPlot) => {
+    setPlots((prevPlots) =>
+      prevPlots.map((plot) =>
+        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
+      )
+    );
+  };
+
 
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
@@ -597,210 +690,271 @@ const Search = ({ userData, keyword, setUserData }) => {
         }}
       >
         {plots.map((plot, index) => (
-          <Card
-            key={index}
-            sx={{
-              width: 320,
-              background: colors.background,
-              boxShadow: 1,
-            }}
-          >
-            <Box sx={{ position: "relative" }}>
-              {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
-                plot.photos.length > 1 ? (
-                  <Carousel
-                    autoPlay={false}
-                    indicators={false}
-                    navButtonsAlwaysVisible
-                    navButtonsProps={{
-                      style: {
-                        backgroundColor: colors.background,
-                        opacity: "30%",
-                        color: colors.primary_dark,
-                      },
-                    }}
-                  >
-                    {plot.photos.map((photo, idx) => (
-                      <img
-                        key={idx}
-                        src={`http://localhost:5000/${photo}`}
-                        alt={`Plot ${index} - Image ${idx}`}
-                        style={{
-                          width: "100%",
-                          height: "200px",
-                          objectFit: "cover",
-                          borderRadius: "8px",
-                        }}
-                      />
-                    ))}
-                  </Carousel>
-                ) : (
-                  <img
-                    src={`http://localhost:5000/${plot.photos[0]}`}
-                    alt={`Plot ${index} - Image`}
-                    style={{
-                      width: "100%",
-                      height: "200px",
-                      objectFit: "cover",
-                      borderRadius: "8px",
-                    }}
-                  />
-                )
-              ) : (
-                <img
-                  src="default/default.png"
-                  alt="Default Placeholder"
-                  style={{
-                    width: "100%",
-                    height: "200px",
-                    objectFit: "cover",
-                    borderRadius: "8px",
-                  }}
-                />
-              )}
-            </Box>
+           <Card
+           key={index}
+           sx={{
+             width: 320,
+             borderRadius: 3,
+             background: colors.background,
+             boxShadow: 1,
+           }}
+         >
+           <Box sx={{ position: "relative" }}>
+             {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+               plot.photos.length > 1 ? (
+                 <Carousel
+                   autoPlay={false}
+                   indicators={false}
+                   navButtonsAlwaysVisible
+                   navButtonsProps={{
+                     style: {
+                       backgroundColor: colors.background,
+                       opacity: "30%",
+                       color: colors.primary_dark,
+                     },
+                   }}
+                 >
+                   {plot.photos.map((photo, idx) => (
+                     <img
+                       key={idx}
+                       src={`http://localhost:5000/${photo}`}
+                       alt={`Plot ${index} - Image ${idx}`}
+                       style={{
+                         width: "100%",
+                         height: "200px",
+                         objectFit: "cover",
+                         borderRadius: "8px",
+                       }}
+                     />
+                   ))}
+                 </Carousel>
+               ) : (
+                 <img
+                   src={`http://localhost:5000/${plot.photos[0]}`}
+                   alt={`Plot ${index} - Image`}
+                   style={{
+                     width: "100%",
+                     height: "200px",
+                     objectFit: "cover",
+                     borderRadius: "8px",
+                   }}
+                 />
+               )
+             ) : (
+               <img
+                 src="default/default.png"
+                 alt="Default Placeholder"
+                 style={{
+                   width: "100%",
+                   height: "200px",
+                   objectFit: "cover",
+                   borderRadius: "8px",
+                 }}
+               />
+             )}
+           </Box>
 
-            <Box>
-              <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 2,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: colors.primary_dark,
-                      fontWeight: 600,
-                      display: "inline",
-                      fontFamily: fonts.poppins,
-                    }}
-                  >
-                    {plot.category.map((category, i) => {
-                      return (
-                        <span key={i}>
-                          {category}
-                          {i < plot.category.length - 1 && ", "}
-                        </span>
-                      );
-                    })}
-                  </Typography>
+           <Box>
+             <CardContent>
+               <Box
+                 sx={{
+                   display: "flex",
+                   flexDirection: "row",
+                   alignItems: "center",
+                   justifyContent: "space-between",
+                   marginBottom: 2,
+                 }}
+               >
+                 <Typography
+                   sx={{
+                     color: colors.primary_dark,
+                     fontWeight: 600,
+                     fontFamily: fonts.poppins,
+                     display: "inline",
+                   }}
+                 >
+                   {plot.category.map((category, i) => {
+                     return (
+                       <>
+                         {category}
+                         {i < plot.category.length - 1 && ", "}{" "}
+                       </>
+                     );
+                   })}
+                 </Typography>
 
-                  <Chip
-                    size="small"
-                    label="For Sale"
-                    sx={{
-                      background: colors.primary,
-                      color: "black",
-                      fontFamily: fonts.poppins,
-                    }}
-                  />
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <LocationOnIcon
-                    sx={{ width: 18, color: colors.primary_dark }}
-                  />
-                  <Typography
-                    sx={{
-                      fontSize: size.formLabel,
-                      color: colors.primary_dark,
-                      fontFamily: fonts.poppins,
-                    }}
-                  >
-                    {plot.state || "Unknown State"},{" "}
-                    {plot.taluka || "Unknown Taluka"},{" "}
-                    {plot.village || "Unknown Village"}
-                  </Typography>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginTop: 2,
-                    gap: 1,
-                  }}
-                >
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 1,
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontWeight: 600,
-                        color: colors.primary_dark,
-                        fontFamily: fonts.poppins,
-                      }}
-                    >
-                      Area:
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontSize: size.formLabel,
-                        fontFamily: fonts.poppins,
-                        color: colors.primary_dark,
-                      }}
-                    >
-                      {plot.area || "N/A"} Ghuntas
-                    </Typography>
-                  </Box>
-                  <Button
-                    onClick={() => handleWishlist(plot._id)}
-                    sx={{ minWidth: 0, padding: 0.5 }}
-                  >
-                    {wishlist?.includes(plot._id) ? (
-                      <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                    ) : (
-                      <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                    )}
-                  </Button>
-                </Box>
-              </CardContent>
-              <CardActions
-                disableSpacing
-                sx={{
-                  fontWeight: 600,
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  borderTop: "0.5px solid gray",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    color: colors.primary_dark,
-                    fontWeight: 600,
-                  }}
-                >
-                  ₹{plot.amount || "N/A"}
-                </Typography>
+                 {isSeller ? (
+                   <FormControlLabel
+                     control={
+                       <Android12Switch
+                         onChange={() =>
+                           handleActivePlot(plot._id, plot?.isAvailable)
+                         }
+                         checked={plot?.isAvailable}
+                       />
+                     }
+                     label={plot?.isAvailable ? "For Sale" : "Sold"}
+                   />
+                 ) : (
+                   <Chip
+                     size="small"
+                     label={plot?.isAvailable ? "For Sale" : "Sold"}
+                     sx={{
+                       background: plot?.isAvailable
+                         ? colors.primary
+                         : colors.sold,
+                       color: "black",
+                       fontFamily: fonts.poppins,
+                     }}
+                   />
+                 )}
+               </Box>
+               <Box
+                 sx={{
+                   display: "flex",
+                   flexDirection: "row",
+                   alignItems: "center",
+                 }}
+               >
+                 <LocationOnIcon
+                   sx={{ width: 18, color: colors.primary_dark }}
+                 />
+                 <Typography
+                   sx={{
+                     fontSize: size.formLabel,
+                     fontFamily: fonts.poppins,
+                     color: colors.primary_dark,
+                   }}
+                 >
+                   {plot.state || "Unknown State"},{" "}
+                   {plot.taluka || "Unknown Taluka"}
+                 </Typography>
+               </Box>
+               <Box
+                 sx={{
+                   display: "flex",
+                   flexDirection: "row",
+                   alignItems: "center",
+                   justifyContent: "space-between",
+                   marginTop: 2,
+                   gap: 1,
+                 }}
+               >
+                 <Box
+                   sx={{
+                     display: "flex",
+                     flexDirection: "row",
+                     alignItems: "center",
+                     gap: 1,
+                   }}
+                 >
+                   <Typography
+                     sx={{
+                       fontWeight: 600,
+                       color: colors.primary_dark,
+                       fontFamily: fonts.poppins,
+                     }}
+                   >
+                     Area:
+                   </Typography>
+                   <Typography
+                     sx={{
+                       fontSize: size.formLabel,
+                       fontFamily: fonts.poppins,
+                       color: colors.primary_dark,
+                     }}
+                   >
+                     {plot.area || "N/A"} Ghuntas
+                   </Typography>
+                 </Box>
+                 {isBuyer && (
+                   <Button
+                     onClick={() => handleWishlist(plot._id)}
+                     sx={{ minWidth: 0, padding: 0.5 }}
+                   >
+                     {wishlist?.includes(plot._id) ? (
+                       <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                     ) : (
+                       <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                     )}
+                   </Button>
+                 )}
+               </Box>
+             </CardContent>
+             <CardActions
+               disableSpacing
+               sx={{
+                 fontWeight: 600,
+                 display: "flex",
+                 flexDirection: "row",
+                 justifyContent: "space-between",
+                 borderTop: "0.5px solid gray",
+                 p: 2,
+               }}
+             >
+               <Typography
+                 sx={{
+                   fontFamily: fonts.poppins,
+                   color: colors.primary_dark,
+                   fontWeight: 600,
+                 }}
+               >
+                 ₹{plot.amount || "N/A"}
+               </Typography>
 
-                <Button
-                  variant="contained"
-                  size="small"
-                  sx={{ backgroundImage: colors.button }}
-                  onClick={handleGetContact}
-                >
-                  Get Contact
-                </Button>
-              </CardActions>
-            </Box>
-          </Card>
+               {/* Conditional Rendering */}
+
+               {userData?.role == "Seller" ? (
+                 <>
+                   <p>{plot.contactNumber}</p>
+                   <Box>
+                     <button onClick={() => handleEditPlot(plot)}>
+                       edit
+                     </button>
+                     <Modal
+                       open={openEditModal}
+                       onClose={handleCloseEditModal}
+                       aria-labelledby="modal-modal-title"
+                       aria-describedby="modal-modal-description"
+                       slots={{ backdrop: Backdrop }}
+                     >
+                       <Box
+                         sx={{
+                           position: "absolute",
+                           top: "50%",
+                           left: "50%",
+                           transform: "translate(-50%, -50%)",
+                           width: 400,
+                           bgcolor: "background.paper",
+                           border: "2px solid #000",
+                           boxShadow: 24,
+                           p: 4,
+                         }}
+                       >
+                         <EditPlot
+                           plot={editPlot}
+                           onClose={handleCloseEditModal}
+                           onUpdate={handleUpdatePlot}
+                         />
+                       </Box>
+                     </Modal>
+                   </Box>
+                 </>
+               ) : userData?.purchasedPlots?.includes(plot._id) ? (
+                 <p>{plot.contactNumber || "no phone number"}</p>
+               ) : (
+                 <Button
+                   variant="contained"
+                   size="small"
+                   sx={{ backgroundImage: colors.button }}
+                   onClick={() => handleGetContact(plot)}
+                 >
+                   Get Contact
+                 </Button>
+               )}
+             </CardActions>
+           </Box>
+         </Card>
         ))}
         <ContactPopup
           open={openPopup}
