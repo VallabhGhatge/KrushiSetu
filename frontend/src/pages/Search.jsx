@@ -17,6 +17,7 @@ import {
   Pagination,
   Skeleton,
 } from "@mui/material";
+import ContactPopup from "../components/ViewDetails";
 import SearchIcon from "@mui/icons-material/Search";
 import TuneIcon from "@mui/icons-material/Tune";
 import OutlinedInput from "@mui/material/OutlinedInput";
@@ -26,8 +27,12 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
-import { Favorite, FavoriteBorder, RestartAlt, SwapVert } from "@mui/icons-material";
-
+import {
+  Favorite,
+  FavoriteBorder,
+  RestartAlt,
+  SwapVert,
+} from "@mui/icons-material";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
@@ -41,9 +46,8 @@ const MenuProps = {
   },
 };
 
-
-const Search = ({ userData, keyword }) => {
-
+const Search = ({ userData, keyword, setUserData }) => {
+  const userId = userData?._id;
 
   const [plots, setPlots] = useState([]);
   const location = useLocation();
@@ -57,9 +61,15 @@ const Search = ({ userData, keyword }) => {
   const [pageData, setPageData] = useState(null);
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
-  const role = userData?.role;
-    const [wishlist, setWishlist] = useState(userData?.wishlist);
+  const [openPopup, setOpenPopup] = useState(false);
+  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
+  const [plotDetails, setPlotDetails] = useState();
+  const [isChange, setIsChange] = useState(false);
   
+
+  const role = userData?.role;
+  const [wishlist, setWishlist] = useState(userData?.wishlist);
 
   const handleSearch = async () => {
     // if (keyword.trim() === "") {
@@ -147,6 +157,51 @@ const Search = ({ userData, keyword }) => {
           setWishlist([...wishlist, plotId]);
         } else {
           setWishlist(wishlist.filter((id) => id !== plotId));
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  const handleGetContact = (plot) => {
+    const userId = userData?._id;
+    const plotId = plot?._id;
+
+    if (!userData) {
+      alert("Please login to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (!userData?.purchasedPlots?.includes(plotId)) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
+
+    fetch("http://localhost:5000/api/view-plot-details", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("userdaata", data);
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+
+          setOpenPopup(true);
+        } else {
+          // Decrement noOfContacts and update userData
+
+          console.log("before update", data.user);
+          setUserData(data.user);
+          setSelectedPlot(plot);
+
+          setOpenPopup(true);
         }
       })
       .catch((error) => console.error(error));
@@ -739,13 +794,23 @@ const Search = ({ userData, keyword }) => {
                   variant="contained"
                   size="small"
                   sx={{ backgroundImage: colors.button }}
+                  onClick={handleGetContact}
                 >
-                  View Details
+                  Get Contact
                 </Button>
               </CardActions>
             </Box>
           </Card>
         ))}
+        <ContactPopup
+          open={openPopup}
+          onClose={() => {
+            setIsChange(!isChange);
+            setOpenPopup(false);
+            setSelectedPlot(null);
+          }}
+          contactNumber={selectedPlot?.contactNumber}
+        />
       </Box>
 
       <Box

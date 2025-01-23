@@ -5,6 +5,7 @@ import Backdrop from "@mui/material/Backdrop";
 import {
   Avatar,
   Box,
+  Button,
   Fade,
   Modal,
   Paper,
@@ -12,7 +13,12 @@ import {
   Typography,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
-import { AccountCircle } from "@mui/icons-material";
+import {
+  AccountCircle,
+  CardMembership,
+  Edit,
+  Visibility,
+} from "@mui/icons-material";
 
 const style = {
   position: "absolute",
@@ -185,7 +191,7 @@ const ListBuyers = (userData) => {
     // condition if isPopupOpen false then
   };
   return (
-    <>
+    <Box sx={{ background: colors.background3 }}>
       <Box sx={{ margin: "20px" }}>
         <Typography
           sx={{
@@ -211,63 +217,88 @@ const ListBuyers = (userData) => {
             }}
           >
             {buyers.map((buyer) => (
-              <Box key={buyer._id} sx={{ width: "28%" }}>
+              <Box key={buyer._id} sx={{ width: "25%" }}>
                 <Paper
-                  elevation={4}
-                  sx={{
-                    padding: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
+                  elevation={8}
+                  sx={{ 
+                    // backgroundImage: colors.button1, 
+                    borderRadius: 3 }}
                 >
-                  <Avatar sx={{ marginBottom: 1 }} />
-                  <Typography
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
-                      color: colors.primary_dark,
-                      marginBottom: 1,
+                      padding: 2,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      alignItems: "center",
                     }}
                   >
-                    {buyer.firstName} {buyer.lastName}
-                  </Typography>
-                  <Typography
+                    <Avatar sx={{ marginBottom: 1, width: 80, height: 80 }} />
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        color: colors.primary_dark,
+                        marginBottom: 1,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {buyer.firstName} {buyer.lastName}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                        marginBottom: 1,
+                      }}
+                    >
+                      {buyer.email}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                        marginBottom: 1,
+                      }}
+                    >
+                      {buyer.phoneNumber}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                        marginBottom: 1,
+                      }}
+                    >
+                      {buyer.state}, {buyer.country}
+                    </Typography>
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                    >
+                      No Of Contacts : {buyer.noOfContacts}
+                    </Typography>
+                  </Box>
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
+                      display: "flex",
+                      justifyContent: "end",
+                      padding: 1,
+                      gap: 1,
                     }}
                   >
-                    {buyer.email}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
-                    }}
-                  >
-                    {buyer.phoneNumber}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
-                    }}
-                  >
-                    {buyer.state}, {buyer.country}
-                  </Typography>
-                  <p>No Of Contacts : {buyer.noOfContacts}</p>
-                  <button onClick={() => handleEditBuyer(buyer)}>edit</button>
-                  <div key={buyer._id}>
-                    <h3>{buyer.name}</h3>
-                    <button onClick={() => handleViewPurchasedPlots(buyer._id)}>
-                      View Purchased Plots
-                    </button>
-                  </div>
+                    <Edit
+                      onClick={() => handleEditBuyer(buyer)}
+                      sx={{ color: colors.primary_dark }}
+                    />
+                    <Box key={buyer._id}>
+                      <Typography>{buyer.name}</Typography>
+                      <Visibility
+                        onClick={() => handleViewPurchasedPlots(buyer._id)}
+                        sx={{ color: colors.primary_dark }}
+                      />
+                    </Box>
+                    <CardMembership sx={{ color: colors.primary_dark }} />
+                  </Box>
                 </Paper>
               </Box>
             ))}
@@ -327,7 +358,7 @@ const ListBuyers = (userData) => {
           </Fade>
         </Modal>
       </div>
-    </>
+    </Box>
   );
 };
 
