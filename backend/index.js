@@ -25,8 +25,12 @@ const purchasedPlanSchema = new mongoose.Schema({
   planId: { type: mongoose.Schema.Types.ObjectId, ref: "Plan" },
   purchaseDate: { type: Date, default: Date.now },
 });
+const purchasedPlotSchema = new mongoose.Schema({
+  plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
+  purchaseDate: { type: Date, default: Date.now },
+});
 // Define schemas and modelsconst
-userSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   firstName: String,
   lastName: String,
   gender: String,
@@ -39,7 +43,13 @@ userSchema = new mongoose.Schema({
   tahsil: String,
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   noOfContacts: { type: Number, default: 0 },
-  purchasedPlots: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+  // purchasedPlots: [
+  //   {
+  //     plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
+  //     purchaseDate: { type: Date, default: Date.now },
+  //   },
+  // ],
+  purchasedPlots: [purchasedPlotSchema],
   purchasedPlans: [purchasedPlanSchema],
   sponseredHours: { type: Number, default: 0 },
   blocked: { type: Boolean, default: false },
@@ -133,44 +143,67 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
 
   try {
-    const user = await User.findById(userId).populate("purchasedPlots");
+    const user = await User.findById(userId).populate({
+      path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
+      select: "category state taluka village amount photos contactNumber", // Select the required fields from the plot
+    });
+
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    res.status(200).json({ purchasedPlots: user.purchasedPlots });
+    const purchasedPlots = user.purchasedPlots
+      .map((entry) => ({
+        ...entry.plotId._doc,
+        purchaseDate: entry.purchaseDate,
+      }))
+      .sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
+
+    res.status(200).json({ purchasedPlots });
   } catch (error) {
+    console.error("Error fetching purchasedPlots:", error);
     res.status(500).json({ message: "Error fetching purchasedPlots", error });
   }
 });
 
 // api to display purchased plans purchasedPlans
-
-const plotSchema = new mongoose.Schema({
-  country: { type: String, required: true },
-  state: { type: String, required: true },
-  taluka: { type: String, required: true },
-  village: { type: String, required: true },
-  category: { type: [String], required: true },
-  area: {
-    type: Number,
-    required: true,
-    validate: {
-      validator: Number.isInteger,
-      message: "{VALUE} is not an integer value",
-    },
-  },
-  amount: {
-    type: String,
-    required: true,
-  },
-  contactNumber: { type: String, required: true },
-  photos: { type: [String], required: true },
-  isAvailable: { type: Boolean, default: true },
-  isOnSale: { type: Boolean, default: false },
-
-  user: String,
+const purchasedBySchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  purchaseDate: { type: Date, default: Date.now },
 });
+
+const plotSchema = new mongoose.Schema(
+  {
+    country: { type: String, required: true },
+    state: { type: String, required: true },
+    taluka: { type: String, required: true },
+    village: { type: String, required: true },
+    category: { type: [String], required: true },
+    area: {
+      type: Number,
+      required: true,
+      validate: {
+        validator: Number.isInteger,
+        message: "{VALUE} is not an integer value",
+      },
+    },
+    amount: {
+      type: String,
+      required: true,
+    },
+    contactNumber: { type: String, required: true },
+    photos: { type: [String], required: true },
+    isAvailable: { type: Boolean, default: true },
+    isOnSale: { type: Boolean, default: false },
+    purchasedBy: [purchasedBySchema],
+    sponseredForHrs: { type: Number, default: 0 },
+
+    user: String,
+  },
+  {
+    timestamps: true,
+  }
+);
 
 const Plot = mongoose.model("Plot", plotSchema);
 
@@ -257,23 +290,6 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
   }
 });
 // search plots using key
-app.get("/search/:key", async (req, res) => {
-  try {
-    const keyword = req.params.key;
-    const searchData = await Plot.find({
-      $or: [
-        { state: { $regex: keyword, $options: "i" } },
-        { taluka: { $regex: keyword, $options: "i" } },
-        { village: { $regex: keyword, $options: "i" } },
-        { category: { $regex: keyword, $options: "i" } },
-      ],
-    });
-    res.status(200).send(searchData);
-  } catch (error) {
-    console.error("Error in search API:", error);
-    res.status(500).send({ message: "Server error. Please try again later." });
-  }
-});
 
 // fetch plots
 app.get("/api/plots", async (req, res) => {
@@ -283,9 +299,14 @@ app.get("/api/plots", async (req, res) => {
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
+
   try {
     const query = {};
-    var sorting;
+    // sorting using created at field newes first
+    // let sorting = { createdAt: -1 };
+
+    // sorting using updatedAt updated one is first
+    let sorting = { updatedAt: -1 };
 
     if (category) {
       const categories = category.split(",");
@@ -296,7 +317,16 @@ app.get("/api/plots", async (req, res) => {
 
     if (state) query.state = state;
     if (tehsil) query.taluka = tehsil;
-    if (sortby) sorting = sortby;
+    if (user) query.user = user;
+
+    // Apply custom sorting if `sortby` is provided
+    if (sortby) {
+      sorting = { [sortby]: 1 };
+      if (sortby.startsWith("-")) {
+        const field = sortby.slice(1);
+        sorting = { [field]: -1 };
+      }
+    }
 
     if (search) {
       const keyword = search;
@@ -308,32 +338,37 @@ app.get("/api/plots", async (req, res) => {
       ];
     }
 
-    if (user) query.user = user;
-
     console.log("Query: ", query);
 
-    const plots = await Plot.find(query).sort(sorting);
+    // Fetch the plots with sorting and pagination
+    const plots = await Plot.find(query)
+      .sort(sorting) // Apply sorting
+      .skip(startIndex) // Pagination: Skip to the starting index
+      .limit(limit); // Pagination: Limit the number of results
 
-    const result = {};
-    result.totalPlot = plots.length;
-    result.plotsPerPage = limit;
+    const totalPlot = await Plot.countDocuments(query); // Get total count of matching documents
 
-    result.pageCount = Math.ceil(plots.length / limit);
+    const result = {
+      totalPlot,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(totalPlot / limit),
+      paginatedPlots: plots,
+    };
 
-    if (endIndex < plots.length) {
+    // Add next page information if applicable
+    if (endIndex < totalPlot) {
       result.next = {
         page: intPage + 1,
       };
     }
 
+    // Add previous page information if applicable
     if (startIndex > 0) {
       result.prev = {
         page: intPage - 1,
         limit,
       };
     }
-
-    result.paginatedPlots = plots.slice(startIndex, endIndex);
 
     res.json(result);
   } catch (error) {
@@ -507,6 +542,13 @@ app.put("/api/users/:id", async (req, res) => {
   }
 });
 
+const planPurchasedBySchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  // i wanna display name of user
+  userName: String,
+
+  planPurchaseDate: { type: Date, default: Date.now },
+});
 // Plan Schema
 const plansBuyer = new mongoose.Schema({
   name: String,
@@ -514,6 +556,8 @@ const plansBuyer = new mongoose.Schema({
   discountedPrice: Number,
   renewalPrice: Number,
   contacts: Number,
+  // i want to store list of users who buyed this plan
+  planPurchasedBy: [planPurchasedBySchema],
 });
 
 const Plan = mongoose.model("Plan", plansBuyer);
@@ -611,7 +655,11 @@ app.post("/api/buy-plan", async (req, res) => {
 
     user.noOfContacts += plan.contacts;
 
-    await user.save();
+    // Add the user to the planPurchasedBy array
+    plan.planPurchasedBy.push({ userId });
+
+    // Save the updated plan
+    await plan.save();
 
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
@@ -743,33 +791,52 @@ app.post("/api/view-plot-details", async (req, res) => {
   const { userId, plotId } = req.body;
 
   try {
+    // Fetch the user
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User   not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
+    // Fetch the plot
     const plot = await Plot.findById(plotId);
     if (!plot) {
       return res.status(404).json({ message: "Plot not found" });
     }
 
     // Check if the user has already viewed the plot details
-    if (user.purchasedPlots.includes(plotId)) {
-      return res.status(200).json({ message: "Plot details already viewed" });
+    const alreadyViewed = plot.purchasedBy.some(
+      (entry) => entry.userId.toString() === userId
+    );
+
+    if (alreadyViewed) {
+      return res
+        .status(200)
+        .json({ message: "Plot details already viewed", plot });
     }
 
-    // Update the user's database with the plot details
-    user.purchasedPlots.push(plotId);
+    // Add user to purchasedBy with current date and time
+    plot.purchasedBy.push({ userId, purchaseDate: new Date() });
+    await plot.save();
+
+    // Update the user's database with the plot details and purchase date
+    user.purchasedPlots.push({
+      plotId: plotId,
+      purchaseDate: new Date(),
+    });
     await user.save();
 
-    // Reduce the noOfContacts count
+    // Reduce the noOfContacts count if available
     if (user.noOfContacts > 0) {
       user.noOfContacts -= 1;
       await user.save();
     }
 
     // Return the plot details and the updated user data
-    res.status(200).json({ plot, user });
+    res.status(200).json({
+      message: "Plot details viewed successfully",
+      plot,
+      user,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });

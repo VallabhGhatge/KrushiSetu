@@ -230,7 +230,11 @@ const ListPlots = ({ userData, setUserData }) => {
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (!userData?.purchasedPlots?.includes(plotId)) {
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
         setOpenUpgradePopup(true);
         return;
       }
@@ -248,18 +252,13 @@ const ListPlots = ({ userData, setUserData }) => {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log("userdaata", data);
         if (data.message === "Plot details already viewed") {
           setSelectedPlot(plot);
-
           setOpenPopup(true);
         } else {
           // Decrement noOfContacts and update userData
-
-          console.log("before update", data.user);
           setUserData(data.user);
           setSelectedPlot(plot);
-
           setOpenPopup(true);
         }
       })
@@ -953,6 +952,17 @@ const ListPlots = ({ userData, setUserData }) => {
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
+                        <p>
+                          {/* Posted at :{" "} */}
+                          {new Date(plot.updatedAt).toLocaleString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                            // hour: "numeric",
+                            // minute: "numeric",
+                            // hour12: true,
+                          })}
+                        </p>
                       </Box>
                       {isBuyer && (
                         <Button
@@ -994,10 +1004,13 @@ const ListPlots = ({ userData, setUserData }) => {
                     {userData?.role == "Seller" ? (
                       <>
                         <p>{plot.contactNumber}</p>
+
                         <Box>
                           <button onClick={() => handleEditPlot(plot)}>
                             edit
                           </button>
+                          <button>promote</button>
+
                           <Modal
                             open={openEditModal}
                             onClose={handleCloseEditModal}
@@ -1018,6 +1031,34 @@ const ListPlots = ({ userData, setUserData }) => {
                                 p: 4,
                               }}
                             >
+                              <p>
+                                Created At :{" "}
+                                {new Date(plot.createdAt).toLocaleString(
+                                  "en-US",
+                                  {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                    hour: "numeric",
+                                    minute: "numeric",
+                                    hour12: true,
+                                  }
+                                )}
+                              </p>
+                              <p>
+                                Updated At :
+                                {new Date(plot.updatedAt).toLocaleString(
+                                  "en-US",
+                                  {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                    hour: "numeric",
+                                    minute: "numeric",
+                                    hour12: true,
+                                  }
+                                )}{" "}
+                              </p>
                               <EditPlot
                                 plot={editPlot}
                                 onClose={handleCloseEditModal}
@@ -1027,7 +1068,9 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Modal>
                         </Box>
                       </>
-                    ) : userData?.purchasedPlots?.includes(plot._id) ? (
+                    ) : userData?.purchasedPlots?.some(
+                        (purchasedPlot) => purchasedPlot.plotId === plot._id
+                      ) ? (
                       <p>{plot.contactNumber || "no phone number"}</p>
                     ) : (
                       <Button
