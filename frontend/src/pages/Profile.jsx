@@ -20,6 +20,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
 import EditProfile from "./EditProfile";
+import { Edit } from "@mui/icons-material";
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
@@ -242,7 +243,7 @@ const Profile = ({ userData }) => {
         }}
       >
         <Box>
-          <button onClick={handleEditClick}>Edit Profile</button>
+          <Edit onClick={handleEditClick} sx={{ color: colors.primary_dark }} />
         </Box>
 
         <Box
@@ -452,15 +453,17 @@ const Profile = ({ userData }) => {
       <Modal
         open={showEditModal}
         onClose={closeModal}
-        closeAfterTransition
-        BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
+        // closeAfterTransition
+        // slots={{ backdrop: Backdrop }}
+        // slotProps={{
+        //   backdrop: {
+        //     timeout: 500,
+        //   },
+        // }}
       >
         <Fade in={showEditModal}>
           <Box
-            sx={{ width: 400, background: "#fff", margin: "auto", padding: 3 }}
+            sx={{ width: 400, margin: "auto", padding: 3 }}
           >
             <EditProfile
               userData={userDataForEdit} // Pass the data to the edit component

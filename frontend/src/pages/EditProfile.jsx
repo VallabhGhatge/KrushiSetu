@@ -30,6 +30,7 @@ const EditProfile = ({ userData, closeModal }) => {
   };
 
   const handleSubmit = async (e) => {
+    console.log('saved')
     e.preventDefault();
     setLoading(true);
     const userId = userData._id;
@@ -62,161 +63,163 @@ const EditProfile = ({ userData, closeModal }) => {
   };
 
   return (
-    <Box
-      sx={{
-        padding: 3,
-        backgroundColor: "#fff",
-        borderRadius: 2,
-        width: "400px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-      }}
-    >
-      <Typography
+    <Box>
+      <Box
         sx={{
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          fontWeight: 600,
-          color: colors.primary_dark,
+          padding: 2,
+          borderRadius: 2,
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+          background: colors.background3,
         }}
       >
-        Edit Your Profile
-      </Typography>
-
-      <form onSubmit={handleSubmit}>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <TextField
-            label="First Name"
-            name="firstName"
-            value={formData.firstName}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-          <TextField
-            label="Last Name"
-            name="lastName"
-            value={formData.lastName}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-          <TextField
-            label="Gender"
-            name="gender"
-            value={formData.gender}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-          <TextField
-            label="Age"
-            name="age"
-            value={formData.age}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-            type="number"
-          />
-          <TextField
-            label="Role"
-            name="role"
-            value={formData.role}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-          <TextField
-            label="Email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-            type="email"
-          />
-          <TextField
-            label="Phone Number"
-            name="phoneNumber"
-            value={formData.phoneNumber}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-            type="tel"
-          />
-          <TextField
-            label="Country"
-            name="country"
-            value={formData.country}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-            disabled
-          />
-          <TextField
-            label="State"
-            name="state"
-            value={formData.state}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-          <TextField
-            label="Tahsil"
-            name="tahsil"
-            value={formData.tahsil}
-            onChange={handleChange}
-            fullWidth
-            required
-            size="small"
-          />
-        </Box>
-
-        <Box
+        <Typography
           sx={{
-            marginTop: 2,
-            display: "flex",
-            justifyContent: "space-between",
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            color: colors.primary_dark,
           }}
         >
-          <Button
-            variant="outlined"
-            onClick={closeModal}
+          Edit Your Profile
+        </Typography>
+
+        <Box onSubmit={handleSubmit}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <TextField
+              label="First Name"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+            <TextField
+              label="Last Name"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+            <TextField
+              label="Gender"
+              name="gender"
+              value={formData.gender}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+            <TextField
+              label="Age"
+              name="age"
+              value={formData.age}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+              type="number"
+            />
+            <TextField
+              label="Role"
+              name="role"
+              value={formData.role}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+            <TextField
+              label="Email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+              type="email"
+            />
+            <TextField
+              label="Phone Number"
+              name="phoneNumber"
+              value={formData.phoneNumber}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+              type="tel"
+            />
+            <TextField
+              label="Country"
+              name="country"
+              value={formData.country}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+              disabled
+            />
+            <TextField
+              label="State"
+              name="state"
+              value={formData.state}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+            <TextField
+              label="Tahsil"
+              name="tahsil"
+              value={formData.tahsil}
+              onChange={handleChange}
+              fullWidth
+              required
+              size="small"
+            />
+          </Box>
+
+          <Box
             sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.small,
-              color: colors.primary_dark,
-              borderColor: colors.primary_dark,
-              textTransform: "none",
+              marginTop: 2,
+              display: "flex",
+              justifyContent: "space-between",
             }}
           >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            type="submit"
-            disabled={loading}
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.small,
-              backgroundColor: colors.primary_dark,
-              textTransform: "none",
-            }}
-          >
-            {loading ? "Updating..." : "Save Changes"}
-          </Button>
+            <Button
+              variant="outlined"
+              onClick={closeModal}
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.small,
+                color: colors.primary_dark,
+                borderColor: colors.primary_dark,
+                textTransform: "none",
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              type="submit"
+              disabled={loading}
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.small,
+                backgroundColor: colors.primary_dark,
+                textTransform: "none",
+              }}
+              onClick={handleSubmit}
+            >
+              {loading ? "Updating..." : "Save Changes"}
+            </Button>
+          </Box>
         </Box>
-      </form>
+      </Box>
     </Box>
   );
 };

@@ -111,6 +111,7 @@ const ListSellers = () => {
 
   // Display the list of sellers
   return (
+    <Box sx={{background:colors.background3}}>
     <Box sx={{ margin: "20px" }}>
       <Typography
         sx={{
@@ -135,7 +136,7 @@ const ListSellers = () => {
           }}
         >
           {sellers.map((seller) => (
-            <Box key={seller._id} sx={{ width: "28%" }}>
+            <Box key={seller._id} sx={{ width: "25%" }}>
               <Paper
                 elevation={4}
                 sx={{
@@ -144,15 +145,18 @@ const ListSellers = () => {
                   flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
+                  // backgroundImage:colors.button1,
+                  borderRadius:3
                 }}
               >
-                <Avatar sx={{ marginBottom: 1 }} />
+                <Avatar sx={{ marginBottom: 1, width: 80, height: 80 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontSize: size.subtitle,
                     color: colors.primary_dark,
                     marginBottom: 1,
+                    fontWeight:600
                   }}
                 >
                   {seller.firstName} {seller.lastName}
@@ -191,6 +195,7 @@ const ListSellers = () => {
       ) : (
         <Typography>No sellers found.</Typography>
       )}
+    </Box>
     </Box>
   );
 };

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Box, Typography, Card, CardContent } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
-import { LocationCity } from "@mui/icons-material";
+import { Close, LocationCity } from "@mui/icons-material";
 
 const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
   const [purchasedPlots, setPurchasedPlots] = useState([]);
@@ -45,6 +45,8 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
           padding: 2,
           borderRadius: 2,
           overflowY: "auto",
+          display:'flex',
+          flexDirection:'column'
         }}
       >
         <Typography
@@ -208,7 +210,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
             ))}
           </Box>
         )}
-        <button onClick={onClose}>Close</button>
+         <Close onClick={onClose}/>
       </Box>
     </Box>
   );

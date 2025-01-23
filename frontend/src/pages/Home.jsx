@@ -1,62 +1,70 @@
 import React from "react";
-import SearchIcon from "@mui/icons-material/Search";
-import { Box, styled, alpha } from "@mui/material";
-import InputBase from "@mui/material/InputBase";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import { Box, IconButton, TextField, Typography } from "@mui/material";
+import { Search } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
+import { fontGrid } from "@mui/material/styles/cssUtils";
+import { fonts, colors } from "../ColorFont/color";
 
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: "inherit",
-  width: "100%",
-  "& .MuiInputBase-input": {
-    padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
-    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
-    [theme.breakpoints.up("sm")]: {
-      width: "12ch",
-      "&:focus": {
-        width: "20ch",
-      },
-    },
-  },
-}));
-
-const Search = styled("div")(({ theme }) => ({
-  position: "relative",
-  borderRadius: theme.shape.borderRadius,
-  backgroundColor: alpha(theme.palette.common.white, 0.15),
-  "&:hover": {
-    backgroundColor: alpha(theme.palette.common.white, 0.25),
-  },
-  marginLeft: 0,
-  width: "100%",
-  [theme.breakpoints.up("sm")]: {
-    marginLeft: theme.spacing(1),
-    width: "auto",
-  },
-}));
 
 const Home = () => {
+  const [age, setAge] = React.useState("");
+
+  const handleChange = (event) => {
+    setAge(event.target.value);
+  };
+
+    const { t } = useTranslation();
+  
+
   return (
     <>
-      <Box>
-        <Search>
-          <SearchIcon
-            sx={{
-              padding: "0, 2",
-              height: "100%",
-              position: "absolute",
-              pointerEvents: "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          />
+      <Box sx={{display:'flex',flexDirection:'row', alignItems:'center', justifyContent:'center',marginTop:10}}>
+        <FormControl sx={{  minWidth: 120 }} size="small">
+          <InputLabel id="demo-select-small-label">City</InputLabel>
+          <Select
+            labelId="demo-select-small-label"
+            id="demo-select-small"
+            value={age}
+            label="Age"
+            onChange={handleChange}
+          >
+            <MenuItem value="">
+              <em>None</em>
+            </MenuItem>
+            <MenuItem value={10}>Mumbai</MenuItem>
+            <MenuItem value={20}>Pune</MenuItem>
+            <MenuItem value={30}>Banglore</MenuItem>
+          </Select>
+        </FormControl>
 
-          <StyledInputBase
-            placeholder="Search…"
-            inputProps={{ "aria-label": "search" }}
-          />
-        </Search>
+        <TextField
+          label={t("search")}
+          variant="outlined"
+          size="small"
+          color="#01AA4F"
+          slotProps={{
+            input: {
+              endAdornment: (
+                <IconButton  type="button" aria-label="search" size="small">
+                  <Search />
+                </IconButton>
+              ),
+              sx: { pr: 0.5, width: "500px" },
+            },
+          }}
+          sx={{
+            display: { xs: "none", md: "inline-block",  },
+            mr: 1,
+          }}
+        />
+      </Box>
+
+      <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center',marginTop:10}}>
+        <Typography sx={{fontFamily:fonts.poppins, fontSize:30, color:colors.primary_dark, fontWeight:600}}>Why Use KrushiSetu</Typography>
       </Box>
     </>
   );

@@ -3,7 +3,7 @@
 export const colors = {
   background: "#FFFFFF",
   background2: "#F4F5F9",
-  background3: "#F5F5F5",
+  background3: "#fffafa",
   text: "#868889",
   link: "#1A0DAB",
   border: "#EBEBEB",
@@ -11,6 +11,7 @@ export const colors = {
   primary_dark: "rgb(67, 121, 17)",
   primary_light: "#EBFFD7",
   button: "linear-gradient(to right,rgb(67, 121, 17), #6CC51D)",
+  button1: "linear-gradient(to top,rgba(174, 238, 110, 0.85),rgba(233, 245, 222, 0.88))",
   red: "#ff0000",
   sold: "#979797",
 };
