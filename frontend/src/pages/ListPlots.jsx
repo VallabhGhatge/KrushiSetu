@@ -952,6 +952,17 @@ const ListPlots = ({ userData, setUserData }) => {
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
+                        <p>
+                          {/* Posted at :{" "} */}
+                          {new Date(plot.updatedAt).toLocaleString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                            // hour: "numeric",
+                            // minute: "numeric",
+                            // hour12: true,
+                          })}
+                        </p>
                       </Box>
                       {isBuyer && (
                         <Button
@@ -998,7 +1009,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           <button onClick={() => handleEditPlot(plot)}>
                             edit
                           </button>
-                          {/* display created at and updated at date and time */}
+                          <button>promote</button>
 
                           <Modal
                             open={openEditModal}

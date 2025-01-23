@@ -447,6 +447,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
               <TextField
                 id="outlined-basic"
                 size="small"
+                value={userData.phoneNumber}
                 onChange={handleChange}
                 name="contactNumber"
               />

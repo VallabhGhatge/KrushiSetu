@@ -152,10 +152,12 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const purchasedPlots = user.purchasedPlots.map((entry) => ({
-      ...entry.plotId._doc,
-      purchaseDate: entry.purchaseDate,
-    }));
+    const purchasedPlots = user.purchasedPlots
+      .map((entry) => ({
+        ...entry.plotId._doc,
+        purchaseDate: entry.purchaseDate,
+      }))
+      .sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
 
     res.status(200).json({ purchasedPlots });
   } catch (error) {
@@ -288,23 +290,6 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
   }
 });
 // search plots using key
-app.get("/search/:key", async (req, res) => {
-  try {
-    const keyword = req.params.key;
-    const searchData = await Plot.find({
-      $or: [
-        { state: { $regex: keyword, $options: "i" } },
-        { taluka: { $regex: keyword, $options: "i" } },
-        { village: { $regex: keyword, $options: "i" } },
-        { category: { $regex: keyword, $options: "i" } },
-      ],
-    });
-    res.status(200).send(searchData);
-  } catch (error) {
-    console.error("Error in search API:", error);
-    res.status(500).send({ message: "Server error. Please try again later." });
-  }
-});
 
 // fetch plots
 app.get("/api/plots", async (req, res) => {
@@ -314,9 +299,14 @@ app.get("/api/plots", async (req, res) => {
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
+
   try {
     const query = {};
-    var sorting;
+    // sorting using created at field newes first
+    // let sorting = { createdAt: -1 };
+
+    // sorting using updatedAt updated one is first
+    let sorting = { updatedAt: -1 };
 
     if (category) {
       const categories = category.split(",");
@@ -327,7 +317,16 @@ app.get("/api/plots", async (req, res) => {
 
     if (state) query.state = state;
     if (tehsil) query.taluka = tehsil;
-    if (sortby) sorting = sortby;
+    if (user) query.user = user;
+
+    // Apply custom sorting if `sortby` is provided
+    if (sortby) {
+      sorting = { [sortby]: 1 };
+      if (sortby.startsWith("-")) {
+        const field = sortby.slice(1);
+        sorting = { [field]: -1 };
+      }
+    }
 
     if (search) {
       const keyword = search;
@@ -339,32 +338,37 @@ app.get("/api/plots", async (req, res) => {
       ];
     }
 
-    if (user) query.user = user;
-
     console.log("Query: ", query);
 
-    const plots = await Plot.find(query).sort(sorting);
+    // Fetch the plots with sorting and pagination
+    const plots = await Plot.find(query)
+      .sort(sorting) // Apply sorting
+      .skip(startIndex) // Pagination: Skip to the starting index
+      .limit(limit); // Pagination: Limit the number of results
 
-    const result = {};
-    result.totalPlot = plots.length;
-    result.plotsPerPage = limit;
+    const totalPlot = await Plot.countDocuments(query); // Get total count of matching documents
 
-    result.pageCount = Math.ceil(plots.length / limit);
+    const result = {
+      totalPlot,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(totalPlot / limit),
+      paginatedPlots: plots,
+    };
 
-    if (endIndex < plots.length) {
+    // Add next page information if applicable
+    if (endIndex < totalPlot) {
       result.next = {
         page: intPage + 1,
       };
     }
 
+    // Add previous page information if applicable
     if (startIndex > 0) {
       result.prev = {
         page: intPage - 1,
         limit,
       };
     }
-
-    result.paginatedPlots = plots.slice(startIndex, endIndex);
 
     res.json(result);
   } catch (error) {
@@ -538,6 +542,13 @@ app.put("/api/users/:id", async (req, res) => {
   }
 });
 
+const planPurchasedBySchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  // i wanna display name of user
+  userName: String,
+
+  planPurchaseDate: { type: Date, default: Date.now },
+});
 // Plan Schema
 const plansBuyer = new mongoose.Schema({
   name: String,
@@ -545,6 +556,8 @@ const plansBuyer = new mongoose.Schema({
   discountedPrice: Number,
   renewalPrice: Number,
   contacts: Number,
+  // i want to store list of users who buyed this plan
+  planPurchasedBy: [planPurchasedBySchema],
 });
 
 const Plan = mongoose.model("Plan", plansBuyer);
@@ -642,7 +655,11 @@ app.post("/api/buy-plan", async (req, res) => {
 
     user.noOfContacts += plan.contacts;
 
-    await user.save();
+    // Add the user to the planPurchasedBy array
+    plan.planPurchasedBy.push({ userId });
+
+    // Save the updated plan
+    await plan.save();
 
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
