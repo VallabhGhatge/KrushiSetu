@@ -10,6 +10,7 @@ import {
   Typography,
 } from "@mui/material";
 import { AddCircleOutline, RemoveCircleOutline } from "@mui/icons-material";
+import { fonts,colors } from "../ColorFont/color";
 
 const EditPlot = ({ plot, onClose }) => {
   const [plotDetails, setPlotDetails] = useState(plot);
@@ -68,60 +69,99 @@ const EditPlot = ({ plot, onClose }) => {
     <Box>
       <form onSubmit={handleSubmit}>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <TextField
-            label="Plot Area"
-            name="area"
-            value={plotDetails.area}
-            onChange={handleChange}
-          />
-          <FormControl>
-            <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              value={plotDetails.category}
-              onChange={handleChange}
-              name="category"
-            >
-              <MenuItem value="Pomegranate Farm">Pomegranate Farm</MenuItem>
-              <MenuItem value="Apple Farm">Apple Farm</MenuItem>
-              <MenuItem value="Orange Farm">Orange Farm</MenuItem>
-            </Select>
-          </FormControl>
-          <TextField
-            label="Amount"
-            name="amount"
-            value={plotDetails.amount}
-            onChange={handleChange}
-          />
-          <TextField
-            label="Phone Number"
-            name="contactNumber"
-            value={plotDetails.contactNumber}
-            onChange={handleChange}
-          />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent:'center',
+              gap: 3,
+            }}
+          >
+            <Box >
+              <Typography sx={{ fontFamily: fonts.poppins }}>Area</Typography>
+              <TextField
+                // label="Plot Area"
+                name="area"
+                value={plotDetails.area}
+                onChange={handleChange}
+                sx={{ width: 350 }}
+              />
 
-          {/* photo upload section */}
-          <Typography variant="body2">photos</Typography>
-          <input
-            type="file"
-            multiple
-            accept="photo/*"
-            onChange={handlephotoChange}
-          />
-          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-            {photos.map((photo, index) => (
-              <Box key={index}>
-                {/* <img src={URL.createObjectURL(photo)} alt="Plot" width={100} /> */}
-                <IconButton onClick={() => handleRemovephoto(index)}>
-                  <RemoveCircleOutline fontSize="small" />
-                </IconButton>
-              </Box>
-            ))}
+              <FormControl>
+                <Typography sx={{ fontFamily: fonts.poppins }}>
+                  Category
+                </Typography>
+                <Select
+                  labelId="demo-simple-select-label"
+                  id="demo-simple-select"
+                  value={plotDetails.category}
+                  onChange={handleChange}
+                  name="category"
+                  sx={{ width: 350 }}
+                >
+                  <MenuItem value="Pomegranate Farm">Pomegranate Farm</MenuItem>
+                  <MenuItem value="Apple Farm">Apple Farm</MenuItem>
+                  <MenuItem value="Orange Farm">Orange Farm</MenuItem>
+                </Select>
+              </FormControl>
+            </Box>
+
+            <Box>
+              <Typography sx={{ fontFamily: fonts.poppins }}>Amount</Typography>
+              <TextField
+                // label="Amount"
+                name="amount"
+                value={plotDetails.amount}
+                onChange={handleChange}
+                sx={{ width: 350 }}
+              />
+
+              <Typography sx={{ fontFamily: fonts.poppins }}>
+                Contact
+              </Typography>
+              <TextField
+                // label="Phone Number"
+                name="contactNumber"
+                value={plotDetails.contactNumber}
+                onChange={handleChange}
+                sx={{ width: 350 }}
+              />
+            </Box>
           </Box>
 
-          <Button variant="contained" type="submit">
-            Update Plot Details
-          </Button>
+          {/* photo upload section */}
+          <Box>
+            <Typography variant="body2">Photos</Typography>
+            <input
+              type="file"
+              multiple
+              accept="photo/*"
+              onChange={handlephotoChange}
+            />
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+              {photos.map((photo, index) => (
+                <Box key={index}>
+                  {/* <img src={URL.createObjectURL(photo)} alt="Plot" width={100} /> */}
+                  <IconButton onClick={() => handleRemovephoto(index)}>
+                    <RemoveCircleOutline fontSize="small" />
+                  </IconButton>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Button variant="contained" type="submit" sx={{fontFamily:fonts.poppins, backgroundImage:colors.button}}>
+              Update Plot Details
+            </Button>
+          </Box>
         </Box>
       </form>
     </Box>
