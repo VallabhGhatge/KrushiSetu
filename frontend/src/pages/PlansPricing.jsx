@@ -4,7 +4,8 @@ import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts } from "../ColorFont/color";
 import PurchasedPlans from "./PurchasedPlans";
-
+import PaymentPopupBuyer from "./PaymentPops/PaymentPopupBuyer";
+import PaymentPopupSeller from "./PaymentPops/PaymentPopupSeller";
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
 
@@ -16,7 +17,7 @@ const PlansPricing = ({ userData, setUserData }) => {
   const userDataRef = useRef(userData);
   const [loading, setLoading] = useState(true); // State to handle loading state
   const [error, setError] = useState(null); // State to handle error
-
+  const [sellerPlans, setSellerPlans] = useState([]);
   useEffect(() => {
     const fetchPlans = async () => {
       try {
@@ -76,134 +77,46 @@ const PlansPricing = ({ userData, setUserData }) => {
     setIsPopupOpen(true);
   };
 
-  const PaymentPopup = ({ plan, onClose, onPayNow }) => {
-    const handlePayNow = async () => {
-      const userId = userData?._id;
-      const planId = plan._id;
-
+  useEffect(() => {
+    const fetchSellerPlans = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/buy-plan", {
+        const response = await fetch(
+          "http://localhost:5000/api/get-seller-plans"
+        );
+        const data = await response.json();
+        setSellerPlans(data);
+      } catch (error) {
+        console.error("Error fetching seller plans:", error);
+      }
+    };
+
+    fetchSellerPlans();
+  }, []);
+
+  const handleChoosePlanSeller = async (plan) => {
+    setIsSeller(true);
+    setSelectedPlan(plan);
+    setIsPopupOpen(true);
+
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/buy-seller-plan`,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ userId, planId }),
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          console.log("Plan purchase response:", data);
-          alert("Plan purchased successfully!");
-
-          setIsPopupOpen(false);
-
-          // Update the userData with the new number of contacts and purchased plans
-          setUserData(data.user);
-        } else {
-          const errorData = await response.json();
-          console.error("Failed to purchase the plan:", errorData);
-          alert("Failed to purchase the plan.");
+          body: JSON.stringify({
+            userId: userData._id,
+            planId: plan._id,
+          }),
         }
-      } catch (error) {
-        console.error("Error purchasing plan:", error);
-        alert("An error occurred while purchasing the plan.");
-      }
-    };
-
-    if (error) {
-      return <div>Error: {error}</div>;
+      );
+      const data = await response.json();
+      setUserData(data.user);
+    } catch (error) {
+      console.error("Error purchasing seller plan:", error);
     }
-
-    return (
-      <Box
-        sx={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          backgroundColor: "rgba(95, 90, 90, 0.42)",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          zIndex: 1000,
-        }}
-      >
-        <Paper
-          sx={{
-            padding: 4,
-            width: "25%",
-            borderRadius: 5,
-            background: colors.background3,
-            marginLeft: 20,
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: 25,
-              fontWeight: 600,
-              marginBottom: 3,
-              color: colors.primary_dark,
-            }}
-          >
-            {plan.name}
-          </Typography>
-          <Typography
-            sx={{
-              fontSize: 15,
-              fontWeight: 500,
-              fontFamily: fonts.poppins,
-              color: colors.primary_dark,
-            }}
-          >
-            Number of Contacts up to {plan.contacts}
-          </Typography>
-          <Typography
-            sx={{
-              fontSize: 45,
-              fontWeight: 600,
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 1,
-              marginTop: 1,
-              fontFamily: fonts.poppins,
-              color: colors.primary_dark,
-            }}
-          >
-            <CurrencyRupee sx={{ color: colors.primary_dark }} />
-            {plan.discountedPrice}
-            <Typography sx={{ fontFamily: fonts.poppins }}>/Month</Typography>
-          </Typography>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: 5,
-            }}
-          >
-            <Button
-              variant="contained"
-              sx={{
-                width: "100%",
-                backgroundImage: colors.button,
-                borderRadius: 2,
-              }}
-              onClick={handlePayNow}
-            >
-              Pay Now
-            </Button>
-          </Box>
-          <Button sx={{ marginTop: 2, width: "100%" }} onClick={onClose}>
-            Close
-          </Button>
-        </Paper>
-      </Box>
-    );
   };
 
   return (
@@ -385,16 +298,183 @@ const PlansPricing = ({ userData, setUserData }) => {
             ))}
           </Box>
           {isPopupOpen && selectedPlan && (
-            <PaymentPopup
+            <PaymentPopupBuyer
               plan={selectedPlan}
               onClose={() => setIsPopupOpen(false)}
               onPayNow={() => {}}
+              userData={userData}
             />
           )}
         </Box>
       )}
 
-      {isSeller && <h1>plans for seller</h1>}
+      {isSeller && (
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: 5,
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: 35,
+                fontWeight: 600,
+                color: colors.primary_dark,
+              }}
+            >
+              Pick your perfect plan
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: 15,
+                fontWeight: 500,
+                marginBottom: 4,
+                color: colors.primary_dark,
+              }}
+            >
+              Get started in complete confidence. Our 30-day money-back
+              guarantee means it's risk-free.
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 3,
+              margin: 4,
+              marginTop: 5,
+            }}
+          >
+            {sellerPlans.map((plan) => (
+              <Paper
+                key={plan._id}
+                sx={{
+                  padding: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: 5,
+                  border: "1px solid green",
+                  background: colors.background3,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: 25,
+                    fontWeight: 600,
+                    marginBottom: 3,
+                    color: colors.primary_dark,
+                  }}
+                >
+                  {plan.name}
+                </Typography>
+                <Box
+                  sx={{
+                    marginBottom: 2,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 2,
+                    fontFamily: fonts.poppins,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: 15,
+                      fontWeight: 500,
+                      fontFamily: fonts.poppins,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    Sponsored Hours: {plan.sponseredHrs}
+                  </Typography>
+                </Box>
+                <Typography
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    fontFamily: fonts.poppins,
+                    textDecoration: "line-through",
+                    marginTop: 3,
+                    color: "gray",
+                  }}
+                >
+                  <CurrencyRupee sx={{ width: 15, color: "gray" }} />
+                  {plan.originalPrice}
+                </Typography>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "row",
+                  }}
+                >
+                  <CurrencyRupee sx={{ color: colors.primary_dark }} />
+                  <Typography
+                    sx={{
+                      fontSize: 45,
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 1,
+                      marginTop: 1,
+                      fontFamily: fonts.poppins,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    {plan.discountedPrice}
+                    <Typography sx={{ fontFamily: fonts.poppins }}>
+                      /Month
+                    </Typography>
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginTop: 5,
+                  }}
+                >
+                  <Button
+                    variant="contained"
+                    sx={{
+                      width: "100%",
+                      backgroundImage: colors.button,
+                      borderRadius: 2,
+                    }}
+                    onClick={() => handleChoosePlanSeller(plan)}
+                  >
+                    Choose plan
+                  </Button>
+                </Box>
+              </Paper>
+            ))}
+          </Box>
+          {isPopupOpen && selectedPlan && (
+            <PaymentPopupSeller
+              plan={selectedPlan}
+              onClose={() => setIsPopupOpen(false)}
+              onPayNow={() => {}}
+              userData={userData}
+            />
+          )}
+        </Box>
+      )}
     </>
   );
 };
