@@ -49,6 +49,8 @@ const userSchema = new mongoose.Schema({
   //     purchaseDate: { type: Date, default: Date.now },
   //   },
   // ],
+  plotsAdded: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+
   purchasedPlots: [purchasedPlotSchema],
   purchasedPlans: [purchasedPlanSchema],
   sponseredHours: { type: Number, default: 0 },
@@ -308,7 +310,6 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 app.use(express.json());
 
 // update plot details
-// index.js// Update plot details and photos
 app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
   const { id } = req.params;
   const {
@@ -634,7 +635,6 @@ const plansBuyer = new mongoose.Schema({
   discountedPrice: Number,
   // renewalPrice: Number,
   contacts: Number,
-  // i want to store list of users who buyed this plan
   buyerPlanPurchasedBy: [buyerPlanPurchasedBySchema],
 });
 
@@ -679,7 +679,7 @@ app.get("/api/plans-purchasedby/:id", async (req, res) => {
     // Fetch the plan and populate the buyerPlanPurchasedBy field
     const plan = await Plan.findById(id).populate({
       path: "buyerPlanPurchasedBy.userId",
-      select: "firstName lastName email", // Select the fields you want to retrieve
+      select: "firstName lastName email",
     });
 
     if (!plan) {
@@ -740,7 +740,6 @@ app.delete("/api/plans/:id", async (req, res) => {
     res.status(500).json({ message: "Error deleting plan", error });
   }
 });
-// api fgor nuying contact no.
 // api fgor nuying contact no.
 app.post("/api/buy-plan", async (req, res) => {
   const { userId, planId } = req.body;

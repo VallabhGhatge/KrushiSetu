@@ -15,8 +15,8 @@ const PlansPricing = ({ userData, setUserData }) => {
   const [isBuyer, setIsBuyer] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
   const userDataRef = useRef(userData);
-  const [loading, setLoading] = useState(true); // State to handle loading state
-  const [error, setError] = useState(null); // State to handle error
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [sellerPlans, setSellerPlans] = useState([]);
   useEffect(() => {
     const fetchPlans = async () => {
@@ -26,11 +26,11 @@ const PlansPricing = ({ userData, setUserData }) => {
           throw new Error("Failed to fetch sellers");
         }
         const data = await response.json();
-        setPlans(data); // Update the sellers state with the fetched data
+        setPlans(data);
       } catch (error) {
-        setError(error.message); // Set error message if something goes wrong
+        setError(error.message);
       } finally {
-        setLoading(false); // Set loading to false after the request completes
+        setLoading(false);
       }
     };
 
