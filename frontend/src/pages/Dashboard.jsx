@@ -42,6 +42,7 @@ import {
   AccountCircle,
   SupportAgent,
   HistoryEduOutlined,
+  Crop,
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
@@ -62,6 +63,7 @@ import { dark } from "@mui/material/styles/createPalette";
 import { changeLanguage } from "i18next";
 import ViewedPlots from "./ViewedPlots";
 import PurchasedPlans from "./PurchasedPlans";
+import ManageCropCategory from "./AdminPages/ManageCropCategory";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -690,6 +692,11 @@ const Dashboard = (props) => {
             title: t("list-all-plots"),
             icon: <FeaturedPlayListRounded />,
           },
+          {
+            segment: "manage-crops",
+            title: t("manageCrops"),
+            icon: <Crop />,
+          },
 
           {
             segment: "manage-plans",
@@ -771,6 +778,8 @@ const Dashboard = (props) => {
             setUserData={setUserDataMongoDb}
           />
         );
+      case "/manage-crops":
+        return isAdmin ? <ManageCropCategory /> : <Home />;
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
       case "/list-buyers":
