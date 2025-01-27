@@ -8,6 +8,7 @@ import {
   Typography,
   IconButton,
   Box,
+  Divider,
 } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import firebase from "./firebase-config/firebase";
@@ -142,7 +143,8 @@ const SignUp = () => {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            gap:20
+            gap:20,
+            padding:4
           }}
         >
           {/* //left content */}
@@ -200,8 +202,8 @@ const SignUp = () => {
                 10Lakh+ Brokerage saved monthly
               </Typography>
             </Box>
+            
           </Box>
-
           {/* right content */}
           <Box>
             <Box

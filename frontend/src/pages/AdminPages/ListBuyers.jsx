@@ -19,6 +19,11 @@ import {
   Edit,
   Visibility,
 } from "@mui/icons-material";
+import Popup from 'reactjs-popup';
+
+
+
+
 
 const style = {
   position: "absolute",
@@ -42,6 +47,7 @@ const ListBuyers = (userData) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedBuyerId, setSelectedBuyerId] = useState(null);
   const [open, setOpen] = React.useState(false);
+
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   useEffect(() => {
@@ -190,6 +196,14 @@ const ListBuyers = (userData) => {
     setSelectedBuyerId(userId);
     // condition if isPopupOpen false then
   };
+
+  const handleViewPurchasedPlans = (userId) => {
+    handleOpen();
+    setIsPopupOpen(true);
+    setSelectedBuyerId(userId);
+    // condition if isPopupOpen false then
+  };
+
   return (
     <Box sx={{ background: colors.background3 }}>
       <Box sx={{ margin: "20px" }}>
@@ -287,10 +301,96 @@ const ListBuyers = (userData) => {
                       gap: 1,
                     }}
                   >
-                    <Edit
-                      onClick={() => handleEditBuyer(buyer)}
-                      sx={{ color: colors.primary_dark }}
-                    />
+                    <Box>
+                      <Popup
+                        open={isOpen}
+                        onClose={() => setIsOpen(false)}
+                        modal
+                        nested
+                      >
+                        {(close) => (
+                          <Box>
+                          <Paper sx={{ padding: 2, width: "100%" }}>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                marginBottom: 2,
+                              }}
+                            >
+                              <Typography
+                                sx={{
+                                  fontFamily: fonts.poppins,
+                                  color: colors.primary_dark,
+                                  fontWeight: 600,
+                                  fontSize: size.subtitle,
+                                }}
+                              >
+                                Edit No Of Contacts
+                              </Typography>
+                            </Box>
+                
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                marginBottom: 1,
+                              }}
+                            >
+                              <input
+                                type="number"
+                                value={newNoOfContacts}
+                                onChange={(e) => setNewNoOfContacts(e.target.value)}
+                                placeholder="Enter number"
+                              />
+                            </Box>
+                
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <Button
+                                onClick={handleUpdateNoOfContacts}
+                                variant="contained"
+                                size="small"
+                                sx={{
+                                  backgroundImage: colors.button,
+                                  fontFamily: fonts.poppins,
+                                }}
+                              >
+                                Update
+                              </Button>
+                              <Button
+                                onClick={() => setIsOpen(false)}
+                                variant="contained"
+                                size="small"
+                                sx={{
+                                  backgroundImage: colors.button,
+                                  fontFamily: fonts.poppins,
+                                }}
+                              >
+                                Cancel
+                              </Button>
+                            </Box>
+                          </Paper>
+                        </Box>
+                        )}
+                      </Popup>
+
+                      <Edit
+                        onClick={() => handleEditBuyer(buyer)}
+                        sx={{ color: colors.primary_dark }}
+                      />
+                    </Box>
                     <Box key={buyer._id}>
                       <Typography>{buyer.name}</Typography>
                       <Visibility
@@ -299,7 +399,7 @@ const ListBuyers = (userData) => {
                       />
                     </Box>
 
-                    <CardMembership sx={{ color: colors.primary_dark }} />
+                    <CardMembership onClick={() => handleViewPurchasedPlans(buyer._id)} sx={{ color: colors.primary_dark }} />
                   </Box>
                 </Paper>
               </Box>
@@ -318,83 +418,7 @@ const ListBuyers = (userData) => {
         )}
       </Box>
 
-      {isOpen && (
-        
-        <Box sx={{ margin: "20px" }}>
-          <Paper sx={{ padding: 2, width: "30%" }}>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  color: colors.primary_dark,
-                  fontWeight: 600,
-                  fontSize:size.subtitle
-                }}
-              >
-                Edit No Of Contacts
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                marginBottom: 1,
-              }}
-            >
-              <input
-                type="number"
-                value={newNoOfContacts}
-                onChange={(e) => setNewNoOfContacts(e.target.value)}
-                placeholder="Enter number"
-              />
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                gap:2,
-              }}
-            >
-              <Button
-                onClick={handleUpdateNoOfContacts}
-                variant="contained"
-                size="small"
-                sx={{
-                  backgroundImage: colors.button,
-                  fontFamily: fonts.poppins,
-                }}
-              >
-                Update
-              </Button>
-              <Button
-                onClick={() => setIsOpen(false)}
-                variant="contained"
-                size="small"
-                sx={{
-                  backgroundImage: colors.button,
-                  fontFamily: fonts.poppins,
-                }}
-              >
-                Cancel
-              </Button>
-            </Box>
-          </Paper>
-        </Box>
-      )}
+      
 
       <div>
         <Modal

@@ -17,12 +17,15 @@ import SaveIcon from "@mui/icons-material/Save";
 import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
-import PopupState, { bindPopper, bindToggle } from "material-ui-popup-state";
+import Popup from "reactjs-popup";
+
+
 const BuyersPlan = () => {
   const [plans, setPlans] = useState([]);
   const [editingPlan, setEditingPlan] = useState(null);
   const [loading, setLoading] = useState(true); // State to handle loading state
   const [error, setError] = useState(null); // State to handle error
+  const [isOpen, setIsOpen] = useState(false);
   const [newPlan, setNewPlan] = useState({
     name: "",
     originalPrice: "",
@@ -69,6 +72,7 @@ const BuyersPlan = () => {
 
   // Handle editing a plan
   const handleEdit = (plan) => {
+    setIsOpen(true);
     setEditingPlan({ ...plan });
     setTimeout(() => {
       updateFormRef.current.scrollIntoView({ behavior: "smooth" });
@@ -233,30 +237,23 @@ const BuyersPlan = () => {
         </Paper>
 
         {editingPlan && (
-          <Paper
-            ref={updateFormRef}
-            sx={{ padding: 2, marginTop: 2 }}
-          >
-           <Skeleton variant="text" sx={{widows:250,height:40}} />
+          <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2 }}>
+            <Skeleton variant="text" sx={{ widows: 250, height: 40 }} />
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
-              <Skeleton variant="text" sx={{widows:300,height:50}} />
+                <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
               </Grid>
               <Grid item xs={12} sm={6}>
-              <Skeleton variant="text" sx={{widows:300,height:50}} />
-
+                <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
               </Grid>
               <Grid item xs={12} sm={6}>
-              <Skeleton variant="text" sx={{widows:300,height:50}} />
-
+                <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
               </Grid>
               <Grid item xs={12} sm={6}>
-              <Skeleton variant="text" sx={{widows:300,height:50}} />
-
+                <Skeleton variant="text" sx={{ widows: 300, height: 50 }} />
               </Grid>
               <Grid item xs={12}>
-              <Skeleton variant="text" sx={{widows:600,height:50}} />
-
+                <Skeleton variant="text" sx={{ widows: 600, height: 50 }} />
               </Grid>
               <Grid
                 item
@@ -269,7 +266,7 @@ const BuyersPlan = () => {
                 }}
               >
                 <Button>
-              <Skeleton variant="text" sx={{widows:100,height:50}} />
+                  <Skeleton variant="text" sx={{ widows: 100, height: 50 }} />
                 </Button>
               </Grid>
             </Grid>
@@ -417,6 +414,111 @@ const BuyersPlan = () => {
                 {plan.name}
               </Typography>
               <Box>
+                <Popup
+                  open={isOpen}
+                  onClose={() => setIsOpen(false)}
+                  modal
+                  nested
+                >
+                  {editingPlan && (
+                    <Paper
+                      ref={updateFormRef}
+                      sx={{
+                        padding: 2,
+                        marginTop: 2,
+                        border: "1px solid gray",
+                        width:'65%',
+                        marginLeft:50
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.subtitle,
+                          color: colors.primary_dark,
+                          marginBottom: 2,
+                        }}
+                      >
+                        Edit Plan
+                      </Typography>
+                      <Grid container spacing={2}>
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            size="small"
+                            label="Plan Name"
+                            name="name"
+                            value={editingPlan.name}
+                            onChange={handleEditChange}
+                            fullWidth
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            size="small"
+                            label="Original Price"
+                            name="originalPrice"
+                            value={editingPlan.originalPrice}
+                            onChange={handleEditChange}
+                            fullWidth
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            size="small"
+                            label="Discounted Price"
+                            name="discountedPrice"
+                            value={editingPlan.discountedPrice}
+                            onChange={handleEditChange}
+                            fullWidth
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6}>
+                          <TextField
+                            size="small"
+                            label="Renewal Price"
+                            name="renewalPrice"
+                            value={editingPlan.renewalPrice}
+                            onChange={handleEditChange}
+                            fullWidth
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <TextField
+                            size="small"
+                            label="Contacts"
+                            name="contacts"
+                            value={editingPlan.contacts}
+                            onChange={handleEditChange}
+                            fullWidth
+                          />
+                        </Grid>
+                        <Grid
+                          item
+                          xs={12}
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            justifyContent: "flex-end",
+                            alignItems: "center",
+                          }}
+                        >
+                          <Button
+                            variant="contained"
+                            onClick={handleSave}
+                            endIcon={<CachedIcon />}
+                            sx={{
+                              fontFamily: fonts.poppins,
+                              backgroundImage: colors.button,
+                            }}
+                          >
+                            Update
+                          </Button>
+                        </Grid>
+                      </Grid>
+                    </Paper>
+                  )}
+                </Popup>
+
                 <IconButton onClick={() => handleEdit(plan)} color="primary">
                   <EditIcon sx={{ color: colors.primary_dark }} />
                 </IconButton>
@@ -481,101 +583,8 @@ const BuyersPlan = () => {
           </Box>
         ))}
       </Paper>
-
-      {editingPlan && (
-        <Paper
-          ref={updateFormRef}
-          sx={{ padding: 2, marginTop: 2, border: "1px solid gray" }}
-        >
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.subtitle,
-              color: colors.primary_dark,
-              marginBottom: 2,
-            }}
-          >
-            Edit Plan
-          </Typography>
-          <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                size="small"
-                label="Plan Name"
-                name="name"
-                value={editingPlan.name}
-                onChange={handleEditChange}
-                fullWidth
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                size="small"
-                label="Original Price"
-                name="originalPrice"
-                value={editingPlan.originalPrice}
-                onChange={handleEditChange}
-                fullWidth
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                size="small"
-                label="Discounted Price"
-                name="discountedPrice"
-                value={editingPlan.discountedPrice}
-                onChange={handleEditChange}
-                fullWidth
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField
-                size="small"
-                label="Renewal Price"
-                name="renewalPrice"
-                value={editingPlan.renewalPrice}
-                onChange={handleEditChange}
-                fullWidth
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                size="small"
-                label="Contacts"
-                name="contacts"
-                value={editingPlan.contacts}
-                onChange={handleEditChange}
-                fullWidth
-              />
-            </Grid>
-            <Grid
-              item
-              xs={12}
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "flex-end",
-                alignItems: "center",
-              }}
-            >
-              <Button
-                variant="contained"
-                onClick={handleSave}
-                endIcon={<CachedIcon />}
-                sx={{
-                  fontFamily: fonts.poppins,
-                  backgroundImage: colors.button,
-                }}
-              >
-                Update
-              </Button>
-            </Grid>
-          </Grid>
-        </Paper>
-      )}
     </Box>
   );
 };
 
-
-export default BuyersPlan
+export default BuyersPlan;
