@@ -55,16 +55,6 @@ const MenuProps = {
   },
 };
 
-const categories = ["Pomegranate Farm", "Apple Farm", "Orange Farm"];
-
-function getStyles(name, plotCategory, theme) {
-  return {
-    fontWeight: plotCategory.includes(name)
-      ? theme.typography.fontWeightMedium
-      : theme.typography.fontWeightRegular,
-  };
-}
-
 const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
@@ -84,8 +74,26 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [showCards, setShowCards] = useState(false);
 
   const theme = useTheme();
-  const [plotCategory, setplotCategory] = useState([]);
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [categories, setCategories] = useState([]); // To store fetched categories
+  const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/get-crops");
+        if (!response.ok) {
+          throw new Error("Failed to fetch categories");
+        }
+        const data = await response.json();
+        setCategories(data.map((crop) => crop.categoryType));
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      }
+    };
+
+    fetchCategories();
+  }, []);
 
   const handleChange = (event) => {
     const { target } = event;
@@ -97,7 +105,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
         setVillage(value);
         break;
       case "category":
-        setCategory(value);
+        setSelectedCategory(value);
         break;
       case "area":
         setArea(value);
@@ -116,8 +124,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log("Plot category", plotCategory);
-
     const formData = new FormData();
     formData.append("country", country);
     formData.append("state", state);
@@ -125,11 +131,9 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     formData.append("village", village);
     formData.append("area", area);
     formData.append("amount", amount);
-    formData.append("contactNumber", contactNumber);
+    formData.append("contactNumber", userData.phoneNumber);
     formData.append("user", userData?._id);
-    plotCategory.forEach((category) => {
-      formData.append("category", category);
-    });
+    formData.append("category", selectedCategory);
     selectedFiles.forEach((file) => {
       formData.append("photos", file);
     });
@@ -141,33 +145,23 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
       });
 
       if (response.ok) {
+        console.log("Form submitted successfully!");
         alert("Plot details submitted successfully!");
       } else {
+        console.log("Form submission failed:", response.status);
         const errorData = await response.json();
+        console.log("Error data:", errorData);
         alert(`Failed to submit: ${errorData.error}`);
       }
     } catch (error) {
-      console.error("Error submitting plot details:", error);
-      alert("An error occurred while submitting the plot details.");
+      console.log("Error submitting form:", error);
+      alert("An error occurred while submitting the form.");
     }
-    setAddPlots(false);
-    setShowBtn(true);
-    setShowCard(true);
   };
   const handleCancelButton = () => {
     setAddPlots(false);
     setShowBtn(true);
     setShowCard(true);
-  };
-
-  const handleChangeCategory = (event) => {
-    console.log("target value changed");
-
-    const {
-      target: { value },
-    } = event;
-
-    setplotCategory(typeof value === "string" ? value.split(",") : value);
   };
 
   const handleFileChange = (event) => {
@@ -204,331 +198,333 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   };
 
   return (
-    <Box>
+    <form onSubmit={handleSubmit} method="post" enctype="multipart/form-data">
       <Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            sx={{
-              color: colors.primary_dark,
-              fontSize: size.subtitle,
-              fontWeight: 600,
-              marginBottom: 1,
-            }}
-          >
-            Plot Details
-          </Typography>
-          <ClearIcon sx={{ color: colors.red }} onClick={handleCancelButton} />
-        </Box>
-        <Divider />
-
-        <Box sx={{ marginTop: 2 }}>
+        <Box>
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
-              gap: 2,
-              marginBottom: 2,
+              justifyContent: "space-between",
+              alignItems: "center",
             }}
           >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Country
-              </Typography>
-              <CountrySelect
-                onChange={(e) => {
-                  setCountry(e.name);
-                  setCountryid(e.id);
-                }}
-                placeHolder="Select Country"
-                defaultValue={{ id: 101, name: "India" }}
-                value={"India"}
-                required
-              />
-            </Box>
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                State
-              </Typography>
-
-              <StateSelect
-                countryid={countryid}
-                onChange={(e) => {
-                  setState(e.name);
-                  setstateid(e.id);
-                }}
-                placeHolder="Select State"
-                required
-              />
-            </Box>
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Tehsil
-              </Typography>
-              <CitySelect
-                countryid={countryid}
-                stateid={stateid}
-                onChange={(e) => {
-                  setTaluka(e.name);
-                }}
-                placeHolder="Select City"
-                required
-              />
-            </Box>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              gap: 2,
-              marginBottom: 2,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Village
-              </Typography>
-              <TextField
-                placeholder="Enter Village"
-                onChange={(event) => setVillage(event.target.value)}
-                name="village"
-                size="small"
-                required
-              />
-            </Box>
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Select Crop
-              </Typography>
-              <FormControl size="small">
-                <Select
-                  labelId="demo-multiple-checkbox-label"
-                  id="demo-multiple-checkbox"
-                  value={plotCategory}
-                  onChange={handleChangeCategory}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => selected.join(", ")}
-                  MenuProps={MenuProps}
-                >
-                  {categories.map((name) => (
-                    <MenuItem key={name} value={name}>
-                      {/* <Checkbox checked={plotCategory.includes(name)} /> */}
-                      <ListItemText primary={name} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Plot Area*
-              </Typography>
-              <FormControl variant="outlined" size="small">
-                <OutlinedInput
-                  id="outlined-adornment-weight"
-                  endAdornment={
-                    <InputAdornment position="end">Gunthas</InputAdornment>
-                  }
-                  aria-describedby="outlined-weight-helper-text"
-                  inputProps={{
-                    "aria-label": "area",
-                  }}
-                  placeholder="Area in Gunthas"
-                  onChange={handleChange}
-                  name="area"
-                />
-              </FormControl>
-            </Box>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              gap: 2,
-              marginBottom: 2,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Amount
-              </Typography>
-              <FormControl size="small">
-                <OutlinedInput
-                  id="outlined-adornment-amount"
-                  startAdornment={
-                    <InputAdornment
-                      position="start"
-                      sx={{ fontFamily: fonts.poppins }}
-                    >
-                      ₹
-                    </InputAdornment>
-                  }
-                  onChange={handleChange}
-                  name="amount"
-                />
-              </FormControl>
-            </Box>
-
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                  color: colors.text,
-                }}
-              >
-                Contact No
-              </Typography>
-              <TextField
-                id="outlined-basic"
-                size="small"
-                value={userData.phoneNumber}
-                onChange={handleChange}
-                name="contactNumber"
-              />
-            </Box>
-            <Box
-              sx={{ display: "flex", flexDirection: "column", flex: 1 }}
-            ></Box>
-          </Box>
-        </Box>
-
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            gap: 2,
-            marginBottom: 2,
-          }}
-        >
-          <Box sx={{ display: "flex", flexDirection: "column" }}>
             <Typography
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                fontWeight: 500,
-                marginBottom: "4px",
-                color: colors.text,
+                color: colors.primary_dark,
+                fontSize: size.subtitle,
+                fontWeight: 600,
+                marginBottom: 1,
               }}
             >
-              Add Photos*
+              Plot Details
             </Typography>
+            <ClearIcon
+              sx={{ color: colors.red }}
+              onClick={handleCancelButton}
+            />
+          </Box>
+          <Divider />
+
+          <Box sx={{ marginTop: 2 }}>
             <Box
               sx={{
                 display: "flex",
                 flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
                 gap: 2,
+                marginBottom: 2,
               }}
             >
-              <Button
-                component="label"
-                variant="contained"
-                startIcon={<CloudUploadIcon />}
-              >
-                Upload files
-                <VisuallyHiddenInput
-                  type="file"
-                  onChange={handleFileChange}
-                  multiple
-                  accept="image/*"
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Country
+                </Typography>
+                <CountrySelect
+                  onChange={(e) => {
+                    setCountry(e.name);
+                    setCountryid(e.id);
+                  }}
+                  placeHolder="Select Country"
+                  defaultValue={{ id: 101, name: "India" }}
+                  value={"India"}
+                  required
                 />
-              </Button>
-              {renderUploadedFiles()}
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  State
+                </Typography>
+
+                <StateSelect
+                  countryid={countryid}
+                  onChange={(e) => {
+                    setState(e.name);
+                    setstateid(e.id);
+                  }}
+                  placeHolder="Select State"
+                  required
+                />
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Tehsil
+                </Typography>
+                <CitySelect
+                  countryid={countryid}
+                  stateid={stateid}
+                  onChange={(e) => {
+                    setTaluka(e.name);
+                  }}
+                  placeHolder="Select City"
+                  required
+                />
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                marginBottom: 2,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Village
+                </Typography>
+                <TextField
+                  placeholder="Enter Village"
+                  onChange={(event) => setVillage(event.target.value)}
+                  name="village"
+                  size="small"
+                  required
+                />
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.primary_dark,
+                  }}
+                >
+                  Select Crop
+                </Typography>
+                <FormControl size="small">
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={selectedCategory}
+                    onChange={handleChange}
+                    name="category"
+                  >
+                    {categories.map((name) => (
+                      <MenuItem key={name} value={name}>
+                        <ListItemText primary={name} />
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Plot Area*
+                </Typography>
+                <FormControl variant="outlined" size="small">
+                  <OutlinedInput
+                    id="outlined-adornment-weight"
+                    endAdornment={
+                      <InputAdornment position="end">Gunthas</InputAdornment>
+                    }
+                    aria-describedby="outlined-weight-helper-text"
+                    inputProps={{
+                      "aria-label": "area",
+                    }}
+                    placeholder="Area in Gunthas"
+                    onChange={handleChange}
+                    name="area"
+                  />
+                </FormControl>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                marginBottom: 2,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Amount
+                </Typography>
+                <FormControl size="small">
+                  <OutlinedInput
+                    id="outlined-adornment-amount"
+                    startAdornment={
+                      <InputAdornment
+                        position="start"
+                        sx={{ fontFamily: fonts.poppins }}
+                      >
+                        ₹
+                      </InputAdornment>
+                    }
+                    onChange={handleChange}
+                    name="amount"
+                  />
+                </FormControl>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.text,
+                  }}
+                >
+                  Contact No
+                </Typography>
+                <TextField
+                  id="outlined-basic"
+                  size="small"
+                  value={userData.phoneNumber}
+                  onChange={handleChange}
+                  name="contactNumber"
+                />
+              </Box>
+              <Box
+                sx={{ display: "flex", flexDirection: "column", flex: 1 }}
+              ></Box>
             </Box>
           </Box>
-        </Box>
 
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            gap: 2,
-            marginTop: 4,
-            marginBottom: 1,
-          }}
-        >
-          <Box sx={{ flex: 1 }}></Box>
-          <Box sx={{ flex: 1 }}>
-            <Button
-              sx={{ backgroundImage: colors.button, width: "100%" }}
-              variant="contained"
-              onClick={handleSubmit}
-            >
-              Submit
-            </Button>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              marginBottom: 2,
+            }}
+          >
+            <Box sx={{ display: "flex", flexDirection: "column" }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 500,
+                  marginBottom: "4px",
+                  color: colors.text,
+                }}
+              >
+                Add Photos*
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 2,
+                }}
+              >
+                <Button
+                  component="label"
+                  variant="contained"
+                  startIcon={<CloudUploadIcon />}
+                >
+                  Upload files
+                  <VisuallyHiddenInput
+                    type="file"
+                    onChange={handleFileChange}
+                    multiple
+                    accept="image/*"
+                  />
+                </Button>
+                {renderUploadedFiles()}
+              </Box>
+            </Box>
           </Box>
 
-          <Box sx={{ flex: 1 }}></Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              gap: 2,
+              marginTop: 4,
+              marginBottom: 1,
+            }}
+          >
+            <Box sx={{ flex: 1 }}></Box>
+            <Box sx={{ flex: 1 }}>
+              <Button
+                sx={{ backgroundImage: colors.button, width: "100%" }}
+                variant="contained"
+                onClick={handleSubmit}
+              >
+                Submit
+              </Button>
+            </Box>
+
+            <Box sx={{ flex: 1 }}></Box>
+          </Box>
         </Box>
       </Box>
-    </Box>
+    </form>
   );
 };
 
