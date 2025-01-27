@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Box, Paper, Typography, Button, Skeleton } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
-import { colors, fonts } from "../ColorFont/color";
+import { colors, fonts, size } from "../ColorFont/color";
 import PurchasedPlans from "./PurchasedPlans";
 import PaymentPopupBuyer from "./PaymentPops/PaymentPopupBuyer";
 import PaymentPopupSeller from "./PaymentPops/PaymentPopupSeller";
@@ -152,7 +152,7 @@ const PlansPricing = ({ userData, setUserData }) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: 15,
+                fontSize: size.label,
                 fontWeight: 500,
                 marginBottom: 4,
                 color: colors.primary_dark,
@@ -161,10 +161,10 @@ const PlansPricing = ({ userData, setUserData }) => {
               Get started in complete confidence. Our 30-day money-back
               guarantee means it's risk-free.
             </Typography>
-            {/* display firstname of user from userData */}
+            {/* display firstname of user from userData
             <Typography>
               no of contacts left : {userData?.noOfContacts}
-            </Typography>
+            </Typography> */}
           </Box>
           <Box
             sx={{
@@ -190,7 +190,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: 25,
+                    fontSize: size.title,
                     fontWeight: 600,
                     marginBottom: 3,
                     color: colors.primary_dark,
@@ -209,10 +209,9 @@ const PlansPricing = ({ userData, setUserData }) => {
                 >
                   <Typography
                     sx={{
-                      fontSize: 15,
-                      fontWeight: 500,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
+                    fontSize: size.formLabel,
+                    color: colors.primary_dark,
                     }}
                   >
                     Number of Contacts up to {plan.contacts}

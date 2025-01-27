@@ -32,6 +32,8 @@ import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
+  Campaign,
+  Edit,
   Favorite,
   FavoriteBorder,
   RestartAlt,
@@ -780,7 +782,7 @@ const ListPlots = ({ userData, setUserData }) => {
                 <Card
                   key={index}
                   sx={{
-                    width: 320,
+                    width: "31%",
                     borderRadius: 3,
                     background: colors.background,
                     boxShadow: 1,
@@ -843,6 +845,31 @@ const ListPlots = ({ userData, setUserData }) => {
 
                   <Box>
                     <CardContent>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "flex-end",
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.formLabel,
+                          }}
+                        >
+                          {/* Posted at :{" "} */}
+                          {new Date(plot.updatedAt).toLocaleString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                            // hour: "numeric",
+                            // minute: "numeric",
+                            // hour12: true,
+                          })}
+                        </Typography>
+                      </Box>
                       <Box
                         sx={{
                           display: "flex",
@@ -917,6 +944,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           {plot.taluka || "Unknown Taluka"}
                         </Typography>
                       </Box>
+
                       <Box
                         sx={{
                           display: "flex",
@@ -990,34 +1018,45 @@ const ListPlots = ({ userData, setUserData }) => {
                         p: 2,
                       }}
                     >
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          color: colors.primary_dark,
-                          fontWeight: 600,
-                        }}
-                      >
-                        ₹{plot.amount || "N/A"}
-                      </Typography>
+                      <Typography>₹{plot.amount || "N/A"}</Typography>
 
                       {/* Conditional Rendering */}
 
                       {userData?.role == "Seller" ? (
                         <>
-                          <p>{plot.contactNumber}</p>
-
                           <Box>
-                            <button onClick={() => handleEditPlot(plot)}>
-                              edit
-                            </button>
-                            <button>promote</button>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <Typography
+                                sx={{
+                                  fontFamily: fonts.poppins,
+                                  fontWeight: 600,
+                                }}
+                              >
+                                {plot.contactNumber}
+                              </Typography>
+                              <Box>
+                                <Edit
+                                  sx={{
+                                    color: colors.primary_dark,
+                                    marginRight: 1,
+                                  }}
+                                  onClick={() => handleEditPlot(plot)}
+                                />
+                                <Campaign sx={{ color: colors.primary_dark }} />
+                              </Box>
+                            </Box>
 
                             <Modal
                               open={openEditModal}
                               onClose={handleCloseEditModal}
-                              aria-labelledby="modal-modal-title"
-                              aria-describedby="modal-modal-description"
-                              slots={{ backdrop: Backdrop }}
                             >
                               <Box
                                 sx={{
@@ -1025,14 +1064,14 @@ const ListPlots = ({ userData, setUserData }) => {
                                   top: "50%",
                                   left: "50%",
                                   transform: "translate(-50%, -50%)",
-                                  width: 400,
-                                  bgcolor: "background.paper",
+                                  width: "60%",
+                                  background: colors.background3,
                                   border: "2px solid #000",
-                                  boxShadow: 24,
+                                  boxShadow: 5,
                                   p: 4,
                                 }}
                               >
-                                <p>
+                                <Typography sx={{ fontFamily: fonts.poppins }}>
                                   Created At :{" "}
                                   {new Date(plot.createdAt).toLocaleString(
                                     "en-US",
@@ -1045,8 +1084,8 @@ const ListPlots = ({ userData, setUserData }) => {
                                       hour12: true,
                                     }
                                   )}
-                                </p>
-                                <p>
+                                </Typography>
+                                <Typography>
                                   Updated At :
                                   {new Date(plot.updatedAt).toLocaleString(
                                     "en-US",
@@ -1059,7 +1098,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                       hour12: true,
                                     }
                                   )}{" "}
-                                </p>
+                                </Typography>
                                 <EditPlot
                                   plot={editPlot}
                                   onClose={handleCloseEditModal}

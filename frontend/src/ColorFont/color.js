@@ -11,7 +11,8 @@ export const colors = {
   primary_dark: "rgb(67, 121, 17)",
   primary_light: "#EBFFD7",
   button: "linear-gradient(to right,rgb(67, 121, 17), #6CC51D)",
-  button1: "linear-gradient(to top,rgba(174, 238, 110, 0.85),rgba(233, 245, 222, 0.88))",
+  button1: "linear-gradient(to top ,rgba(233, 245, 222, 0.88),rgba(174, 238, 110, 0.85))",
+  button2: "linear-gradient(to top ,rgba(174, 238, 110, 0.85),rgba(233, 245, 222, 0.88))",
   red: "#ff0000",
   sold: "#979797",
 };
@@ -29,3 +30,5 @@ export const size = {
   text: "16px",
   formLabel: "14px",
 };
+
+

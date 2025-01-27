@@ -17,14 +17,16 @@ import { useNavigate } from "react-router-dom";
 import "react-phone-input-2/lib/style.css";
 import SendIcon from "@mui/icons-material/Send";
 import {
+  Check,
   CheckCircleOutline,
   Flare,
   Google,
   Language,
+  Toys,
 } from "@mui/icons-material";
 import { signInWithPopup } from "@firebase/auth";
 import { useTranslation } from "react-i18next";
-import { colors, fonts } from "../ColorFont/color";
+import { colors, fonts, size } from "../ColorFont/color";
 
 const SignUp = () => {
   const [phone, setPhone] = useState("");
@@ -127,111 +129,313 @@ const SignUp = () => {
   };
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Box
+    <Box sx={{ display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', height:'100vh'}}>
+      <Paper
+      elevation={3}
         sx={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
+          padding: 5,
         }}
       >
-        <Avatar sx={{ marginBottom: 2, backgroundImage:colors.button }}>
-          <LockOutlinedIcon />
-        </Avatar>
-        <Typography
+        <Box
           sx={{
-            fontSize: 25,
-            fontWeight: 600,
-            marginBottom: 4,
-            color:colors.primary_dark,
-            fontFamily:fonts.poppins
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap:20
           }}
         >
-          {t("signup")}
-        </Typography>
+          {/* //left content */}
+          <Box>
+            <Box sx={{marginLeft:3, marginBottom:1}}>
+              <img src="fruit.png" alt="" style={{ width: 70, height: 70 }} />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  fontWeight: 600,
+                }}
+              >
+                SignUp
+              </Typography>
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              <Typography
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "flex-start",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                <Check />
+                Zero Brokerage
+              </Typography>
+              <Typography
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "flex-start",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                <Check />
+                Hundreds of New Listing Daily
+              </Typography>
+              <Typography
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "flex-start",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                <Check />
+                10Lakh+ Brokerage saved monthly
+              </Typography>
+            </Box>
+          </Box>
 
-        <TextField
-          label={t("phone")}
-          type="tel"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="+919988776655"
-          size="small"
-          sx={{ width: "100%", marginBottom: 1, fontFamily:fonts.poppins }}
-        />
-
-        <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={requestOTP}
-          disabled={loadingOTP}
-          sx={{ width: "100%", gap: 1, backgroundImage:colors.button, fontFamily:fonts.poppins, marginBottom:2 }}
-        >
-          {loadingOTP ? (
-            <CircularProgress size={24} style={{ color: "white" }} />
-          ) : (
-            <>
-              {t("otp")}
-              <SendIcon />
-            </>
-          )}
-        </Button>
-
-        {showOtpField && (
-          <>
-            <TextField
-              label={t("enterotp")}
-              type="number"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              size="small"
-              sx={{fontFamily:fonts.poppins}}
-            />
-            <Button
-              variant="contained"
+          {/* right content */}
+          <Box>
+            <Box
               sx={{
-                width: "100%",
-                marginTop: 2,
-                gap: 1,
-                backgroundImage:colors.button,
-                fontFamily:fonts.poppins
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
               }}
-              onClick={verifyOTP}
             >
-              {t("verify")}
-              <CheckCircleOutline />
-            </Button>
-          </>
-        )}
+              <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
+                <LockOutlinedIcon />
+              </Avatar>
+              <Typography
+                sx={{
+                  fontSize: 25,
+                  fontWeight: 600,
+                  marginBottom: 4,
+                  color: colors.primary_dark,
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                {t("signup")}
+              </Typography>
 
-        <Typography sx={{ margin: 2, fontFamily:fonts.poppins, color:colors.primary_dark }}>{t("or")}</Typography>
-        <Button
-          variant="contained"
-          onClick={signInWithGoogle}
-          disabled={loadingGoogle}
-          sx={{ width: "100%", gap: 1, background: "#2E67F8", fontFamily:fonts.poppins }}
-        >
-          {loadingGoogle ? (
-            <CircularProgress size={24} style={{ color: "white" }} />
-          ) : (
-            <>
-              <Google />
-              {t("google")}
-            </>
-          )}
-        </Button>
-      </Box>
+              <TextField
+                label={t("phone")}
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+919988776655"
+                size="small"
+                sx={{
+                  width: "100%",
+                  marginBottom: 1,
+                  fontFamily: fonts.poppins,
+                }}
+              />
+
+              <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={requestOTP}
+                disabled={loadingOTP}
+                sx={{
+                  width: "100%",
+                  gap: 1,
+                  backgroundImage: colors.button,
+                  fontFamily: fonts.poppins,
+                  marginBottom: 2,
+                }}
+              >
+                {loadingOTP ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  <>
+                    {t("otp")}
+                    <SendIcon />
+                  </>
+                )}
+              </Button>
+
+              {showOtpField && (
+                <>
+                  <TextField
+                    label={t("enterotp")}
+                    type="number"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    size="small"
+                    sx={{ fontFamily: fonts.poppins }}
+                  />
+                  <Button
+                    variant="contained"
+                    sx={{
+                      width: "100%",
+                      marginTop: 2,
+                      gap: 1,
+                      backgroundImage: colors.button,
+                      fontFamily: fonts.poppins,
+                    }}
+                    onClick={verifyOTP}
+                  >
+                    {t("verify")}
+                    <CheckCircleOutline />
+                  </Button>
+                </>
+              )}
+
+              <Typography
+                sx={{
+                  margin: 2,
+                  fontFamily: fonts.poppins,
+                  color: colors.primary_dark,
+                }}
+              >
+                {t("or")}
+              </Typography>
+              <Button
+                variant="contained"
+                onClick={signInWithGoogle}
+                disabled={loadingGoogle}
+                sx={{
+                  width: "100%",
+                  gap: 1,
+                  background: "#2E67F8",
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                {loadingGoogle ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  <>
+                    <Google />
+                    {t("google")}
+                  </>
+                )}
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+      </Paper>
     </Box>
+
+    // <Box
+    //   sx={{
+    //     display: "flex",
+    //     flexDirection: "column",
+    //     justifyContent: "center",
+    //     alignItems: "center",
+    //     backgroundImage:colors.button2
+    //   }}
+    // >
+    //   <Paper>
+    //     <Box
+    //     sx={{
+    //       display: "flex",
+    //       flexDirection: "column",
+    //       justifyContent: "center",
+    //       alignItems: "center",
+    //       height: "100vh",
+    //     }}
+    //   >
+    //     <Avatar sx={{ marginBottom: 2, backgroundImage:colors.button }}>
+    //       <LockOutlinedIcon />
+    //     </Avatar>
+    //     <Typography
+    //       sx={{
+    //         fontSize: 25,
+    //         fontWeight: 600,
+    //         marginBottom: 4,
+    //         color:colors.primary_dark,
+    //         fontFamily:fonts.poppins
+    //       }}
+    //     >
+    //       {t("signup")}
+    //     </Typography>
+
+    //     <TextField
+    //       label={t("phone")}
+    //       type="tel"
+    //       value={phone}
+    //       onChange={(e) => setPhone(e.target.value)}
+    //       placeholder="+919988776655"
+    //       size="small"
+    //       sx={{ width: "100%", marginBottom: 1, fontFamily:fonts.poppins }}
+    //     />
+
+    //     <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
+    //     <Button
+    //       variant="contained"
+    //       color="primary"
+    //       onClick={requestOTP}
+    //       disabled={loadingOTP}
+    //       sx={{ width: "100%", gap: 1, backgroundImage:colors.button, fontFamily:fonts.poppins, marginBottom:2 }}
+    //     >
+    //       {loadingOTP ? (
+    //         <CircularProgress size={24} style={{ color: "white" }} />
+    //       ) : (
+    //         <>
+    //           {t("otp")}
+    //           <SendIcon />
+    //         </>
+    //       )}
+    //     </Button>
+
+    //     {showOtpField && (
+    //       <>
+    //         <TextField
+    //           label={t("enterotp")}
+    //           type="number"
+    //           value={otp}
+    //           onChange={(e) => setOtp(e.target.value)}
+    //           size="small"
+    //           sx={{fontFamily:fonts.poppins}}
+    //         />
+    //         <Button
+    //           variant="contained"
+    //           sx={{
+    //             width: "100%",
+    //             marginTop: 2,
+    //             gap: 1,
+    //             backgroundImage:colors.button,
+    //             fontFamily:fonts.poppins
+    //           }}
+    //           onClick={verifyOTP}
+    //         >
+    //           {t("verify")}
+    //           <CheckCircleOutline />
+    //         </Button>
+    //       </>
+    //     )}
+
+    //     <Typography sx={{ margin: 2, fontFamily:fonts.poppins, color:colors.primary_dark }}>{t("or")}</Typography>
+    //     <Button
+    //       variant="contained"
+    //       onClick={signInWithGoogle}
+    //       disabled={loadingGoogle}
+    //       sx={{ width: "100%", gap: 1, background: "#2E67F8", fontFamily:fonts.poppins }}
+    //     >
+    //       {loadingGoogle ? (
+    //         <CircularProgress size={24} style={{ color: "white" }} />
+    //       ) : (
+    //         <>
+    //           <Google />
+    //           {t("google")}
+    //         </>
+    //       )}
+    //     </Button>
+    //   </Box>
+    //   </Paper>
+
+    // </Box>
   );
 };
 

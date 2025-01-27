@@ -220,9 +220,10 @@ const ListBuyers = (userData) => {
               <Box key={buyer._id} sx={{ width: "25%" }}>
                 <Paper
                   elevation={8}
-                  sx={{ 
-                    // backgroundImage: colors.button1, 
-                    borderRadius: 3 }}
+                  sx={{
+                    // backgroundImage: colors.button1,
+                    borderRadius: 3,
+                  }}
                 >
                   <Box
                     sx={{
@@ -297,6 +298,7 @@ const ListBuyers = (userData) => {
                         sx={{ color: colors.primary_dark }}
                       />
                     </Box>
+
                     <CardMembership sx={{ color: colors.primary_dark }} />
                   </Box>
                 </Paper>
@@ -317,16 +319,81 @@ const ListBuyers = (userData) => {
       </Box>
 
       {isOpen && (
-        <div>
-          <h2>Edit No Of Contacts</h2>
-          <input
-            type="number"
-            value={newNoOfContacts}
-            onChange={(e) => setNewNoOfContacts(e.target.value)}
-          />
-          <button onClick={handleUpdateNoOfContacts}>Update</button>
-          <button onClick={() => setIsOpen(false)}>Cancel</button>
-        </div>
+        
+        <Box sx={{ margin: "20px" }}>
+          <Paper sx={{ padding: 2, width: "30%" }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 2,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                  fontSize:size.subtitle
+                }}
+              >
+                Edit No Of Contacts
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 1,
+              }}
+            >
+              <input
+                type="number"
+                value={newNoOfContacts}
+                onChange={(e) => setNewNoOfContacts(e.target.value)}
+                placeholder="Enter number"
+              />
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap:2,
+              }}
+            >
+              <Button
+                onClick={handleUpdateNoOfContacts}
+                variant="contained"
+                size="small"
+                sx={{
+                  backgroundImage: colors.button,
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                Update
+              </Button>
+              <Button
+                onClick={() => setIsOpen(false)}
+                variant="contained"
+                size="small"
+                sx={{
+                  backgroundImage: colors.button,
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                Cancel
+              </Button>
+            </Box>
+          </Paper>
+        </Box>
       )}
 
       <div>
