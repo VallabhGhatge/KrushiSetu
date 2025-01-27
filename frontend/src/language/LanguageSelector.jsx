@@ -18,11 +18,11 @@ const LanguageSelector = () => {
     <Box
       sx={{
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
-        marginRight: 20,
+        height:'100vh',
+        backgroundImage:colors.button1
       }}
     >
       <Box>
@@ -31,7 +31,6 @@ const LanguageSelector = () => {
             fontSize: 30,
             fontWeight: 600,
             marginBottom: 3,
-            marginLeft: 20,
             fontFamily: fonts.poppins,
           }}
         >
@@ -43,7 +42,6 @@ const LanguageSelector = () => {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "center",
-            marginLeft: 20,
             gap: 3,
           }}
         >
@@ -54,15 +52,17 @@ const LanguageSelector = () => {
               width: "80%",
               backgroundImage: colors.button,
               display: "flex",
-              flexDirection: "column",
+              flexDirection: "row",
               fontSize: 20,
-              padding: 2,
+              padding: 1,
+              gap:2,
+              borderRadius:4
             }}
           >
             <img
               src="letter-aa.png"
               alt=""
-              style={{ width: 40, marginBottom: 5 }}
+              style={{ width: 40 }}
             />
             <Typography sx={{fontFamily:fonts.poppins}}>{t("english")}</Typography>
           </Button>
@@ -73,15 +73,17 @@ const LanguageSelector = () => {
               width: "80%",
               backgroundImage: colors.button,
               display: "flex",
-              flexDirection: "column",
+              flexDirection: "row",
               fontSize: 20,
-              padding: 2,
+              padding: 1,
+              gap:2,
+              borderRadius:4
             }}
           >
             <img
               src="letter-a.png"
               alt=""
-              style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
+              style={{ width: 40, borderRadius: 15 }}
             />
             <Typography sx={{fontFamily:fonts.poppins}}>{t("हिन्दी")}</Typography>
           </Button>
@@ -93,15 +95,17 @@ const LanguageSelector = () => {
               width: "80%",
               backgroundImage: colors.button,
               display: "flex",
-              flexDirection: "column",
+              flexDirection: "row",
               fontSize: 20,
-              padding: 2,
+              padding: 1,
+              gap:2,
+              borderRadius:4
             }}
           >
             <img
               src="letter-k.png"
               alt=""
-              style={{ width: 40, marginBottom: 5, borderRadius: 15 }}
+              style={{ width: 40, borderRadius: 15 }}
             />
             <Typography>{t("मराठी")}</Typography>
           </Button>

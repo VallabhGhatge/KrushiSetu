@@ -6,8 +6,8 @@ import Select from "@mui/material/Select";
 import {
   Avatar,
   Box,
+  Button,
   Divider,
-  Drawer,
   IconButton,
   Paper,
   TextField,
@@ -15,8 +15,8 @@ import {
 } from "@mui/material";
 import { Search, StarBorder } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
-import { fontGrid } from "@mui/material/styles/cssUtils";
 import { fonts, colors, size } from "../ColorFont/color";
+
 
 const Home = () => {
   const [age, setAge] = React.useState("");
@@ -55,7 +55,7 @@ const Home = () => {
           alignItems: "center",
           justifyContent: "center",
           marginTop: 10,
-          marginBottom:20
+          marginBottom: 20,
         }}
       >
         <FormControl sx={{ minWidth: 120 }}>
@@ -96,7 +96,126 @@ const Home = () => {
           }}
         />
       </Box>
-      <Divider/>
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          margin: 5,
+          justifyContent: "space-between",
+        }}
+      >
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="transport.png" alt="" style={{ width: 80, height: 80 }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Transport Srvice
+          </Typography>
+        </Box>
+
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="pallet.png" alt="" style={{ width: 80, height: 80 }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Packaging and Storage
+          </Typography>
+        </Box>
+
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="labourer.png" alt="" style={{ width: 80, height: 80 }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Skilled Labor Services
+          </Typography>
+        </Box>
+
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="market.png" alt="" style={{ width: 80, height: 80 }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Market Insights
+          </Typography>
+        </Box>
+
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="traning.png" alt="" style={{ width: 80, height: 80 }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Training & Education
+          </Typography>
+        </Box>
+
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              marginBottom:2
+            }}
+          >
+            <img src="harrow.png" alt="" style={{ width: 80, height: 80, color:'black' }} />
+          </Box>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Equipment and Machinery
+          </Typography>
+        </Box>
+      </Box>
+
+      <Divider />
 
       <Box
         sx={{
@@ -104,7 +223,7 @@ const Home = () => {
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          marginTop: 10,
+          marginTop: 5,
         }}
       >
         <Typography
@@ -162,7 +281,7 @@ const Home = () => {
               fontSize: size.formLabel,
             }}
           >
-            We directly connect you to verified <br /> owners to save brokerage
+            We directly connect you to verified <br /> Farmers to save brokerage
           </Typography>
         </Box>
 
@@ -200,7 +319,7 @@ const Home = () => {
               fontSize: size.formLabel,
             }}
           >
-            Easy listing process. Also <br /> using WhatsApp
+            Easy & free crop listing <br /> process for Farmers
           </Typography>
         </Box>
 
@@ -238,7 +357,7 @@ const Home = () => {
               fontSize: size.formLabel,
             }}
           >
-            Extensive Information <br /> makes it easy
+            Smart filters makes <br /> it easy
           </Typography>
         </Box>
 
@@ -267,7 +386,7 @@ const Home = () => {
               color: colors.primary_dark,
             }}
           >
-            Rental Agreement
+            Trade Agreement
           </Typography>
           <Typography
             sx={{
@@ -276,11 +395,11 @@ const Home = () => {
               fontSize: size.formLabel,
             }}
           >
-            Assistance in creating Rental <br /> agreement & Paper work
+            Assistance in creating trade <br /> agreement & paper work
           </Typography>
         </Box>
       </Box>
-      <Divider/>
+      <Divider />
 
       <Box
         sx={{
@@ -560,48 +679,244 @@ const Home = () => {
           alignItems: "center",
           justifyContent: "center",
           padding: 10,
-          gap:15
+          gap: 15,
         }}
       >
         <Box>
-          <img src="iphone.jpg" alt="" style={{width:400, height:400}}/>
+          <img src="iphone.jpg" alt="" style={{ width: 400, height: 400 }} />
         </Box>
 
         <Box>
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600, color:colors.primary_dark, marginBottom:5, paddingLeft:3}}>Find A New Plot On The Go</Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.title,
+              fontWeight: 600,
+              color: colors.primary_dark,
+              marginBottom: 5,
+              paddingLeft: 3,
+            }}
+          >
+            Find A New Plot On The Go
+          </Typography>
 
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle,paddingLeft:3}}>Download our app</Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.subtitle,
+              paddingLeft: 3,
+            }}
+          >
+            Download our app
+          </Typography>
 
-            <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel,paddingLeft:3,marginBottom:4}}>Where convenience is at your fingertip</Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              paddingLeft: 3,
+              marginBottom: 4,
+            }}
+          >
+            Where convenience is at your fingertip
+          </Typography>
 
-            <Box>
-              {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
-              <img src="googleplay.png" alt="" style={{width:200, height:100,paddingLeft:3}} />
-            </Box>
+          <Box>
+            {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
+            <img
+              src="googleplay.png"
+              alt=""
+              style={{ width: 200, height: 100, paddingLeft: 3 }}
+            />
+          </Box>
         </Box>
       </Box>
 
-      <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', gap:6}}>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.label}}>About Us</Typography>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.label}}>Terms & Conditions</Typography>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.label}}>Privacy & Policy</Typography>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.label}}>FAQs</Typography> 
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          background: colors.primary_light,
+          padding: 5,
+          marginBottom: 4,
+          gap: 30,
+        }}
+      >
+        <Box>
+          <Typography
+            sx={{
+              textAlign: "center",
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              color: colors.primary_dark,
+              fontWeight: 600,
+            }}
+          >
+            Find Plots
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              marginBottom: 1,
+            }}
+          >
+            Select from thousands of option
+          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Button
+              variant="contained"
+              size="small"
+              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+            >
+              Find Now
+            </Button>
+          </Box>
+        </Box>
+        <Divider orientation="vertical" flexItem />
+        <Box>
+          <Typography
+            sx={{
+              textAlign: "center",
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              color: colors.primary_dark,
+              fontWeight: 600,
+            }}
+          >
+            List Your Plot
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              marginBottom: 1,
+            }}
+          >
+            Get the best price for your land
+          </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Button
+              variant="contained"
+              size="small"
+              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+            >
+              Free Posting
+            </Button>
+          </Box>
+        </Box>
       </Box>
-      <Divider sx={{margin:5}}/>
 
-      <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center'}}>
-        <img src="googleplay.png" alt="" style={{width:200, height:100}} />
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 6,
+        }}
+      >
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.label,
+            color: colors.text,
+          }}
+        >
+          About Us
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.label,
+            color: colors.text,
+          }}
+        >
+          Terms & Conditions
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.label,
+            color: colors.text,
+          }}
+        >
+          Privacy & Policy
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.label,
+            color: colors.text,
+          }}
+        >
+          FAQs
+        </Typography>
+      </Box>
+      <Divider sx={{ margin: 5 }} />
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 2,
+          marginBottom: 3,
+        }}
+      >
+        <img
+          src="facebook.jpg"
+          alt="logo"
+          style={{ width: 35, height: 35, borderRadius: 14 }}
+        />
+        <img
+          src="instagram.jpg"
+          alt="logo"
+          style={{ width: 35, height: 35, borderRadius: 14 }}
+        />
+        <img
+          src="linkedin.jpg"
+          alt="logo"
+          style={{ width: 35, height: 35, borderRadius: 14 }}
+        />
+        <img
+          src="twitter.jpg"
+          alt="logo"
+          style={{ width: 35, height: 35, borderRadius: 14 }}
+        />
       </Box>
 
-      <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center',gap:5, marginBottom:3}}>
-        <img src="facebook.jpg" alt="logo" style={{width:40, height:40, borderRadius:14}} />
-        <img src="instagram.jpg" alt="logo" style={{width:40, height:40, borderRadius:14}} />
-        <img src="linkedin.jpg" alt="logo" style={{width:40, height:40, borderRadius:14}} />
-        <img src="twitter.jpg" alt="logo" style={{width:40, height:40, borderRadius:14}} />
-      </Box>
-
-      <Box sx={{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'center', marginBottom:4}}>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel}}>All Rights Reserved & &#xA9; 2025 KrushiSetu</Typography>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          marginBottom: 4,
+        }}
+      >
+        <Typography
+          sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+        >
+          All Rights Reserved & &#xA9; 2025 KrushiSetu
+        </Typography>
       </Box>
     </Box>
   );

@@ -42,6 +42,8 @@ import {
   AccountCircle,
   SupportAgent,
   HistoryEduOutlined,
+  ShoppingBag,
+  Pageview,
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
@@ -206,13 +208,13 @@ function ToolbarActionsSearch({
             },
           }}
           sx={{
-            display: { xs: "none", md: "inline-block", width: "68ch" },
+            display: { xs: "none", md: "inline-block" },
             mr: 1,
           }}
         />
         <Stack direction="row" alignItems="center" spacing={2}>
           <IconButton
-            style={{ color: "#01AA4F" }}
+            style={{ color:colors.primary_dark }}
             onClick={() => navigate("/")}
             title={t("changeLanguage")}
           >
@@ -728,13 +730,13 @@ const Dashboard = (props) => {
                 },
                 {
                   segment: "viewed-plots/:userId",
-                  title: "viewed plots",
-                  icon: <HistoryEduOutlined />,
+                  title: "Viewed Plots",
+                  icon: <Pageview />,
                 },
                 {
                   segment: "buyed-plans",
-                  title: "buyed plans",
-                  icon: <HistoryEduOutlined />,
+                  title: "Buyed Plans",
+                  icon: <ShoppingBag />,
                 },
               ]
             : []),
