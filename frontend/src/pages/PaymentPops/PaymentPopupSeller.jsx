@@ -6,9 +6,6 @@ import { CurrencyRupee } from "@mui/icons-material";
 
 const PaymentPopupSeller = ({ plan, onClose, onPayNow, userData }) => {
   const handlePayNow = async () => {
-    const userId = userData?._id;
-    const planId = plan._id;
-
     try {
       const response = await fetch(
         "http://localhost:5000/api/buy-seller-plan",
@@ -17,27 +14,21 @@ const PaymentPopupSeller = ({ plan, onClose, onPayNow, userData }) => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ userId, planId }),
+          body: JSON.stringify({
+            userId: userData._id,
+            planId: plan._id,
+          }),
         }
       );
+      const data = await response.json();
+      console.log("Plan purchase response:", data);
+      alert("Plan purchased successfully!");
 
-      if (response.ok) {
-        const data = await response.json();
-        console.log("Plan purchase response:", data);
-        alert("Plan purchased successfully!");
-
-        onClose();
-
-        // Update the userData with the new sponsored hours and purchased plans
-        // setUserData(data.user);
-      } else {
-        const errorData = await response.json();
-        console.error("Failed to purchase the plan:", errorData);
-        alert("Failed to purchase the plan.");
-      }
+      // Call handleChoosePlanSeller after payment is successful
+      onPayNow(plan);
     } catch (error) {
       console.error("Error purchasing plan:", error);
-      alert("An error occurred while purchasing the plan.");
+      alert("Failed to purchase plan.");
     }
   };
 

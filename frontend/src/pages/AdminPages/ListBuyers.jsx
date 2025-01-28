@@ -319,7 +319,6 @@ const ListBuyers = (userData) => {
       </Box>
 
       {isOpen && (
-        
         <Box sx={{ margin: "20px" }}>
           <Paper sx={{ padding: 2, width: "30%" }}>
             <Box
@@ -336,7 +335,7 @@ const ListBuyers = (userData) => {
                   fontFamily: fonts.poppins,
                   color: colors.primary_dark,
                   fontWeight: 600,
-                  fontSize:size.subtitle
+                  fontSize: size.subtitle,
                 }}
               >
                 Edit No Of Contacts
@@ -366,7 +365,7 @@ const ListBuyers = (userData) => {
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
-                gap:2,
+                gap: 2,
               }}
             >
               <Button
