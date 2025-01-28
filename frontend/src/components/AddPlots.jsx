@@ -120,7 +120,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
         break;
     }
   };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -132,7 +131,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     formData.append("area", area);
     formData.append("amount", amount);
     formData.append("contactNumber", userData.phoneNumber);
-    formData.append("user", userData?._id);
+    formData.append("user", userData?._id); // Send user ID
     formData.append("category", selectedCategory);
     selectedFiles.forEach((file) => {
       formData.append("photos", file);

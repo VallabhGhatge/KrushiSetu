@@ -199,6 +199,9 @@ const plotSchema = new mongoose.Schema(
     isOnSale: { type: Boolean, default: false },
     purchasedBy: [purchasedBySchema],
     sponseredForHrs: { type: Number, default: 0 },
+    sponsoredHours: { type: Number, default: 0 },
+    sponsoredHoursRemaining: { type: Number, default: 0 },
+    sponsoredHoursStartedAt: { type: Date },
 
     user: String,
   },
@@ -291,6 +294,7 @@ const upload = multer({
 });
 
 // API endpoint to handle form data and file uploads
+// API endpoint to handle form data and file uploads
 app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
   try {
     const plotData = {
@@ -301,7 +305,19 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
     const newPlot = new Plot(plotData);
     await newPlot.save();
 
-    res.status(201).send({ message: "Plot details saved successfully!" });
+    // Update user database with newly added plot
+    const userId = req.body.user;
+    const plotId = newPlot._id;
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { $push: { plotsAdded: plotId } },
+      { new: true }
+    );
+
+    res.status(201).send({
+      message: "Plot details saved successfully!",
+      user,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).send({ error: "Failed to save plot details" });
@@ -372,6 +388,9 @@ app.get("/api/plots", async (req, res) => {
 
     // sorting using updatedAt updated one is first
     let sorting = { updatedAt: -1 };
+    if (user) {
+      query.user = user;
+    }
 
     if (category) {
       const categories = category.split(",");
@@ -469,6 +488,8 @@ app.post("/api/user-data", async (req, res) => {
   }
 });
 
+// API to get user details by userId
+
 app.put("/api/users/update-profile/:id", async (req, res) => {
   const { id } = req.params;
   const {
@@ -515,20 +536,23 @@ app.put("/api/users/update-profile/:id", async (req, res) => {
   }
 });
 
-// api to get user details by userId
+// API to get user details by userId
 app.get("/api/users/get-user-by-id/:id", async (req, res) => {
   const { id } = req.params;
   try {
-    const user = await User.findById(id);
+    const user = await User.findById(id).populate({
+      path: "plotsAdded",
+      select:
+        "category country state taluka village amount photos contactNumber",
+    });
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User   not found" });
     }
     res.json(user);
   } catch (error) {
     res.status(500).json({ message: "Server error while fetching user." });
   }
 });
-
 // API for getting user data
 app.get("/api/user-data/:identifier", (req, res) => {
   const { identifier } = req.params;
@@ -621,6 +645,26 @@ app.put("/api/users/:id", async (req, res) => {
   }
 });
 
+// updating hrs
+app.put("/api/users/edit-hrs/:id", async (req, res) => {
+  const { id } = req.params;
+  const { sponseredHours } = req.body;
+
+  try {
+    const user = await User.findByIdAndUpdate(
+      id,
+      { sponseredHours },
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating user details", error });
+  }
+});
+
 const buyerPlanPurchasedBySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 
@@ -699,6 +743,31 @@ app.get("/api/plans-purchasedby/:id", async (req, res) => {
     res.status(200).json({ plan, buyers });
   } catch (error) {
     res.status(500).json({ message: "Error fetching plan", error });
+  }
+});
+
+// API endpoint to fetch purchased plans for a user
+app.get("/api/users/:userId/purchased-plans", async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId).populate("purchasedPlans.planId");
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    const purchasedPlans = user.purchasedPlans.map((plan) => ({
+      planId: plan.planId._id,
+      name: plan.planId.name,
+      discountedPrice: plan.planId.discountedPrice,
+      contacts: plan.planId.contacts,
+      purchaseDate: plan.purchaseDate,
+    }));
+
+    res.status(200).json({ purchasedPlans });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
   }
 });
 // Update a plan
@@ -826,7 +895,7 @@ app.post("/api/buy-seller-plan", async (req, res) => {
 
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User   not found" });
+      return res.status(404).json({ message: "User  not found" });
     }
 
     // Add the plan to the user's purchased plans
@@ -904,39 +973,32 @@ app.delete("/api/delete-seller-plans/:id", async (req, res) => {
 
 // schema for storing purchase date
 
-app.get("/api/user/:userId/purchased-plans-details", async (req, res) => {
+// API endpoint to fetch seller plan purchase history for a user
+// API endpoint to fetch seller plan purchase history for a user
+app.get("/api/users/:userId/seller-plan-purchase-history", async (req, res) => {
   const { userId } = req.params;
 
   try {
-    const user = await User.findById(userId);
+    const user = await User.findById(userId).populate({
+      path: "purchasedPlans.planId",
+      select: "name originalPrice discountedPrice sponseredHrs",
+      model: "PlansSeller", // Specify the model name as PlansSeller
+    });
+
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User   not found" });
     }
 
-    // Fetch detailed information for all purchased plans
-    const purchasedPlans = await Promise.all(
-      user.purchasedPlans.map(async (planDetails) => {
-        const plan = await Plan.findById(planDetails.planId);
-        if (plan) {
-          return {
-            planId: plan._id,
-            name: plan.name,
-            discountedPrice: plan.discountedPrice,
-            contacts: plan.contacts,
-            purchaseDate: planDetails.purchaseDate, // Include the purchase date
-          };
-        }
-        return null;
-      })
-    );
+    const sellerPlanPurchaseHistory = user.purchasedPlans.map((plan) => ({
+      planId: plan.planId._id,
+      name: plan.planId.name,
+      originalPrice: plan.planId.originalPrice,
+      discountedPrice: plan.planId.discountedPrice,
+      sponseredHrs: plan.planId.sponseredHrs,
+      purchaseDate: plan.purchaseDate,
+    }));
 
-    // Filter out any null values in case some plans no longer exist
-    const validPlans = purchasedPlans.filter((plan) => plan !== null);
-
-    res.status(200).json({
-      userContacts: user.noOfContacts,
-      purchasedPlans: validPlans,
-    });
+    res.status(200).json({ sellerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
@@ -1071,6 +1133,88 @@ app.post("/api/view-plot-details", async (req, res) => {
       plot,
       user,
     });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+// api for sponsered plots
+app.post("/api/assign-sponsor-hours", async (req, res) => {
+  const { userId, plotId, sponsoredHours } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    const plot = await Plot.findById(plotId);
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+
+    if (user.sponseredHours < sponsoredHours) {
+      return res.status(400).json({ message: "Insufficient sponsored hours" });
+    }
+
+    user.sponseredHours -= sponsoredHours;
+    plot.sponsoredHours = sponsoredHours;
+    plot.sponsoredHoursRemaining = sponsoredHours;
+    plot.sponsoredHoursStartedAt = new Date();
+
+    await user.save();
+    await plot.save();
+
+    res.status(200).json({ message: "Sponsored hours assigned successfully" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+app.get("/api/get-sponsor-hours", async (req, res) => {
+  const userId = req.query.userId;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User  not found" });
+    }
+
+    const plot = await Plot.findOne({
+      userId: userId,
+      sponsoredHoursStartedAt: { $ne: null },
+    });
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+
+    const sponsoredHoursRemaining = plot.sponsoredHoursRemaining;
+
+    res.status(200).json({ sponsoredHoursRemaining });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
+});
+
+app.put("/api/update-sponsor-hours", async (req, res) => {
+  const { userId, sponsoredHoursRemaining } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.sponseredHours = Math.floor(
+      user.sponseredHours + sponsoredHoursRemaining
+    );
+    await user.save();
+
+    res
+      .status(200)
+      .json({ message: "User  sponsored hours updated successfully" });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Internal Server Error" });
