@@ -70,7 +70,7 @@ const PlansPricing = ({ userData, setUserData }) => {
 
     fetchPlans();
     fetchUserData();
-  }, [userData]); // Add noOfContacts to the dependency array
+  }, [userData]);
 
   const handleChoosePlan = (plan) => {
     setSelectedPlan(plan);
@@ -93,32 +93,11 @@ const PlansPricing = ({ userData, setUserData }) => {
     fetchSellerPlans();
   }, []);
 
-  const handleChoosePlanSeller = async (plan) => {
+  const handleChoosePlanSeller = (plan) => {
     setIsSeller(true);
     setSelectedPlan(plan);
     setIsPopupOpen(true);
-
-    try {
-      const response = await fetch(
-        `http://localhost:5000/api/buy-seller-plan`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            userId: userData._id,
-            planId: plan._id,
-          }),
-        }
-      );
-      const data = await response.json();
-      setUserData(data.user);
-    } catch (error) {
-      console.error("Error purchasing seller plan:", error);
-    }
   };
-
   return (
     <>
       {isBuyer && (
@@ -210,8 +189,8 @@ const PlansPricing = ({ userData, setUserData }) => {
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    color: colors.primary_dark,
+                      fontSize: size.formLabel,
+                      color: colors.primary_dark,
                     }}
                   >
                     Number of Contacts up to {plan.contacts}
@@ -297,10 +276,9 @@ const PlansPricing = ({ userData, setUserData }) => {
             ))}
           </Box>
           {isPopupOpen && selectedPlan && (
-            <PaymentPopupBuyer
+            <PaymentPopupSeller
               plan={selectedPlan}
               onClose={() => setIsPopupOpen(false)}
-              onPayNow={() => {}}
               userData={userData}
             />
           )}
