@@ -144,7 +144,6 @@ const SignUp = () => {
             justifyContent: "center",
             alignItems: "center",
             gap:20,
-            padding:4
           }}
         >
           {/* //left content */}
@@ -161,7 +160,7 @@ const SignUp = () => {
                 SignUp
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1, padding:2 }}>
               <Typography
                 sx={{
                   display: "flex",
@@ -170,6 +169,7 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:'gray'
                 }}
               >
                 <Check />
@@ -183,6 +183,7 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:'gray'
                 }}
               >
                 <Check />
@@ -196,6 +197,7 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:'gray'
                 }}
               >
                 <Check />
@@ -212,6 +214,7 @@ const SignUp = () => {
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
+                padding:2
               }}
             >
               <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
