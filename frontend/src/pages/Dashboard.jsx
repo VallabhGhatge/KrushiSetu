@@ -216,7 +216,7 @@ function ToolbarActionsSearch({
         />
         <Stack direction="row" alignItems="center" spacing={2}>
           <IconButton
-            style={{ color:colors.primary_dark }}
+            style={{ color: colors.primary_dark }}
             onClick={() => navigate("/")}
             title={t("changeLanguage")}
           >
@@ -772,7 +772,7 @@ const Dashboard = (props) => {
       case "/home":
         return <Home />;
       case "/search":
-        return <Search keyword={keyword} />;
+        return <Search keyword={keyword} userData={userDataMongoDb} />;
       case "/list-property":
         return (
           <ListPlots
