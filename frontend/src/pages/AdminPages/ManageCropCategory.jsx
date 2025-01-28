@@ -1,4 +1,7 @@
+import { Box, Button, Paper, TextField, Typography } from "@mui/material";
 import React, { useState, useEffect } from "react";
+import { colors, fonts, size } from "../../ColorFont/color";
+import { Delete, Edit } from "@mui/icons-material";
 
 const ManageCropCategory = () => {
   const [cropCategories, setCropCategories] = useState([]);
@@ -71,51 +74,153 @@ const ManageCropCategory = () => {
   };
 
   return (
-    <div>
-      <h1>Manage Crop Categories</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {success && <p style={{ color: "green" }}>{success}</p>}
+    <Box sx={{ margin: "20px" }}>
+      <Box sx={{ marginBottom: 5 }}>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            color: colors.primary_dark,
+          }}
+        >
+          Manage Crop Categories
+        </Typography>
+      </Box>
+
+      <Box>
+        {error && (
+          <Typography sx={{ color: "red", fontFamily: fonts.poppins }}>
+            {error}
+          </Typography>
+        )}
+        {success && (
+          <Typography sx={{ color: "green", fontFamily: fonts.poppins }}>
+            {success}
+          </Typography>
+        )}
+      </Box>
+
       <form onSubmit={handleAddCropCategory}>
-        <label>
-          Category Type:
-          <input
-            type="text"
-            value={categoryType}
-            onChange={(event) => setCategoryType(event.target.value)}
-          />
-        </label>
-        <button type="submit">Add Category</button>
-      </form>
-      <ul>
-        {cropCategories.map((category) => (
-          <li key={category._id}>
-            {category.categoryType}
-            <button onClick={() => handleDeleteCropCategory(category._id)}>
-              Delete
-            </button>
-            <button
-              onClick={() =>
-                handleEditCategory(category._id, category.categoryType)
-              }
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.subtitle,
+                fontWeight: 600,
+                marginBottom: 1,
+                color:'gray'
+              }}
             >
-              Edit
-            </button>
-            {category._id === editingCategoryId && (
-              <input
-                type="text"
-                value={updatedCategoryType}
-                onChange={(event) => setUpdatedCategoryType(event.target.value)}
-              />
-            )}
-            {category._id === editingCategoryId && (
-              <button onClick={() => handleSaveEditCategory(category._id)}>
-                Save
-              </button>
-            )}
-          </li>
+              Category Type
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 2,
+              marginBottom: 5,
+            }}
+          >
+            <TextField
+              value={categoryType}
+              onChange={(event) => setCategoryType(event.target.value)}
+              size="small"
+              sx={{ width: "50%" }}
+            />
+            <Button
+              variant="contained"
+              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+            >
+              Add Category
+            </Button>
+          </Box>
+        </Box>
+      </form>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        {cropCategories.map((category) => (
+          <Paper
+            sx={{ padding: 2, background: colors.background3 }}
+            elevation={2}
+          >
+            <Box key={category._id}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: 1,
+                }}
+              >
+                <Box>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.subtitle,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    {category.categoryType}
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 2,
+                  }}
+                >
+                  <Delete
+                    onClick={() => handleDeleteCropCategory(category._id)}
+                    sx={{ color: colors.primary_dark }}
+                  />
+                  <Edit
+                    onClick={() =>
+                      handleEditCategory(category._id, category.categoryType)
+                    }
+                    sx={{ color: colors.primary_dark }}
+                  />
+                </Box>
+              </Box>
+
+               <Box sx={{ display: "flex", flexDirection: "row", justifyContent:'space-between', alignItems:'center'}}>
+               {category._id === editingCategoryId && (
+                  
+                    <TextField
+                      size="small"
+                      value={updatedCategoryType}
+                      onChange={(event) =>
+                        setUpdatedCategoryType(event.target.value)
+                      }
+                      sx={{width:'50%'}}
+                    />
+                
+                )}
+               
+                {category._id === editingCategoryId && (
+                  <Box>
+                    <Button
+                      onClick={() => handleSaveEditCategory(category._id)}
+                      variant="contained"
+                      sx={{ fontFamily: fonts.poppins, backgroundImage:colors.button }}
+                    >
+                      Save
+                    </Button>
+                  </Box>
+                )}
+                </Box>
+            </Box>
+          </Paper>
         ))}
-      </ul>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

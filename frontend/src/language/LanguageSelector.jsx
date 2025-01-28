@@ -22,7 +22,7 @@ const LanguageSelector = () => {
         alignItems: "center",
         justifyContent: "center",
         height:'100vh',
-        backgroundImage:colors.button1
+        // backgroundImage:colors.button1
       }}
     >
       <Box>
@@ -32,6 +32,7 @@ const LanguageSelector = () => {
             fontWeight: 600,
             marginBottom: 3,
             fontFamily: fonts.poppins,
+            color:colors.primary_dark
           }}
         >
           Select Language/भाषा चुनें/भाषा निवडा
