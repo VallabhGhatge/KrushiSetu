@@ -110,6 +110,7 @@ const ManageCropCategory = () => {
                 fontSize: size.subtitle,
                 fontWeight: 600,
                 marginBottom: 1,
+                color:'gray'
               }}
             >
               Category Type

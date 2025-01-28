@@ -219,21 +219,31 @@ const ListBuyers = (userData) => {
           Buyer Lists
         </Typography>
 
+        
+
+        {/* <Box sx={{ display: "flex", justifyContent: "space-between", paddingLeft:10,paddingRight:10 }}>
+          <Typography>Name</Typography>
+          <Typography>Email</Typography>
+          <Typography>Contact</Typography>
+          <Typography>Address</Typography>
+          <Typography>Plan Details</Typography>
+        </Box> */}
+
         {buyers.length > 0 ? (
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: 'row',
               alignItems: "center",
               justifyContent: "center",
-              gap: 10,
               flexWrap: "wrap",
+              gap:2
             }}
           >
             {buyers.map((buyer) => (
-              <Box key={buyer._id} sx={{ width: "25%" }}>
+              <Box key={buyer._id} sx={{ width: "100%" }}>
                 <Paper
-                  elevation={8}
+                  
                   sx={{
                     // backgroundImage: colors.button1,
                     borderRadius: 3,
@@ -243,28 +253,30 @@ const ListBuyers = (userData) => {
                     sx={{
                       padding: 2,
                       display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
+                      flexDirection: "row",
+                      justifyContent: 'space-between',
                       alignItems: "center",
                     }}
                   >
-                    <Avatar sx={{ marginBottom: 1, width: 80, height: 80 }} />
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.subtitle,
                         color: colors.primary_dark,
-                        marginBottom: 1,
                         fontWeight: 600,
+                        display:'flex',
+                        flexDirection:'row',
+                        alignItems:'center',
+                        gap:1
                       }}
                     >
+                      <Avatar sx={{ width: 40, height: 40 }} />
                       {buyer.firstName} {buyer.lastName}
                     </Typography>
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
-                        marginBottom: 1,
                       }}
                     >
                       {buyer.email}
@@ -273,7 +285,6 @@ const ListBuyers = (userData) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
-                        marginBottom: 1,
                       }}
                     >
                       {buyer.phoneNumber}
@@ -282,7 +293,6 @@ const ListBuyers = (userData) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
-                        marginBottom: 1,
                       }}
                     >
                       {buyer.state}, {buyer.country}

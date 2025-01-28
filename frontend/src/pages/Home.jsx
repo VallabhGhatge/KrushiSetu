@@ -97,6 +97,13 @@ const Home = () => {
         />
       </Box>
 
+
+      <Box sx={{background:colors.primary_light, padding:1}}>
+        <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center',}}>
+        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, fontWeight:600, color:colors.primary_dark}}>Key Support Services for Businesses</Typography>
+        </Box>
+      </Box>
+
       <Box
         sx={{
           display: "flex",
@@ -120,7 +127,7 @@ const Home = () => {
           <Typography
             sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
           >
-            Transport Srvice
+            Transport Services
           </Typography>
         </Box>
 
