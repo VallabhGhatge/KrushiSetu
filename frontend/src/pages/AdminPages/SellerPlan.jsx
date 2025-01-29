@@ -18,6 +18,7 @@ import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
 import Popup from "reactjs-popup";
+import { url } from "../../ConstUrl/Url";
 
 const SellerPlan = () => {
   const [plans, setPlans] = useState([]);
@@ -38,7 +39,7 @@ const SellerPlan = () => {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/seller");
+        const response = await fetch(`${url}/api/users/seller`);
         if (!response.ok) {
           throw new Error("Failed to fetch sellers");
         }
@@ -62,7 +63,7 @@ const SellerPlan = () => {
   const fetchPlans = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/get-seller-plans"
+        `${url}/api/get-seller-plans`
       );
       const data = await response.json();
       setPlans(data);
@@ -88,7 +89,7 @@ const SellerPlan = () => {
   const handleSave = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/update-seller-plans/${editingPlan._id}`,
+        `${url}/api/update-seller-plans/${editingPlan._id}`,
         {
           method: "PUT",
           headers: {
@@ -110,7 +111,7 @@ const SellerPlan = () => {
   const handleDelete = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/delete-seller-plans/${id}`,
+        `${url}/api/delete-seller-plans/${id}`,
         {
           method: "DELETE",
         }
@@ -134,7 +135,7 @@ const SellerPlan = () => {
   const handleAdd = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/add-seller-plans",
+        `${url}/api/add-seller-plans`,
         {
           method: "POST",
           headers: {
@@ -341,20 +342,10 @@ const SellerPlan = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size="small"
-              label="Renewal Price"
-              name="renewalPrice"
-              value={newPlan.renewalPrice}
-              onChange={handleChange}
-              fullWidth
-            />
-          </Grid>
           <Grid item xs={12}>
             <TextField
               size="small"
-              label="sponseredHrs"
+              label="No of Sponsered Hrs"
               name="sponseredHrs"
               value={newPlan.sponseredHrs}
               onChange={handleChange}
@@ -479,20 +470,10 @@ const SellerPlan = () => {
                             fullWidth
                           />
                         </Grid>
-                        <Grid item xs={12} sm={6}>
-                          <TextField
-                            size="small"
-                            label="Renewal Price"
-                            name="renewalPrice"
-                            value={editingPlan.renewalPrice}
-                            onChange={handleEditChange}
-                            fullWidth
-                          />
-                        </Grid>
                         <Grid item xs={12}>
                           <TextField
                             size="small"
-                            label="sponseredHrs"
+                            label=" No of Sponsered Hrs"
                             name="SponseredHrs"
                             value={editingPlan.sponseredHrs}
                             onChange={handleEditChange}
@@ -574,16 +555,7 @@ const SellerPlan = () => {
                     marginBottom: 1,
                   }}
                 >
-                  Renewal Price: {plan.renewalPrice}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
-                  }}
-                >
-                  Sponsered Hrs: {plan.sponseredHrs}
+                   No of Sponsered Hrs: {plan.sponseredHrs}
                 </Typography>
               </Box>
             </Box>

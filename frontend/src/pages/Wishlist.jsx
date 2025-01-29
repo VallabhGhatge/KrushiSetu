@@ -13,6 +13,11 @@ import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
 import { Favorite } from "@mui/icons-material";
 import Carousel from "react-material-ui-carousel";
+import { url } from "../ConstUrl/Url";
+
+
+
+
 
 const Wishlist = ({ userData }) => {
   console.log("user data for wishlist", userData);
@@ -23,7 +28,7 @@ const Wishlist = ({ userData }) => {
 
   useEffect(() => {
     if (userId) {
-      fetch(`http://localhost:5000/api/wishlist/${userId}`)
+      fetch(`${url}/api/wishlist/${userId}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("Wishlist data:", data);
@@ -33,7 +38,7 @@ const Wishlist = ({ userData }) => {
     }
   }, [userId]);
   const handleRemoveFromWishlist = (plotId) => {
-    fetch(`http://localhost:5000/api/wishlist/${userId}/${plotId}`, {
+    fetch(`${url}/api/wishlist/${userId}/${plotId}`, {
       method: "DELETE",
     })
       .then((response) => response.json())
@@ -109,7 +114,7 @@ const Wishlist = ({ userData }) => {
                       {plot.photos.map((photo, idx) => (
                         <img
                           key={idx}
-                          src={`http://localhost:5000/${photo}`}
+                          src={`${url}/${photo}`}
                           alt={`Plot ${index} - Image ${idx}`}
                           style={{
                             width: "100%",
@@ -122,7 +127,7 @@ const Wishlist = ({ userData }) => {
                     </Carousel>
                   ) : (
                     <img
-                      src={`http://localhost:5000/${plot.photos[0]}`}
+                      src={`${url}/${plot.photos[0]}`}
                       alt={`Plot ${index} - Image`}
                       style={{
                         width: "100%",

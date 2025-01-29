@@ -18,6 +18,7 @@ import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
 import Popup from "reactjs-popup";
+import { url } from "../../ConstUrl/Url";
 
 
 const BuyersPlan = () => {
@@ -39,7 +40,7 @@ const BuyersPlan = () => {
   useEffect(() => {
     const fetchPlans = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/seller");
+        const response = await fetch(`${url}/api/users/seller`);
         if (!response.ok) {
           throw new Error("Failed to fetch sellers");
         }
@@ -62,7 +63,7 @@ const BuyersPlan = () => {
 
   const fetchPlans = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/plans");
+      const response = await fetch(`${url}/api/plans`);
       const data = await response.json();
       setPlans(data);
     } catch (error) {
@@ -87,7 +88,7 @@ const BuyersPlan = () => {
   const handleSave = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/plans/${editingPlan._id}`,
+        `${url}/api/plans/${editingPlan._id}`,
         {
           method: "PUT",
           headers: {
@@ -108,7 +109,7 @@ const BuyersPlan = () => {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/plans/${id}`, {
+      const response = await fetch(`${url}/api/plans/${id}`, {
         method: "DELETE",
       });
 
@@ -129,7 +130,7 @@ const BuyersPlan = () => {
   //  adding a new plan
   const handleAdd = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/plans", {
+      const response = await fetch(`${url}/api/plans`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -334,16 +335,6 @@ const BuyersPlan = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={12} sm={6}>
-            <TextField
-              size="small"
-              label="Renewal Price"
-              name="renewalPrice"
-              value={newPlan.renewalPrice}
-              onChange={handleChange}
-              fullWidth
-            />
-          </Grid>
           <Grid item xs={12}>
             <TextField
               size="small"
@@ -472,20 +463,10 @@ const BuyersPlan = () => {
                             fullWidth
                           />
                         </Grid>
-                        <Grid item xs={12} sm={6}>
-                          <TextField
-                            size="small"
-                            label="Renewal Price"
-                            name="renewalPrice"
-                            value={editingPlan.renewalPrice}
-                            onChange={handleEditChange}
-                            fullWidth
-                          />
-                        </Grid>
                         <Grid item xs={12}>
                           <TextField
                             size="small"
-                            label="Contacts"
+                            label="No of Contacts"
                             name="contacts"
                             value={editingPlan.contacts}
                             onChange={handleEditChange}
@@ -567,16 +548,7 @@ const BuyersPlan = () => {
                     marginBottom: 1,
                   }}
                 >
-                  Renewal Price: {plan.renewalPrice}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
-                  }}
-                >
-                  Contacts: {plan.contacts}
+                  No of Contacts: {plan.contacts}
                 </Typography>
               </Box>
             </Box>

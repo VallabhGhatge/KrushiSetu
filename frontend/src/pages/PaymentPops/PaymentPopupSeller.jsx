@@ -3,12 +3,13 @@ import React from "react";
 import { Box, Paper, Typography, Button } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
 import { CurrencyRupee } from "@mui/icons-material";
+import { url } from "../../ConstUrl/Url";
 
 const PaymentPopupSeller = ({ plan, onClose, onPayNow, userData }) => {
   const handlePayNow = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/buy-seller-plan",
+        `${url}/api/buy-seller-plan`,
         {
           method: "POST",
           headers: {

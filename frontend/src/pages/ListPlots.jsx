@@ -43,6 +43,10 @@ import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
+import { url } from "../ConstUrl/Url";
+
+
+
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -92,7 +96,7 @@ const Android12Switch = styled(Switch)(({ theme }) => ({
 const ListPlots = ({ userData, setUserData }) => {
   const role = userData?.role;
   const userId = userData?._id;
-  const URI = "http://localhost:5000";
+  // const URI = "${url}";
 
   const [editPlot, setEditPlot] = useState(null);
   const [wishlist, setWishlist] = useState(userData?.wishlist);
@@ -144,19 +148,19 @@ const ListPlots = ({ userData, setUserData }) => {
   // Fetch data from the backend
   useEffect(() => {
     // Construct the URL dynamically
-    let url = `${URI}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
       setIsSeller(true);
-      url += `&user=${userId}`;
+      URI += `&user=${userId}`;
     } else if (role == "Buyer") {
       setIsBuyer(true);
     }
 
     // console.log("Url: " + url);
     //filter data according to category
-    fetch(url)
+    fetch(URI)
       .then((response) => {
         if (response.ok) {
           return response.json();
@@ -190,7 +194,7 @@ const ListPlots = ({ userData, setUserData }) => {
   };
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
-    fetch("http://localhost:5000/api/wishlist", {
+    fetch(`${url}/api/wishlist`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -213,7 +217,7 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   const handleActivePlot = (plotId, isAvailable) => {
-    fetch("http://localhost:5000/api/update-plot", {
+    fetch(`${url}/api/update-plot`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -250,7 +254,7 @@ const ListPlots = ({ userData, setUserData }) => {
       }
     }
 
-    fetch("http://localhost:5000/api/view-plot-details", {
+    fetch(`${url}/api/view-plot-details`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -335,7 +339,7 @@ const ListPlots = ({ userData, setUserData }) => {
   // ************************************************************************************************
 
   const handleUpdateSponsoredHours = (plot, sponsoredHoursRemaining) => {
-    fetch("http://localhost:5000/api/update/", {
+    fetch(`${url}/api/update/`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -402,7 +406,7 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/get-sponsor-hours", {
+    fetch(`${url}/api/get-sponsor-hours`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -936,7 +940,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         {plot.photos.map((photo, idx) => (
                           <img
                             key={idx}
-                            src={`http://localhost:5000/${photo}`}
+                            src={`${url}/${photo}`}
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
@@ -949,7 +953,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       </Carousel>
                     ) : (
                       <img
-                        src={`http://localhost:5000/${plot.photos[0]}`}
+                        src={`${url}/${plot.photos[0]}`}
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",

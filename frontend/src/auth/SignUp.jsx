@@ -28,6 +28,7 @@ import {
 import { signInWithPopup } from "@firebase/auth";
 import { useTranslation } from "react-i18next";
 import { colors, fonts, size } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
 
 const SignUp = () => {
   const [phone, setPhone] = useState("");
@@ -89,7 +90,7 @@ const SignUp = () => {
       console.log("User logged in successfully!", user.phoneNumber);
 
       const response = await fetch(
-        ` http://localhost:5000/api/check-user-by-phone/${user.phoneNumber}`
+        ` ${url}/api/check-user-by-phone/${user.phoneNumber}`
       );
       const data = await response.json();
 
@@ -112,7 +113,7 @@ const SignUp = () => {
       console.log("Google login success:", user);
 
       const response = await fetch(
-        ` http://localhost:5000/api/check-user/${user.email}`
+        ` ${url}/api/check-user/${user.email}`
       );
       const data = await response.json();
 

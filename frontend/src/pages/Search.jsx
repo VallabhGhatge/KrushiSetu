@@ -39,6 +39,7 @@ import {
 } from "@mui/icons-material";
 import EditPlot from "./EditPlot";
 import Backdrop from "@mui/material/Backdrop";
+import { url } from "../ConstUrl/Url";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
@@ -121,9 +122,9 @@ const Search = ({ userData, keyword, setUserData }) => {
     }));
 
     try {
-      let url = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
+      let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
 
-      const response = await fetch(url);
+      const response = await fetch(URI);
 
       if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
@@ -181,7 +182,7 @@ const Search = ({ userData, keyword, setUserData }) => {
   };
 
   const handleActivePlot = (plotId, isAvailable) => {
-    fetch("http://localhost:5000/api/update-plot", {
+    fetch(`${url}/api/update-plot`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -222,7 +223,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
-    fetch("http://localhost:5000/api/wishlist", {
+    fetch(`${url}/api/wishlist`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -259,7 +260,7 @@ const Search = ({ userData, keyword, setUserData }) => {
       }
     }
 
-    fetch("http://localhost:5000/api/view-plot-details", {
+    fetch(`${url}/api/view-plot-details`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -706,7 +707,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     {plot.photos.map((photo, idx) => (
                       <img
                         key={idx}
-                        src={`http://localhost:5000/${photo}`}
+                        src={`${url}/${photo}`}
                         alt={`Plot ${index} - Image ${idx}`}
                         style={{
                           width: "100%",
@@ -719,7 +720,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                   </Carousel>
                 ) : (
                   <img
-                    src={`http://localhost:5000/${plot.photos[0]}`}
+                    src={`${url}/${plot.photos[0]}`}
                     alt={`Plot ${index} - Image`}
                     style={{
                       width: "100%",

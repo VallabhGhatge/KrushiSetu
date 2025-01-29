@@ -2,6 +2,7 @@ import { Box, Button, Paper, TextField, Typography } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
 import { Delete, Edit } from "@mui/icons-material";
+import { url } from "../../ConstUrl/Url";
 
 const ManageCropCategory = () => {
   const [cropCategories, setCropCategories] = useState([]);
@@ -12,7 +13,7 @@ const ManageCropCategory = () => {
   const [updatedCategoryType, setUpdatedCategoryType] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/get-crops")
+    fetch(`${url}/api/get-crops`)
       .then((response) => response.json())
       .then((data) => setCropCategories(data))
       .catch((error) => setError(error.message));
@@ -20,7 +21,7 @@ const ManageCropCategory = () => {
 
   const handleAddCropCategory = (event) => {
     event.preventDefault();
-    fetch("http://localhost:5000/api/add-crop", {
+    fetch(`${url}/api/add-crop`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ categoryType }),
@@ -40,7 +41,7 @@ const ManageCropCategory = () => {
   };
 
   const handleSaveEditCategory = (id) => {
-    fetch(`http://localhost:5000/api/update-crop/${id}`, {
+    fetch(`${url}/api/update-crop/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ categoryType: updatedCategoryType }),
@@ -62,7 +63,7 @@ const ManageCropCategory = () => {
   };
 
   const handleDeleteCropCategory = (id) => {
-    fetch(`http://localhost:5000/api/delete-crop/${id}`, { method: "DELETE" })
+    fetch(`${url}/api/delete-crop/${id}`, { method: "DELETE" })
       .then((response) => response.json())
       .then((data) => {
         setCropCategories(
@@ -134,6 +135,7 @@ const ManageCropCategory = () => {
             <Button
               variant="contained"
               sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+              onClick={handleAddCropCategory}
             >
               Add Category
             </Button>

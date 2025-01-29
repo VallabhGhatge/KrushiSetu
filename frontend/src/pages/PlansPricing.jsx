@@ -5,6 +5,7 @@ import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts, size } from "../ColorFont/color";
 import PurchasedPlans from "./PurchasedPlans";
 import PaymentPopup from "./PaymentPops/PaymentPopup";
+import { url } from "../ConstUrl/Url";
 
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
@@ -22,7 +23,7 @@ const PlansPricing = ({ userData, setUserData }) => {
   useEffect(() => {
     const fetchBuyerPlans = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/plans");
+        const response = await fetch(`${url}/api/plans`);
         const data = await response.json();
         setBuyerPlans(data);
       } catch (error) {
@@ -35,7 +36,7 @@ const PlansPricing = ({ userData, setUserData }) => {
     const fetchSellerPlans = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/get-seller-plans"
+          `${url}/api/get-seller-plans`
         );
         const data = await response.json();
         setSellerPlans(data);
@@ -79,7 +80,7 @@ const PlansPricing = ({ userData, setUserData }) => {
       const planId = plan._id;
 
       if (type === "buyer") {
-        const response = await fetch("http://localhost:5000/api/buy-plan", {
+        const response = await fetch(`${url}/api/buy-plan`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -103,7 +104,7 @@ const PlansPricing = ({ userData, setUserData }) => {
         }
       } else if (type === "seller") {
         const response = await fetch(
-          "http://localhost:5000/api/buy-seller-plan",
+          `${url}/api/buy-seller-plan`,
           {
             method: "POST",
             headers: {

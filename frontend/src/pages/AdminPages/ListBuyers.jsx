@@ -20,6 +20,7 @@ import {
   Visibility,
 } from "@mui/icons-material";
 import Popup from 'reactjs-popup';
+import { url } from "../../ConstUrl/Url";
 
 
 
@@ -53,7 +54,7 @@ const ListBuyers = (userData) => {
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/buyer");
+        const response = await fetch(`${url}/api/users/buyer`);
         if (!response.ok) {
           throw new Error("Failed to fetch buyers");
         }
@@ -167,7 +168,7 @@ const ListBuyers = (userData) => {
   const handleUpdateNoOfContacts = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/${selectedBuyer._id}`,
+        `${url}/api/users/${selectedBuyer._id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

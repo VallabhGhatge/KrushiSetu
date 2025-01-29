@@ -21,6 +21,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
 import EditProfile from "./EditProfile";
 import { Edit } from "@mui/icons-material";
+import { url } from "../ConstUrl/Url";
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ const Profile = ({ userData }) => {
     const fetchPurchasedPlans = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/user-data/${userData?._id}`
+          `${url}/api/user-data/${userData?._id}`
         );
         const data = await response.json();
         setPurchasedPlans(data.purchasedPlans);

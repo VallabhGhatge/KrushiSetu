@@ -3,13 +3,14 @@ import { Box, Typography, Card, CardContent } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import { Close, LocationCity } from "@mui/icons-material";
+import { url } from "../../ConstUrl/Url";
 
 const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
   const [purchasedPlots, setPurchasedPlots] = useState([]);
 
   useEffect(() => {
     if (buyerId) {
-      fetch(`http://localhost:5000/api/purchasedPlots/${buyerId}`)
+      fetch(`${url}/api/purchasedPlots/${buyerId}`)
         .then((response) => response.json())
         .then((data) => {
           setPurchasedPlots(data.purchasedPlots || []);
@@ -106,7 +107,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                         {plot.photos.map((photo, idx) => (
                           <img
                             key={idx}
-                            src={`http://localhost:5000/${photo}`}
+                            src={`${url}/${photo}`}
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
@@ -119,7 +120,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                       </Carousel>
                     ) : (
                       <img
-                        src={`http://localhost:5000/${plot.photos[0]}`}
+                        src={`${url}/${plot.photos[0]}`}
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",

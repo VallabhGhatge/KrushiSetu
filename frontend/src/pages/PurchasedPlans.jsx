@@ -1,6 +1,7 @@
 import { Box, Paper, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { fonts, size, colors } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
 
 const PurchasedPlans = ({ userData }) => {
   const userId = userData?._id;
@@ -13,7 +14,7 @@ const PurchasedPlans = ({ userData }) => {
       const fetchPurchasedPlans = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5000/api/user/${userId}/purchased-plans-details`
+            `${url}/api/user/${userId}/purchased-plans-details`
           );
           if (!response.ok) {
             throw new Error("Failed to fetch purchased plans details");

@@ -19,6 +19,7 @@ import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
 import EditHrsPopup from "./EditHrsPopup";
 import { Edit, History, Visibility } from "@mui/icons-material";
+import { url } from "../../ConstUrl/Url";
 
 const ListSellers = () => {
   const [sellers, setSellers] = useState([]); // State to store the list of sellers
@@ -41,7 +42,7 @@ const ListSellers = () => {
   const handleEditHrs = async (sellerId, hrs) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/edit-hrs/${sellerId}`,
+        `${url}/api/users/edit-hrs/${sellerId}`,
         {
           method: "PUT",
           headers: {
@@ -65,7 +66,7 @@ const ListSellers = () => {
   const handleViewPlansHistory = async (sellerId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/${sellerId}/seller-plan-purchase-history`
+        `${url}/api/users/${sellerId}/seller-plan-purchase-history`
       );
       const data = await response.json();
       const sellerPlanPurchaseHistory = data.sellerPlanPurchaseHistory;
@@ -84,7 +85,7 @@ const ListSellers = () => {
   };
   const refetchSellers = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/users/seller");
+      const response = await fetch(`${url}/api/users/seller`);
       if (!response.ok) {
         throw new Error("Failed to fetch sellers");
       }
@@ -98,7 +99,7 @@ const ListSellers = () => {
   useEffect(() => {
     const fetchSellers = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/seller");
+        const response = await fetch(`${url}/api/users/seller`);
         if (!response.ok) {
           throw new Error("Failed to fetch sellers");
         }
@@ -119,7 +120,7 @@ const ListSellers = () => {
     setOpen(true);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/get-user-by-id/${sellerId}`
+        `${url}/api/users/get-user-by-id/${sellerId}`
       );
       const data = await response.json();
       const plots = data.plotsAdded;
