@@ -8,7 +8,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-scripts": "5.0.1",
-    "reactjs-popup": "^2.0.6"
+    "reactjs-popup": "^2.0.6",
+    "swiper": "^11.2.1"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -43,7 +44,7 @@
     "@firebase/auth": "^1.8.1",
     "@mui/icons-material": "^6.3.0",
     "@mui/lab": "^6.0.0-beta.21",
-    "@mui/material": "^6.3.0",
+    "@mui/material": "^6.4.1",
     "@toolpad/core": "^0.11.0",
     "country-state-city": "^3.2.1",
     "dotenv": "^16.4.7",
