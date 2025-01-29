@@ -42,6 +42,7 @@ import {
 import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
+import SponsoredHoursPopup from "./SponsoredHoursPopup";
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -120,7 +121,11 @@ const ListPlots = ({ userData, setUserData }) => {
   const [plotDetails, setPlotDetails] = useState();
   const [isModalClosed, setIsModalClosed] = useState(false);
 
+  const [openSponsoredHoursPopup, setOpenSponsoredHoursPopup] = useState(false);
+
   const [sponsoredHoursRemaining, setSponsoredHoursRemaining] = useState(0);
+
+  const [plotTimers, setPlotTimers] = useState({});
 
   const handleClearFilter = (event) => {
     setFilterCategory([]);
@@ -330,7 +335,7 @@ const ListPlots = ({ userData, setUserData }) => {
   // ************************************************************************************************
 
   const handleUpdateSponsoredHours = (plot, sponsoredHoursRemaining) => {
-    fetch("http://localhost:5000/api/update-sponsor-hours", {
+    fetch("http://localhost:5000/api/update/", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -411,26 +416,37 @@ const ListPlots = ({ userData, setUserData }) => {
   }, []);
 
   const handleAssignSponsoredHours = (plot) => {
-    const sponsoredHours = userData.sponseredHours;
-    fetch("http://localhost:5000/api/assign-sponsor-hours", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId: userData._id,
-        plotId: plot._id,
-        sponsoredHours,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.message === "Sponsored hours assigned successfully") {
-          setSponsoredHoursRemaining(sponsoredHours);
-        }
-      })
-      .catch((error) => console.error(error));
+    setOpenSponsoredHoursPopup(true);
+    setSelectedPlot(plot);
   };
+  const handleUpdateUser = (newUserData) => {
+    setUserData(newUserData);
+  };
+
+  // ***********************************************************************************************
+  // ***********************************************************************************************
+  useEffect(() => {
+    const timers = {};
+    plots.forEach((plot) => {
+      if (plot.sponsoredHoursRemaining > 0) {
+        const timer = setInterval(() => {
+          const remainingHours = plot.sponsoredHoursRemaining - 1;
+          if (remainingHours > 0) {
+            setPlotTimers((prevTimers) => ({
+              ...prevTimers,
+              [plot._id]: remainingHours,
+            }));
+          } else {
+            clearInterval(timer);
+          }
+        }, 3600000); // 1 hour interval
+        timers[plot._id] = timer;
+      }
+    });
+    return () => {
+      Object.values(timers).forEach((timer) => clearInterval(timer));
+    };
+  }, [plots]);
 
   // ***********************************************************************************************
   // ***********************************************************************************************
@@ -1156,6 +1172,17 @@ const ListPlots = ({ userData, setUserData }) => {
                             >
                               {plot.contactNumber}
                             </Typography>
+                            {plot.sponsoredHoursRemaining > 0 && (
+                              <Typography
+                                variant="body2"
+                                color="text.secondary"
+                              >
+                                Sponsored Hours Remaining:{" "}
+                                {plotTimers[plot._id] ||
+                                  plot.sponsoredHoursRemaining}{" "}
+                                hours
+                              </Typography>
+                            )}
                             <Box>
                               <Edit
                                 sx={{
@@ -1168,6 +1195,15 @@ const ListPlots = ({ userData, setUserData }) => {
                                 sx={{ color: colors.primary_dark }}
                                 onClick={() => handleAssignSponsoredHours(plot)}
                               />{" "}
+                              <SponsoredHoursPopup
+                                open={openSponsoredHoursPopup}
+                                onClose={() =>
+                                  setOpenSponsoredHoursPopup(false)
+                                }
+                                user={userData}
+                                plot={selectedPlot}
+                                onUpdateUser={handleUpdateUser}
+                              />
                             </Box>
                           </Box>
 

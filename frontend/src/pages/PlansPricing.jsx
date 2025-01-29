@@ -4,12 +4,13 @@ import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts, size } from "../ColorFont/color";
 import PurchasedPlans from "./PurchasedPlans";
-import PaymentPopupBuyer from "./PaymentPops/PaymentPopupBuyer";
-import PaymentPopupSeller from "./PaymentPops/PaymentPopupSeller";
+import PaymentPopup from "./PaymentPops/PaymentPopup";
+
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
 
-  const [plans, setPlans] = useState([]);
+  const [buyerPlans, setBuyerPlans] = useState([]);
+  const [sellerPlans, setSellerPlans] = useState([]);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
@@ -17,16 +18,13 @@ const PlansPricing = ({ userData, setUserData }) => {
   const userDataRef = useRef(userData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [sellerPlans, setSellerPlans] = useState([]);
+
   useEffect(() => {
-    const fetchPlans = async () => {
+    const fetchBuyerPlans = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/users/seller");
-        if (!response.ok) {
-          throw new Error("Failed to fetch sellers");
-        }
+        const response = await fetch("http://localhost:5000/api/plans");
         const data = await response.json();
-        setPlans(data);
+        setBuyerPlans(data);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -34,50 +32,6 @@ const PlansPricing = ({ userData, setUserData }) => {
       }
     };
 
-    fetchPlans();
-  }, []);
-
-  useEffect(() => {
-    if (role == "Buyer") {
-      setIsBuyer(true);
-    } else if (role == "Seller") {
-      setIsSeller(true);
-    } else {
-      setIsBuyer(true);
-    }
-
-    const fetchPlans = async () => {
-      try {
-        const response = await fetch("http://localhost:5000/api/plans");
-        const data = await response.json();
-        setPlans(data);
-      } catch (error) {
-        console.error("Error fetching plans:", error);
-      }
-    };
-
-    const fetchUserData = async () => {
-      try {
-        const response = await fetch(
-          `http://localhost:5000/api/user/${userData?._id}`
-        );
-        const data = await response.json();
-        userDataRef.current = data;
-      } catch (error) {
-        console.error("Error fetching user data:", error);
-      }
-    };
-
-    fetchPlans();
-    fetchUserData();
-  }, [userData]);
-
-  const handleChoosePlan = (plan) => {
-    setSelectedPlan(plan);
-    setIsPopupOpen(true);
-  };
-
-  useEffect(() => {
     const fetchSellerPlans = async () => {
       try {
         const response = await fetch(
@@ -86,18 +40,93 @@ const PlansPricing = ({ userData, setUserData }) => {
         const data = await response.json();
         setSellerPlans(data);
       } catch (error) {
-        console.error("Error fetching seller plans:", error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
       }
     };
 
+    fetchBuyerPlans();
     fetchSellerPlans();
   }, []);
 
-  const handleChoosePlanSeller = (plan) => {
-    setIsSeller(true);
+  useEffect(() => {
+    if (role === "Buyer") {
+      setIsBuyer(true);
+    } else if (role === "Seller") {
+      setIsSeller(true);
+    } else {
+      setIsBuyer(true);
+    }
+  }, [role]);
+
+  const handleChoosePlan = (plan, type) => {
     setSelectedPlan(plan);
     setIsPopupOpen(true);
   };
+
+  const handleChoosePlanBuyer = (plan) => {
+    handleChoosePlan(plan, "buyer");
+  };
+
+  const handleChoosePlanSeller = (plan) => {
+    handleChoosePlan(plan, "seller");
+  };
+
+  const handlePayNow = async (plan, type) => {
+    try {
+      const userId = userData?._id;
+      const planId = plan._id;
+
+      if (type === "buyer") {
+        const response = await fetch("http://localhost:5000/api/buy-plan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ userId, planId }),
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log("Plan purchase response:", data);
+          alert("Plan purchased successfully!");
+
+          setIsPopupOpen(false);
+
+          // Update the userData with the new sponsored hours and purchased plans
+          // setUserData(data.user);
+        } else {
+          const errorData = await response.json();
+          console.error("Failed to purchase the plan:", errorData);
+          alert("Failed to purchase the plan.");
+        }
+      } else if (type === "seller") {
+        const response = await fetch(
+          "http://localhost:5000/api/buy-seller-plan",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              userId: userData._id,
+              planId: plan._id,
+            }),
+          }
+        );
+        const data = await response.json();
+        console.log("Plan purchase response:", data);
+        alert("Plan purchased successfully!");
+
+        setIsPopupOpen(false);
+      }
+    } catch (error) {
+      console.error("Error purchasing plan:", error);
+      alert("An error occurred while purchasing the plan.");
+    }
+  };
+
   return (
     <>
       {isBuyer && (
@@ -131,7 +160,7 @@ const PlansPricing = ({ userData, setUserData }) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: size.label,
+                fontSize: 15,
                 fontWeight: 500,
                 marginBottom: 4,
                 color: colors.primary_dark,
@@ -140,10 +169,6 @@ const PlansPricing = ({ userData, setUserData }) => {
               Get started in complete confidence. Our 30-day money-back
               guarantee means it's risk-free.
             </Typography>
-            {/* display firstname of user from userData
-            <Typography>
-              no of contacts left : {userData?.noOfContacts}
-            </Typography> */}
           </Box>
           <Box
             sx={{
@@ -154,7 +179,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               marginTop: 5,
             }}
           >
-            {plans.map((plan) => (
+            {buyerPlans.map((plan) => (
               <Paper
                 key={plan._id}
                 sx={{
@@ -169,7 +194,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: size.title,
+                    fontSize: 25,
                     fontWeight: 600,
                     marginBottom: 3,
                     color: colors.primary_dark,
@@ -188,8 +213,9 @@ const PlansPricing = ({ userData, setUserData }) => {
                 >
                   <Typography
                     sx={{
+                      fontSize: 15,
+                      fontWeight: 500,
                       fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
                       color: colors.primary_dark,
                     }}
                   >
@@ -253,7 +279,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       backgroundImage: colors.button,
                       borderRadius: 2,
                     }}
-                    onClick={() => handleChoosePlan(plan)}
+                    onClick={() => handleChoosePlanBuyer(plan)}
                   >
                     Choose plan
                   </Button>
@@ -275,13 +301,6 @@ const PlansPricing = ({ userData, setUserData }) => {
               </Paper>
             ))}
           </Box>
-          {isPopupOpen && selectedPlan && (
-            <PaymentPopupSeller
-              plan={selectedPlan}
-              onClose={() => setIsPopupOpen(false)}
-              userData={userData}
-            />
-          )}
         </Box>
       )}
 
@@ -442,15 +461,18 @@ const PlansPricing = ({ userData, setUserData }) => {
               </Paper>
             ))}
           </Box>
-          {isPopupOpen && selectedPlan && (
-            <PaymentPopupSeller
-              plan={selectedPlan}
-              onClose={() => setIsPopupOpen(false)}
-              onPayNow={() => {}}
-              userData={userData}
-            />
-          )}
         </Box>
+      )}
+
+      {isPopupOpen && selectedPlan && (
+        <PaymentPopup
+          plan={selectedPlan}
+          onClose={() => setIsPopupOpen(false)}
+          onPayNow={() =>
+            handlePayNow(selectedPlan, isBuyer ? "buyer" : "seller")
+          }
+          userData={userData}
+        />
       )}
     </>
   );

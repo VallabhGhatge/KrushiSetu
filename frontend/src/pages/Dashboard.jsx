@@ -772,7 +772,13 @@ const Dashboard = (props) => {
       case "/home":
         return <Home />;
       case "/search":
-        return <Search keyword={keyword} userData={userDataMongoDb} />;
+        return (
+          <Search
+            keyword={keyword}
+            // userData={userDataMongoDb}
+            // setUserData={setUserDataMongoDb}
+          />
+        );
       case "/list-property":
         return (
           <ListPlots

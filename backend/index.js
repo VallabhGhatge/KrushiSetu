@@ -7,7 +7,12 @@ const app = express();
 const path = require("path");
 const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
+const sponsoredHoursReducer = require("./sponsoredHoursReducer");
+const cron = require("node-cron");
 
+cron.schedule("* * * * *", () => {
+  sponsoredHoursReducer.reduceSponsoredHours(Plot);
+});
 require("dotenv").config();
 // Middleware
 app.use(cors());
@@ -50,6 +55,7 @@ const userSchema = new mongoose.Schema({
   //   },
   // ],
   plotsAdded: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
+  sponsoredHoursRemaining: { type: Number, default: 0 },
 
   purchasedPlots: [purchasedPlotSchema],
   purchasedPlans: [purchasedPlanSchema],
@@ -201,6 +207,7 @@ const plotSchema = new mongoose.Schema(
     sponseredForHrs: { type: Number, default: 0 },
     sponsoredHours: { type: Number, default: 0 },
     sponsoredHoursRemaining: { type: Number, default: 0 },
+    sponsoredHoursExpiresAt: { type: Date },
     sponsoredHoursStartedAt: { type: Date },
 
     user: String,
@@ -337,6 +344,7 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
     amount,
     contactNumber,
     category,
+    sponsoredHoursRemaining,
   } = req.body;
 
   try {
@@ -354,6 +362,7 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
         contactNumber,
         category,
         photos,
+        sponsoredHoursRemaining,
       },
       { new: true }
     );
@@ -384,10 +393,10 @@ app.get("/api/plots", async (req, res) => {
   try {
     const query = {};
     // sorting using created at field newes first
-    // let sorting = { createdAt: -1 };
+    let sorting = { createdAt: -1 };
 
     // sorting using updatedAt updated one is first
-    let sorting = { updatedAt: -1 };
+    // let sorting = { updatedAt: -1 };
     if (user) {
       query.user = user;
     }
@@ -568,6 +577,27 @@ app.get("/api/user-data/:identifier", (req, res) => {
       res.json(user);
     })
     .catch((error) => res.status(500).json({ message: error.message }));
+});
+
+// updatating hrs in user database
+// Update sponsored hours in user database
+app.put("/api/users/:id", async (req, res) => {
+  const { id } = req.params;
+  const { sponsoredHoursRemaining } = req.body;
+
+  try {
+    const user = await User.findByIdAndUpdate(
+      id,
+      { sponsoredHoursRemaining },
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating user data", error });
+  }
 });
 
 // API to check user existence by email
@@ -1220,6 +1250,61 @@ app.put("/api/update-sponsor-hours", async (req, res) => {
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
+
+// updatating hrs sponser ship testing
+app.put("/api/plots/update-remaining-hrs/:id", async (req, res) => {
+  const { id } = req.params;
+  const { sponsoredHoursRemaining } = req.body;
+
+  try {
+    const plot = await Plot.findByIdAndUpdate(
+      id,
+      { $set: { sponsoredHoursRemaining } },
+      { new: true }
+    );
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+    res.status(200).json(plot);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error updating plot", error });
+  }
+});
+
+// Function to reduce sponsored hours
+async function reduceSponsoredHours() {
+  try {
+    const plots = await Plot.find({ sponsoredHoursRemaining: { $gt: 0 } });
+    plots.forEach((plot) => {
+      const newRemainingHours = plot.sponsoredHoursRemaining - 1;
+      if (newRemainingHours >= 0) {
+        Plot.findByIdAndUpdate(
+          plot._id,
+          { $set: { sponsoredHoursRemaining: newRemainingHours } },
+          { new: true },
+          (err, updatedPlot) => {
+            if (err) {
+              console.error(err);
+            } else {
+              console.log(
+                `Updated plot ${updatedPlot._id} with new sponsored hours remaining: ${newRemainingHours}`
+              );
+            }
+          }
+        );
+      } else {
+        // If sponsored hours remaining is already 0, do nothing
+        console.log(`Plot ${plot._id} already has 0 sponsored hours remaining`);
+      }
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// Schedule the function to run every hour
+cron.schedule("0 * * * *", reduceSponsoredHours);
 
 // Start the server
 const PORT = 5000;
