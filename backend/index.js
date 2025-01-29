@@ -20,7 +20,11 @@ app.use(bodyParser.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // MongoDB connection
 
-const mongoURI = process.env.MONGODB_URI;
+// use this url for local
+// const mongoURI = process.env.MONGODB_URI;
+
+// mongo url for live server
+const mongoURI = process.env.MONGODB_URI_LIVE;
 mongoose
   .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log("MongoDB connected"))

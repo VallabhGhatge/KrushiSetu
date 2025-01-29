@@ -5,13 +5,19 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { initializeApp } from "@firebase/app";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCOO5W5WOOcgR5SbMo3FYoAs1SCQtLZGVs",
-  authDomain: "ssww-krushisetu-auth.firebaseapp.com",
-  projectId: "ssww-krushisetu-auth",
-  storageBucket: "ssww-krushisetu-auth.firebasestorage.app",
-  messagingSenderId: "117191189054",
-  appId: "1:117191189054:web:7652de663a3cf66e83e76f",
-  measurementId: "G-XRRKVFTC4F",
+  apiKey: "AIzaSyAkCSatNXzZO6sz9RnxFuOs-ZBMiuIbFtc",
+
+  authDomain: "krushisetu-digital.firebaseapp.com",
+
+  projectId: "krushisetu-digital",
+
+  storageBucket: "krushisetu-digital.firebasestorage.app",
+
+  messagingSenderId: "1068348951790",
+
+  appId: "1:1068348951790:web:3b465477f98e1a4cf7b7ff",
+
+  measurementId: "G-P3HZDVLSSX",
 };
 firebase.initializeApp(firebaseConfig);
 
