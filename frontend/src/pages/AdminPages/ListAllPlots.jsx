@@ -30,6 +30,7 @@ import {
   RestartAlt,
   SwapVert,
 } from "@mui/icons-material";
+import { url } from "../../ConstUrl/Url";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -46,7 +47,7 @@ const MenuProps = {
 
 const ListPlots = ({ userData }) => {
   const role = userData?.role;
-  const URI = "http://localhost:5000";
+  // const URI = `${url}`;
   const [wishlist, setWishlist] = useState([]);
 
   const [addPlots, setAddPlots] = useState(false);
@@ -92,11 +93,11 @@ const ListPlots = ({ userData }) => {
     }
 
     // Construct the URL dynamically
-    let url = `${URI}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     // console.log("Url: " + url);
     //filter data according to category
-    fetch(url)
+    fetch(URI)
       .then((response) => {
         if (response.ok) {
           return response.json();
@@ -115,7 +116,7 @@ const ListPlots = ({ userData }) => {
   // ******for testing purposes ****
   useEffect(() => {
     if (userData?._id) {
-      fetch(`http://localhost:5000/api/user-data/${userData._id}`)
+      fetch(`${url}/api/user-data/${userData._id}`)
         .then((response) => response.json())
         .then((data) => setWishlist(data.wishlist || []))
         .catch((error) => console.error(error));
@@ -124,7 +125,7 @@ const ListPlots = ({ userData }) => {
 
   const handleWishlist = (plotId) => {
     const action = wishlist.includes(plotId) ? "remove" : "add";
-    fetch("http://localhost:5000/api/wishlist", {
+    fetch(`${url}/api/wishlist`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -554,7 +555,7 @@ const ListPlots = ({ userData }) => {
                         {plot.photos.map((photo, idx) => (
                           <img
                             key={idx}
-                            src={`http://localhost:5000/${photo}`}
+                            src={`${url}/${photo}`}
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
@@ -567,7 +568,7 @@ const ListPlots = ({ userData }) => {
                       </Carousel>
                     ) : (
                       <img
-                        src={`http://localhost:5000/${plot.photos[0]}`}
+                        src={`${url}/${plot.photos[0]}`}
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",

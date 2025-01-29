@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Box, Typography, Paper, Button, Skeleton } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
+import { url } from "../../ConstUrl/Url";
 
 const PurchasedPlansComponent = ({ userId }) => {
   const [purchasedPlans, setPurchasedPlans] = useState([]);
@@ -12,7 +13,7 @@ const PurchasedPlansComponent = ({ userId }) => {
     const fetchPurchasedPlans = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/user/${userId}/purchased-plans-details`
+          `${url}/api/user/${userId}/purchased-plans-details`
         );
         if (!response.ok) {
           throw new Error("Failed to fetch purchased plans");

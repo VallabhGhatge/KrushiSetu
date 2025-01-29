@@ -11,6 +11,9 @@ import {
 } from "@mui/material";
 import { AddCircleOutline, RemoveCircleOutline } from "@mui/icons-material";
 import { fonts,colors } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
+
+
 
 const EditPlot = ({ plot, onClose }) => {
   const [plotDetails, setPlotDetails] = useState(plot);
@@ -45,7 +48,7 @@ const EditPlot = ({ plot, onClose }) => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/plots/update/${plot._id}`,
+        `${url}/api/plots/update/${plot._id}`,
         {
           method: "PUT",
           body: formData,

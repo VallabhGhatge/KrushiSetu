@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { TextField, Button, Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
 
 const EditProfile = ({ userData, closeModal }) => {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ const EditProfile = ({ userData, closeModal }) => {
     const userId = userData._id;
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/update-profile/${userId}`,
+        `${url}/api/users/update-profile/${userId}`,
         {
           method: "PUT",
           headers: {

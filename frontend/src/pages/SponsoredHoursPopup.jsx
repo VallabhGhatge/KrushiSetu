@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Modal, Button, TextField, Typography } from "@mui/material";
+import { url } from "../ConstUrl/Url";
 
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
@@ -11,7 +12,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
       return;
     }
     // Update user database with new sponsored hours
-    fetch("http://localhost:5000/api/users/edit-hrs/" + user._id, {
+    fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sponseredHours: user.sponseredHours - hours }),
@@ -23,7 +24,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         onUpdateUser(newUserData);
         // Update plot database with sponsored hours
         fetch(
-          "http://localhost:5000/api/plots/update-remaining-hrs/" + plot._id,
+          `${url}/api/plots/update-remaining-hrs/` + plot._id,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -45,7 +46,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
       if (hoursRemaining > 0) {
         hoursRemaining--;
         // Update plot database with sponsored hours remaining
-        fetch("http://localhost:5000/api/plots/" + plot._id, {
+        fetch(`${url}/api/plots/` + plot._id, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ sponsoredHoursRemaining: hoursRemaining }),

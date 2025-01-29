@@ -26,6 +26,9 @@ import {
 } from "react-country-state-city";
 import { fonts, colors, size } from "../ColorFont/color";
 import { Logout } from "@mui/icons-material";
+import { url } from "../ConstUrl/Url";
+
+
 
 const profileStyles = {
   container: {
@@ -119,7 +122,7 @@ const Profile = () => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("http://localhost:5000/api/user-data", {
+      const response = await fetch(`${url}/api/user-data`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

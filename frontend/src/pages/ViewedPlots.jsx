@@ -3,6 +3,8 @@ import { Box, Typography, Card, CardContent } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
+import { url } from "../ConstUrl/Url";
+
 
 const ViewedPlots = ({ userData }) => {
   console.log("user data for purchasedPlots", userData);
@@ -13,7 +15,7 @@ const ViewedPlots = ({ userData }) => {
 
   useEffect(() => {
     if (userId) {
-      fetch(`http://localhost:5000/api/purchasedPlots/${userId}`)
+      fetch(`${url}/api/purchasedPlots/${userId}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("purchasedPlots data:", data);
@@ -86,7 +88,7 @@ const ViewedPlots = ({ userData }) => {
                       {plot.photos.map((photo, idx) => (
                         <img
                           key={idx}
-                          src={`http://localhost:5000/${photo}`}
+                          src={`${url}/${photo}`}
                           alt={`Plot ${index} - Image ${idx}`}
                           style={{
                             width: "100%",
@@ -99,7 +101,7 @@ const ViewedPlots = ({ userData }) => {
                     </Carousel>
                   ) : (
                     <img
-                      src={`http://localhost:5000/${plot.photos[0]}`}
+                      src={`${url}/${plot.photos[0]}`}
                       alt={`Plot ${index} - Image`}
                       style={{
                         width: "100%",

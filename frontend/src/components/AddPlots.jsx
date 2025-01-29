@@ -31,6 +31,7 @@ import ListPlots from "../pages/ListPlots";
 import ClearIcon from "@mui/icons-material/Clear";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
+import { url } from "../ConstUrl/Url";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -81,7 +82,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/get-crops");
+        const response = await fetch(`${url}/api/get-crops`);
         if (!response.ok) {
           throw new Error("Failed to fetch categories");
         }
@@ -138,7 +139,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     });
 
     try {
-      const response = await fetch("http://localhost:5000/api/plots", {
+      const response = await fetch(`${url}/api/plots`, {
         method: "POST",
         body: formData,
       });
