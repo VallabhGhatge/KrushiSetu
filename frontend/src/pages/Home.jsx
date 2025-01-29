@@ -20,9 +20,6 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-
-
-
 const Home = () => {
   const [age, setAge] = React.useState("");
 
@@ -32,31 +29,32 @@ const Home = () => {
 
   const { t } = useTranslation();
 
-    const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"]; // Add your image URLs here
-  
-    const settings = {
-      dots: true,
-      infinite: true,
-      speed: 500,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      autoplay: true,
-      autoplaySpeed: 3000,
-    };
-  
+  const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"]; // Add your image URLs here
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+  };
 
   return (
     <Box sx={{ background: colors.background3 }}>
-
-<Box sx={{ paddingTop: 5 }}>
-  <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
-    {images.map((img, index) => (
-      <div key={index}>
-        <img src={img} alt={`slide-${index}`} style={{ width: "100%", height: "400px" }} />
-      </div>
-    ))}
-  </Slider>
-</Box>
+      <Box sx={{ paddingTop: 5 }}>
+        <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
+          {images.map((img, index) => (
+            <Box key={index}>
+              <img
+                src={img}
+                alt={`slide-${index}`}
+              />
+            </Box>
+          ))}
+        </Slider>
+      </Box>
       <Box
         sx={{
           display: "flex",
@@ -68,7 +66,7 @@ const Home = () => {
         <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: 35,
+            fontSize: 50,
             color: colors.primary_dark,
             fontWeight: 600,
           }}
@@ -86,24 +84,6 @@ const Home = () => {
           marginBottom: 20,
         }}
       >
-        <FormControl sx={{ minWidth: 120 }}>
-          <InputLabel id="demo-select-small-label">Category</InputLabel>
-          <Select
-            labelId="demo-select-small-label"
-            id="demo-select-small"
-            value={age}
-            label="Category"
-            onChange={handleChange}
-          >
-            <MenuItem value="">
-              <em>None</em>
-            </MenuItem>
-            <MenuItem value={10}>Apple Farm</MenuItem>
-            <MenuItem value={20}>Pomegranate Farm</MenuItem>
-            <MenuItem value={30}>Orange Farm</MenuItem>
-          </Select>
-        </FormControl>
-
         <TextField
           label={t("search")}
           variant="outlined"
