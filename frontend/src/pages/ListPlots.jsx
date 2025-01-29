@@ -724,10 +724,10 @@ const ListPlots = ({ userData, setUserData }) => {
             You need to purchase a plan to view plot contact details.
           </Typography>
           <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
-            <Button variant="contained" onClick={onClose}>
+            <Button variant="contained" onClick={onClose} sx={{backgroundImage:colors.button}}>
               Close
             </Button>
-            <Button variant="contained" color="primary" sx={{ ml: 2 }}>
+            <Button variant="contained" color="primary" sx={{ ml: 2, backgroundImage:colors.button  }}>
               Upgrade Plan
             </Button>
           </Box>
@@ -990,7 +990,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         }}
                       >
                         {/* Posted at :{" "} */}
-                        {new Date(plot.updatedAt).toLocaleString("en-US", {
+                        {new Date(plot.createdAt).toLocaleString("en-US", {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
@@ -1111,17 +1111,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
-                        <p>
-                          {/* Posted at :{" "} */}
-                          {new Date(plot.updatedAt).toLocaleString("en-US", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                            // hour: "numeric",
-                            // minute: "numeric",
-                            // hour12: true,
-                          })}
-                        </p>
+                        
                       </Box>
                       {isBuyer && (
                         <Button
@@ -1148,7 +1138,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       p: 2,
                     }}
                   >
-                    <Typography>₹{plot.amount || "N/A"}</Typography>
+                    <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.label, color:colors.primary_dark}}>₹{plot.amount || "N/A"}</Typography>
 
                     {/* Conditional Rendering */}
 
@@ -1264,7 +1254,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     ) : userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                      <p>{plot.contactNumber || "no phone number"}</p>
+                      <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, }}>{plot.contactNumber || "no phone number"}</Typography>
                     ) : (
                       <Button
                         variant="contained"

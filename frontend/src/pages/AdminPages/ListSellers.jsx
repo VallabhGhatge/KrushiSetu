@@ -18,6 +18,7 @@ import {
 import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
 import EditHrsPopup from "./EditHrsPopup";
+import { Edit, History, Visibility } from "@mui/icons-material";
 
 const ListSellers = () => {
   const [sellers, setSellers] = useState([]); // State to store the list of sellers
@@ -238,118 +239,164 @@ const ListSellers = () => {
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
-              gap: 10,
+              gap: 2,
               flexWrap: "wrap",
             }}
           >
             {sellers.map((seller) => (
-              <Box key={seller._id} sx={{ width: "25%" }}>
+              <Box key={seller._id} sx={{ width: "100%" }}>
                 <Paper
-                  elevation={4}
                   sx={{
                     padding: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
+
                     // backgroundImage:colors.button1,
                     borderRadius: 3,
                   }}
                 >
-                  <Avatar sx={{ marginBottom: 1, width: 80, height: 80 }} />
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
-                      color: colors.primary_dark,
-                      marginBottom: 1,
-                      fontWeight: 600,
-                    }}
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: 3 }}
                   >
-                    {seller.firstName} {seller.lastName}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
-                    }}
-                  >
-                    {seller.email}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
-                    }}
-                  >
-                    {seller.phoneNumber}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      marginBottom: 1,
-                    }}
-                  >
-                    {seller.state}, {seller.country}
-                  </Typography>
-                  <p>hrs left : {seller.sponseredHours}</p>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
+                      >
+                        <Avatar sx={{ width: 40, height: 40 }} />
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.subtitle,
+                            color: colors.primary_dark,
+                            fontWeight: 600,
+                          }}
+                        >
+                          {seller.firstName} {seller.lastName}
+                        </Typography>
+                      </Box>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      >
+                        {seller.email}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      >
+                        {seller.phoneNumber}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      >
+                        {seller.state}, {seller.country}
+                      </Typography>
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                      >
+                        Hrs left : {seller.sponseredHours}
+                      </Typography>
+                    </Box>
 
-                  <button onClick={() => handleViewPlots(seller._id)}>
-                    View Plots
-                  </button>
-                  <button onClick={() => handleEditHrsClick(seller._id)}>
-                    Edit Hrs
-                  </button>
-                  <button onClick={() => handleViewPlansHistory(seller._id)}>
-                    view plans history
-                  </button>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "flex-end",
+                        gap: 1,
+                      }}
+                    >
+                      <Edit
+                        sx={{ color: colors.primary_dark }}
+                        onClick={() => handleEditHrsClick(seller._id)}
+                      />
+                      <Visibility
+                        sx={{ color: colors.primary_dark }}
+                        onClick={() => handleViewPlots(seller._id)}
+                      />
+                      <History
+                        sx={{ color: colors.primary_dark }}
+                        onClick={() => handleViewPlansHistory(seller._id)}
+                      />
+                    </Box>
+                  </Box>
                 </Paper>
               </Box>
             ))}
           </Box>
         ) : (
-          <Typography>No sellers found.</Typography>
+          <Typography sx={{ fontFamily: fonts.poppins }}>
+            No sellers found.
+          </Typography>
         )}
       </Box>
-      <Dialog
-        open={openPlansHistory}
-        onClose={() => setOpenPlansHistory(false)}
-      >
-        <DialogTitle>Seller Plan Purchase History</DialogTitle>
-        <DialogContent>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Plan Name</TableCell>
-                <TableCell>Original Price</TableCell>
-                <TableCell>Discounted Price</TableCell>
-                <TableCell>Sponsored Hours</TableCell>
-                <TableCell>Purchase Date</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {sellerPlanPurchaseHistory.map((plan) => (
-                <TableRow key={plan.planId}>
-                  <TableCell>{plan.name}</TableCell>
-                  <TableCell>{plan.originalPrice}</TableCell>
-                  <TableCell>{plan.discountedPrice}</TableCell>
-                  <TableCell>{plan.sponseredHrs}</TableCell>
-                  <TableCell>{plan.purchaseDate}</TableCell>
+      <Box>
+        <Dialog
+          open={openPlansHistory}
+          onClose={() => setOpenPlansHistory(false)}
+        >
+          <DialogTitle
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.title,
+              fontWeight: 600,
+              color: colors.primary_dark,
+            }}
+          >
+            Seller Plan Purchase History
+          </DialogTitle>
+          <DialogContent>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ fontFamily: fonts.poppins, fontWeight:600 }}>
+                    Plan Name
+                  </TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Original Price</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Discounted Price</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Sponsored Hours</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Purchase Date</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenPlansHistory(false)}>Close</Button>
-        </DialogActions>
-      </Dialog>{" "}
+              </TableHead>
+              <TableBody>
+                {sellerPlanPurchaseHistory.map((plan) => (
+                  <TableRow key={plan.planId}>
+                    <TableCell sx={{fontFamily:fonts.poppins}}>{plan.name}</TableCell>
+                    <TableCell sx={{fontFamily:fonts.poppins}}>{plan.originalPrice}</TableCell>
+                    <TableCell sx={{fontFamily:fonts.poppins}}>{plan.discountedPrice}</TableCell>
+                    <TableCell sx={{fontFamily:fonts.poppins}}>{plan.sponseredHrs}</TableCell>
+                    <TableCell sx={{fontFamily:fonts.poppins}}>{plan.purchaseDate}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DialogContent>
+          <DialogActions>
+            <Button variant="contained" size="small" sx={{backgroundImage:colors.button, fontFamily:fonts.poppins}} onClick={() => setOpenPlansHistory(false)}>Close</Button>
+          </DialogActions>
+        </Dialog>
+      </Box>
+
       <EditHrsPopup
         open={openEditHrsPopup}
         onClose={() => {
@@ -360,43 +407,43 @@ const ListSellers = () => {
         handleEditHrs={handleEditHrs}
       />
       <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>Plots Added by {username}</DialogTitle>
+        <DialogTitle sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title, color:colors.primary_dark}}>Plots Added by {username}</DialogTitle>
         <DialogContent>
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell>Category</TableCell>
-                <TableCell>Country</TableCell>
-                <TableCell>State</TableCell>
-                <TableCell>Taluka</TableCell>
-                <TableCell>Village</TableCell>
-                <TableCell>Amount</TableCell>
-                <TableCell>Photos</TableCell>
-                <TableCell>Contact Number</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Category</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Country</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>State</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Taluka</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Village</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Amount</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Photos</TableCell>
+                <TableCell sx={{fontFamily:fonts.poppins, fontWeight:600}}>Contact Number</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {plots.map((plot) => (
                 <TableRow key={plot._id}>
-                  <TableCell>{plot.category}</TableCell>
-                  <TableCell>{plot.country}</TableCell>
-                  <TableCell>{plot.state}</TableCell>
-                  <TableCell>{plot.taluka}</TableCell>
-                  <TableCell>{plot.village}</TableCell>
-                  <TableCell>{plot.amount}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.category}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.country}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.state}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.taluka}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.village}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.amount}</TableCell>
                   <TableCell>
                     {plot.photos.map((photo) => (
                       <img src={photo} alt="Plot Photo" />
                     ))}
                   </TableCell>
-                  <TableCell>{plot.contactNumber}</TableCell>
+                  <TableCell sx={{fontFamily:fonts.poppins}}>{plot.contactNumber}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpen(false)}>Close</Button>
+          <Button variant="contained" size="small" sx={{backgroundImage:colors.button, fontFamily:fonts.poppins}} onClick={() => setOpen(false)}>Close</Button>
         </DialogActions>
       </Dialog>
     </Box>
