@@ -172,6 +172,7 @@ const ViewedPlots = ({ userData }) => {
                     alignItems: "center",
                     justifyContent: "space-between",
                     marginTop: 2,
+                    marginBottom:2
                   }}
                 >
                   <Typography
@@ -183,10 +184,10 @@ const ViewedPlots = ({ userData }) => {
                   >
                     Price: ₹ {plot.amount}
                   </Typography>
-                  <p>{plot.contactNumber}</p>
+                  <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, fontWeight:600}}>{plot.contactNumber}</Typography>
                 </Box>
-                <p>
-                  <strong>Purchase Date:</strong>{" "}
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel}}>
+                  <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.primary_dark}}>Purchase Date:</Typography>
                   {new Date(plot.purchaseDate).toLocaleString("en-US", {
                     year: "numeric",
                     month: "long",
@@ -195,7 +196,7 @@ const ViewedPlots = ({ userData }) => {
                     minute: "numeric",
                     hour12: true,
                   })}
-                </p>
+                </Typography>
               </CardContent>
             </Card>
           ))}

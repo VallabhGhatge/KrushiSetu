@@ -59,20 +59,20 @@ const Home = () => {
         }}
       >
         <FormControl sx={{ minWidth: 120 }}>
-          <InputLabel id="demo-select-small-label">City</InputLabel>
+          <InputLabel id="demo-select-small-label">Category</InputLabel>
           <Select
             labelId="demo-select-small-label"
             id="demo-select-small"
             value={age}
-            label="Age"
+            label="Category"
             onChange={handleChange}
           >
             <MenuItem value="">
               <em>None</em>
             </MenuItem>
-            <MenuItem value={10}>Mumbai</MenuItem>
-            <MenuItem value={20}>Pune</MenuItem>
-            <MenuItem value={30}>Banglore</MenuItem>
+            <MenuItem value={10}>Apple Farm</MenuItem>
+            <MenuItem value={20}>Pomegranate Farm</MenuItem>
+            <MenuItem value={30}>Orange Farm</MenuItem>
           </Select>
         </FormControl>
 

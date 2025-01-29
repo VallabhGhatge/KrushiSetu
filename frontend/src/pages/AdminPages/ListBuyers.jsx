@@ -428,8 +428,7 @@ const ListBuyers = (userData) => {
         )}
       </Box>
 
-      
-
+    
       <div>
         <Modal
           aria-labelledby="transition-modal-title"

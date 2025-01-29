@@ -33,7 +33,7 @@ const SellerPlan = () => {
     originalPrice: "",
     discountedPrice: "",
     renewalPrice: "",
-    contacts: "",
+    sponseredHrs: "",
   });
 
   const updateFormRef = useRef(null);
@@ -64,7 +64,7 @@ const SellerPlan = () => {
 
   const fetchPlans = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/plans");
+      const response = await fetch("http://localhost:5000/api/get-seller-plans");
       const data = await response.json();
       setPlans(data);
     } catch (error) {
@@ -89,7 +89,7 @@ const SellerPlan = () => {
   const handleSave = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/plans/${editingPlan._id}`,
+        `http://localhost:5000/api/update-seller-plans/${editingPlan._id}`,
         {
           method: "PUT",
           headers: {
@@ -110,7 +110,7 @@ const SellerPlan = () => {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:5000/api/plans/${id}`, {
+      const response = await fetch(`http://localhost:5000/api/delete-seller-plans/${id}`, {
         method: "DELETE",
       });
 
@@ -131,7 +131,7 @@ const SellerPlan = () => {
   //  adding a new plan
   const handleAdd = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/plans", {
+      const response = await fetch("http://localhost:5000/api/buy-seller-plan", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -146,7 +146,7 @@ const SellerPlan = () => {
           originalPrice: "",
           discountedPrice: "",
           renewalPrice: "",
-          contacts: "",
+          sponseredHrs: "",
         });
       }
     } catch (error) {
@@ -349,9 +349,9 @@ const SellerPlan = () => {
           <Grid item xs={12}>
             <TextField
               size="small"
-              label="Contacts"
-              name="contacts"
-              value={newPlan.contacts}
+              label="sponseredHrs"
+              name="sponseredHrs"
+              value={newPlan.sponseredHrs}
               onChange={handleChange}
               fullWidth
             />
@@ -487,9 +487,9 @@ const SellerPlan = () => {
                         <Grid item xs={12}>
                           <TextField
                             size="small"
-                            label="Contacts"
-                            name="contacts"
-                            value={editingPlan.contacts}
+                            label="sponseredHrs"
+                            name="SponseredHrs"
+                            value={editingPlan.sponseredHrs}
                             onChange={handleEditChange}
                             fullWidth
                           />
@@ -578,7 +578,7 @@ const SellerPlan = () => {
                     marginBottom: 1,
                   }}
                 >
-                  Contacts: {plan.contacts}
+                  Sponsered Hrs: {plan.sponseredHrs}
                 </Typography>
               </Box>
             </Box>
