@@ -45,6 +45,7 @@ import {
   ShoppingBag,
   Pageview,
   Crop,
+  GTranslate,
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
@@ -170,65 +171,100 @@ function ToolbarActionsSearch({
 
   if (!userDetails) {
     return (
-      <Stack direction="row" alignItems="center" spacing={2}>
-        <Tooltip title="Search" enterDelay={1000}>
-          <div>
-            <IconButton
-              type="button"
-              aria-label="search"
-              sx={{
-                display: { xs: "inline", md: "none" },
-              }}
-            >
-              <SearchIcon />
-            </IconButton>{" "}
-          </div>
-        </Tooltip>
-        <TextField
-          label={t("search")}
-          variant="outlined"
-          size="small"
-          color="#01AA4F"
-          value={keyword}
-          onClick={() => {
-            onSearchInputClick();
-          }}
-          autoFocus={isAutoFocusSearchOn}
-          onChange={(e) => {
-            onSearchInputClick();
-            setKeyword(e.target.value);
-          }}
-          inputRef={inputRef}
-          slotProps={{
-            input: {
-              endAdornment: (
-                <IconButton type="button" aria-label="search" size="small">
-                  <SearchIcon />
-                </IconButton>
-              ),
-              sx: { pr: 0.5, width: "500px" },
-            },
-          }}
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 30,
+        }}
+      >
+        <Box
           sx={{
-            display: { xs: "none", md: "inline-block" },
-            mr: 1,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-start",
           }}
-        />
-        <Stack direction="row" alignItems="center" spacing={2}>
+        >
+          <Tooltip title="Search" enterDelay={1000}>
+            <div>
+              <IconButton
+                type="button"
+                aria-label="search"
+                sx={{
+                  display: { xs: "inline", md: "none" },
+                }}
+              >
+                <SearchIcon />
+              </IconButton>{" "}
+            </div>
+          </Tooltip>
+          <TextField
+            label={t("search")}
+            variant="outlined"
+            size="small"
+            color="#01AA4F"
+            value={keyword}
+            onClick={() => {
+              onSearchInputClick();
+            }}
+            autoFocus={isAutoFocusSearchOn}
+            onChange={(e) => {
+              onSearchInputClick();
+              setKeyword(e.target.value);
+            }}
+            inputRef={inputRef}
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <IconButton type="button" aria-label="search" size="small">
+                    <SearchIcon />
+                  </IconButton>
+                ),
+                sx: { pr: 0.5, width: "500px" },
+              },
+            }}
+            sx={{
+              display: { xs: "none", md: "inline-block" },
+              mr: 1,
+            }}
+          />
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 2,
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              cursor: "pointer",
+            }}
+            onClick={() => navigate("/signup")}
+          >
+            {" "}
+            {t("login")}
+          </Typography>
           <IconButton
             style={{ color: colors.primary_dark }}
             onClick={() => navigate("/")}
             title={t("changeLanguage")}
           >
-            <Language fontSize="large" />
+            <GTranslate fontSize="large" />
           </IconButton>
           <FavoriteIcon
             fontSize="large"
-            sx={{ color: colors.primary_dark }}
+            sx={{ color: colors.primary_dark, cursor: "pointer" }}
             onClick={() => {
               onWishlistClick();
             }}
-          />{" "}
+          />
+
           <StyledButton
             onClick={() => {
               onUpgradePlansClick();
@@ -238,11 +274,8 @@ function ToolbarActionsSearch({
             {t("upgrade")}
             <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
           </StyledButton>
-          <StyledButton variant="contained" onClick={() => navigate("/signup")}>
-            {t("login")}
-          </StyledButton>
-        </Stack>
-      </Stack>
+        </Box>
+      </Box>
     );
   }
 

@@ -16,6 +16,11 @@ import {
 import { Search, StarBorder } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { fonts, colors, size } from "../ColorFont/color";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+
 
 
 const Home = () => {
@@ -27,8 +32,31 @@ const Home = () => {
 
   const { t } = useTranslation();
 
+    const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"]; // Add your image URLs here
+  
+    const settings = {
+      dots: true,
+      infinite: true,
+      speed: 500,
+      slidesToShow: 1,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 3000,
+    };
+  
+
   return (
     <Box sx={{ background: colors.background3 }}>
+
+<Box sx={{ paddingTop: 5 }}>
+  <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
+    {images.map((img, index) => (
+      <div key={index}>
+        <img src={img} alt={`slide-${index}`} style={{ width: "100%", height: "400px" }} />
+      </div>
+    ))}
+  </Slider>
+</Box>
       <Box
         sx={{
           display: "flex",
@@ -45,7 +73,7 @@ const Home = () => {
             fontWeight: 600,
           }}
         >
-          India's Largest Farming Property Site
+          Bridge between Farmers & Global market
         </Typography>
       </Box>
       <Box
@@ -97,10 +125,25 @@ const Home = () => {
         />
       </Box>
 
-
-      <Box sx={{background:colors.primary_light, padding:1}}>
-        <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center',}}>
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, fontWeight:600, color:colors.primary_dark}}>Key Support Services for Businesses</Typography>
+      <Box sx={{ background: colors.primary_light, padding: 1 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+              fontWeight: 600,
+              color: colors.primary_dark,
+            }}
+          >
+            Key Support Services for Businesses
+          </Typography>
         </Box>
       </Box>
 
@@ -119,7 +162,7 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
             <img src="transport.png" alt="" style={{ width: 80, height: 80 }} />
@@ -137,7 +180,7 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
             <img src="pallet.png" alt="" style={{ width: 80, height: 80 }} />
@@ -155,7 +198,7 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
             <img src="labourer.png" alt="" style={{ width: 80, height: 80 }} />
@@ -173,7 +216,7 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
             <img src="market.png" alt="" style={{ width: 80, height: 80 }} />
@@ -191,7 +234,7 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
             <img src="traning.png" alt="" style={{ width: 80, height: 80 }} />
@@ -209,10 +252,14 @@ const Home = () => {
               display: "flex",
               flexDirection: "row",
               justifyContent: "center",
-              marginBottom:2
+              marginBottom: 2,
             }}
           >
-            <img src="harrow.png" alt="" style={{ width: 80, height: 80, color:'black' }} />
+            <img
+              src="harrow.png"
+              alt=""
+              style={{ width: 80, height: 80, color: "black" }}
+            />
           </Box>
           <Typography
             sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
