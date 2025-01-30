@@ -69,9 +69,6 @@ import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
 import { url } from "../ConstUrl/Url";
 
-
-
-
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
@@ -132,9 +129,7 @@ function ToolbarActionsSearch({
         });
         const identifier = user?.email || user?.phoneNumber;
 
-        fetch(
-          `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-        )
+        fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
           .then((response) => {
             if (response.ok) {
               return response.json();
@@ -671,9 +666,7 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      fetch(
-        `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-      )
+      fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
         .then((response) => {
           if (response.ok) {
             return response.json();

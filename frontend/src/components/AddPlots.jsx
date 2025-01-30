@@ -71,13 +71,11 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [taluka, setTaluka] = useState("");
   const [village, setVillage] = useState("");
 
-  const [showForm, setShowForm] = useState(true);
-  const [showCards, setShowCards] = useState(false);
-
   const theme = useTheme();
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+  const [selectedAreaUnit, setSelectedAreaUnit] = useState("");
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -111,6 +109,8 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
       case "area":
         setArea(value);
         break;
+      case "areaUnit":
+        setSelectedAreaUnit(value);
       case "amount":
         setAmount(value);
         break;
@@ -130,22 +130,33 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     formData.append("taluka", taluka);
     formData.append("village", village);
     formData.append("area", area);
+    formData.append("areaUnit", selectedAreaUnit);
     formData.append("amount", amount);
     formData.append("contactNumber", userData.phoneNumber);
-    formData.append("user", userData?._id); // Send user ID
+    formData.append("user", userData?._id);
     formData.append("category", selectedCategory);
     selectedFiles.forEach((file) => {
       formData.append("photos", file);
     });
 
     try {
-      const response = await fetch(`${url}/api/plots`, {
+      // for live server *********************************
+
+      // const response = await fetch(`${url}/api/plots`, {
+
+      // ******************************************* ^^^
+
+      // for local server **********************************
+      const response = await fetch(`http://localhost:5000/api/plots`, {
+        // ******************************************* ^^^
+
         method: "POST",
         body: formData,
       });
 
       if (response.ok) {
         console.log("Form submitted successfully!");
+        console.log("details entered ", formData);
         alert("Plot details submitted successfully!");
       } else {
         console.log("Form submission failed:", response.status);
@@ -387,6 +398,23 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                     onChange={handleChange}
                     name="area"
                   />
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">
+                    Area Unit
+                  </InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={selectedAreaUnit}
+                    label="Unit"
+                    onChange={handleChange}
+                    name="areaUnit"
+                  >
+                    <MenuItem value="Acre">Acre</MenuItem>
+                    <MenuItem value="Hector">Hector</MenuItem>
+                    <MenuItem value="Ghuntas">Ghuntas</MenuItem>
+                  </Select>
                 </FormControl>
               </Box>
             </Box>

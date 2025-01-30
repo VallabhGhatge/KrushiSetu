@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 import { Modal, Button, TextField, Typography } from "@mui/material";
 import { url } from "../ConstUrl/Url";
-
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [startTime, setStartTime] = useState("");
   const [error, setError] = useState(null);
+
   const handleSubmit = (event) => {
     event.preventDefault();
     if (hours > user.sponseredHours) {
       setError("You cannot sponsor more hours than you have available.");
       return;
     }
+
     // Update user database with new sponsored hours
     fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
@@ -22,41 +25,28 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         // Update user state with new sponsored hours
         const newUserData = { ...user, sponseredHours: data.sponseredHours };
         onUpdateUser(newUserData);
+
         // Update plot database with sponsored hours
-        fetch(
-          `${url}/api/plots/update-remaining-hrs/` + plot._id,
-          {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sponsoredHoursRemaining: parseInt(hours) }),
-          }
-        )
+        fetch(`${url}/api/assign-sponsor-hours`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: user._id,
+            plotId: plot._id,
+            sponsoredHours: hours,
+            startDate: startDate,
+            startTime: startTime,
+          }),
+        })
           .then((response) => response.json())
           .then((data) => {
             console.log("Updated plot data:", data);
           })
           .catch((error) => console.error(error));
+
         onClose();
       })
       .catch((error) => console.error(error));
-  };
-  const startTimer = (initialHours) => {
-    let hoursRemaining = initialHours;
-    const timer = setInterval(() => {
-      if (hoursRemaining > 0) {
-        hoursRemaining--;
-        // Update plot database with sponsored hours remaining
-        fetch(`${url}/api/plots/` + plot._id, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sponsoredHoursRemaining: hoursRemaining }),
-        })
-          .then((response) => response.json())
-          .catch((error) => console.error(error));
-      } else {
-        clearInterval(timer);
-      }
-    }, 3600000); // 1 hour interval
   };
 
   return (
@@ -80,6 +70,18 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
             type="number"
             value={hours}
             onChange={(event) => setHours(event.target.value)}
+          />
+          <TextField
+            label="Start Date (YYYY-MM-DD)"
+            type="text"
+            value={startDate}
+            onChange={(event) => setStartDate(event.target.value)}
+          />
+          <TextField
+            label="Start Time (HH:mm)"
+            type="text"
+            value={startTime}
+            onChange={(event) => setStartTime(event.target.value)}
           />
           {error && <Typography color="error">{error}</Typography>}
           <Button variant="contained" type="submit" onClick={handleSubmit}>

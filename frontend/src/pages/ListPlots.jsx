@@ -45,8 +45,6 @@ import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { url } from "../ConstUrl/Url";
 
-
-
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
@@ -728,10 +726,18 @@ const ListPlots = ({ userData, setUserData }) => {
             You need to purchase a plan to view plot contact details.
           </Typography>
           <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
-            <Button variant="contained" onClick={onClose} sx={{backgroundImage:colors.button}}>
+            <Button
+              variant="contained"
+              onClick={onClose}
+              sx={{ backgroundImage: colors.button }}
+            >
               Close
             </Button>
-            <Button variant="contained" color="primary" sx={{ ml: 2, backgroundImage:colors.button  }}>
+            <Button
+              variant="contained"
+              color="primary"
+              sx={{ ml: 2, backgroundImage: colors.button }}
+            >
               Upgrade Plan
             </Button>
           </Box>
@@ -1115,7 +1121,6 @@ const ListPlots = ({ userData, setUserData }) => {
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
-                        
                       </Box>
                       {isBuyer && (
                         <Button
@@ -1142,7 +1147,16 @@ const ListPlots = ({ userData, setUserData }) => {
                       p: 2,
                     }}
                   >
-                    <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.label, color:colors.primary_dark}}>₹{plot.amount || "N/A"}</Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontWeight: 600,
+                        fontSize: size.label,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      ₹{plot.amount || "N/A"}
+                    </Typography>
 
                     {/* Conditional Rendering */}
 
@@ -1258,7 +1272,11 @@ const ListPlots = ({ userData, setUserData }) => {
                     ) : userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                      <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, }}>{plot.contactNumber || "no phone number"}</Typography>
+                      <Typography
+                        sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                      >
+                        {plot.contactNumber || "no phone number"}
+                      </Typography>
                     ) : (
                       <Button
                         variant="contained"
