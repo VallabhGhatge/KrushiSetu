@@ -14,7 +14,7 @@ import {
   Select,
   MenuItem,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "./firebase-config/firebase";
 import { useEffect, useState } from "react";
@@ -27,8 +27,6 @@ import {
 import { fonts, colors, size } from "../ColorFont/color";
 import { Logout } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
-
-
 
 const profileStyles = {
   container: {
@@ -65,7 +63,8 @@ const Profile = () => {
   const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
-
+  const location = useLocation();
+  const { role } = useParams();
   const [userDetails, setUserDetails] = useState(null);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -75,7 +74,7 @@ const Profile = () => {
     country: "India",
     state: "",
     tahsil: "",
-    role: "",
+    role: location.search.split("=")[1] || "",
     email: "",
     phoneNumber: "",
   });
@@ -141,7 +140,8 @@ const Profile = () => {
           state: "",
           tahsil: "",
           age: "",
-          role: "",
+          // role:"",
+          role: location.state?.role,
           email: userDetails?.email || "",
           phoneNumber: userDetails?.phoneNumber || "",
         });
@@ -248,20 +248,6 @@ const Profile = () => {
           // marginRight:15,
         }}
       >
-        {/* <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "20px",
-          marginTop: "30px",
-          borderRadius: "12px",
-          maxWidth: "450px",
-          color:'white',
-          marginRight:15
-        }}
-      > */}
         <Typography
           variant="h6"
           gutterBottom
@@ -433,20 +419,16 @@ const Profile = () => {
               />
             </RadioGroup>
           </FormControl>
-          <FormControl fullWidth margin="normal">
-            <InputLabel id="role-label">{t("role")}</InputLabel>
-            <Select
-              labelId="role-label"
-              label="role"
-              name="role"
-              value={formData.role}
-              size="small"
-              onChange={handleInputChange}
-            >
-              <MenuItem value="Buyer">{t("buyer")}</MenuItem>
-              <MenuItem value="Seller">{t("seller")}</MenuItem>
-            </Select>
-          </FormControl>
+          <TextField
+            label={t("role")}
+            name="role"
+            value={formData.role}
+            onChange={handleInputChange}
+            fullWidth
+            margin="normal"
+            size="small"
+            disabled={true} // Disable the input field
+          />
           <TextField
             label={t("age")}
             name="age"
