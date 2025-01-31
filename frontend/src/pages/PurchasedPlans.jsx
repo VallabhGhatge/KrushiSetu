@@ -14,7 +14,7 @@ const PurchasedPlans = ({ userData }) => {
       const fetchPurchasedPlans = async () => {
         try {
           const response = await fetch(
-            `${url}/api/user/${userId}/purchased-plans-details`
+            `${url}/api/users/${userId}/purchased-plans`
           );
           if (!response.ok) {
             throw new Error("Failed to fetch purchased plans details");
@@ -60,7 +60,7 @@ const PurchasedPlans = ({ userData }) => {
             marginBottom: 2,
           }}
         >
-          Total Number Of Contacts: {plansData.userContacts}
+          Total Number Of Contacts: {userData.noOfContacts}
         </Typography>
         {plansData.purchasedPlans.length === 0 ? (
           <Typography
@@ -71,13 +71,13 @@ const PurchasedPlans = ({ userData }) => {
         ) : (
           <Box
             sx={{
-              display:'flex',
-              justifyContent:'space-between',
-              alignItems:'center',
-              marginLeft:5,
-              marginRight:5,
-              flexWrap:'wrap',
-              gap:10
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginLeft: 5,
+              marginRight: 5,
+              flexWrap: "wrap",
+              gap: 10,
             }}
           >
             {plansData.purchasedPlans.map((plan) => (

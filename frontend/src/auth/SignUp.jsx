@@ -9,6 +9,11 @@ import {
   IconButton,
   Box,
   Divider,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  FormLabel,
+  Radio,
 } from "@mui/material";
 import CircularProgress from "@mui/material/CircularProgress";
 import firebase from "./firebase-config/firebase";
@@ -31,6 +36,8 @@ import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
 const SignUp = () => {
+  const [role, setRole] = useState("");
+
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [verificationId, setVerificationId] = useState("");
@@ -40,6 +47,10 @@ const SignUp = () => {
   const recaptchaRef = useRef(null);
   const navigate = useNavigate();
   const { t } = useTranslation();
+
+  const handleRoleChange = (event) => {
+    setRole(event.target.value);
+  };
 
   const requestOTP = async () => {
     if (!phone) {
@@ -97,7 +108,7 @@ const SignUp = () => {
       if (data.exists) {
         navigate("/home");
       } else {
-        navigate("/userform");
+        navigate(`/userform?role=${role}`);
       }
     } catch (error) {
       console.error("Error verifying OTP:", error.message);
@@ -112,15 +123,13 @@ const SignUp = () => {
       const user = result.user;
       console.log("Google login success:", user);
 
-      const response = await fetch(
-        ` ${url}/api/check-user/${user.email}`
-      );
+      const response = await fetch(` ${url}/api/check-user/${user.email}`);
       const data = await response.json();
 
       if (data.exists) {
         navigate("/home");
       } else {
-        navigate("/userform");
+        navigate(`/userform?role=${role}`);
       }
     } catch (error) {
       console.error("Google login error:", error.message);
@@ -131,25 +140,52 @@ const SignUp = () => {
   };
 
   return (
-    <Box sx={{ display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', height:'100vh'}}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+      }}
+    >
       <Paper
-      elevation={3}
+        elevation={3}
         sx={{
           padding: 5,
         }}
       >
+        <FormControl component="fieldset" margin="normal" fullWidth>
+          <FormLabel component="legend" sx={{ fontFamily: fonts.poppins }}>
+            log in as{" "}
+          </FormLabel>
+          <RadioGroup row name="role" value={role} onChange={handleRoleChange}>
+            <FormControlLabel
+              value="Seller"
+              control={<Radio />}
+              label={t("seller")}
+              sx={{ color: "gray" }}
+            />
+            <FormControlLabel
+              value="Buyer"
+              control={<Radio />}
+              label={t("buyer")}
+              sx={{ color: "gray" }}
+            />
+          </RadioGroup>
+        </FormControl>
         <Box
           sx={{
             display: "flex",
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            gap:20,
+            gap: 20,
           }}
         >
           {/* //left content */}
           <Box>
-            <Box sx={{marginLeft:3, marginBottom:1}}>
+            <Box sx={{ marginLeft: 3, marginBottom: 1 }}>
               <img src="fruit.png" alt="" style={{ width: 70, height: 70 }} />
               <Typography
                 sx={{
@@ -161,7 +197,14 @@ const SignUp = () => {
                 SignUp
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1, padding:2 }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 1,
+                padding: 2,
+              }}
+            >
               <Typography
                 sx={{
                   display: "flex",
@@ -170,7 +213,7 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
-                  color:'gray'
+                  color: "gray",
                 }}
               >
                 <Check />
@@ -184,7 +227,7 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
-                  color:'gray'
+                  color: "gray",
                 }}
               >
                 <Check />
@@ -198,14 +241,13 @@ const SignUp = () => {
                   justifyContent: "flex-start",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
-                  color:'gray'
+                  color: "gray",
                 }}
               >
                 <Check />
                 10Lakh+ Brokerage saved monthly
               </Typography>
             </Box>
-            
           </Box>
           {/* right content */}
           <Box>
@@ -215,7 +257,7 @@ const SignUp = () => {
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
-                padding:2
+                padding: 2,
               }}
             >
               <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
@@ -327,7 +369,6 @@ const SignUp = () => {
                   </>
                 )}
               </Button>
-
             </Box>
           </Box>
         </Box>

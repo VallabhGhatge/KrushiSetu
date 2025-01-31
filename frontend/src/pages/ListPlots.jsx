@@ -1167,8 +1167,6 @@ const ListPlots = ({ userData, setUserData }) => {
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
-
-                        
                       </Box>
                       <Typography
                           sx={{
@@ -1191,6 +1189,17 @@ const ListPlots = ({ userData, setUserData }) => {
                       p: 2,
                     }}
                   >
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontWeight: 600,
+                        fontSize: size.label,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      ₹{plot.amount || "N/A"}
+                    </Typography>
+
                     {/* Conditional Rendering */}
 
                     {userData?.role == "Seller" ? (
