@@ -20,7 +20,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
 import EditProfile from "./EditProfile";
-import { Edit } from "@mui/icons-material";
+import { Edit, Toys } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
 
 const Profile = ({ userData }) => {
@@ -46,9 +46,7 @@ const Profile = ({ userData }) => {
 
     const fetchPurchasedPlans = async () => {
       try {
-        const response = await fetch(
-          `${url}/api/user-data/${userData?._id}`
-        );
+        const response = await fetch(`${url}/api/user-data/${userData?._id}`);
         const data = await response.json();
         setPurchasedPlans(data.purchasedPlans);
       } catch (error) {
@@ -231,51 +229,27 @@ const Profile = ({ userData }) => {
           marginBottom: 4,
         }}
       >
-        Your Details
+        User
       </Typography>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 4,
-        }}
+      <Paper
+        elevation={5}
+        sx={{ padding: 3, borderRadius: 3, marginBottom: 4 }}
       >
-        <Box>
-          <Edit onClick={handleEditClick} sx={{ color: colors.primary_dark }} />
-        </Box>
-
+       
+       <Box>
+       <Typography sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle, fontWeight:600 }}>
+          My Profile
+        </Typography>
+       </Box>
         <Box
           sx={{
             display: "flex",
             flexDirection: "row",
+            justifyContent: "space-between",
             alignItems: "center",
-            gap: 2,
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            <Typography
-              sx={{
-                fontSize: 20,
-                color: colors.primary_dark,
-                fontWeight: 600,
-                fontFamily: fonts.poppins,
-              }}
-            >
-              {t("welcome")}, {userDetails.username}
-            </Typography>
-            <Typography sx={{ fontSize: 13, fontFamily: fonts.poppins }}>
-              {t("Email")}: {userDetails.email}
-            </Typography>
-          </Box>
           <Box
             sx={{
               display: "flex",
@@ -284,144 +258,208 @@ const Profile = ({ userData }) => {
               alignItems: "center",
             }}
           >
-            <Avatar
-              src={userDetails.photoURL}
+            <Edit
+              onClick={handleEditClick}
+              sx={{ color: colors.primary_dark }}
+            />
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
+            <Box
               sx={{
-                width: 50,
-                height: 50,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: 20,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                {t("welcome")}, {userDetails.username}
+              </Typography>
+              <Typography sx={{ fontSize: 13, fontFamily: fonts.poppins }}>
+                {t("Email")}: {userDetails.email}
+              </Typography>
+            </Box>
+            <Box
+              sx={{
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
                 alignItems: "center",
               }}
             >
-              {userDetails.username.charAt(0).toUpperCase()}
-            </Avatar>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                color: colors.primary_dark,
-              }}
-            >
-              {userData.role}
-            </Typography>
+              <Avatar
+                src={userDetails.photoURL}
+                sx={{
+                  width: 60,
+                  height: 60,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                {userDetails.username.charAt(0).toUpperCase()}
+              </Avatar>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  color: colors.primary_dark,
+                }}
+              >
+                {userData.role}
+              </Typography>
+            </Box>
           </Box>
         </Box>
-      </Box>
+      </Paper>
 
       {userData && (
         <>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              gap: 2,
-              marginBottom: 3,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {" "}
-                {t("firstname")}
-              </Typography>
-              <TextField value={userData.firstName} disabled size="small" />
+          <Paper elevation={3} sx={{padding:3, borderRadius:3}}>
+            <Box sx={{display:'flex', flexDirection:'row',alignItems:'center', marginBottom:3}}>
+              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle, fontWeight:600}}>Personal information</Typography>
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("firstname")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.firstName}</Typography>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("lastname")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.lastName}</Typography>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex:2 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("phone")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.phoneNumber}</Typography>
+              </Box>
             </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("lastname")}
-              </Typography>
-              <TextField value={userData.lastName} disabled size="small" />
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                marginBottom: 3,
+                flex: 1,
+                gap: 2,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("gender")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.gender}</Typography>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("role")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.role}</Typography>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 2 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("age")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.age}</Typography>
+              </Box>
             </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("phone")}
-              </Typography>
-              <TextField value={userData.phoneNumber} disabled size="small" />
+            <Box>
+            <Box sx={{ display: "flex", flexDirection: "column", flex: 2 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("Email")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.email}</Typography>
+              </Box>
             </Box>
-          </Box>
+          </Paper>
 
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              gap: 2,
-              marginBottom: 3,
-              flex: 1,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("country")}
-              </Typography>
-              <TextField value={userData.country} disabled size="small" />
+          <Paper elevation={3} sx={{padding:3, borderRadius:3, marginTop:4}}>
+            <Box sx={{marginBottom:3, display:'flex', flexDirection:'row', alignItems:'center'}}>
+              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.subtitle, fontWeight:600}}>Address</Typography>
             </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                marginBottom: 3,
+                flex: 1,
+              }}
+            >
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("country")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.country}</Typography>
+              </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("state")}
-              </Typography>
-              <TextField value={userData.state} disabled size="small" />
-            </Box>
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("state")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.state}</Typography>
+              </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("tahsil")}
-              </Typography>
-              <TextField value={userData.tahsil} disabled size="small" />
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 2 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("tahsil")}
+                </Typography>
+                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>{userData.tahsil}</Typography>
+              </Box>
             </Box>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              marginBottom: 3,
-              flex: 1,
-              gap: 2,
-            }}
-          >
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("gender")}
-              </Typography>
-              <TextField value={userData.gender} disabled size="small" />
-            </Box>
-
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("role")}
-              </Typography>
-              <TextField value={userData.role} disabled size="small" />
-            </Box>
-
-            <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <Typography
-                sx={{ fontFamily: fonts.poppins, color: colors.text }}
-              >
-                {t("age")}
-              </Typography>
-              <TextField value={userData.age} disabled size="small" />
-            </Box>
-          </Box>
+          </Paper>
 
           <Box
             sx={{
@@ -463,9 +501,7 @@ const Profile = ({ userData }) => {
         // }}
       >
         <Fade in={showEditModal}>
-          <Box
-            sx={{ width: 400, margin: "auto", padding: 3 }}
-          >
+          <Box sx={{ width: 400, margin: "auto", padding: 3 }}>
             <EditProfile
               userData={userDataForEdit} // Pass the data to the edit component
               closeModal={closeModal}

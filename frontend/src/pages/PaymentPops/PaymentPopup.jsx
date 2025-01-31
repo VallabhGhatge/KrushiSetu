@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Paper, Typography, Button } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
+import { colors, fonts } from "../../ColorFont/color";
 
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   const handlePayNow = async () => {
@@ -11,8 +12,8 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
     <Box
       sx={{
         position: "fixed",
-        top: 0,
-        left: 0,
+        top: 30,
+        left: 50,
         width: "100%",
         height: "100%",
         backgroundColor: "rgba(95, 90, 90, 0.42)",
@@ -26,18 +27,20 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       <Paper
         sx={{
           padding: 4,
-          width: "25%",
+          width: "30%",
           borderRadius: 5,
-          background: "#fff",
-          marginLeft: 20,
+          background: colors.background3,
+          // marginLeft: 20,
+          border: "2px solid green",
         }}
       >
         <Typography
           sx={{
-            fontFamily: "Poppins",
-            fontSize: 25,
+            fontFamily: fonts.poppins,
+            fontSize: 30,
             fontWeight: 600,
-            marginBottom: 3,
+            marginBottom: 4,
+            color: colors.primary_dark,
           }}
         >
           {plan.name}
@@ -45,40 +48,59 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         {plan.contacts && (
           <Typography
             sx={{
-              fontSize: 15,
+              fontSize: 20,
               fontWeight: 500,
-              fontFamily: "Poppins",
+              fontFamily: fonts.poppins,
             }}
           >
-            Number of Contacts up to {plan.contacts}
+            Number of Contacts up to{" "}
+            <Typography
+              component="span"
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 22,
+                color: colors.primary_dark,
+              }}
+            >
+              {plan.contacts}
+            </Typography>
           </Typography>
         )}
         {plan.sponseredHrs && (
           <Typography
             sx={{
-              fontSize: 15,
+              fontSize: 20,
               fontWeight: 500,
-              fontFamily: "Poppins",
+              fontFamily:fonts.poppins,
             }}
           >
-            Sponsored Hours: {plan.sponseredHrs}
+            Sponsored Hours:{" "}
+            <Typography
+              component="span"
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 25,
+                color: colors.primary_dark,
+              }}
+            >
+              {plan.sponseredHrs}
+            </Typography>
           </Typography>
         )}
         <Typography
           sx={{
-            fontSize: 45,
+            fontSize: 30,
             fontWeight: 600,
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
-            gap: 1,
-            marginTop: 1,
-            fontFamily: "Poppins",
+            marginTop: 3,
+            fontFamily: fonts.poppins
           }}
         >
-          <CurrencyRupee />
-          {plan.discountedPrice}
-          <Typography>/Month</Typography>
+          ₹{plan.discountedPrice}
         </Typography>
         <Box
           sx={{
@@ -93,15 +115,16 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
             variant="contained"
             sx={{
               width: "100%",
-              backgroundImage: "linear-gradient(to right, #4CAF50, #8BC34A)",
-              borderRadius: 2,
+              backgroundImage: colors.button,
+              borderRadius: 5,
+              fontFamily:fonts.poppins
             }}
             onClick={handlePayNow}
           >
             Pay Now
           </Button>
         </Box>
-        <Button sx={{ marginTop: 2, width: "100%" }} onClick={onClose}>
+        <Button variant="contained" sx={{ marginTop: 2, width: "100%",backgroundImage:colors.button, borderRadius:5  }} onClick={onClose}>
           Close
         </Button>
       </Paper>

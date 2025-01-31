@@ -14,7 +14,7 @@ export const colors = {
   button1: "linear-gradient(to top ,rgba(233, 245, 222, 0.88),rgba(174, 238, 110, 0.85))",
   button2: "linear-gradient(to top ,rgba(174, 238, 110, 0.85),rgba(233, 245, 222, 0.88))",
   red: "#ff0000",
-  sold: "#979797",
+  sold: "#ffffff",
 };
 
 // fonts family

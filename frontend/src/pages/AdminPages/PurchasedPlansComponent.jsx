@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Box, Typography, Paper, Button, Skeleton } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
-import { url } from "../../ConstUrl/Url";
 
 const PurchasedPlansComponent = ({ userId }) => {
   const [purchasedPlans, setPurchasedPlans] = useState([]);

@@ -50,6 +50,7 @@ const Home = () => {
               <img
                 src={img}
                 alt={`slide-${index}`}
+                style={{width:'100%', height:'120px'}}
               />
             </Box>
           ))}
@@ -66,7 +67,7 @@ const Home = () => {
         <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: 50,
+            fontSize: 40,
             color: colors.primary_dark,
             fontWeight: 600,
           }}
@@ -95,7 +96,7 @@ const Home = () => {
                   <Search />
                 </IconButton>
               ),
-              sx: { pr: 0.5, width: "500px" },
+              sx: { pr: 0.5, width: "600px" },
             },
           }}
           sx={{

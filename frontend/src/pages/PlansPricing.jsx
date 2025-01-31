@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, useEffect, useRef, useState } from "react";
 import { Box, Paper, Typography, Button, Skeleton } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
@@ -35,9 +35,7 @@ const PlansPricing = ({ userData, setUserData }) => {
 
     const fetchSellerPlans = async () => {
       try {
-        const response = await fetch(
-          `${url}/api/get-seller-plans`
-        );
+        const response = await fetch(`${url}/api/get-seller-plans`);
         const data = await response.json();
         setSellerPlans(data);
       } catch (error) {
@@ -103,19 +101,16 @@ const PlansPricing = ({ userData, setUserData }) => {
           alert("Failed to purchase the plan.");
         }
       } else if (type === "seller") {
-        const response = await fetch(
-          `${url}/api/buy-seller-plan`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              userId: userData._id,
-              planId: plan._id,
-            }),
-          }
-        );
+        const response = await fetch(`${url}/api/buy-seller-plan`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            userId: userData._id,
+            planId: plan._id,
+          }),
+        });
         const data = await response.json();
         console.log("Plan purchase response:", data);
         alert("Plan purchased successfully!");
@@ -173,11 +168,13 @@ const PlansPricing = ({ userData, setUserData }) => {
           </Box>
           <Box
             sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 3,
-              margin: 4,
+              display: "flex",
+              // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 5,
               marginTop: 5,
+              flexDirection:'row',
+              justifyContent:'center',
+              alignItems:'center'
             }}
           >
             {buyerPlans.map((plan) => (
@@ -190,12 +187,14 @@ const PlansPricing = ({ userData, setUserData }) => {
                   borderRadius: 5,
                   border: "1px solid green",
                   background: colors.background3,
+                  boxShadow:10,
+                  width:'30%'
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: 25,
+                    fontSize: 30,
                     fontWeight: 600,
                     marginBottom: 3,
                     color: colors.primary_dark,
@@ -214,29 +213,25 @@ const PlansPricing = ({ userData, setUserData }) => {
                 >
                   <Typography
                     sx={{
-                      fontSize: 15,
-                      fontWeight: 500,
+                      fontSize: 20,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
                     }}
                   >
-                    Number of Contacts up to {plan.contacts}
+                  
+                    
+                  Number of Contacts up to <Typography
+                      component="span"
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontWeight: 600,
+                        fontSize:22,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                       {plan.contacts}
+                    </Typography>
                   </Typography>
                 </Box>
-                <Typography
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    fontFamily: fonts.poppins,
-                    textDecoration: "line-through",
-                    marginTop: 3,
-                    color: "gray",
-                  }}
-                >
-                  <CurrencyRupee sx={{ width: 15, color: "gray" }} />
-                  {plan.originalPrice}
-                  <SellIcon sx={{ width: 15 }} />
-                </Typography>
                 <Box
                   sx={{
                     display: "flex",
@@ -244,10 +239,9 @@ const PlansPricing = ({ userData, setUserData }) => {
                     flexDirection: "row",
                   }}
                 >
-                  <CurrencyRupee sx={{ color: colors.primary_dark }} />
                   <Typography
                     sx={{
-                      fontSize: 45,
+                      fontSize: 25,
                       fontWeight: 600,
                       display: "flex",
                       flexDirection: "row",
@@ -258,9 +252,17 @@ const PlansPricing = ({ userData, setUserData }) => {
                       color: colors.primary_dark,
                     }}
                   >
-                    {plan.discountedPrice}
-                    <Typography sx={{ fontFamily: fonts.poppins }}>
-                      /Month
+                    ₹{plan.discountedPrice}
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        textDecoration: "line-through",
+                        color: "gray",
+                        fontSize: size.formLabel,
+                      }}
+                    >
+                      ₹{plan.originalPrice}
+                      {/* <SellIcon sx={{ width: 15 }} /> */}
                     </Typography>
                   </Typography>
                 </Box>
@@ -278,27 +280,14 @@ const PlansPricing = ({ userData, setUserData }) => {
                     sx={{
                       width: "100%",
                       backgroundImage: colors.button,
-                      borderRadius: 2,
+                      borderRadius: 5,
+                      fontFamily: fonts.poppins,
                     }}
                     onClick={() => handleChoosePlanBuyer(plan)}
                   >
                     Choose plan
                   </Button>
                 </Box>
-                <Typography
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    fontSize: 14,
-                    marginTop: 3,
-                    color: "gray",
-                    fontFamily: fonts.poppins,
-                  }}
-                >
-                  <CurrencyRupee sx={{ width: 16 }} />
-                  {plan.renewalPrice}/mo when you renew
-                </Typography>
               </Paper>
             ))}
           </Box>
@@ -348,11 +337,13 @@ const PlansPricing = ({ userData, setUserData }) => {
           </Box>
           <Box
             sx={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 3,
-              margin: 4,
+              display: "flex",
+              // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+              gap: 5,
               marginTop: 5,
+              flexDirection:'row',
+              alignItems:'center',
+              justifyContent:'center'
             }}
           >
             {sellerPlans.map((plan) => (
@@ -365,12 +356,14 @@ const PlansPricing = ({ userData, setUserData }) => {
                   borderRadius: 5,
                   border: "1px solid green",
                   background: colors.background3,
+                  boxShadow:10,
+                  width:'30%'
                 }}
               >
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: 25,
+                    fontSize: 30,
                     fontWeight: 600,
                     marginBottom: 3,
                     color: colors.primary_dark,
@@ -389,28 +382,26 @@ const PlansPricing = ({ userData, setUserData }) => {
                 >
                   <Typography
                     sx={{
-                      fontSize: 15,
+                      fontSize: 20,
                       fontWeight: 500,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
                     }}
                   >
-                    Sponsored Hours: {plan.sponseredHrs}
+                   
+                   Sponsored Hours: <Typography
+                      component="span"
+                      sx={{
+                        color: colors.primary_dark,
+                        fontFamily: fonts.poppins,
+                        fontWeight: 600,
+                        fontSize:22
+                      }}
+                    >
+                      {plan.sponseredHrs}
+                    </Typography>
                   </Typography>
                 </Box>
-                <Typography
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    fontFamily: fonts.poppins,
-                    textDecoration: "line-through",
-                    marginTop: 3,
-                    color: "gray",
-                  }}
-                >
-                  <CurrencyRupee sx={{ width: 15, color: "gray" }} />
-                  {plan.originalPrice}
-                </Typography>
+
                 <Box
                   sx={{
                     display: "flex",
@@ -418,10 +409,9 @@ const PlansPricing = ({ userData, setUserData }) => {
                     flexDirection: "row",
                   }}
                 >
-                  <CurrencyRupee sx={{ color: colors.primary_dark }} />
                   <Typography
                     sx={{
-                      fontSize: 45,
+                      fontSize: 25,
                       fontWeight: 600,
                       display: "flex",
                       flexDirection: "row",
@@ -432,9 +422,16 @@ const PlansPricing = ({ userData, setUserData }) => {
                       color: colors.primary_dark,
                     }}
                   >
-                    {plan.discountedPrice}
-                    <Typography sx={{ fontFamily: fonts.poppins }}>
-                      /Month
+                    ₹{plan.discountedPrice}
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        textDecoration: "line-through",
+                        color: "gray",
+                        fontSize: size.formLabel,
+                      }}
+                    >
+                      ₹{plan.originalPrice}
                     </Typography>
                   </Typography>
                 </Box>
