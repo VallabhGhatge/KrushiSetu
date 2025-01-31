@@ -9,6 +9,7 @@ import {
   ListItemText,
   Modal,
   Pagination,
+  Paper,
   Skeleton,
   styled,
   Switch,
@@ -33,6 +34,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
   Campaign,
+  CenterFocusStrong,
   Edit,
   Favorite,
   FavoriteBorder,
@@ -44,8 +46,6 @@ import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { url } from "../ConstUrl/Url";
-
-
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -728,10 +728,18 @@ const ListPlots = ({ userData, setUserData }) => {
             You need to purchase a plan to view plot contact details.
           </Typography>
           <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
-            <Button variant="contained" onClick={onClose} sx={{backgroundImage:colors.button}}>
+            <Button
+              variant="contained"
+              onClick={onClose}
+              sx={{ backgroundImage: colors.button }}
+            >
               Close
             </Button>
-            <Button variant="contained" color="primary" sx={{ ml: 2, backgroundImage:colors.button  }}>
+            <Button
+              variant="contained"
+              color="primary"
+              sx={{ ml: 2, backgroundImage: colors.button }}
+            >
               Upgrade Plan
             </Button>
           </Box>
@@ -788,6 +796,7 @@ const ListPlots = ({ userData, setUserData }) => {
 
       {showCard && (
         <>
+
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box
               sx={{
@@ -906,8 +915,8 @@ const ListPlots = ({ userData, setUserData }) => {
             sx={{
               display: "flex",
               flexWrap: "wrap",
-              gap: 3,
-              justifyContent: "space-between",
+              gap: 5,
+              justifyContent: "center",
               margin: "20px",
               marginTop: 0,
             }}
@@ -916,10 +925,10 @@ const ListPlots = ({ userData, setUserData }) => {
               <Card
                 key={index}
                 sx={{
-                  width: "31%",
-                  borderRadius: 3,
+                  width: "30%",
+                  borderRadius: "30px",
                   background: colors.background,
-                  boxShadow: 1,
+                  boxShadow: 10,
                 }}
               >
                 <Box sx={{ position: "relative" }}>
@@ -934,6 +943,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             backgroundColor: colors.background,
                             opacity: "30%",
                             color: colors.primary_dark,
+                            padding: 3,
                           },
                         }}
                       >
@@ -946,7 +956,8 @@ const ListPlots = ({ userData, setUserData }) => {
                               width: "100%",
                               height: "200px",
                               objectFit: "cover",
-                              borderRadius: "8px",
+                              borderRadius: "30px",
+                              padding: "16px",
                             }}
                           />
                         ))}
@@ -959,7 +970,8 @@ const ListPlots = ({ userData, setUserData }) => {
                           width: "100%",
                           height: "200px",
                           objectFit: "cover",
-                          borderRadius: "8px",
+                          borderRadius: "30px",
+                          padding: "16px",
                         }}
                       />
                     )
@@ -971,39 +983,96 @@ const ListPlots = ({ userData, setUserData }) => {
                         width: "100%",
                         height: "200px",
                         objectFit: "cover",
-                        borderRadius: "8px",
+                        borderRadius: "30px",
+                        padding:"16px",
                       }}
                     />
                   )}
+
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      zIndex: 10,
+                      top: 15,
+                      right: 15,
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      padding: 1,
+                    }}
+                  >
+                    {isBuyer && (
+                      <Button
+                        onClick={() => handleWishlist(plot._id)}
+                        sx={{ minWidth: 0, padding: 0.5 }}
+                      >
+                        {wishlist?.includes(plot._id) ? (
+                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                        ) : (
+                          <FavoriteBorder sx={{ color: "black" }} /> // Green if plot is not in wishlist
+                        )}
+                      </Button>
+                    )}
+
+                    {isSeller ? (
+                      <FormControlLabel
+                        control={
+                          <Android12Switch
+                            onChange={() =>
+                              handleActivePlot(plot._id, plot?.isAvailable)
+                            }
+                            checked={plot?.isAvailable}
+                            
+                          />
+                        }
+                        label={plot?.isAvailable ? "For Sale" : "Sold"}
+                        sx={{color:'white', fontFamily:fonts.poppins}}
+                      />
+                    ) : (
+                      <Chip
+                        size="small"
+                        label={plot?.isAvailable ? "For Sale" : "Sold"}
+                        sx={{
+                          background: plot?.isAvailable
+                            ? colors.primary
+                            : colors.sold,
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                        }}
+                      />
+                    )}
+                  </Box>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "flex-start",
+                      paddingLeft: 2,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: 10,
+                      }}
+                    >
+                      {/* Posted at :{" "} */}
+                      {new Date(plot.createdAt).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        // hour: "numeric",
+                        // minute: "numeric",
+                        // hour12: true,
+                      })}
+                    </Typography>
+                  </Box>
                 </Box>
 
                 <Box>
                   <CardContent>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "center",
-                        justifyContent: "flex-end",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        {/* Posted at :{" "} */}
-                        {new Date(plot.createdAt).toLocaleString("en-US", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                          // hour: "numeric",
-                          // minute: "numeric",
-                          // hour12: true,
-                        })}
-                      </Typography>
-                    </Box>
                     <Box
                       sx={{
                         display: "flex",
@@ -1018,7 +1087,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           color: colors.primary_dark,
                           fontWeight: 600,
                           fontFamily: fonts.poppins,
-                          display: "inline",
+                          fontSize: size.title,
                         }}
                       >
                         {plot.category.map((category, i) => {
@@ -1030,32 +1099,18 @@ const ListPlots = ({ userData, setUserData }) => {
                           );
                         })}
                       </Typography>
+                    </Box>
 
-                      {isSeller ? (
-                        <FormControlLabel
-                          control={
-                            <Android12Switch
-                              onChange={() =>
-                                handleActivePlot(plot._id, plot?.isAvailable)
-                              }
-                              checked={plot?.isAvailable}
-                            />
-                          }
-                          label={plot?.isAvailable ? "For Sale" : "Sold"}
-                        />
-                      ) : (
-                        <Chip
-                          size="small"
-                          label={plot?.isAvailable ? "For Sale" : "Sold"}
-                          sx={{
-                            background: plot?.isAvailable
-                              ? colors.primary
-                              : colors.sold,
-                            color: "black",
-                            fontFamily: fonts.poppins,
-                          }}
-                        />
-                      )}
+                    <Box>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.formLabel,
+                        }}
+                      >
+                        Address:
+                      </Typography>
                     </Box>
                     <Box
                       sx={{
@@ -1064,14 +1119,11 @@ const ListPlots = ({ userData, setUserData }) => {
                         alignItems: "center",
                       }}
                     >
-                      <LocationOnIcon
-                        sx={{ width: 18, color: colors.primary_dark }}
-                      />
                       <Typography
                         sx={{
-                          fontSize: size.formLabel,
+                          fontSize: 12,
                           fontFamily: fonts.poppins,
-                          color: colors.primary_dark,
+                          marginLeft:1
                         }}
                       >
                         {plot.state || "Unknown State"},{" "}
@@ -1085,7 +1137,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        marginTop: 2,
+                        marginTop: 1,
                         gap: 1,
                       }}
                     >
@@ -1094,56 +1146,51 @@ const ListPlots = ({ userData, setUserData }) => {
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "center",
+                          marginTop:1,
                           gap: 1,
                         }}
                       >
                         <Typography
                           sx={{
                             fontWeight: 600,
-                            color: colors.primary_dark,
                             fontFamily: fonts.poppins,
+                            fontSize: size.formLabel,
                           }}
                         >
                           Area:
                         </Typography>
                         <Typography
                           sx={{
-                            fontSize: size.formLabel,
+                            fontSize: 12,
                             fontFamily: fonts.poppins,
-                            color: colors.primary_dark,
                           }}
                         >
                           {plot.area || "N/A"} Ghuntas
                         </Typography>
+
                         
                       </Box>
-                      {isBuyer && (
-                        <Button
-                          onClick={() => handleWishlist(plot._id)}
-                          sx={{ minWidth: 0, padding: 0.5 }}
+                      <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontWeight: 600,
+                            fontSize:30,
+                            color:colors.primary_dark
+                          }}
                         >
-                          {wishlist?.includes(plot._id) ? (
-                            <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                          ) : (
-                            <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                          )}
-                        </Button>
-                      )}
+                          ₹{plot.amount || "N/A"}
+                        </Typography>
                     </Box>
                   </CardContent>
-                  <CardActions
-                    disableSpacing
+                  <Box
                     sx={{
                       fontWeight: 600,
                       display: "flex",
                       flexDirection: "row",
                       justifyContent: "space-between",
-                      borderTop: "0.5px solid gray",
                       p: 2,
                     }}
                   >
-                    <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.label, color:colors.primary_dark}}>₹{plot.amount || "N/A"}</Typography>
-
                     {/* Conditional Rendering */}
 
                     {userData?.role == "Seller" ? (
@@ -1162,6 +1209,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               sx={{
                                 fontFamily: fonts.poppins,
                                 fontWeight: 600,
+                                fontSize:size.title
                               }}
                             >
                               {plot.contactNumber}
@@ -1188,7 +1236,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               <Campaign
                                 sx={{ color: colors.primary_dark }}
                                 onClick={() => handleAssignSponsoredHours(plot)}
-                              />{" "}
+                              />
                               <SponsoredHoursPopup
                                 open={openSponsoredHoursPopup}
                                 onClose={() =>
@@ -1244,7 +1292,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                     minute: "numeric",
                                     hour12: true,
                                   }
-                                )}{" "}
+                                )}
                               </Typography>
                               <EditPlot
                                 plot={editPlot}
@@ -1258,18 +1306,32 @@ const ListPlots = ({ userData, setUserData }) => {
                     ) : userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                      <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, }}>{plot.contactNumber || "no phone number"}</Typography>
+                      <Box sx={{ textAlign:"center" }}>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.title,
+                        }}
+                      >
+                        {plot.contactNumber || "no phone number"}
+                      </Typography>
+                      </Box>
                     ) : (
                       <Button
                         variant="contained"
-                        size="small"
-                        sx={{ backgroundImage: colors.button }}
+                        sx={{
+                          backgroundImage: colors.button,
+                          width: "100%",
+                          borderRadius: 5,
+                          fontFamily: fonts.poppins,
+                        }}
                         onClick={() => handleGetContact(plot)}
                       >
                         Get Contact
                       </Button>
                     )}
-                  </CardActions>
+                  </Box>
                 </Box>
               </Card>
             ))}

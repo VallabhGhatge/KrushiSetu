@@ -15,10 +15,6 @@ import { Favorite } from "@mui/icons-material";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 
-
-
-
-
 const Wishlist = ({ userData }) => {
   console.log("user data for wishlist", userData);
   const userId = userData?._id;
@@ -82,18 +78,18 @@ const Wishlist = ({ userData }) => {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            gap: 3,
-            justifyContent: "space-between",
+            gap: 5,
+            justifyContent: "center",
           }}
         >
           {wishlistPlots.map((plot, index) => (
             <Card
               key={index}
               sx={{
-                width: 320,
-                borderRadius: 3,
+                width: "30%",
+                borderRadius: "30px",
                 background: colors.background,
-                boxShadow: 1,
+                boxShadow: 10,
               }}
             >
               <Box sx={{ position: "relative" }}>
@@ -120,7 +116,8 @@ const Wishlist = ({ userData }) => {
                             width: "100%",
                             height: "200px",
                             objectFit: "cover",
-                            borderRadius: "8px",
+                            borderRadius: "30px",
+                            padding: "16px",
                           }}
                         />
                       ))}
@@ -133,7 +130,8 @@ const Wishlist = ({ userData }) => {
                         width: "100%",
                         height: "200px",
                         objectFit: "cover",
-                        borderRadius: "8px",
+                        borderRadius: "30px",
+                        padding: "16px",
                       }}
                     />
                   )
@@ -145,7 +143,8 @@ const Wishlist = ({ userData }) => {
                       width: "100%",
                       height: "200px",
                       objectFit: "cover",
-                      borderRadius: "8px",
+                      borderRadius: "30px",
+                      padding: "16px",
                     }}
                   />
                 )}
@@ -166,27 +165,30 @@ const Wishlist = ({ userData }) => {
                       color: colors.primary_dark,
                       fontWeight: 600,
                       fontFamily: fonts.poppins,
+                      fontSize: size.title,
                     }}
                   >
                     {plot.category.join(", ")}
                   </Typography>
                 </Box>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <LocationOnIcon
-                    sx={{ width: 18, color: colors.primary_dark }}
-                  />
+                <Box>
                   <Typography
                     sx={{
-                      fontSize: size.formLabel,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
+                      fontSize: size.formLabel,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Address:
+                  </Typography>
+                </Box>
+                <Box>
+                  <Typography
+                    sx={{
+                      fontSize: 12,
+                      fontFamily: fonts.poppins,
+                      marginLeft: 1,
                     }}
                   >
                     {plot.state}, {plot.taluka}, {plot.village}
@@ -207,16 +209,18 @@ const Wishlist = ({ userData }) => {
                       fontWeight: 600,
                       fontFamily: fonts.poppins,
                       color: colors.primary_dark,
+                      fontSize: 30,
                     }}
                   >
-                    Price: ₹ {plot.amount}
+                    ₹{plot.amount}
                   </Typography>
 
-                  <CardActions>
-                    <Button onClick={() => handleRemoveFromWishlist(plot._id)}>
-                      <Favorite />
-                    </Button>
-                  </CardActions>
+                  <Box>
+                    <Favorite
+                      onClick={() => handleRemoveFromWishlist(plot._id)}
+                      sx={{color:'red'}}
+                    />
+                  </Box>
                 </Box>
               </CardContent>
             </Card>

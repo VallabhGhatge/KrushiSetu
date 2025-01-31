@@ -69,9 +69,6 @@ import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
 import { url } from "../ConstUrl/Url";
 
-
-
-
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
@@ -132,9 +129,7 @@ function ToolbarActionsSearch({
         });
         const identifier = user?.email || user?.phoneNumber;
 
-        fetch(
-          `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-        )
+        fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
           .then((response) => {
             if (response.ok) {
               return response.json();
@@ -180,7 +175,7 @@ function ToolbarActionsSearch({
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
-          gap: 30,
+          gap: 1,
         }}
       >
         <Box
@@ -243,32 +238,38 @@ function ToolbarActionsSearch({
             gap: 2,
           }}
         >
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.formLabel,
-              cursor: "pointer",
-            }}
-            onClick={() => navigate("/signup")}
-          >
-            {" "}
-            {t("login")}
-          </Typography>
-          <IconButton
-            style={{ color: colors.primary_dark }}
-            onClick={() => navigate("/")}
-            title={t("changeLanguage")}
-          >
-            <GTranslate fontSize="large" />
-          </IconButton>
-          <FavoriteIcon
-            fontSize="large"
-            sx={{ color: colors.primary_dark, cursor: "pointer" }}
-            onClick={() => {
-              onWishlistClick();
-            }}
-          />
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                cursor: "pointer",
+              }}
+              onClick={() => navigate("/signup")}
+            >
+              {t("login")}
+            </Typography>
+          </Box>
+          <Divider orientation="vertical" flexItem />
+          <Box>
+            <GTranslate
+              onClick={() => navigate("/")}
+              title={t("changeLanguage")}
+              style={{ color: colors.primary_dark }}
+            />
+          </Box>
+          <Divider orientation="vertical" flexItem />
+          <Box>
+            <FavoriteIcon
+              sx={{ color: colors.primary_dark, cursor: "pointer" }}
+              onClick={() => {
+                onWishlistClick();
+              }}
+            />
+          </Box>
+          <Divider orientation="vertical" flexItem />
 
+          <Box>
           <StyledButton
             onClick={() => {
               onUpgradePlansClick();
@@ -278,13 +279,15 @@ function ToolbarActionsSearch({
             {t("upgrade")}
             <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
           </StyledButton>
+          <Divider orientation="vertical" flexItem />
+          </Box>
         </Box>
       </Box>
     );
   }
 
   return (
-    <Stack direction="row" alignItems="center" spacing={2}>
+    <Box sx={{display:'flex', flexDirection:'row', alignItems:'center',gap:1}}>
       <Tooltip title="Search" enterDelay={1000}>
         <div>
           <IconButton
@@ -337,27 +340,30 @@ function ToolbarActionsSearch({
           gap: 1.5,
         }}
       >
-        <IconButton
-          style={{ color: colors.primary_dark }}
+        <Box>
+        <GTranslate
           onClick={() => navigate("/")}
           title={t("changeLanguage")}
-        >
-          <Language fontSize="large" />
-        </IconButton>
-
+          sx={{ color: colors.primary_dark, cursor: "pointer" }}
+        />
+        </Box>
+        <Divider orientation="vertical" flexItem  />
         {/* admin dashboard */}
 
         {userDetails.email !== adminEmail && (
           <>
+          
             {showFavBtn && (
-              <FavoriteIcon
-                fontSize="large"
-                sx={{ color: colors.primary_dark }}
+              <Box>
+                <FavoriteIcon
+                sx={{ color: colors.primary_dark, cursor: "pointer" }}
                 onClick={() => {
                   onWishlistClick();
                 }}
               />
+              </Box>
             )}
+              <Divider orientation="vertical" flexItem  />
 
             <Button
               variant="contained"
@@ -373,6 +379,8 @@ function ToolbarActionsSearch({
               {t("upgrade")}
               <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
             </Button>
+            <Divider orientation="vertical" flexItem  />
+
           </>
         )}
 
@@ -388,6 +396,7 @@ function ToolbarActionsSearch({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    cursor:'pointer'
                   }}
                   {...bindTrigger(popupState)}
                 >
@@ -586,7 +595,7 @@ function ToolbarActionsSearch({
           </Button>
         )}
       </Stack>
-    </Stack>
+    </Box>
   );
 }
 
@@ -671,9 +680,7 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      fetch(
-        `http://localhost:5000/api/user-data/${encodeURIComponent(identifier)}`
-      )
+      fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
         .then((response) => {
           if (response.ok) {
             return response.json();

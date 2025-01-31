@@ -638,43 +638,12 @@ const Search = ({ userData, keyword, setUserData }) => {
         </Box>
       </Box>
 
-      {/* <TextField
-        label="search"
-        variant="outlined"
-        size="small"
-        color="#01AA4F"
-        value={keyword}
-        onChange={(e) => {
-          setKeyword(e.target.value);
-          handleSearch();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            handleSearch();
-          }
-        }}
-        slotProps={{
-          input: {
-            endAdornment: (
-              <IconButton type="button" aria-label="search" size="small">
-                <SearchIcon />
-              </IconButton>
-            ),
-            sx: { pr: 0.5, width: "500px" },
-          },
-        }}
-        sx={{
-          display: { xs: "none", md: "inline-block", width: "68ch" },
-          mr: 1,
-        }}
-      /> */}
-
       <Box
         sx={{
           display: "flex",
           flexWrap: "wrap",
-          gap: 3,
-          justifyContent: "space-between",
+          gap: 5,
+          justifyContent: "center",
           margin: "20px",
           marginTop: 0,
         }}
@@ -683,10 +652,10 @@ const Search = ({ userData, keyword, setUserData }) => {
           <Card
             key={index}
             sx={{
-              width: 320,
-              borderRadius: 3,
+              width: "30%",
+              borderRadius: "30px",
               background: colors.background,
-              boxShadow: 1,
+              boxShadow: 10,
             }}
           >
             <Box sx={{ position: "relative" }}>
@@ -713,7 +682,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                           width: "100%",
                           height: "200px",
                           objectFit: "cover",
-                          borderRadius: "8px",
+                          borderRadius: "30px",
+                          padding: "16px",
                         }}
                       />
                     ))}
@@ -726,7 +696,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                       width: "100%",
                       height: "200px",
                       objectFit: "cover",
-                      borderRadius: "8px",
+                      borderRadius: "30px",
+                      padding: "16px",
                     }}
                   />
                 )
@@ -738,10 +709,64 @@ const Search = ({ userData, keyword, setUserData }) => {
                     width: "100%",
                     height: "200px",
                     objectFit: "cover",
-                    borderRadius: "8px",
+                    borderRadius: "30px",
+                    padding: "16px",
                   }}
                 />
               )}
+
+              <Box
+                sx={{
+                  position: "absolute",
+                  zIndex: 10,
+                  top: 15,
+                  right: 15,
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  padding: 1,
+                }}
+              >
+                {isBuyer && (
+                  <Button
+                    onClick={() => handleWishlist(plot._id)}
+                    sx={{ minWidth: 0, padding: 0.5 }}
+                  >
+                    {wishlist?.includes(plot._id) ? (
+                      <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                    ) : (
+                      <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
+                    )}
+                  </Button>
+                )}
+
+                {isSeller ? (
+                  <FormControlLabel
+                    control={
+                      <Android12Switch
+                        onChange={() =>
+                          handleActivePlot(plot._id, plot?.isAvailable)
+                        }
+                        checked={plot?.isAvailable}
+                      />
+                    }
+                    label={plot?.isAvailable ? "For Sale" : "Sold"}
+                    sx={{ color: "white", fontFamily: fonts.poppins }}
+                  />
+                ) : (
+                  <Chip
+                    size="small"
+                    label={plot?.isAvailable ? "For Sale" : "Sold"}
+                    sx={{
+                      background: plot?.isAvailable
+                        ? colors.primary
+                        : colors.sold,
+                      color: "black",
+                      fontFamily: fonts.poppins,
+                    }}
+                  />
+                )}
+              </Box>
             </Box>
 
             <Box>
@@ -760,7 +785,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       color: colors.primary_dark,
                       fontWeight: 600,
                       fontFamily: fonts.poppins,
-                      display: "inline",
+                      fontSize: size.title,
                     }}
                   >
                     {plot.category.map((category, i) => {
@@ -772,48 +797,26 @@ const Search = ({ userData, keyword, setUserData }) => {
                       );
                     })}
                   </Typography>
-
-                  {isSeller ? (
-                    <FormControlLabel
-                      control={
-                        <Android12Switch
-                          onChange={() =>
-                            handleActivePlot(plot._id, plot?.isAvailable)
-                          }
-                          checked={plot?.isAvailable}
-                        />
-                      }
-                      label={plot?.isAvailable ? "For Sale" : "Sold"}
-                    />
-                  ) : (
-                    <Chip
-                      size="small"
-                      label={plot?.isAvailable ? "For Sale" : "Sold"}
-                      sx={{
-                        background: plot?.isAvailable
-                          ? colors.primary
-                          : colors.sold,
-                        color: "black",
-                        fontFamily: fonts.poppins,
-                      }}
-                    />
-                  )}
                 </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <LocationOnIcon
-                    sx={{ width: 18, color: colors.primary_dark }}
-                  />
+
+                <Box>
                   <Typography
                     sx={{
-                      fontSize: size.formLabel,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
+                      fontSize: size.formLabel,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Address:
+                  </Typography>
+                </Box>
+
+                <Box>
+                  <Typography
+                    sx={{
+                      fontSize: 12,
+                      fontFamily: fonts.poppins,
+                      marginLeft: 1,
                     }}
                   >
                     {plot.state || "Unknown State"},{" "}
@@ -826,7 +829,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    marginTop: 2,
+                    marginTop: 1,
                     gap: 1,
                   }}
                 >
@@ -841,64 +844,53 @@ const Search = ({ userData, keyword, setUserData }) => {
                     <Typography
                       sx={{
                         fontWeight: 600,
-                        color: colors.primary_dark,
                         fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
                       }}
                     >
                       Area:
                     </Typography>
                     <Typography
                       sx={{
-                        fontSize: size.formLabel,
+                        fontSize:12,
                         fontFamily: fonts.poppins,
-                        color: colors.primary_dark,
                       }}
                     >
                       {plot.area || "N/A"} Ghuntas
                     </Typography>
                   </Box>
-                  {isBuyer && (
-                    <Button
-                      onClick={() => handleWishlist(plot._id)}
-                      sx={{ minWidth: 0, padding: 0.5 }}
+
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                        fontWeight: 600,
+                        fontSize:30
+                      }}
                     >
-                      {wishlist?.includes(plot._id) ? (
-                        <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                      ) : (
-                        <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                      )}
-                    </Button>
-                  )}
+                      ₹{plot.amount || "N/A"}
+                    </Typography>
+                  </Box>
                 </Box>
               </CardContent>
-              <CardActions
-                disableSpacing
+
+              <Box
                 sx={{
                   fontWeight: 600,
                   display: "flex",
                   flexDirection: "row",
                   justifyContent: "space-between",
-                  borderTop: "0.5px solid gray",
                   p: 2,
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    color: colors.primary_dark,
-                    fontWeight: 600,
-                  }}
-                >
-                  ₹{plot.amount || "N/A"}
-                </Typography>
-
                 {/* Conditional Rendering */}
 
                 {userData?.role == "Seller" ? (
                   <>
-                    <p>{plot.contactNumber}</p>
+                    <Typography>{plot.contactNumber}</Typography>
                     <Box>
-                      <button onClick={() => handleEditPlot(plot)}>edit</button>
+                      <Button onClick={() => handleEditPlot(plot)}>Edit</Button>
                       <Modal
                         open={openEditModal}
                         onClose={handleCloseEditModal}
@@ -929,18 +921,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                     </Box>
                   </>
                 ) : userData?.purchasedPlots?.includes(plot._id) ? (
-                  <p>{plot.contactNumber || "no phone number"}</p>
+                  <Typography>{plot.contactNumber || "no phone number"}</Typography>
                 ) : (
                   <Button
                     variant="contained"
                     size="small"
-                    sx={{ backgroundImage: colors.button }}
+                    sx={{ backgroundImage: colors.button, width:'100%', borderRadius:5 }}
                     onClick={() => handleGetContact(plot)}
                   >
                     Get Contact
                   </Button>
                 )}
-              </CardActions>
+              </Box>
             </Box>
           </Card>
         ))}

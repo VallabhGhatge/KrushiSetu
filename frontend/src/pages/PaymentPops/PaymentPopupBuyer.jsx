@@ -67,7 +67,7 @@ const PaymentPopupBuyer = ({ plan, onClose, onPayNow, userData }) => {
         <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: 25,
+            fontSize: 30,
             fontWeight: 600,
             marginBottom: 3,
             color: colors.primary_dark,
