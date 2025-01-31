@@ -1,11 +1,18 @@
 import React, { useState } from "react";
 import { Modal, Button, TextField, Typography } from "@mui/material";
 import { url } from "../ConstUrl/Url";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { TimePicker } from "@mui/x-date-pickers/TimePicker";
+
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [startTime, setStartTime] = useState("");
+  const [startDate, setStartDate] = useState(new Date());
+  const [startTime, setStartTime] = useState(new Date());
   const [error, setError] = useState(null);
+  const [value, setValue] = React.useState(null);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -71,18 +78,18 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
             value={hours}
             onChange={(event) => setHours(event.target.value)}
           />
-          <TextField
-            label="Start Date (YYYY-MM-DD)"
-            type="text"
-            value={startDate}
-            onChange={(event) => setStartDate(event.target.value)}
-          />
-          <TextField
-            label="Start Time (HH:mm)"
-            type="text"
-            value={startTime}
-            onChange={(event) => setStartTime(event.target.value)}
-          />
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DemoContainer components={["DatePicker"]}>
+              <DatePicker
+                value={value}
+                onChange={(newValue) => setValue(newValue)}
+              />
+            </DemoContainer>
+            <DemoContainer components={["TimePicker"]}>
+              <TimePicker label="Basic time picker" />
+            </DemoContainer>
+          </LocalizationProvider>
+
           {error && <Typography color="error">{error}</Typography>}
           <Button variant="contained" type="submit" onClick={handleSubmit}>
             Submit
