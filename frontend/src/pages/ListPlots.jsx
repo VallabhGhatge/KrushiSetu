@@ -796,7 +796,6 @@ const ListPlots = ({ userData, setUserData }) => {
 
       {showCard && (
         <>
-
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box
               sx={{
@@ -984,7 +983,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         height: "200px",
                         objectFit: "cover",
                         borderRadius: "30px",
-                        padding:"16px",
+                        padding: "16px",
                       }}
                     />
                   )}
@@ -1022,11 +1021,10 @@ const ListPlots = ({ userData, setUserData }) => {
                               handleActivePlot(plot._id, plot?.isAvailable)
                             }
                             checked={plot?.isAvailable}
-                            
                           />
                         }
                         label={plot?.isAvailable ? "For Sale" : "Sold"}
-                        sx={{color:'white', fontFamily:fonts.poppins}}
+                        sx={{ color: "white", fontFamily: fonts.poppins }}
                       />
                     ) : (
                       <Chip
@@ -1123,7 +1121,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           fontSize: 12,
                           fontFamily: fonts.poppins,
-                          marginLeft:1
+                          marginLeft: 1,
                         }}
                       >
                         {plot.state || "Unknown State"},{" "}
@@ -1146,7 +1144,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "center",
-                          marginTop:1,
+                          marginTop: 1,
                           gap: 1,
                         }}
                       >
@@ -1169,15 +1167,15 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                       </Box>
                       <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            fontWeight: 600,
-                            fontSize:30,
-                            color:colors.primary_dark
-                          }}
-                        >
-                          ₹{plot.amount || "N/A"}
-                        </Typography>
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: 30,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        ₹{plot.amount || "N/A"}
+                      </Typography>
                     </Box>
                   </CardContent>
                   <Box
@@ -1218,7 +1216,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               sx={{
                                 fontFamily: fonts.poppins,
                                 fontWeight: 600,
-                                fontSize:size.title
+                                fontSize: size.title,
                               }}
                             >
                               {plot.contactNumber}
@@ -1315,16 +1313,16 @@ const ListPlots = ({ userData, setUserData }) => {
                     ) : userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                      <Box sx={{ textAlign:"center" }}>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontWeight: 600,
-                          fontSize: size.title,
-                        }}
-                      >
-                        {plot.contactNumber || "no phone number"}
-                      </Typography>
+                      <Box sx={{ textAlign: "center" }}>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontWeight: 600,
+                            fontSize: size.title,
+                          }}
+                        >
+                          {plot.contactNumber || "no phone number"}
+                        </Typography>
                       </Box>
                     ) : (
                       <Button
