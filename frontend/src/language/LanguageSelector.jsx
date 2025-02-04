@@ -22,8 +22,9 @@ const LanguageSelector = () => {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        height:'100vh',
-        // backgroundImage:colors.button1
+        // height:'100vh',
+        // backgroundImage:colors.button1,
+        margin:20
       }}
     >
       <Box>

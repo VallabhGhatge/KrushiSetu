@@ -233,7 +233,7 @@ const Profile = ({ userData }) => {
       </Typography>
 
       <Paper
-        elevation={5}
+        elevation={3}
         sx={{ padding: 3, borderRadius: 3, marginBottom: 4 }}
       >
        

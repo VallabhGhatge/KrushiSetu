@@ -146,7 +146,8 @@ const SignUp = () => {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
+        // height: "100vh",
+        marginBottom:5
       }}
     >
       <Paper
@@ -155,25 +156,6 @@ const SignUp = () => {
           padding: 5,
         }}
       >
-        <FormControl component="fieldset" margin="normal" fullWidth>
-          <FormLabel component="legend" sx={{ fontFamily: fonts.poppins }}>
-            log in as{" "}
-          </FormLabel>
-          <RadioGroup row name="role" value={role} onChange={handleRoleChange}>
-            <FormControlLabel
-              value="Seller"
-              control={<Radio />}
-              label={t("seller")}
-              sx={{ color: "gray" }}
-            />
-            <FormControlLabel
-              value="Buyer"
-              control={<Radio />}
-              label={t("buyer")}
-              sx={{ color: "gray" }}
-            />
-          </RadioGroup>
-        </FormControl>
         <Box
           sx={{
             display: "flex",
@@ -260,7 +242,120 @@ const SignUp = () => {
                 padding: 2,
               }}
             >
-              <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
+              <FormControl component="fieldset" margin="normal" fullWidth>
+                <Box>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.title,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                      marginBottom: 3,
+                    }}
+                  >
+                    Welcome to KrushiSetu
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      marginBottom: 1,
+                    }}
+                  >
+                    Are you Farmer/Supplier ?
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <RadioGroup
+                    row
+                    name="role"
+                    value={role}
+                    onChange={handleRoleChange}
+                    sx={{ gap: 2, marginBottom: 4 }}
+                  >
+                    <Paper elevation={3} sx={{ padding: 2, borderRadius:5 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <img src="farmer1.png" alt="" style={{ width: 50 }} />
+                      </Box>
+                      <FormControlLabel
+                        value="Seller"
+                        control={<Radio />}
+                        label="Farmer"
+                        sx={{ color: "gray", }}
+                      />
+                    </Paper>
+
+                    <Paper elevation={3} sx={{ padding: 2, borderRadius:5 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
+                        <img src="supplier.png" alt="" style={{ width: 50 }} />
+                      </Box>
+                      <FormControlLabel
+                        value="Buyer"
+                        control={<Radio />}
+                        label="Supplier"
+                        sx={{ color: "gray" }}
+                      />
+                    </Paper>
+                  </RadioGroup>
+                </Box>
+                <Box>
+                  <Button
+                    variant="contained"
+                    onClick={signInWithGoogle}
+                    disabled={loadingGoogle}
+                    sx={{
+                      width: "100%",
+                      gap: 1,
+                      background: "#2E67F8",
+                      fontFamily: fonts.poppins,
+                      borderRadius:5,
+                      backgroundImage:colors.button
+                    }}
+                  >
+                    {loadingGoogle ? (
+                      <CircularProgress size={24} style={{ color: "white" }} />
+                    ) : (
+                      <>
+                        <Google />
+                        {t("google")}
+                      </>
+                    )}
+                  </Button>
+                </Box>
+              </FormControl>
+
+              {/* <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
                 <LockOutlinedIcon />
               </Avatar>
               <Typography
@@ -348,27 +443,7 @@ const SignUp = () => {
                 }}
               >
                 {t("or")}
-              </Typography>
-              <Button
-                variant="contained"
-                onClick={signInWithGoogle}
-                disabled={loadingGoogle}
-                sx={{
-                  width: "100%",
-                  gap: 1,
-                  background: "#2E67F8",
-                  fontFamily: fonts.poppins,
-                }}
-              >
-                {loadingGoogle ? (
-                  <CircularProgress size={24} style={{ color: "white" }} />
-                ) : (
-                  <>
-                    <Google />
-                    {t("google")}
-                  </>
-                )}
-              </Button>
+              </Typography> */}
             </Box>
           </Box>
         </Box>

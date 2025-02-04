@@ -20,7 +20,14 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { Avatar, Box, Button, Divider } from "@mui/material";
+import {
+  Avatar,
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  Divider,
+} from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
 import ListPlots from "./ListPlots";
@@ -46,6 +53,7 @@ import {
   Pageview,
   Crop,
   GTranslate,
+  Flag,
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
@@ -68,12 +76,16 @@ import ViewedPlots from "./ViewedPlots";
 import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
 import { url } from "../ConstUrl/Url";
+import PurchasedPlansSeller from "./PurchasedPlansSeller";
+import SignUp from "../auth/SignUp";
+import LanguageSelector from "../language/LanguageSelector";
 
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
   gap: "8px",
   backgroundImage: colors.button,
+  borderRadius:20
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
@@ -115,6 +127,9 @@ function ToolbarActionsSearch({
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [showFavBtn, setShowFavBtn] = useState(false);
   const inputRef = React.useRef(null);
+  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
   const adminEmail = "iampratik70@gmail.com"; //set up for admin email
   console.log("userdata for fav  ", userData);
   useEffect(() => {
@@ -156,6 +171,22 @@ function ToolbarActionsSearch({
 
     return () => unsubscribe();
   }, []);
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleOpenLanguage = () => {
+    setIsOpen(true);
+  };
+
+  const handleCloseLanguage = () => {
+    setIsOpen(false);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
 
   const handleSignOut = async () => {
     try {
@@ -245,18 +276,50 @@ function ToolbarActionsSearch({
                 fontSize: size.formLabel,
                 cursor: "pointer",
               }}
-              onClick={() => navigate("/signup")}
+              onClick={handleOpen}
             >
               {t("login")}
             </Typography>
+
+            <Dialog
+              open={open}
+              onClose={handleClose}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
+              }}
+            >
+               <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', marginTop:5, marginBottom:5}}>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:30, color:colors.primary_dark}}>SignUp into KrushiSetu</Typography>
+              </Box>
+              <DialogContent sx={{overflow:'hidden'}}>
+                <SignUp /> {/* Render Signup inside popup */}
+              </DialogContent>
+            </Dialog>
           </Box>
           <Divider orientation="vertical" flexItem />
           <Box>
-            <GTranslate
-              onClick={() => navigate("/")}
+            <IconButton
               title={t("changeLanguage")}
-              style={{ color: colors.primary_dark }}
-            />
+              onClick={handleOpenLanguage}
+            >
+              <GTranslate style={{ color: colors.primary_dark }} />
+            </IconButton>
+
+            <Dialog
+              open={isOpen}
+              onClose={handleCloseLanguage}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5, backgroundImage:colors.button2 }
+              }}
+            >
+              <DialogContent sx={{overflow:'hidden'}}>
+                <LanguageSelector />
+              </DialogContent>
+            </Dialog>
           </Box>
           <Divider orientation="vertical" flexItem />
           <Box>
@@ -270,16 +333,16 @@ function ToolbarActionsSearch({
           <Divider orientation="vertical" flexItem />
 
           <Box>
-          <StyledButton
-            onClick={() => {
-              onUpgradePlansClick();
-            }}
-            variant="contained"
-          >
-            {t("upgrade")}
-            <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-          </StyledButton>
-          <Divider orientation="vertical" flexItem />
+            <StyledButton
+              onClick={() => {
+                onUpgradePlansClick();
+              }}
+              variant="contained"
+            >
+              {t("upgrade")}
+              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+            </StyledButton>
+            <Divider orientation="vertical" flexItem />
           </Box>
         </Box>
       </Box>
@@ -287,7 +350,14 @@ function ToolbarActionsSearch({
   }
 
   return (
-    <Box sx={{display:'flex', flexDirection:'row', alignItems:'center',gap:1}}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 1,
+      }}
+    >
       <Tooltip title="Search" enterDelay={1000}>
         <div>
           <IconButton
@@ -341,29 +411,43 @@ function ToolbarActionsSearch({
         }}
       >
         <Box>
-        <GTranslate
-          onClick={() => navigate("/")}
-          title={t("changeLanguage")}
-          sx={{ color: colors.primary_dark, cursor: "pointer" }}
-        />
+        <IconButton
+              title={t("changeLanguage")}
+              onClick={handleOpenLanguage}
+            >
+              <GTranslate style={{ color: colors.primary_dark }} />
+            </IconButton>
+
+            <Dialog
+              open={isOpen}
+              onClose={handleCloseLanguage}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5, backgroundImage:colors.button2 }
+              }}
+            >
+              <DialogContent sx={{overflow:'hidden'}}>
+                <LanguageSelector />
+              </DialogContent>
+            </Dialog>
         </Box>
-        <Divider orientation="vertical" flexItem  />
+        <Divider orientation="vertical" flexItem />
         {/* admin dashboard */}
 
         {userDetails.email !== adminEmail && (
           <>
-          
             {showFavBtn && (
               <Box>
                 <FavoriteIcon
-                sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                onClick={() => {
-                  onWishlistClick();
-                }}
-              />
+                  sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                  onClick={() => {
+                    onWishlistClick();
+                  }}
+                />
               </Box>
             )}
-              <Divider orientation="vertical" flexItem  />
+            
 
             <Button
               variant="contained"
@@ -371,6 +455,7 @@ function ToolbarActionsSearch({
                 backgroundImage: colors.button,
                 gap: 1,
                 fontFamily: fonts.poppins,
+                borderRadius:20
               }}
               onClick={() => {
                 onUpgradePlansClick();
@@ -379,8 +464,7 @@ function ToolbarActionsSearch({
               {t("upgrade")}
               <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
             </Button>
-            <Divider orientation="vertical" flexItem  />
-
+            <Divider orientation="vertical" flexItem />
           </>
         )}
 
@@ -396,7 +480,7 @@ function ToolbarActionsSearch({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    cursor:'pointer'
+                    cursor: "pointer",
                   }}
                   {...bindTrigger(popupState)}
                 >
@@ -454,6 +538,7 @@ function ToolbarActionsSearch({
                     >
                       {userDetails?.email}
                     </Typography>
+
                   </Box>
                   <Divider />
 
@@ -758,6 +843,11 @@ const Dashboard = (props) => {
                   title: t("view-plot"),
                   icon: <FeaturedPlayListIcon />,
                 },
+                {
+                  segment: "buyed-plans-seller",
+                  title: "Buyed Plans",
+                  icon: <ShoppingBag />,
+                },
               ]
             : [
                 {
@@ -830,6 +920,8 @@ const Dashboard = (props) => {
             setUserData={setUserDataMongoDb}
           />
         );
+      case "/buyed-plans-seller":
+        return <PurchasedPlansSeller userData={userDataMongoDb} />;
       case "/manage-crops":
         return isAdmin ? <ManageCropCategory /> : <Home />;
       case "/manage-plans":

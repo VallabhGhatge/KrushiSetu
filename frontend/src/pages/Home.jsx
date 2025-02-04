@@ -19,14 +19,35 @@ import { fonts, colors, size } from "../ColorFont/color";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import "../CSS/styles.css"
+import { motion } from "framer-motion";
+
+
+const testimonials = [
+  {
+    name: "Vallabh Ghatge",
+    review:
+      "This is very good and responsive among all this type agricultural online shopping sites",
+  },
+  {
+    name: "John Doe",
+    review: "Amazing service and fast delivery. Highly recommend!",
+  },
+  {
+    name: "Jane Smith",
+    review: "Quality products at reasonable prices. Love it!",
+  },
+  {
+    name: "Raj Patel",
+    review: "Very user-friendly and excellent customer support.",
+  },
+  {
+    name: "Anita Sharma",
+    review: "Best online store for agricultural products.",
+  },
+];
 
 const Home = () => {
-  const [age, setAge] = React.useState("");
-
-  const handleChange = (event) => {
-    setAge(event.target.value);
-  };
-
   const { t } = useTranslation();
 
   const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"]; // Add your image URLs here
@@ -38,8 +59,32 @@ const Home = () => {
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 2000,
   };
+
+  const Settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
+
+  const styleHover = {};
 
   return (
     <Box sx={{ background: colors.background3 }}>
@@ -50,7 +95,7 @@ const Home = () => {
               <img
                 src={img}
                 alt={`slide-${index}`}
-                style={{width:'100%', height:'120px'}}
+                style={{ width: "100%", height: "120px" }}
               />
             </Box>
           ))}
@@ -64,16 +109,22 @@ const Home = () => {
           marginTop: 10,
         }}
       >
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            fontSize: 40,
-            color: colors.primary_dark,
-            fontWeight: 600,
-          }}
-        >
-          Bridge between Farmers & Global market
-        </Typography>
+        <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: 40,
+          color: colors.primary_dark,
+          fontWeight: 600,
+        }}
+      >
+        Bridge between Farmers & Global Market
+      </Typography>
+    </motion.div>
       </Box>
       <Box
         sx={{
@@ -473,7 +524,9 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
+              cursor:'pointer'
             }}
+            className="textHover"
           >
             ₹10 Lakh+
           </Typography>
@@ -490,7 +543,9 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
+              cursor:'pointer'
             }}
+            className="textHover"
           >
             100+
           </Typography>
@@ -507,7 +562,9 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
+              cursor:'pointer'
             }}
+            className="textHover"
           >
             50+
           </Typography>
@@ -517,16 +574,8 @@ const Home = () => {
         </Box>
       </Box>
 
-      <Box sx={{ background: colors.primary_light }}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            paddingTop: 5,
-          }}
-        >
+      <Box sx={{ background: colors.primary_light, padding: 5 }}>
+        <Box sx={{ textAlign: "center", marginBottom: 3 }}>
           <Typography
             sx={{
               fontFamily: fonts.poppins,
@@ -535,178 +584,61 @@ const Home = () => {
               color: colors.primary_dark,
             }}
           >
-            Our Customers Loves us
+            Our Customers Love Us
           </Typography>
         </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: 10,
-            gap: 6,
-          }}
-        >
-          <Box>
-            <Paper
+        <Slider {...Settings}>
+          {testimonials.map((testimonial, index) => (
+            <Box
+              key={index}
               sx={{
+                padding: 2,
+                gap: 6,
                 display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
+                flexDirection: "row",
                 justifyContent: "center",
-                padding: 3,
-                borderRadius: 5,
-                boxShadow: "0px 20px 10px rgba(0, 0, 0, 0.1)",
+                alignItems: "center",
+                marginBottom:2
               }}
             >
-              <Box
+              <Paper
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
+                  flexDirection: "column",
                   alignItems: "center",
-                  marginBottom: 1,
-                }}
-              >
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-              </Box>
-
-              <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  fontWeight: 600,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
-                }}
-              >
-                Vallabh Ghatge
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
+                  padding: 3,
+                  borderRadius: 5,
+                  boxShadow: "0px 13px 10px rgba(0, 0, 0,0.1)",
                   textAlign: "center",
+                  height: "250px",
                 }}
+                className="card"
               >
-                "This is very good and responsive among all this type
-                agricultural online shopping sites"
-              </Typography>
-            </Paper>
-          </Box>
-
-          <Box>
-            <Paper
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 3,
-                borderRadius: 5,
-                boxShadow: "0px 20px 10px rgba(0, 0, 0, 0.1)",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  marginBottom: 1,
-                }}
-              >
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-              </Box>
-              <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  fontWeight: 600,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
-                }}
-              >
-                Vallabh Ghatge
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  textAlign: "center",
-                }}
-              >
-                "This is very good and responsive among all this type
-                agricultural online shopping sites"
-              </Typography>
-            </Paper>
-          </Box>
-
-          <Box>
-            <Paper
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 3,
-                borderRadius: 5,
-                boxShadow: "0px 20px 10px rgba(0, 0, 0, 0.1)",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  marginBottom: 1,
-                }}
-              >
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-                <StarBorder />
-              </Box>
-              <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  fontWeight: 600,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
-                }}
-              >
-                Vallabh Ghatge
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  textAlign: "center",
-                }}
-              >
-                "This is very good and responsive among all this type
-                agricultural online shopping sites"
-              </Typography>
-            </Paper>
-          </Box>
-        </Box>
+                <Box sx={{ display: "flex", gap: 0.5, marginBottom: 1 }}>
+                  {[...Array(5)].map((_, i) => (
+                    <StarBorder key={i} />
+                  ))}
+                </Box>
+                <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
+                <Typography
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: 18,
+                    color: colors.primary_dark,
+                    fontFamily: fonts.poppins,
+                    marginBottom:2
+                  }}
+                >
+                  {testimonial.name}
+                </Typography>
+                <Typography sx={{ fontSize: 14, fontFamily: fonts.poppins }}>
+                  "{testimonial.review}"
+                </Typography>
+              </Paper>
+            </Box>
+          ))}
+        </Slider>
       </Box>
-
       <Box
         sx={{
           display: "flex",
@@ -759,8 +691,9 @@ const Home = () => {
           <Box>
             {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
             <img
+            className="img2"
               src="googleplay.png"
-              alt=""
+              alt="logo"
               style={{ width: 200, height: 100, paddingLeft: 3 }}
             />
           </Box>
@@ -872,6 +805,7 @@ const Home = () => {
             fontFamily: fonts.poppins,
             fontSize: size.label,
             color: colors.text,
+            cursor:'pointer'
           }}
         >
           About Us
@@ -917,24 +851,33 @@ const Home = () => {
         }}
       >
         <img
+          className="img1"
           src="facebook.jpg"
           alt="logo"
-          style={{ width: 35, height: 35, borderRadius: 14 }}
+          style={{ width: 35, height: 35, borderRadius: 14, cursor: "pointer" }}
         />
         <img
+          className="img1"
           src="instagram.jpg"
           alt="logo"
-          style={{ width: 35, height: 35, borderRadius: 14 }}
+          style={{ width: 35, height: 35, borderRadius: 14, cursor: "pointer" }}
         />
         <img
+          className="img1"
           src="linkedin.jpg"
           alt="logo"
-          style={{ width: 35, height: 35, borderRadius: 14 }}
+          style={{
+            width: 35,
+            height: 35,
+            borderRadius: 14,
+            cursor: "pointer",
+          }}
         />
         <img
+          className="img1"
           src="twitter.jpg"
           alt="logo"
-          style={{ width: 35, height: 35, borderRadius: 14 }}
+          style={{ width: 35, height: 35, borderRadius: 14, cursor: "pointer" }}
         />
       </Box>
 

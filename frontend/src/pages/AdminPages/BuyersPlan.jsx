@@ -313,6 +313,7 @@ const BuyersPlan = () => {
               value={newPlan.name}
               onChange={handleChange}
               fullWidth
+              required
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -323,6 +324,7 @@ const BuyersPlan = () => {
               value={newPlan.originalPrice}
               onChange={handleChange}
               fullWidth
+              required
             />
           </Grid>
           <Grid item xs={12} sm={6}>
@@ -333,9 +335,10 @@ const BuyersPlan = () => {
               value={newPlan.discountedPrice}
               onChange={handleChange}
               fullWidth
+              required
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid item xs={12} sm={6}>
             <TextField
               size="small"
               label="Contacts"
@@ -343,6 +346,7 @@ const BuyersPlan = () => {
               value={newPlan.contacts}
               onChange={handleChange}
               fullWidth
+              required
             />
           </Grid>
           <Grid
