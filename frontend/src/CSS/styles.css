@@ -1,0 +1,27 @@
+.img1{
+    /* background-color: green; */
+}
+
+.img1:hover {
+    transition: 0.3s; 
+    transform: scale(1.2);
+    cursor: 'pointer';
+    /* background-color:orange; */
+}
+
+.img2:hover{
+    transition: 0.3s;
+    transform: scale(1.1);
+}
+
+.card:hover{
+    transition: 0.3s;
+    transform: scale(1.1);
+}
+
+.textHover:hover{
+    transition: 0.3s;
+    transform: scale(1.1);
+}
+
+

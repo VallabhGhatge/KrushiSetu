@@ -1032,10 +1032,11 @@ const ListPlots = ({ userData, setUserData }) => {
                         label={plot?.isAvailable ? "For Sale" : "Sold"}
                         sx={{
                           background: plot?.isAvailable
-                            ? colors.primary
-                            : colors.sold,
+                            ? `${colors.primary}90`
+                            : `${colors.sold}90`,
                           color: "black",
                           fontFamily: fonts.poppins,
+                          // opacity:'50%'
                         }}
                       />
                     )}
@@ -1187,16 +1188,6 @@ const ListPlots = ({ userData, setUserData }) => {
                       p: 2,
                     }}
                   >
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontWeight: 600,
-                        fontSize: size.label,
-                        color: colors.primary_dark,
-                      }}
-                    >
-                      ₹{plot.amount || "N/A"}
-                    </Typography>
 
                     {/* Conditional Rendering */}
 
