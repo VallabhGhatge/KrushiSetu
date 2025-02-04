@@ -9,6 +9,7 @@ const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
 const sponsoredHoursReducer = require("./sponsoredHoursReducer");
 const schedule = require("node-schedule");
+const moment = require("moment");
 
 require("dotenv").config();
 // Middleware
@@ -183,14 +184,14 @@ const purchasedBySchema = new mongoose.Schema({
 
 const plotSchema = new mongoose.Schema(
   {
-    country: { type: String, required: true },
-    state: { type: String, required: true },
-    taluka: { type: String, required: true },
-    village: { type: String, required: true },
+    country: { type: String },
+    state: { type: String },
+    taluka: { type: String },
+    village: { type: String },
     category: { type: [String] },
+    subCategory: { type: String },
     area: {
       type: Number,
-      required: true,
       validate: {
         validator: Number.isInteger,
         message: "{VALUE} is not an integer value",
@@ -198,15 +199,13 @@ const plotSchema = new mongoose.Schema(
     },
     areaUnit: {
       type: String,
-      required: true,
       enum: ["Acre", "Hector", "Ghuntas"],
     },
     amount: {
       type: String,
-      required: true,
     },
     contactNumber: { type: String },
-    photos: { type: [String], required: true },
+    photos: { type: [String] },
     isAvailable: { type: Boolean, default: true },
     isOnSale: { type: Boolean, default: false },
     purchasedBy: [purchasedBySchema],
@@ -233,7 +232,7 @@ const Plot = mongoose.model("Plot", plotSchema);
 
 const cropCategorySchema = new mongoose.Schema({
   categoryType: { type: String, required: true },
-  subCategories: [{ type: mongoose.Schema.Types.ObjectId, ref: "SubCategory" }],
+  subCategories: [{ type: String, required: true }],
 });
 
 const CropCategory = mongoose.model("CropCategory", cropCategorySchema);
@@ -253,96 +252,63 @@ const crop = new mongoose.Schema({
 });
 // const CropCategory = mongoose.model("CropCategory", crop);
 
-app.post("/api/add-crop", async (req, res) => {
-  const { categoryType, subCategoryType } = req.body;
-
-  if (!categoryType || !subCategoryType) {
-    return res
-      .status(400)
-      .json({ message: "categoryType and subCategoryType are required." });
-  }
+app.post("/api/add-category", async (req, res) => {
+  const { categoryType, subCategories } = req.body;
 
   try {
-    const newSubCategory = new SubCategory({ subCategoryType });
-    const savedSubCategory = await newSubCategory.save();
-
-    const newCropCategory = new CropCategory({
-      categoryType,
-      subCategories: [savedSubCategory._id],
-    });
-    const savedCropCategory = await newCropCategory.save();
-    res.status(201).json(savedCropCategory);
+    const existingCategory = await CropCategory.findOne({ categoryType });
+    if (existingCategory) {
+      existingCategory.subCategories.push(...subCategories);
+      await existingCategory.save();
+      res.status(200).json(existingCategory);
+    } else {
+      const newCategory = new CropCategory({ categoryType, subCategories });
+      const savedCategory = await newCategory.save();
+      res.status(201).json(savedCategory);
+    }
   } catch (error) {
-    console.log("error msg", error);
     res.status(400).json({ message: error.message });
   }
 });
-
-// ***********************************
-app.post("/api/add-subcategory", async (req, res) => {
-  const { subCategoryType, categoryId } = req.body;
-
-  if (!subCategoryType || !categoryId) {
-    return res
-      .status(400)
-      .json({ message: "subCategoryType and categoryId are required." });
-  }
-
+app.get("/api/get-categories", async (req, res) => {
   try {
-    const newSubCategory = new SubCategory({ subCategoryType, categoryId });
-    const savedSubCategory = await newSubCategory.save();
-    res.status(201).json(savedSubCategory);
+    const categories = await CropCategory.find();
+    res.json(categories);
   } catch (error) {
-    console.log("error msg", error);
-    res.status(400).json({ message: error.message });
+    res.status(500).json({ message: error.message });
   }
 });
 
-app.put("/api/update-crop/:id", async (req, res) => {
+app.put("/api/update-category/:id", async (req, res) => {
   try {
-    const cropCategory = await CropCategory.findByIdAndUpdate(
+    const category = await CropCategory.findByIdAndUpdate(
       req.params.id,
       req.body,
       { new: true }
     );
-
-    if (!cropCategory) {
-      return res.status(404).send({ message: "Crop category not found." });
+    if (!category) {
+      return res.status(404).send({ message: "Category not found." });
     }
-
-    res.send(cropCategory);
+    res.send(category);
   } catch (error) {
-    res.status(500).send({ error: "Failed to update crop category" });
+    res.status(500).send({ error: "Failed to update category" });
   }
 });
-
-// api to fetch or display all the crop category
-app.get("/api/get-crops", async (req, res) => {
+app.delete("/api/delete-category/:id", async (req, res) => {
   try {
-    const crops = await CropCategory.find().populate("subCategories");
-    res.json(crops);
-  } catch (error) {
-    res.status(500).send({ error: "Failed to get crops" });
-  }
-});
-
-// api to update the cropCategory added
-
-// api to delete the cropCategory added
-app.delete("/api/delete-crop/:id", async (req, res) => {
-  try {
-    const cropCategory = await CropCategory.findByIdAndDelete(req.params.id);
-
-    if (!cropCategory) {
-      return res.status(404).send({ message: "Crop category not found." });
+    const category = await CropCategory.findByIdAndDelete(req.params.id);
+    if (!category) {
+      return res.status(404).send({ message: "Category not found." });
     }
-
-    res.send(cropCategory);
-    console.log("Crop deleted successfully");
+    res.send(category);
   } catch (error) {
-    res.status(500).send({ error: "Failed to delete crop category" });
+    res.status(500).send({ error: "Failed to delete category" });
   }
 });
+// ***********test**************************
+
+// ***********************************
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
@@ -485,6 +451,7 @@ app.get("/api/plots", async (req, res) => {
         { taluka: { $regex: keyword, $options: "i" } },
         { village: { $regex: keyword, $options: "i" } },
         { category: { $regex: keyword, $options: "i" } },
+        { subCategory: { $regex: keyword, $options: "i" } },
       ];
     }
 
@@ -1231,6 +1198,9 @@ app.post("/api/view-plot-details", async (req, res) => {
 app.post("/api/assign-sponsor-hours", async (req, res) => {
   const { userId, plotId, sponsoredHours, startDate, startTime } = req.body;
 
+  // Combine startDate and startTime into a single date object
+  const startDateTime = new Date(`${startDate}T${startTime}:00.000Z`);
+
   try {
     const user = await User.findById(userId);
     if (!user) {
@@ -1246,17 +1216,17 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
       return res.status(400).json({ message: "Insufficient sponsored hours" });
     }
 
-    const startDateTime = new Date(`${startDate}T${startTime}:00.000Z`);
     plot.sponsoredHours = sponsoredHours;
     plot.sponsoredHoursRemaining = sponsoredHours;
     plot.sponsoredHoursStartAt = startDateTime;
+    plot.sponsoredHoursExpiresAt = new Date(
+      startDateTime.getTime() + sponsoredHours * 60 * 60 * 1000
+    );
 
     await plot.save();
 
     // Schedule the hour reducing function to start on the specified day and time
-    const job = schedule.scheduleJob(startDateTime, () => {
-      reduceSponsoredHours(plotId);
-    });
+    scheduleSponsoredHoursReduction(plotId, startDate, startTime);
 
     res.status(200).json({ message: "Sponsored hours assigned successfully" });
   } catch (error) {
@@ -1264,6 +1234,7 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
+// **********************************************************************************
 
 // Function to reduce sponsored hours
 async function reduceSponsoredHours(plotId) {
@@ -1286,18 +1257,28 @@ async function reduceSponsoredHours(plotId) {
     } else {
       console.log(`Plot ${plotId} already has 0 sponsored hours remaining`);
     }
+    if (new Date() >= plot.sponsoredHoursExpiresAt) {
+      console.log(`Plot ${plotId} sponsored hours have expired`);
+      // Update the plot's sponsored hours to 0
+      await Plot.findByIdAndUpdate(
+        plotId,
+        { sponsoredHoursRemaining: 0 },
+        { new: true }
+      );
+    }
   } catch (err) {
     console.error(err);
   }
 }
+// **********************************************************************************
 
 async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
   const date = new Date(`${startDate}T${startTime}:00.000Z`);
   const job = schedule.scheduleJob(date, () => {
-    // Run the reduction function every hour
+    // Run the reduction function every minute
     const intervalId = setInterval(() => {
       reduceSponsoredHours(plotId);
-    }, 60 * 60 * 1000); // 1 hour in milliseconds
+    }, 60 * 1000); // 1 minute
 
     // Clear the interval when the sponsored hours reach 0
     Plot.findById(plotId).then((plot) => {
@@ -1308,10 +1289,11 @@ async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
   });
 }
 
-// **********************************************************************************
+// *************************Testing Purpose Funtional code For Hour Reducing *********************************************************
 
 // Schedule the function to run every minute
-// const job = schedule.scheduleJob("1 * * * *", () => {
+
+// const job = schedule.scheduleJob("* * * *", () => {
 //   Plot.find({ sponsoredHoursRemaining: { $gt: 0 } }).then((plots) => {
 //     plots.forEach((plot) => {
 //       reduceSponsoredHours(plot._id);
@@ -1389,42 +1371,6 @@ app.put("/api/plots/update-remaining-hrs/:id", async (req, res) => {
     res.status(500).json({ message: "Error updating plot", error });
   }
 });
-
-// Function to reduce sponsored hours
-// async function reduceSponsoredHours() {
-//   try {
-//     const plots = await Plot.find({ sponsoredHoursRemaining: { $gt: 0 } });
-//     for (const plot of plots) {
-//       const newRemainingHours = plot.sponsoredHoursRemaining - 1;
-//       if (newRemainingHours >= 0) {
-//         const updatedPlot = await Plot.findByIdAndUpdate(
-//           plot._id,
-//           { sponsoredHoursRemaining: newRemainingHours },
-//           { new: true }
-//         );
-//         console.log(
-//           `Updated plot ${updatedPlot._id} with sponsored hours remaining: ${updatedPlot.sponsoredHoursRemaining}`
-//         );
-//       } else {
-//         console.log(`Plot ${plot._id} already has 0 sponsored hours remaining`);
-//       }
-//     }
-//   } catch (err) {
-//     console.error(err);
-//   }
-// }
-
-// Schedule the function to run every hour ()
-// const job = schedule.scheduleJob("59 * * * *", () => {
-//   reduceSponsoredHours();
-// });
-
-// Schedule the function to run every hour
-// const job = schedule.scheduleJob(" * * * * *", () => {
-//   // reduceSponsoredHours();
-//   reduceSponsoredHours();
-// });
-
 // Start the server
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

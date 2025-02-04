@@ -7,128 +7,117 @@ import {
   Paper,
   TextField,
   Typography,
+  Select,
+  FormControl,
+  InputLabel,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
-import { Delete, Edit } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 
 const ManageCropCategory = () => {
-  const [cropCategories, setCropCategories] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [existingCategories, setExistingCategories] = useState([]);
   const [categoryType, setCategoryType] = useState("");
-  const [subCategoryType, setSubCategoryType] = useState("");
+  const [subCategories, setSubCategories] = useState([]);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [editingCategoryId, setEditingCategoryId] = useState(null);
   const [updatedCategoryType, setUpdatedCategoryType] = useState("");
-  const [updatedSubCategoryType, setUpdatedSubCategoryType] = useState("");
-  const [updatedSubcategories, setUpdatedSubcategories] = useState([]);
-  const [category, setCategory] = useState({});
-  const [newCategoryName, setNewCategoryName] = useState("");
+  const [updatedSubCategories, setUpdatedSubCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-  const [existingCategories, setExistingCategories] = useState([]);
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-crops`)
+    fetch(`http://localhost:5000/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
-        setCropCategories(data);
-        const uniqueCategories = [
-          ...new Set(data.map((category) => category.categoryType)),
-        ];
-        const filteredCategories = uniqueCategories.filter(
-          (category) => category !== ""
-        );
-        setExistingCategories(filteredCategories);
+        setCategories(data);
+        setExistingCategories(data);
       })
       .catch((error) => setError(error.message));
   }, []);
+
   const handleAddCropCategory = (event) => {
     event.preventDefault();
-    if (categoryType === "new") {
-      fetch(`http://localhost:5000/api/add-crop`, {
+    if (selectedCategory) {
+      fetch(`http://localhost:5000/api/add-category`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          categoryType: newCategoryName,
-          subCategoryType,
-        }),
+        body: JSON.stringify({ categoryType: selectedCategory, subCategories }),
       })
         .then((response) => response.json())
         .then((data) => {
-          setCropCategories([...cropCategories, data]);
-          setCategoryType("");
-          setNewCategoryName("");
-          setSubCategoryType("");
+          const existingCategoryIndex = categories.findIndex(
+            (category) => category._id === data._id
+          );
+          if (existingCategoryIndex !== -1) {
+            categories[existingCategoryIndex] = data;
+          } else {
+            setCategories([...categories, data]);
+          }
+          setSubCategories([]);
           setSuccess("Crop category added successfully!");
         })
         .catch((error) => setError(error.message));
     } else {
-      fetch(`http://localhost:5000/api/add-crop`, {
+      fetch(`http://localhost:5000/api/add-category`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ categoryType, subCategoryType }),
+        body: JSON.stringify({ categoryType, subCategories }),
       })
         .then((response) => response.json())
         .then((data) => {
-          setCropCategories([...cropCategories, data]);
+          setCategories([...categories, data]);
           setCategoryType("");
-          setSubCategoryType("");
+          setSubCategories([]);
           setSuccess("Crop category added successfully!");
         })
         .catch((error) => setError(error.message));
     }
   };
-  const handleEditCategory = (id, categoryType, subCategoryType) => {
+
+  const handleEditCategory = (id, categoryType, subCategories) => {
     setEditingCategoryId(id);
     setUpdatedCategoryType(categoryType);
-    setUpdatedSubCategoryType(subCategoryType);
+    setUpdatedSubCategories(subCategories);
   };
 
   const handleSaveEditCategory = (id) => {
-    fetch(`http://localhost:5000/api/update-crop/${id}`, {
+    fetch(`http://localhost:5000/api/update-category/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         categoryType: updatedCategoryType,
-        subCategoryType: updatedSubCategoryType,
+        subCategories: updatedSubCategories,
       }),
     })
       .then((response) => response.json())
       .then((data) => {
-        setCropCategories(
-          cropCategories.map((category) =>
+        setCategories(
+          categories.map((category) =>
             category._id === id
               ? {
                   ...category,
                   categoryType: updatedCategoryType,
-                  subCategoryType: updatedSubCategoryType,
+                  subCategories: updatedSubCategories,
                 }
               : category
           )
         );
         setEditingCategoryId(null);
         setUpdatedCategoryType("");
-        setUpdatedSubCategoryType("");
+        setUpdatedSubCategories([]);
         setSuccess("Crop category updated successfully!");
       })
       .catch((error) => setError(error.message));
   };
-  const handleUpdateSubcategory = (event, subcategoryId) => {
-    const updatedSubcategory = event.target.value;
-    const updatedSubcategories = category.subCategories.map((subcategory) => {
-      if (subcategory._id === subcategoryId) {
-        return { ...subcategory, subCategoryType: updatedSubcategory };
-      }
-      return subcategory;
-    });
-    setUpdatedSubcategories(updatedSubcategories);
-  };
+
   const handleDeleteCropCategory = (id) => {
-    fetch(`http://localhost:5000/api/delete-crop/${id}`, { method: "DELETE" })
+    fetch(`http://localhost:5000/api/delete-category/${id}`, {
+      method: "DELETE",
+    })
       .then((response) => response.json())
       .then((data) => {
-        setCropCategories(
-          cropCategories.filter((category) => category._id !== id)
-        );
+        setCategories(categories.filter((category) => category._id !== id));
         setSuccess("Crop category deleted successfully!");
       })
       .catch((error) => setError(error.message));
@@ -186,25 +175,29 @@ const ManageCropCategory = () => {
               marginBottom: 5,
             }}
           >
-            <TextField
-              select
-              value={categoryType}
-              onChange={(event) => setCategoryType(event.target.value)}
-              size="small"
-              sx={{ width: "50%" }}
-            >
-              <MenuItem value="">Select Category</MenuItem>
-              {existingCategories.map((category) => (
-                <MenuItem key={category} value={category}>
-                  {category}
-                </MenuItem>
-              ))}
-              <MenuItem value="new">Add New Category</MenuItem>
-            </TextField>
-            {categoryType === "new" && (
+            <FormControl sx={{ width: "50%" }}>
+              <InputLabel id="demo-simple-select-label">
+                Select Category
+              </InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={selectedCategory}
+                label="Select Category"
+                onChange={(event) => setSelectedCategory(event.target.value)}
+              >
+                <MenuItem value="">Create New Category</MenuItem>
+                {existingCategories.map((category) => (
+                  <MenuItem key={category._id} value={category.categoryType}>
+                    {category.categoryType}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            {selectedCategory === "" && (
               <TextField
-                value={newCategoryName}
-                onChange={(event) => setNewCategoryName(event.target.value)}
+                value={categoryType}
+                onChange={(event) => setCategoryType(event.target.value)}
                 size="small"
                 sx={{ width: "50%" }}
               />
@@ -218,11 +211,13 @@ const ManageCropCategory = () => {
                 color: "gray",
               }}
             >
-              Subcategory Type
+              Subcategories
             </Typography>
             <TextField
-              value={subCategoryType}
-              onChange={(event) => setSubCategoryType(event.target.value)}
+              value={subCategories.join(", ")}
+              onChange={(event) =>
+                setSubCategories(event.target.value.split(", "))
+              }
               size="small"
               sx={{ width: "50%" }}
             />
@@ -237,31 +232,28 @@ const ManageCropCategory = () => {
         </Box>
       </form>
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {cropCategories.map((category) => (
+        {categories.map((category) => (
           <Paper
             sx={{ padding: 2, background: colors.background3 }}
             elevation={2}
             key={category._id}
           >
             <Box>
-              {category.subCategories.map((subcategory) => (
-                <Typography
-                  key={subcategory._id}
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.subtitle,
-                    fontWeight: 600,
-                    color: colors.primary_dark,
-                  }}
-                >
-                  {subcategory.subCategoryType}
-                </Typography>
-              ))}
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                }}
+              >
+                {category.categoryType}
+              </Typography>
             </Box>
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
               {category.subCategories.map((subcategory) => (
                 <Typography
-                  key={subcategory._id}
+                  key={subcategory}
                   sx={{
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
@@ -269,11 +261,110 @@ const ManageCropCategory = () => {
                     color: colors.text,
                   }}
                 >
-                  -
+                  - {subcategory}
                 </Typography>
               ))}
-              <Typography>{category.categoryType}</Typography>
             </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "space-between",
+              }}
+            >
+              <Button
+                variant="contained"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  backgroundImage: colors.button,
+                }}
+                onClick={() =>
+                  handleEditCategory(
+                    category._id,
+                    category.categoryType,
+                    category.subCategories
+                  )
+                }
+              >
+                Edit
+              </Button>
+              <Button
+                variant="contained"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  backgroundImage: colors.button,
+                }}
+                onClick={() => handleDeleteCropCategory(category._id)}
+              >
+                Delete
+              </Button>
+            </Box>
+            {editingCategoryId === category._id && (
+              <form onSubmit={(event) => handleSaveEditCategory(category._id)}>
+                <Box sx={{ display: "flex", flexDirection: "column" }}>
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        marginBottom: 1,
+                        color: "gray",
+                      }}
+                    >
+                      Category Type
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 2,
+                      marginBottom: 5,
+                    }}
+                  >
+                    <TextField
+                      value={updatedCategoryType}
+                      onChange={(event) =>
+                        setUpdatedCategoryType(event.target.value)
+                      }
+                      size="small"
+                      sx={{ width: "50%" }}
+                    />
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        marginBottom: 1,
+                        color: "gray",
+                      }}
+                    >
+                      Subcategories
+                    </Typography>
+                    <TextField
+                      value={updatedSubCategories.join(", ")}
+                      onChange={(event) =>
+                        setUpdatedSubCategories(event.target.value.split(", "))
+                      }
+                      size="small"
+                      sx={{ width: "50%" }}
+                    />
+                    <Button
+                      variant="contained"
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        backgroundImage: colors.button,
+                      }}
+                      type="submit"
+                    >
+                      Save
+                    </Button>
+                  </Box>
+                </Box>
+              </form>
+            )}
           </Paper>
         ))}
       </Box>

@@ -70,29 +70,35 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [state, setState] = useState("");
   const [taluka, setTaluka] = useState("");
   const [village, setVillage] = useState("");
-
+  const [areaUnit, setAreaUnit] = useState("");
   const theme = useTheme();
-  const [selectedFiles, setSelectedFiles] = useState([]);
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
   const [selectedAreaUnit, setSelectedAreaUnit] = useState("");
+  const [subCategory, setSubCategory] = useState("");
+  const [subCategories, setSubCategories] = useState([]);
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [selectedSubCategory, setSelectedSubCategory] = useState("");
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await fetch(`${url}/api/get-crops`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch categories");
-        }
-        const data = await response.json();
-        setCategories(data.map((crop) => crop.categoryType));
-      } catch (error) {
-        console.error("Error fetching categories:", error);
-      }
-    };
-
-    fetchCategories();
+    fetch(`http://localhost:5000/api/get-categories`)
+      .then((response) => response.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((error) => console.error(error));
   }, []);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const category = categories.find(
+        (category) => category.categoryType === selectedCategory
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+    }
+  }, [selectedCategory]);
 
   const handleChange = (event) => {
     const { target } = event;
@@ -104,7 +110,19 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
         setVillage(value);
         break;
       case "category":
-        setSelectedCategory(value);
+        setCategory(value);
+        const selectedCategory = categories.find(
+          (categoryData) => categoryData.categoryType === value
+        );
+        if (selectedCategory) {
+          setSubCategories(selectedCategory.subCategories);
+        } else {
+          setSubCategories([]);
+        }
+        break;
+      case "subCategory":
+        setSubCategory(value);
+
         break;
       case "area":
         setArea(value);
@@ -135,6 +153,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     formData.append("contactNumber", userData.phoneNumber);
     formData.append("user", userData?._id);
     formData.append("category", selectedCategory);
+    formData.append("subCategory", selectedSubCategory);
     selectedFiles.forEach((file) => {
       formData.append("photos", file);
     });
@@ -360,12 +379,46 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                     labelId="demo-simple-select-label"
                     id="demo-simple-select"
                     value={selectedCategory}
-                    onChange={handleChange}
-                    name="category"
+                    onChange={(event) =>
+                      setSelectedCategory(event.target.value)
+                    }
                   >
-                    {categories.map((name) => (
-                      <MenuItem key={name} value={name}>
-                        <ListItemText primary={name} />
+                    {categories.map((category) => (
+                      <MenuItem
+                        key={category._id}
+                        value={category.categoryType}
+                      >
+                        {category.categoryType}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                    color: colors.primary_dark,
+                  }}
+                >
+                  Select Subcategory
+                </Typography>
+                <FormControl size="small">
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={selectedSubCategory}
+                    onChange={(event) =>
+                      setSelectedSubCategory(event.target.value)
+                    }
+                  >
+                    {subCategories.map((subcategory) => (
+                      <MenuItem key={subcategory} value={subcategory}>
+                        {subcategory}
                       </MenuItem>
                     ))}
                   </Select>
