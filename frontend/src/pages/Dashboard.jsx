@@ -79,13 +79,15 @@ import { url } from "../ConstUrl/Url";
 import PurchasedPlansSeller from "./PurchasedPlansSeller";
 import SignUp from "../auth/SignUp";
 import LanguageSelector from "../language/LanguageSelector";
+import FreePlans from "./AdminPages/FreePlans";
+import ManageDashboard from "./AdminPages/ManageDashboard";
 
 const StyledButton = styled(Button)({
   display: "flex",
   justifyContent: "center",
   gap: "8px",
   backgroundImage: colors.button,
-  borderRadius:20
+  borderRadius: 20,
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
@@ -290,10 +292,28 @@ function ToolbarActionsSearch({
                 sx: { width: "65%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
               }}
             >
-               <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', marginTop:5, marginBottom:5}}>
-                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:30, color:colors.primary_dark}}>SignUp into KrushiSetu</Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: 5,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    fontSize: 30,
+                    color: colors.primary_dark,
+                  }}
+                >
+                  SignUp into KrushiSetu
+                </Typography>
               </Box>
-              <DialogContent sx={{overflow:'hidden'}}>
+              <DialogContent sx={{ overflow: "hidden" }}>
                 <SignUp /> {/* Render Signup inside popup */}
               </DialogContent>
             </Dialog>
@@ -316,7 +336,7 @@ function ToolbarActionsSearch({
                 sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
               }}
             >
-              <DialogContent sx={{overflow:'hidden'}}>
+              <DialogContent sx={{ overflow: "hidden" }}>
                 <LanguageSelector />
               </DialogContent>
             </Dialog>
@@ -411,26 +431,30 @@ function ToolbarActionsSearch({
         }}
       >
         <Box>
-        <IconButton
-              title={t("changeLanguage")}
-              onClick={handleOpenLanguage}
-            >
-              <GTranslate style={{ color: colors.primary_dark }} />
-            </IconButton>
+          <IconButton title={t("changeLanguage")} onClick={handleOpenLanguage}>
+            <GTranslate style={{ color: colors.primary_dark }} />
+          </IconButton>
 
-            <Dialog
-              open={isOpen}
-              onClose={handleCloseLanguage}
-              fullWidth
-              maxWidth={false}
-              PaperProps={{
-                sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
-              }}
-            >
-              <DialogContent sx={{overflow:'hidden'}}>
-                <LanguageSelector />
-              </DialogContent>
-            </Dialog>
+          <Dialog
+            open={isOpen}
+            onClose={handleCloseLanguage}
+            fullWidth
+            maxWidth={false}
+            PaperProps={{
+              sx: {
+                width: "60%",
+                maxWidth: "none",
+                margin: "auto",
+                overflow: "hidden",
+                borderRadius: 5,
+                backgroundImage: colors.button2,
+              },
+            }}
+          >
+            <DialogContent sx={{ overflow: "hidden" }}>
+              <LanguageSelector />
+            </DialogContent>
+          </Dialog>
         </Box>
         <Divider orientation="vertical" flexItem />
         {/* admin dashboard */}
@@ -447,7 +471,6 @@ function ToolbarActionsSearch({
                 />
               </Box>
             )}
-            
 
             <Button
               variant="contained"
@@ -455,7 +478,7 @@ function ToolbarActionsSearch({
                 backgroundImage: colors.button,
                 gap: 1,
                 fontFamily: fonts.poppins,
-                borderRadius:20
+                borderRadius: 20,
               }}
               onClick={() => {
                 onUpgradePlansClick();
@@ -538,7 +561,6 @@ function ToolbarActionsSearch({
                     >
                       {userDetails?.email}
                     </Typography>
-
                   </Box>
                   <Divider />
 
@@ -834,6 +856,16 @@ const Dashboard = (props) => {
             title: t("managePlans"),
             icon: <CardMembershipIcon />,
           },
+          {
+            segment: "free-plans",
+            title: "Free Plans",
+            icon: <CardMembershipIcon />,
+          },
+          {
+            segment: "manage-dashboard",
+            title: "Manage Dashboard",
+            icon: <DashboardIcon />,
+          },
         ]
       : [
           ...(isSeller
@@ -926,6 +958,11 @@ const Dashboard = (props) => {
         return isAdmin ? <ManageCropCategory /> : <Home />;
       case "/manage-plans":
         return isAdmin ? <ManagePlans /> : <Home />;
+      case "/free-plans":
+        return isAdmin ? <FreePlans /> : <Home />;
+      case "/manage-dashboard":
+        return isAdmin ? <ManageDashboard /> : <Home />;
+      case "/view-plot":
       case "/list-buyers":
         return isAdmin ? <ListBuyers userData={userDataMongoDb} /> : <Home />;
       case "/list-sellers":

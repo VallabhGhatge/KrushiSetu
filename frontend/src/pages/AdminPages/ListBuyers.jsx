@@ -17,6 +17,11 @@ import {
   TableHead,
   TableRow,
   Typography,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import {
@@ -27,6 +32,8 @@ import {
 } from "@mui/icons-material";
 import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
+import PurchasedPlansComponent from "./PurchasedPlansComponent";
+import PlanPurchaseHistoryModal from "./PlanPurchaseHistoryModal";
 
 const style = {
   position: "absolute",
@@ -39,6 +46,7 @@ const style = {
   boxShadow: 24,
   p: 4,
 };
+
 const ListBuyers = (userData) => {
   const userId = userData?._id;
   const [buyers, setBuyers] = useState([]);
@@ -50,9 +58,13 @@ const ListBuyers = (userData) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedBuyerId, setSelectedBuyerId] = useState(null);
   const [open, setOpen] = React.useState(false);
+  const [openplans, setOpenplans] = useState(false);
+  const [purchasedPlans, setPurchasedPlans] = useState([]);
+  const [planPurchaseHistory, setPlanPurchaseHistory] = useState([]);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
@@ -71,6 +83,20 @@ const ListBuyers = (userData) => {
 
     fetchBuyers();
   }, []);
+
+  const handleViewPurchasedPlans = async (userId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/users/${userId}/plan-purchase-history`
+      );
+      const data = await response.json();
+      setPlanPurchaseHistory(data.planPurchaseHistory);
+      setOpenplans(true);
+      setSelectedBuyerId(userId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   if (loading) {
     return (
@@ -169,11 +195,14 @@ const ListBuyers = (userData) => {
 
   const handleUpdateNoOfContacts = async () => {
     try {
-      const response = await fetch(`${url}/api/users/${selectedBuyer._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
-      });
+      const response = await fetch(
+        `http://localhost:5000/api/users/${selectedBuyer._id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
+        }
+      );
       if (response.ok) {
         setBuyers(
           buyers.map((b) =>
@@ -190,18 +219,11 @@ const ListBuyers = (userData) => {
       console.error("Error updating No Of Contacts:", error);
     }
   };
+
   const handleViewPurchasedPlots = (userId) => {
     handleOpen();
     setIsPopupOpen(true);
     setSelectedBuyerId(userId);
-    // condition if isPopupOpen false then
-  };
-
-  const handleViewPurchasedPlans = (userId) => {
-    handleOpen();
-    setIsPopupOpen(true);
-    setSelectedBuyerId(userId);
-    // condition if isPopupOpen false then
   };
 
   return (
@@ -211,21 +233,13 @@ const ListBuyers = (userData) => {
           sx={{
             fontFamily: fonts.poppins,
             fontWeight: 600,
-            fontSize: size.title,
+            fontSize: 24,
             color: colors.primary_dark,
             marginBottom: 4,
           }}
         >
           Buyer Lists
         </Typography>
-
-        {/* <Box sx={{ display: "flex", justifyContent: "space-between", paddingLeft:10,paddingRight:10 }}>
-          <Typography>Name</Typography>
-          <Typography>Email</Typography>
-          <Typography>Contact</Typography>
-          <Typography>Address</Typography>
-          <Typography>Plan Details</Typography>
-        </Box> */}
 
         {buyers.length > 0 ? (
           <Box
@@ -428,6 +442,10 @@ const ListBuyers = (userData) => {
                         </Button>
                       </Box>
                     </Paper>
+                    <CardMembership
+                      onClick={() => handleViewPurchasedPlans(buyer._id)}
+                      sx={{ color: colors.primary_dark }}
+                    />
                   </Box>
                 )}
               </Popup>
@@ -437,7 +455,7 @@ const ListBuyers = (userData) => {
           <Typography
             sx={{
               fontFamily: fonts.poppins,
-              fontSize: size.formLabel,
+              fontSize: 18,
               color: colors.primary_dark,
             }}
           >
@@ -470,6 +488,32 @@ const ListBuyers = (userData) => {
                   setIsPopupOpen(false);
                   setSelectedBuyerId(null);
                 }}
+              />
+            </Box>
+          </Fade>
+        </Modal>
+      </div>
+
+      <div>
+        <Modal
+          aria-labelledby="transition-modal-title"
+          aria-describedby="transition-modal-description"
+          open={openplans}
+          onClose={() => setOpenplans(false)}
+          closeAfterTransition
+          slots={{ backdrop: Backdrop }}
+          slotProps={{
+            backdrop: {
+              timeout: 500,
+            },
+          }}
+        >
+          <Fade in={openplans}>
+            <Box sx={{ padding: 2 }}>
+              <PlanPurchaseHistoryModal
+                buyerId={selectedBuyerId}
+                isOpen={openplans}
+                onClose={() => setOpenplans(false)}
               />
             </Box>
           </Fade>

@@ -1,24 +1,24 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { Box, Typography, Paper, Button, Skeleton } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
+import { url } from "../../ConstUrl/Url";
 
 const PurchasedPlansComponent = ({ userId }) => {
-  const [purchasedPlans, setPurchasedPlans] = useState([]);
+  const [buyer, setBuyer] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPurchasedPlans = async () => {
+    const fetchBuyer = async () => {
       try {
         const response = await fetch(
-          `${url}/api/user/${userId}/purchased-plans-details`
+          `${url}/api/users/get-user-by-id/${userId}`
         );
         if (!response.ok) {
-          throw new Error("Failed to fetch purchased plans");
+          throw new Error("Failed to fetch buyer");
         }
         const data = await response.json();
-        setPurchasedPlans(data.purchasedPlans);
+        setBuyer(data);
       } catch (error) {
         setError(error.message);
       } finally {
@@ -26,7 +26,7 @@ const PurchasedPlansComponent = ({ userId }) => {
       }
     };
 
-    fetchPurchasedPlans();
+    fetchBuyer();
   }, [userId]);
 
   if (loading) {
@@ -58,10 +58,10 @@ const PurchasedPlansComponent = ({ userId }) => {
       >
         Purchased Plans
       </Typography>
-      {purchasedPlans.length > 0 ? (
+      {buyer.purchasedPlans.length > 0 ? (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {purchasedPlans.map((plan) => (
-            <Paper key={plan.planId} elevation={4} sx={{ padding: 2 }}>
+          {buyer.purchasedPlans.map((plan) => (
+            <Paper key={plan._id} elevation={4} sx={{ padding: 2 }}>
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
@@ -70,27 +70,7 @@ const PurchasedPlansComponent = ({ userId }) => {
                   marginBottom: 1,
                 }}
               >
-                {plan.name}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: 16,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
-                }}
-              >
-                Discounted Price: {plan.discountedPrice}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: 16,
-                  color: colors.primary_dark,
-                  marginBottom: 1,
-                }}
-              >
-                Contacts: {plan.contacts}
+                Plan ID: {plan.planId}
               </Typography>
               <Typography
                 sx={{
@@ -102,6 +82,7 @@ const PurchasedPlansComponent = ({ userId }) => {
               >
                 Purchase Date: {plan.purchaseDate}
               </Typography>
+              <PlanDetails planId={plan.planId} />
             </Paper>
           ))}
         </Box>
@@ -117,6 +98,94 @@ const PurchasedPlansComponent = ({ userId }) => {
           No purchased plans found.
         </Typography>
       )}
+    </Box>
+  );
+};
+
+const PlanDetails = ({ planId }) => {
+  const [plan, setPlan] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchPlan = async () => {
+      try {
+        console.log("planId:", planId);
+        const response = await fetch(
+          `http://localhost:5000/api/plans/${planId}`
+        );
+        console.log("response:", response);
+        if (!response.ok) {
+          throw new Error("Failed to fetch ");
+        }
+        const data = await response.json();
+        console.log("data:", data);
+        setPlan(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlan();
+  }, [planId]);
+
+  if (loading) {
+    return (
+      <Skeleton
+        variant="text"
+        sx={{ width: 200, height: 40, marginBottom: 1 }}
+      />
+    );
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
+
+  return (
+    <Box>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: 16,
+          color: colors.primary_dark,
+          marginBottom: 1,
+        }}
+      >
+        Plan Name: {plan.name}
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: 16,
+          color: colors.primary_dark,
+          marginBottom: 1,
+        }}
+      >
+        Original Price: {plan.originalPrice}
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: 16,
+          color: colors.primary_dark,
+          marginBottom: 1,
+        }}
+      >
+        Discounted Price: {plan.discountedPrice}
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: 16,
+          color: colors.primary_dark,
+          marginBottom: 1,
+        }}
+      >
+        Contacts: {plan.contacts}
+      </Typography>
     </Box>
   );
 };

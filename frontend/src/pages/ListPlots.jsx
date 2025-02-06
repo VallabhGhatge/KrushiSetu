@@ -148,7 +148,8 @@ const ListPlots = ({ userData, setUserData }) => {
   // Fetch data from the backend
   useEffect(() => {
     // Construct the URL dynamically
-    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
@@ -169,6 +170,18 @@ const ListPlots = ({ userData, setUserData }) => {
         }
       })
       .then((data) => {
+        // *************************test purpose for sponser*********************************************
+        plots.sort((a, b) => {
+          if (a.sponsoredHoursRemaining > b.sponsoredHoursRemaining) {
+            return -1;
+          } else if (a.sponsoredHoursRemaining < b.sponsoredHoursRemaining) {
+            return 1;
+          } else {
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          }
+        });
+        // **********************************************************************
+
         setPlots(data.paginatedPlots);
         setPageData(data);
       })
@@ -1189,7 +1202,6 @@ const ListPlots = ({ userData, setUserData }) => {
                       p: 2,
                     }}
                   >
-
                     {/* Conditional Rendering */}
 
                     {userData?.role == "Seller" ? (
