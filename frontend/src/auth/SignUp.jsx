@@ -150,12 +150,7 @@ const SignUp = () => {
         marginBottom:5
       }}
     >
-      <Paper
-        elevation={3}
-        sx={{
-          padding: 5,
-        }}
-      >
+      
         <Box
           sx={{
             display: "flex",
@@ -447,7 +442,7 @@ const SignUp = () => {
             </Box>
           </Box>
         </Box>
-      </Paper>
+      
     </Box>
   );
 };

@@ -40,7 +40,7 @@ const ManagePlans = () => {
   };
   return (
     <Box sx={{ width: '100%' }}>
-    <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+    <Box sx={{ borderBottom: 1, borderColor: 'divider', display:"flex", flexDirection:'row', justifyContent:'center' }}>
       <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
         <Tab label="Buyers Plan" {...a11yProps(0)} />
         <Tab label="Sellers Plan" {...a11yProps(1)} />
