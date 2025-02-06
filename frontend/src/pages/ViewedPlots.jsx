@@ -5,7 +5,6 @@ import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 
-
 const ViewedPlots = ({ userData }) => {
   console.log("user data for purchasedPlots", userData);
   const userId = userData?._id;
@@ -174,7 +173,7 @@ const ViewedPlots = ({ userData }) => {
                     alignItems: "center",
                     justifyContent: "space-between",
                     marginTop: 2,
-                    marginBottom:2
+                    marginBottom: 2,
                   }}
                 >
                   <Typography
@@ -186,10 +185,28 @@ const ViewedPlots = ({ userData }) => {
                   >
                     Price: ₹ {plot.amount}
                   </Typography>
-                  <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, fontWeight:600}}>{plot.contactNumber}</Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      fontWeight: 600,
+                    }}
+                  >
+                    {plot.contactNumber}
+                  </Typography>
                 </Box>
-                <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel}}>
-                  <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.primary_dark}}>Purchase Date:</Typography>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    Purchase Date:
+                  </Typography>
                   {new Date(plot.purchaseDate).toLocaleString("en-US", {
                     year: "numeric",
                     month: "long",

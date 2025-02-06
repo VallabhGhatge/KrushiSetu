@@ -1,5 +1,5 @@
+import React, { useState, useEffect } from "react";
 import { Box, Paper, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
@@ -11,17 +11,16 @@ const PurchasedPlansSeller = ({ userData }) => {
 
   useEffect(() => {
     if (userId) {
-      const fetchPurchasedPlans = async () => {
+      const fetchPurchasedSellerPlans = async () => {
         try {
           const response = await fetch(
-            `${url}/api/users/${userId}/seller-plan-purchase-history`
+            `http://localhost:5000/api/users/${userId}/purchased-seller-plans`
           );
           if (!response.ok) {
-            throw new Error("Failed to fetch purchased plans details");
+            throw new Error("Failed to fetch purchased seller plans details");
           }
           const data = await response.json();
-          setPlansData(data.plansData);
-          console.log("seller plans", data);
+          setPlansData(data);
           setLoading(false);
         } catch (err) {
           console.error(err);
@@ -30,7 +29,7 @@ const PurchasedPlansSeller = ({ userData }) => {
         }
       };
 
-      fetchPurchasedPlans();
+      fetchPurchasedSellerPlans();
     }
   }, [userId]);
 
@@ -39,94 +38,111 @@ const PurchasedPlansSeller = ({ userData }) => {
 
   return (
     <Box sx={{ margin: "20px" }}>
-    <Box sx={{ marginBottom: 5 }}>
-      <Typography
-        sx={{
-          fontFamily: "Poppins, sans-serif",
-          fontSize: "24px",
-          color: "#2C3E50",
-          fontWeight: 600,
-        }}
-      >
-        Purchased Plans
-      </Typography>
-    </Box>
-
-    <Box>
-      <Typography
-        sx={{
-          fontFamily: "Poppins, sans-serif",
-          fontSize: "18px",
-          fontWeight: 600,
-          marginBottom: 2,
-        }}
-      >
-        Total Number Of Contacts: {userData.noOfContacts}
-      </Typography>
-
-      {plansData.purchasedPlans.length === 0 ? (
-        <Typography sx={{ fontFamily: "Poppins, sans-serif", fontSize: "16px" }}>
-          No plans purchased yet.
-        </Typography>
-      ) : (
-        <Box
+      <Box sx={{ marginBottom: 5 }}>
+        <Typography
           sx={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: 3,
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            color: colors.primary_dark,
+            fontWeight: 600,
           }}
         >
-          {plansData.PurchasedPlans.map((plan) => (
-            <Paper
-              key={plan.planId}
-              elevation={5}
-              sx={{
-                padding: "20px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                borderRadius: "12px",
-                width: "280px",
-                minHeight: "200px",
-                backgroundColor: "#FFFFFF",
-                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontSize: "20px",
-                  color: "#2C3E50",
-                  fontWeight: 600,
-                  marginBottom: "8px",
-                }}
-              >
-                {plan.name}
-              </Typography>
-              <Typography sx={{ fontSize: "16px", marginBottom: "4px" }}>
-                <strong>Discounted Price:</strong> ${plan.discountedPrice}
-              </Typography>
-              <Typography sx={{ fontSize: "16px", marginBottom: "4px" }}>
-                <strong>Hours:</strong> {plan.contacts}
-              </Typography>
-              <Typography sx={{ fontSize: "14px", color: "#7F8C8D" }}>
-                <strong>Purchase Date:</strong>{" "}
-                {new Date(plan.purchaseDate).toLocaleString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                  hour: "numeric",
-                  minute: "numeric",
-                  hour12: true,
-                })}
-              </Typography>
-            </Paper>
-          ))}
-        </Box>
-      )} 
+          Purchased Seller Plans
+        </Typography>
+      </Box>
+
+      <Box>
+        {plansData.purchasedSellerPlans.length === 0 ? (
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            No seller plans purchased yet.
+          </Typography>
+        ) : (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column", // Stack cards one below another
+              width: "100%",
+              gap: 2,
+            }}
+          >
+            {plansData.purchasedSellerPlans.map((plan) => (
+              <Box key={plan.planId} sx={{ width: "100%" }}>
+                <Paper
+                  elevation={5}
+                  sx={{
+                    paddingY: 2,
+                    paddingX: 4,
+                    display: "flex",
+                    flexDirection: "row", // Arrange items in one line
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    borderRadius: 4,
+                    width: "100%", // Make the card full width
+                    whiteSpace: "nowrap", // Prevent text wrapping
+                    overflow: "hidden", // Hide overflow content
+                    textOverflow: "ellipsis", // Show "..." if text overflows
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.title,
+                      color: colors.primary_dark,
+                      fontWeight: 600,
+                      flexShrink: 0, // Prevents text from shrinking
+                    }}
+                  >
+                    {plan.name}
+                  </Typography>
+                  <Typography
+                    sx={{ fontFamily: fonts.poppins, fontSize: size.text }}
+                  >
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                    >
+                      {" "}
+                      Discounted Price
+                    </Typography>{" "}
+                    ${plan.discountedPrice}
+                  </Typography>
+                  <Typography
+                    sx={{ fontFamily: fonts.poppins, fontSize: size.text }}
+                  >
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                    >
+                      {" "}
+                      Sponsored Hours
+                    </Typography>{" "}
+                    {plan.sponseredHrs}
+                  </Typography>
+                  <Typography
+                    sx={{ fontFamily: fonts.poppins, fontSize: size.text }}
+                  >
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+                    >
+                      {" "}
+                      Purchase Date
+                    </Typography>
+                    {new Date(plan.purchaseDate).toLocaleString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "numeric",
+                      hour12: true,
+                    })}
+                  </Typography>
+                </Paper>
+              </Box>
+            ))}
+          </Box>
+        )}
+      </Box>
     </Box>
-  </Box>
   );
 };
 

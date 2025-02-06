@@ -122,7 +122,8 @@ const Search = ({ userData, keyword, setUserData }) => {
     }));
 
     try {
-      let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
+      // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
+      let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
 
       const response = await fetch(URI);
 
@@ -852,7 +853,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     </Typography>
                     <Typography
                       sx={{
-                        fontSize:12,
+                        fontSize: 12,
                         fontFamily: fonts.poppins,
                       }}
                     >
@@ -866,7 +867,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         fontFamily: fonts.poppins,
                         color: colors.primary_dark,
                         fontWeight: 600,
-                        fontSize:30
+                        fontSize: 30,
                       }}
                     >
                       ₹{plot.amount || "N/A"}
@@ -921,12 +922,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                     </Box>
                   </>
                 ) : userData?.purchasedPlots?.includes(plot._id) ? (
-                  <Typography>{plot.contactNumber || "no phone number"}</Typography>
+                  <Typography>
+                    {plot.contactNumber || "no phone number"}
+                  </Typography>
                 ) : (
                   <Button
                     variant="contained"
                     size="small"
-                    sx={{ backgroundImage: colors.button, width:'100%', borderRadius:5 }}
+                    sx={{
+                      backgroundImage: colors.button,
+                      width: "100%",
+                      borderRadius: 5,
+                    }}
                     onClick={() => handleGetContact(plot)}
                   >
                     Get Contact
