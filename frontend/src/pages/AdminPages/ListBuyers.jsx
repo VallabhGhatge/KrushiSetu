@@ -17,11 +17,6 @@ import {
   TableHead,
   TableRow,
   Typography,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import {
@@ -443,7 +438,7 @@ const ListBuyers = (userData) => {
                       </Box>
                     </Paper>
                     <CardMembership
-                      onClick={() => handleViewPurchasedPlans(buyer._id)}
+                      onClick={() => handleViewPurchasedPlans(selectedBuyer._id)}
                       sx={{ color: colors.primary_dark }}
                     />
                   </Box>

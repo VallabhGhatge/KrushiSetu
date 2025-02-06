@@ -4,6 +4,7 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import BuyersPlan from "./BuyersPlan";
 import SellerPlan from "./SellerPlan";
+import FreePlans from "./FreePlans";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -44,6 +45,7 @@ const ManagePlans = () => {
         >
           <Tab label="Buyers Plan" {...a11yProps(0)} />
           <Tab label="Sellers Plan" {...a11yProps(1)} />
+          <Tab label="Free Plans" {...a11yProps(2)} />
         </Tabs>
       </Box>
       <TabPanel value={value} index={0}>
@@ -51,6 +53,9 @@ const ManagePlans = () => {
       </TabPanel>
       <TabPanel value={value} index={1}>
         <SellerPlan />
+      </TabPanel>
+      <TabPanel value={value} index={2}>
+        <FreePlans/>
       </TabPanel>
     </Box>
   );
