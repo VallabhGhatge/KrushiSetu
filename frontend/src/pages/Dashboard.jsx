@@ -856,11 +856,11 @@ const Dashboard = (props) => {
             title: t("managePlans"),
             icon: <CardMembershipIcon />,
           },
-          {
-            segment: "free-plans",
-            title: "Free Plans",
-            icon: <CardMembershipIcon />,
-          },
+          // {
+          //   segment: "free-plans",
+          //   title: "Free Plans",
+          //   icon: <CardMembershipIcon />,
+          // },
           {
             segment: "manage-dashboard",
             title: "Manage Dashboard",
