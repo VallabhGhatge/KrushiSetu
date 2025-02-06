@@ -22,8 +22,6 @@ const LanguageSelector = () => {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        // height:'100vh',
-        // backgroundImage:colors.button1,
         margin:20
       }}
     >
@@ -59,7 +57,7 @@ const LanguageSelector = () => {
               fontSize: 20,
               padding: 1,
               gap:2,
-              borderRadius:4
+              borderRadius:5
             }}
           >
             <img
@@ -80,7 +78,7 @@ const LanguageSelector = () => {
               fontSize: 20,
               padding: 1,
               gap:2,
-              borderRadius:4
+              borderRadius:5
             }}
           >
             <img
@@ -102,7 +100,7 @@ const LanguageSelector = () => {
               fontSize: 20,
               padding: 1,
               gap:2,
-              borderRadius:4
+              borderRadius:5
             }}
           >
             <img

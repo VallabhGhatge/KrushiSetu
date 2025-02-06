@@ -10,6 +10,12 @@ import {
   Modal,
   Paper,
   Skeleton,
+  Tab,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
   Typography,
   Table,
   TableHead,
@@ -221,7 +227,7 @@ const ListBuyers = (userData) => {
   };
 
   return (
-    <Box sx={{ background: colors.background3 }}>
+    <Box>
       <Box sx={{ margin: "20px" }}>
         <Typography
           sx={{
@@ -246,187 +252,204 @@ const ListBuyers = (userData) => {
               gap: 2,
             }}
           >
-            {buyers.map((buyer) => (
-              <Box key={buyer._id} sx={{ width: "100%" }}>
-                <Paper
-                  sx={{
-                    // backgroundImage: colors.button1,
-                    borderRadius: 3,
-                  }}
-                >
-                  <Box
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell
                     sx={{
-                      padding: 2,
-                      display: "flex",
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                      alignItems: "center",
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
                     }}
                   >
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: 18,
-                        color: colors.primary_dark,
-                        fontWeight: 600,
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "center",
-                        gap: 1,
-                      }}
-                    >
-                      <Avatar sx={{ width: 40, height: 40 }} />
+                    Profile
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Name
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Email
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Contact
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Address
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    No Of Contacts
+                  </TableCell>
+                  <TableCell
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      fontWeight: 600,
+                    }}
+                  >
+                    Actions
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {buyers.map((buyer, index) => (
+                  <TableRow key={index}>
+                    <TableCell>
+                      <Avatar>{buyer.firstName[0]}</Avatar>
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
                       {buyer.firstName} {buyer.lastName}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: 16,
-                        color: colors.primary_dark,
-                      }}
-                    >
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
                       {buyer.email}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: 16,
-                        color: colors.primary_dark,
-                      }}
-                    >
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
                       {buyer.phoneNumber}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: 16,
-                        color: colors.primary_dark,
-                      }}
-                    >
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
                       {buyer.state}, {buyer.country}
-                    </Typography>
-                    <Typography
-                      sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
-                    >
-                      No Of Contacts : {buyer.noOfContacts}
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "end",
-                      padding: 1,
-                      gap: 1,
-                    }}
-                  >
-                    <Box>
-                      <Popup
-                        open={isOpen}
-                        onClose={() => setIsOpen(false)}
-                        modal
-                        nested
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      {buyer.noOfContacts}
+                    </TableCell>
+                    <TableCell>
+                      <Box sx={{ display: "flex", gap: 1 }}>
+                        <Edit
+                          onClick={() => handleEditBuyer(buyer)}
+                          sx={{ color: colors.primary_dark }}
+                        />
+                        <Visibility
+                          onClick={() => handleViewPurchasedPlots(buyer._id)}
+                          sx={{ color: colors.primary_dark }}
+                        />
+                        <CardMembership
+                          onClick={() => handleViewPurchasedPlans(buyer._id)}
+                          sx={{ color: colors.primary_dark }}
+                        />
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <Box>
+              <Popup
+                open={isOpen}
+                onClose={() => setIsOpen(false)}
+                modal
+                nested
+              >
+                {(close) => (
+                  <Box>
+                    <Paper sx={{ padding: 2, width: "100%" }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          marginBottom: 2,
+                        }}
                       >
-                        {(close) => (
-                          <Box>
-                            <Paper sx={{ padding: 2, width: "100%" }}>
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  flexDirection: "row",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  marginBottom: 2,
-                                }}
-                              >
-                                <Typography
-                                  sx={{
-                                    fontFamily: fonts.poppins,
-                                    color: colors.primary_dark,
-                                    fontWeight: 600,
-                                    fontSize: 18,
-                                  }}
-                                >
-                                  Edit No Of Contacts
-                                </Typography>
-                              </Box>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            color: colors.primary_dark,
+                            fontWeight: 600,
+                            fontSize: size.subtitle,
+                          }}
+                        >
+                          Edit No Of Contacts
+                        </Typography>
+                      </Box>
 
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  flexDirection: "row",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  marginBottom: 1,
-                                }}
-                              >
-                                <input
-                                  type="number"
-                                  value={newNoOfContacts}
-                                  onChange={(e) =>
-                                    setNewNoOfContacts(e.target.value)
-                                  }
-                                  placeholder="Enter number"
-                                />
-                              </Box>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          marginBottom: 1,
+                        }}
+                      >
+                        <input
+                          type="number"
+                          value={newNoOfContacts}
+                          onChange={(e) => setNewNoOfContacts(e.target.value)}
+                          placeholder="Enter number"
+                        />
+                      </Box>
 
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  flexDirection: "row",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  gap: 2,
-                                }}
-                              >
-                                <Button
-                                  onClick={handleUpdateNoOfContacts}
-                                  variant="contained"
-                                  size="small"
-                                  sx={{
-                                    backgroundImage: colors.button,
-                                    fontFamily: fonts.poppins,
-                                  }}
-                                >
-                                  Update
-                                </Button>
-                                <Button
-                                  onClick={() => setIsOpen(false)}
-                                  variant="contained"
-                                  size="small"
-                                  sx={{
-                                    backgroundImage: colors.button,
-                                    fontFamily: fonts.poppins,
-                                  }}
-                                >
-                                  Cancel
-                                </Button>
-                              </Box>
-                            </Paper>
-                          </Box>
-                        )}
-                      </Popup>
-
-                      <Edit
-                        onClick={() => handleEditBuyer(buyer)}
-                        sx={{ color: colors.primary_dark }}
-                      />
-                    </Box>
-                    <Box key={buyer._id}>
-                      <Typography>{buyer.name}</Typography>
-                      <Visibility
-                        onClick={() => handleViewPurchasedPlots(buyer._id)}
-                        sx={{ color: colors.primary_dark }}
-                      />
-                    </Box>
-
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 2,
+                        }}
+                      >
+                        <Button
+                          onClick={handleUpdateNoOfContacts}
+                          variant="contained"
+                          size="small"
+                          sx={{
+                            backgroundImage: colors.button,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Update
+                        </Button>
+                        <Button
+                          onClick={() => setIsOpen(false)}
+                          variant="contained"
+                          size="small"
+                          sx={{
+                            backgroundImage: colors.button,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Cancel
+                        </Button>
+                      </Box>
+                    </Paper>
                     <CardMembership
                       onClick={() => handleViewPurchasedPlans(buyer._id)}
                       sx={{ color: colors.primary_dark }}
                     />
                   </Box>
-                </Paper>
-              </Box>
-            ))}
+                )}
+              </Popup>
+            </Box>
           </Box>
         ) : (
           <Typography

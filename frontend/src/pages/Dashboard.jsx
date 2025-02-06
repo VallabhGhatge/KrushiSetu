@@ -289,13 +289,7 @@ function ToolbarActionsSearch({
               fullWidth
               maxWidth={false}
               PaperProps={{
-                sx: {
-                  width: "60%",
-                  maxWidth: "none",
-                  margin: "auto",
-                  overflow: "hidden",
-                  borderRadius: 5,
-                },
+                sx: { width: "65%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
               }}
             >
               <Box
@@ -339,14 +333,7 @@ function ToolbarActionsSearch({
               fullWidth
               maxWidth={false}
               PaperProps={{
-                sx: {
-                  width: "60%",
-                  maxWidth: "none",
-                  margin: "auto",
-                  overflow: "hidden",
-                  borderRadius: 5,
-                  backgroundImage: colors.button2,
-                },
+                sx: { width: "60%", maxWidth: "none", margin: "auto", overflow: "hidden", borderRadius:5 }
               }}
             >
               <DialogContent sx={{ overflow: "hidden" }}>

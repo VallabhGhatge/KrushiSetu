@@ -16,19 +16,47 @@ element.style {
 
 
 /* /sidebar icons */
-.MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg {
-  color: rgb(58, 58, 58); /* Color for icons without hover*/
+/* .MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg {
+  color: rgb(58, 58, 58); 
 }
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
-  color: #007506!important; /* Color for icons with hover*/
+   color: #ffffff!important; 
 }
 
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected{
-  background-color: "#84e823"!important; /* Color for background when active*/
+  background: "linear-gradient(to right,#49A74C, #49A74C)"!important; 
+} */
+
+
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root .MuiSvgIcon-root {
+  /* color: var(--mui-palette-action-active); */
+  color: black!important;
 }
 
-element.style {
-  margin: 0px!important;
-  padding: 0px!important;
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+  /* background-color: rgba(var(--mui-palette-primary-mainChannel) / var(--mui-palette-action-selectedOpacity)); */
+  background: #49A74C!important; 
+}
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
+  color: #ffffff!important; 
+}
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiTypography-root {
+  color: white!important;
+  /* color: var(--mui-palette-text-primary); */
 }
 
+.css-rizt0-MuiTypography-root {
+  font-family: 'Poppins'!important;
+  font-weight: 600!important;
+}
+
+.css-oc2eyy-MuiPaper-root-MuiDrawer-paper {
+  background: linear-gradient(to right, #f0fff0, #e0ffe0)!important; 
+  /* background-color: var(--mui-palette-background-paper); */  
+}
+
+.css-gr4hu4-MuiPaper-root-MuiAppBar-root {
+  
+  background:linear-gradient(to right, #f0fff0, #e0ffe0)!important;
+  
+}

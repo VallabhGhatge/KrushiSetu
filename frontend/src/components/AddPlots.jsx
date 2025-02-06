@@ -425,6 +425,17 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 </FormControl>
               </Box>
 
+              
+            </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 2,
+                marginBottom: 2,
+              }}
+            >
+
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
@@ -470,15 +481,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                   </Select>
                 </FormControl>
               </Box>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                gap: 2,
-                marginBottom: 2,
-              }}
-            >
+
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
