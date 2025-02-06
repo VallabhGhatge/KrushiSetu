@@ -121,7 +121,7 @@ const Profile = () => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${url}/api/user-data`, {
+      const response = await fetch(`http://localhost:5000/api/user-data`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -182,7 +182,7 @@ const Profile = () => {
         // backgroundImage: "url(background.jpg)"
       }}
     >
-      <Box sx={{margin:10}}>
+      <Box sx={{ margin: 10 }}>
         <Box
           sx={{
             position: "fixed",
@@ -498,7 +498,7 @@ const Profile = () => {
                   color: "white",
                   width: "100%",
                   fontFamily: fonts.poppins,
-                  borderRadius:5
+                  borderRadius: 5,
                 }}
                 onClick={handleFormSubmit}
               >

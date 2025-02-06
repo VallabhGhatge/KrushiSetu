@@ -20,7 +20,6 @@ import { fonts, size, colors } from "../../ColorFont/color";
 import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
 
-
 const BuyersPlan = () => {
   const [plans, setPlans] = useState([]);
   const [editingPlan, setEditingPlan] = useState(null);
@@ -87,16 +86,13 @@ const BuyersPlan = () => {
 
   const handleSave = async () => {
     try {
-      const response = await fetch(
-        `${url}/api/plans/${editingPlan._id}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(editingPlan),
-        }
-      );
+      const response = await fetch(`${url}/api/plans/${editingPlan._id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(editingPlan),
+      });
 
       if (response.ok) {
         fetchPlans();
@@ -422,8 +418,8 @@ const BuyersPlan = () => {
                         padding: 2,
                         marginTop: 2,
                         border: "1px solid gray",
-                        width:'65%',
-                        marginLeft:50
+                        width: "65%",
+                        marginLeft: 50,
                       }}
                     >
                       <Typography

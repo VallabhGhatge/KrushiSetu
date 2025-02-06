@@ -11,6 +11,11 @@ import {
   Paper,
   Skeleton,
   Typography,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import {
@@ -19,12 +24,10 @@ import {
   Edit,
   Visibility,
 } from "@mui/icons-material";
-import Popup from 'reactjs-popup';
+import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
-
-
-
-
+import PurchasedPlansComponent from "./PurchasedPlansComponent";
+import PlanPurchaseHistoryModal from "./PlanPurchaseHistoryModal";
 
 const style = {
   position: "absolute",
@@ -37,6 +40,7 @@ const style = {
   boxShadow: 24,
   p: 4,
 };
+
 const ListBuyers = (userData) => {
   const userId = userData?._id;
   const [buyers, setBuyers] = useState([]);
@@ -48,9 +52,13 @@ const ListBuyers = (userData) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedBuyerId, setSelectedBuyerId] = useState(null);
   const [open, setOpen] = React.useState(false);
+  const [openplans, setOpenplans] = useState(false);
+  const [purchasedPlans, setPurchasedPlans] = useState([]);
+  const [planPurchaseHistory, setPlanPurchaseHistory] = useState([]);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
   useEffect(() => {
     const fetchBuyers = async () => {
       try {
@@ -69,6 +77,20 @@ const ListBuyers = (userData) => {
 
     fetchBuyers();
   }, []);
+
+  const handleViewPurchasedPlans = async (userId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/users/${userId}/plan-purchase-history`
+      );
+      const data = await response.json();
+      setPlanPurchaseHistory(data.planPurchaseHistory);
+      setOpenplans(true);
+      setSelectedBuyerId(userId);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   if (loading) {
     return (
@@ -168,7 +190,7 @@ const ListBuyers = (userData) => {
   const handleUpdateNoOfContacts = async () => {
     try {
       const response = await fetch(
-        `${url}/api/users/${selectedBuyer._id}`,
+        `http://localhost:5000/api/users/${selectedBuyer._id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -191,18 +213,11 @@ const ListBuyers = (userData) => {
       console.error("Error updating No Of Contacts:", error);
     }
   };
+
   const handleViewPurchasedPlots = (userId) => {
     handleOpen();
     setIsPopupOpen(true);
     setSelectedBuyerId(userId);
-    // condition if isPopupOpen false then
-  };
-
-  const handleViewPurchasedPlans = (userId) => {
-    handleOpen();
-    setIsPopupOpen(true);
-    setSelectedBuyerId(userId);
-    // condition if isPopupOpen false then
   };
 
   return (
@@ -212,7 +227,7 @@ const ListBuyers = (userData) => {
           sx={{
             fontFamily: fonts.poppins,
             fontWeight: 600,
-            fontSize: size.title,
+            fontSize: 24,
             color: colors.primary_dark,
             marginBottom: 4,
           }}
@@ -220,31 +235,20 @@ const ListBuyers = (userData) => {
           Buyer Lists
         </Typography>
 
-        
-
-        {/* <Box sx={{ display: "flex", justifyContent: "space-between", paddingLeft:10,paddingRight:10 }}>
-          <Typography>Name</Typography>
-          <Typography>Email</Typography>
-          <Typography>Contact</Typography>
-          <Typography>Address</Typography>
-          <Typography>Plan Details</Typography>
-        </Box> */}
-
         {buyers.length > 0 ? (
           <Box
             sx={{
               display: "flex",
-              flexDirection: 'row',
+              flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
               flexWrap: "wrap",
-              gap:2
+              gap: 2,
             }}
           >
             {buyers.map((buyer) => (
               <Box key={buyer._id} sx={{ width: "100%" }}>
                 <Paper
-                  
                   sx={{
                     // backgroundImage: colors.button1,
                     borderRadius: 3,
@@ -255,20 +259,20 @@ const ListBuyers = (userData) => {
                       padding: 2,
                       display: "flex",
                       flexDirection: "row",
-                      justifyContent: 'space-between',
+                      justifyContent: "space-between",
                       alignItems: "center",
                     }}
                   >
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.subtitle,
+                        fontSize: 18,
                         color: colors.primary_dark,
                         fontWeight: 600,
-                        display:'flex',
-                        flexDirection:'row',
-                        alignItems:'center',
-                        gap:1
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
                       }}
                     >
                       <Avatar sx={{ width: 40, height: 40 }} />
@@ -277,7 +281,8 @@ const ListBuyers = (userData) => {
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: 16,
+                        color: colors.primary_dark,
                       }}
                     >
                       {buyer.email}
@@ -285,7 +290,8 @@ const ListBuyers = (userData) => {
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: 16,
+                        color: colors.primary_dark,
                       }}
                     >
                       {buyer.phoneNumber}
@@ -293,7 +299,8 @@ const ListBuyers = (userData) => {
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: 16,
+                        color: colors.primary_dark,
                       }}
                     >
                       {buyer.state}, {buyer.country}
@@ -321,79 +328,81 @@ const ListBuyers = (userData) => {
                       >
                         {(close) => (
                           <Box>
-                          <Paper sx={{ padding: 2, width: "100%" }}>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "row",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                marginBottom: 2,
-                              }}
-                            >
-                              <Typography
+                            <Paper sx={{ padding: 2, width: "100%" }}>
+                              <Box
                                 sx={{
-                                  fontFamily: fonts.poppins,
-                                  color: colors.primary_dark,
-                                  fontWeight: 600,
-                                  fontSize: size.subtitle,
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  marginBottom: 2,
                                 }}
                               >
-                                Edit No Of Contacts
-                              </Typography>
-                            </Box>
-                
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "row",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                marginBottom: 1,
-                              }}
-                            >
-                              <input
-                                type="number"
-                                value={newNoOfContacts}
-                                onChange={(e) => setNewNoOfContacts(e.target.value)}
-                                placeholder="Enter number"
-                              />
-                            </Box>
-                
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "row",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                gap: 2,
-                              }}
-                            >
-                              <Button
-                                onClick={handleUpdateNoOfContacts}
-                                variant="contained"
-                                size="small"
+                                <Typography
+                                  sx={{
+                                    fontFamily: fonts.poppins,
+                                    color: colors.primary_dark,
+                                    fontWeight: 600,
+                                    fontSize: 18,
+                                  }}
+                                >
+                                  Edit No Of Contacts
+                                </Typography>
+                              </Box>
+
+                              <Box
                                 sx={{
-                                  backgroundImage: colors.button,
-                                  fontFamily: fonts.poppins,
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  marginBottom: 1,
                                 }}
                               >
-                                Update
-                              </Button>
-                              <Button
-                                onClick={() => setIsOpen(false)}
-                                variant="contained"
-                                size="small"
+                                <input
+                                  type="number"
+                                  value={newNoOfContacts}
+                                  onChange={(e) =>
+                                    setNewNoOfContacts(e.target.value)
+                                  }
+                                  placeholder="Enter number"
+                                />
+                              </Box>
+
+                              <Box
                                 sx={{
-                                  backgroundImage: colors.button,
-                                  fontFamily: fonts.poppins,
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  gap: 2,
                                 }}
                               >
-                                Cancel
-                              </Button>
-                            </Box>
-                          </Paper>
-                        </Box>
+                                <Button
+                                  onClick={handleUpdateNoOfContacts}
+                                  variant="contained"
+                                  size="small"
+                                  sx={{
+                                    backgroundImage: colors.button,
+                                    fontFamily: fonts.poppins,
+                                  }}
+                                >
+                                  Update
+                                </Button>
+                                <Button
+                                  onClick={() => setIsOpen(false)}
+                                  variant="contained"
+                                  size="small"
+                                  sx={{
+                                    backgroundImage: colors.button,
+                                    fontFamily: fonts.poppins,
+                                  }}
+                                >
+                                  Cancel
+                                </Button>
+                              </Box>
+                            </Paper>
+                          </Box>
                         )}
                       </Popup>
 
@@ -410,7 +419,10 @@ const ListBuyers = (userData) => {
                       />
                     </Box>
 
-                    <CardMembership onClick={() => handleViewPurchasedPlans(buyer._id)} sx={{ color: colors.primary_dark }} />
+                    <CardMembership
+                      onClick={() => handleViewPurchasedPlans(buyer._id)}
+                      sx={{ color: colors.primary_dark }}
+                    />
                   </Box>
                 </Paper>
               </Box>
@@ -420,7 +432,7 @@ const ListBuyers = (userData) => {
           <Typography
             sx={{
               fontFamily: fonts.poppins,
-              fontSize: size.formLabel,
+              fontSize: 18,
               color: colors.primary_dark,
             }}
           >
@@ -429,7 +441,6 @@ const ListBuyers = (userData) => {
         )}
       </Box>
 
-    
       <div>
         <Modal
           aria-labelledby="transition-modal-title"
@@ -454,6 +465,32 @@ const ListBuyers = (userData) => {
                   setIsPopupOpen(false);
                   setSelectedBuyerId(null);
                 }}
+              />
+            </Box>
+          </Fade>
+        </Modal>
+      </div>
+
+      <div>
+        <Modal
+          aria-labelledby="transition-modal-title"
+          aria-describedby="transition-modal-description"
+          open={openplans}
+          onClose={() => setOpenplans(false)}
+          closeAfterTransition
+          slots={{ backdrop: Backdrop }}
+          slotProps={{
+            backdrop: {
+              timeout: 500,
+            },
+          }}
+        >
+          <Fade in={openplans}>
+            <Box sx={{ padding: 2 }}>
+              <PlanPurchaseHistoryModal
+                buyerId={selectedBuyerId}
+                isOpen={openplans}
+                onClose={() => setOpenplans(false)}
               />
             </Box>
           </Fade>

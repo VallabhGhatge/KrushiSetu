@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
@@ -19,9 +19,8 @@ import { fonts, colors, size } from "../ColorFont/color";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import "../CSS/styles.css"
+import "../CSS/styles.css";
 import { motion } from "framer-motion";
-
 
 const testimonials = [
   {
@@ -49,8 +48,9 @@ const testimonials = [
 
 const Home = () => {
   const { t } = useTranslation();
+  const [images, setImages] = useState([]);
 
-  const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"]; // Add your image URLs here
+  // const images = ["pome.jpg", "pome1.jpg", "pome2.jpg"];
 
   const settings = {
     dots: true,
@@ -86,15 +86,21 @@ const Home = () => {
 
   const styleHover = {};
 
+  useEffect(() => {
+    fetch(`http://localhost:5000/api/images`).then((response) =>
+      response.json().then((data) => setImages(data))
+    );
+  });
+
   return (
     <Box sx={{ background: colors.background3 }}>
       <Box sx={{ paddingTop: 5 }}>
         <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
-          {images.map((img, index) => (
+          {images.map((image, index) => (
             <Box key={index}>
               <img
-                src={img}
-                alt={`slide-${index}`}
+                src={image.url}
+                alt={image.name}
                 style={{ width: "100%", height: "120px" }}
               />
             </Box>
@@ -110,21 +116,21 @@ const Home = () => {
         }}
       >
         <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-    >
-      <Typography
-        sx={{
-          fontFamily: fonts.poppins,
-          fontSize: 40,
-          color: colors.primary_dark,
-          fontWeight: 600,
-        }}
-      >
-        Bridge between Farmers & Global Market
-      </Typography>
-    </motion.div>
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: 40,
+              color: colors.primary_dark,
+              fontWeight: 600,
+            }}
+          >
+            Bridge between Farmers & Global Market
+          </Typography>
+        </motion.div>
       </Box>
       <Box
         sx={{
@@ -524,7 +530,7 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
-              cursor:'pointer'
+              cursor: "pointer",
             }}
             className="textHover"
           >
@@ -543,7 +549,7 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
-              cursor:'pointer'
+              cursor: "pointer",
             }}
             className="textHover"
           >
@@ -562,7 +568,7 @@ const Home = () => {
               fontSize: 40,
               color: colors.primary_dark,
               fontWeight: 600,
-              cursor:'pointer'
+              cursor: "pointer",
             }}
             className="textHover"
           >
@@ -598,7 +604,7 @@ const Home = () => {
                 flexDirection: "row",
                 justifyContent: "center",
                 alignItems: "center",
-                marginBottom:2
+                marginBottom: 2,
               }}
             >
               <Paper
@@ -626,7 +632,7 @@ const Home = () => {
                     fontSize: 18,
                     color: colors.primary_dark,
                     fontFamily: fonts.poppins,
-                    marginBottom:2
+                    marginBottom: 2,
                   }}
                 >
                   {testimonial.name}
@@ -691,7 +697,7 @@ const Home = () => {
           <Box>
             {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
             <img
-            className="img2"
+              className="img2"
               src="googleplay.png"
               alt="logo"
               style={{ width: 200, height: 100, paddingLeft: 3 }}
@@ -805,7 +811,7 @@ const Home = () => {
             fontFamily: fonts.poppins,
             fontSize: size.label,
             color: colors.text,
-            cursor:'pointer'
+            cursor: "pointer",
           }}
         >
           About Us

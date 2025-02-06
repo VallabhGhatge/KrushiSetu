@@ -1,9 +1,9 @@
-import { Box } from '@mui/material'
-import React from 'react'
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import BuyersPlan from './BuyersPlan';
-import SellerPlan from './SellerPlan';
+import { Box } from "@mui/material";
+import React from "react";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import BuyersPlan from "./BuyersPlan";
+import SellerPlan from "./SellerPlan";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -16,11 +16,7 @@ function TabPanel(props) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          {children}
-        </Box>
-      )}
+      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
     </div>
   );
 }
@@ -28,7 +24,7 @@ function TabPanel(props) {
 function a11yProps(index) {
   return {
     id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
   };
 }
 
@@ -39,21 +35,25 @@ const ManagePlans = () => {
     setValue(newValue);
   };
   return (
-    <Box sx={{ width: '100%' }}>
-    <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-      <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
-        <Tab label="Buyers Plan" {...a11yProps(0)} />
-        <Tab label="Sellers Plan" {...a11yProps(1)} />
-      </Tabs>
+    <Box sx={{ width: "100%" }}>
+      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
+          <Tab label="Buyers Plan" {...a11yProps(0)} />
+          <Tab label="Sellers Plan" {...a11yProps(1)} />
+        </Tabs>
+      </Box>
+      <TabPanel value={value} index={0}>
+        <BuyersPlan />
+      </TabPanel>
+      <TabPanel value={value} index={1}>
+        <SellerPlan />
+      </TabPanel>
     </Box>
-    <TabPanel value={value} index={0}>
-      <BuyersPlan/>
-    </TabPanel>
-    <TabPanel value={value} index={1}>
-      <SellerPlan/>
-    </TabPanel>
-  </Box>
-  )
-}
+  );
+};
 
-export default ManagePlans
+export default ManagePlans;

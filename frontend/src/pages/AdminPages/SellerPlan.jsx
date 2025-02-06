@@ -62,9 +62,7 @@ const SellerPlan = () => {
 
   const fetchPlans = async () => {
     try {
-      const response = await fetch(
-        `${url}/api/get-seller-plans`
-      );
+      const response = await fetch(`${url}/api/get-seller-plans`);
       const data = await response.json();
       setPlans(data);
     } catch (error) {
@@ -110,12 +108,9 @@ const SellerPlan = () => {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(
-        `${url}/api/delete-seller-plans/${id}`,
-        {
-          method: "DELETE",
-        }
-      );
+      const response = await fetch(`${url}/api/delete-seller-plans/${id}`, {
+        method: "DELETE",
+      });
 
       if (response.ok) {
         fetchPlans();
@@ -134,16 +129,13 @@ const SellerPlan = () => {
   //  adding a new plan
   const handleAdd = async () => {
     try {
-      const response = await fetch(
-        `${url}/api/add-seller-plans`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(newPlan),
-        }
-      );
+      const response = await fetch(`${url}/api/add-seller-plans`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newPlan),
+      });
 
       if (response.ok) {
         fetchPlans();
@@ -555,7 +547,7 @@ const SellerPlan = () => {
                     marginBottom: 1,
                   }}
                 >
-                   No of Sponsered Hrs: {plan.sponseredHrs}
+                  No of Sponsered Hrs: {plan.sponseredHrs}
                 </Typography>
               </Box>
             </Box>
