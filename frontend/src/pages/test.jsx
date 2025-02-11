@@ -76,7 +76,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [selectedFiles, setSelectedFiles] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-categories`)
+    fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
         setCategories(data);
@@ -115,7 +115,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     });
 
     try {
-      const response = await fetch(`http://localhost:5000/api/plots`, {
+      const response = await fetch(`${url}/api/plots`, {
         method: "POST",
         body: formData,
       });

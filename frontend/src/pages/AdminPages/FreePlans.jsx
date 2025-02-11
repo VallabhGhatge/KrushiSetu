@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Box, Paper, Typography, Button, TextField, Grid } from "@mui/material";
 import { fonts, size, colors } from "../../ColorFont/color";
+import { url } from "../../ConstUrl/Url";
 
 const FreePlans = () => {
   const [defaultValues, setDefaultValues] = useState({});
@@ -10,9 +11,7 @@ const FreePlans = () => {
   useEffect(() => {
     const fetchDefaultValues = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:5000/api/default-values`
-        );
+        const response = await fetch(`${url}/api/default-values`);
         const data = await response.json();
         setDefaultValues(data);
       } catch (error) {
@@ -27,9 +26,7 @@ const FreePlans = () => {
 
   const fetchFreePlans = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/get-default-values`
-      );
+      const response = await fetch(`${url}/api/get-default-values`);
       const data = await response.json();
       setFreePlans(data);
     } catch (error) {
@@ -40,7 +37,7 @@ const FreePlans = () => {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`http://localhost:5000/api/default-values`, {
+      const response = await fetch(`${url}/api/default-values`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(defaultValues),

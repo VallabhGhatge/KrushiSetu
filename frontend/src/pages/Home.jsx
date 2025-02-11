@@ -105,7 +105,7 @@ const Home = (userData, props, setUserData) => {
   //   navigate("/home", { state: { focusSearch: true } });
   // };
   useEffect(() => {
-    fetch(`http://localhost:5000/api/plots`)
+    fetch(`${url}/api/plots`)
       .then((response) => response.json())
       .then((data) => setPlots(data.paginatedPlots))
       .catch((error) => console.error(error));
@@ -194,14 +194,14 @@ const Home = (userData, props, setUserData) => {
     }
   };
   useEffect(() => {
-    fetch(`http://localhost:5000/api/images`).then((response) =>
+    fetch(`${url}/api/images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
   return (
     <Box sx={{ background: colors.background3 }}>
       {/* Banner section */}
-      <Box sx={{paddingTop:'14px'}}>
+      <Box sx={{ paddingTop: "14px" }}>
         <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
           {images.map((image, index) => (
             <Box key={index} sx={{ display: "flex", justifyContent: "center" }}>

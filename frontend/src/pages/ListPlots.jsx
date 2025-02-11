@@ -148,7 +148,13 @@ const ListPlots = ({ userData, setUserData }) => {
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-categories`)
+    // ***********************Local Server***********************
+
+    // fetch(`http://localhost:5000/api/get-categories`)
+
+    // ***********************Live Server***********************
+
+    fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
         setCategories(data);
@@ -215,7 +221,7 @@ const ListPlots = ({ userData, setUserData }) => {
   useEffect(() => {
     // Construct the URL dynamically
     // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
-    let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {

@@ -111,9 +111,7 @@ const PlanDetails = ({ planId }) => {
     const fetchPlan = async () => {
       try {
         console.log("planId:", planId);
-        const response = await fetch(
-          `http://localhost:5000/api/plans/${planId}`
-        );
+        const response = await fetch(`${url}/api/plans/${planId}`);
         console.log("response:", response);
         if (!response.ok) {
           throw new Error("Failed to fetch ");

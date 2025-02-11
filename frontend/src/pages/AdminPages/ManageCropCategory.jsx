@@ -33,7 +33,7 @@ const ManageCropCategory = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-categories`)
+    fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
         setCategories(data);
@@ -45,7 +45,7 @@ const ManageCropCategory = () => {
   const handleAddCropCategory = (event) => {
     event.preventDefault();
     if (selectedCategory) {
-      fetch(`http://localhost:5000/api/add-category`, {
+      fetch(`${url}/api/add-category`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ categoryType: selectedCategory, subCategories }),
@@ -65,7 +65,7 @@ const ManageCropCategory = () => {
         })
         .catch((error) => setError(error.message));
     } else {
-      fetch(`http://localhost:5000/api/add-category`, {
+      fetch(`${url}/api/add-category`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ categoryType, subCategories }),
@@ -95,7 +95,7 @@ const ManageCropCategory = () => {
     setOpen(true);
   };
   const handleSaveEditCategory = (id) => {
-    fetch(`http://localhost:5000/api/update-category/${id}`, {
+    fetch(`${url}/api/update-category/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -125,7 +125,7 @@ const ManageCropCategory = () => {
   };
 
   const handleDeleteCropCategory = (id) => {
-    fetch(`http://localhost:5000/api/delete-category/${id}`, {
+    fetch(`${url}/api/delete-category/${id}`, {
       method: "DELETE",
     })
       .then((response) => response.json())
@@ -532,7 +532,7 @@ const ManageCropCategory = () => {
                           fontFamily: fonts.poppins,
                           paddingX: 4,
                           borderRadius: 6,
-                          backgroundImage:colors.button
+                          backgroundImage: colors.button,
                         }}
                       >
                         Save
