@@ -10,6 +10,7 @@ import {
   TableBody,
 } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
+import { url } from "../../ConstUrl/Url";
 
 const style = {
   position: "absolute",
@@ -30,7 +31,7 @@ const PlanPurchaseHistoryModal = ({ buyerId, isOpen, onClose }) => {
     const fetchPlanPurchaseHistory = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/users/${buyerId}/plan-purchase-history`
+          `${url}/api/users/${buyerId}/plan-purchase-history`
         );
         const data = await response.json();
         setPlanPurchaseHistory(data.planPurchaseHistory);

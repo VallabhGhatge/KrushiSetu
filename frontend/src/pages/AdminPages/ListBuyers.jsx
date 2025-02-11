@@ -82,7 +82,7 @@ const ListBuyers = (userData) => {
   const handleViewPurchasedPlans = async (userId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/users/${userId}/plan-purchase-history`
+        `${url}/api/users/${userId}/plan-purchase-history`
       );
       const data = await response.json();
       setPlanPurchaseHistory(data.planPurchaseHistory);
@@ -190,14 +190,11 @@ const ListBuyers = (userData) => {
 
   const handleUpdateNoOfContacts = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/users/${selectedBuyer._id}`,
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
-        }
-      );
+      const response = await fetch(`${url}/api/users/${selectedBuyer._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
+      });
       if (response.ok) {
         setBuyers(
           buyers.map((b) =>
@@ -438,7 +435,9 @@ const ListBuyers = (userData) => {
                       </Box>
                     </Paper>
                     <CardMembership
-                      onClick={() => handleViewPurchasedPlans(selectedBuyer._id)}
+                      onClick={() =>
+                        handleViewPurchasedPlans(selectedBuyer._id)
+                      }
                       sx={{ color: colors.primary_dark }}
                     />
                   </Box>

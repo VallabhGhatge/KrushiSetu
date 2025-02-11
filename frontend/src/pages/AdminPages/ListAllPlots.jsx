@@ -135,7 +135,7 @@ const ListPlots = ({ userData }) => {
       [plotId]: isDisabled,
     }));
 
-    fetch(`http://localhost:5000/api/plots/${plotId}/disable`, {
+    fetch(`${url}/api/plots/${plotId}/disable`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

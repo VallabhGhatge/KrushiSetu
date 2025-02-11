@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { url } from "../../ConstUrl/Url";
 
 const ManageDashboard = () => {
   const [images, setImages] = useState([]);
@@ -9,7 +10,7 @@ const ManageDashboard = () => {
   const [editedImageUrl, setEditedImageUrl] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/images")
+    fetch(`${url}/api/images`)
       .then((response) => response.json())
       .then((data) => setImages(data))
       .catch((error) => console.error(error));
@@ -17,7 +18,7 @@ const ManageDashboard = () => {
 
   const handleAddImage = (e) => {
     e.preventDefault();
-    fetch("http://localhost:5000/api/images", {
+    fetch(`${url}/api/images`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: imageName, url: imageUrl }),
@@ -31,7 +32,7 @@ const ManageDashboard = () => {
 
   const handleEditImage = (e) => {
     e.preventDefault();
-    fetch(`http://localhost:5000/api/images/${editedImageId}`, {
+    fetch(`${url}/api/images/${editedImageId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: editedImageName, url: editedImageUrl }),
@@ -48,7 +49,7 @@ const ManageDashboard = () => {
   };
 
   const handleDeleteImage = (imageId) => {
-    fetch(`http://localhost:5000/api/images/${imageId}`, { method: "DELETE" })
+    fetch(`${url}/api/images/${imageId}`, { method: "DELETE" })
       .then((response) => response.json())
       .then((data) =>
         setImages(images.filter((image) => image._id !== imageId))

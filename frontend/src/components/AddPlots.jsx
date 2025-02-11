@@ -81,7 +81,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-categories`)
+    fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
         setCategories(data);
@@ -140,7 +140,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     }
   };
 
-  
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -168,7 +167,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
       // ******************************************* ^^^
 
       // for local server **********************************
-      const response = await fetch(`http://localhost:5000/api/plots`, {
+      const response = await fetch(`${url}/api/plots`, {
         // ******************************************* ^^^
 
         method: "POST",
@@ -435,7 +434,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 marginBottom: 2,
               }}
             >
-              <Box sx={{ display: "flex", flexDirection: "column", flex:1 }}>
+              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
@@ -451,9 +450,8 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                   <OutlinedInput
                     id="outlined-adornment-weight"
                     endAdornment={
-                    
-                        <FormControl fullWidth size="small">
-                          <InputLabel>Unit</InputLabel>
+                      <FormControl fullWidth size="small">
+                        <InputLabel>Unit</InputLabel>
                         <Select
                           labelId="demo-simple-select-label"
                           id="demo-simple-select"
@@ -468,8 +466,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                           <MenuItem value="Ghuntas">Ghuntas</MenuItem>
                         </Select>
                       </FormControl>
-                      
-                      
                     }
                     aria-describedby="outlined-weight-helper-text"
                     inputProps={{

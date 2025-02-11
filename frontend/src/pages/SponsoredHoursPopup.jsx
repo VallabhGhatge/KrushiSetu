@@ -23,7 +23,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
     }
 
     // Update user database with new sponsored hours
-    fetch(`http://localhost:5000/api/users/edit-hrs/` + user._id, {
+    fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sponseredHours: user.sponseredHours - hours }),
@@ -35,7 +35,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         onUpdateUser(newUserData);
 
         // Update plot database with sponsored hours
-        fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
+        fetch(`${url}/api/assign-sponsor-hours`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -71,7 +71,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
           width: 500,
           bgcolor: "background.paper",
           // boxShadow: 24,
-          p: '14px',
+          p: "14px",
           borderRadius: 2,
         }}
       >
@@ -81,7 +81,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
             fontSize: size.title,
             fontWeight: 600,
             color: colors.primary_dark,
-            marginBottom:2
+            marginBottom: 2,
           }}
         >
           Sponsor Hours
@@ -124,7 +124,14 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
               </Grid>
             )}
             <Grid item xs={12} sx={{ textAlign: "right" }}>
-              <Button variant="contained" type="submit" sx={{fontFamily:fonts.poppins, backgroundImage:colors.button}}>
+              <Button
+                variant="contained"
+                type="submit"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  backgroundImage: colors.button,
+                }}
+              >
                 Submit
               </Button>
             </Grid>

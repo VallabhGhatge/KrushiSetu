@@ -89,6 +89,12 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [open, setOpen] = React.useState(false);
   const [placement, setPlacement] = React.useState();
+  const [showResult, setShowResult] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+  const [subCategories, setSubCategories] = useState([]);
+  const [categories, setCategories] = useState([]); // To store fetched categories
+  const [selectedSubCategory, setSelectedSubCategory] = useState("");
+  const [filterSubCategory, setFilterSubCategory] = useState([]);
 
   const handleSearch = async () => {
     // if (keyword.trim() === "") {
@@ -132,7 +138,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
     try {
       // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
-      let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}&disabled=false`;
+      let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}&disabled=false`;
 
       const response = await fetch(URI);
 
@@ -180,10 +186,16 @@ const Search = ({ userData, keyword, setUserData }) => {
   };
 
   const handleClearFilter = (event) => {
+    setShowResult(true);
+
     setFilterCategory([]);
+    setFilterSubCategory([]);
     setState("");
     setTehsil("");
+    setSelectedCategory("");
+    setSelectedSubCategory("");
     setPage(1);
+    // setSortBy("");
   };
   const handleChange = (event, value) => {
     setPage(value);
@@ -240,9 +252,44 @@ const Search = ({ userData, keyword, setUserData }) => {
   const handleCancel = () => {
     setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
   };
+  useEffect(() => {
+    // ***********************Local Server***********************
 
-  const handleShowResult = () => {};
+    // fetch(`http://localhost:5000/api/get-categories`)
 
+    // ***********************Live Server***********************
+
+    fetch(`${url}/api/get-categories`)
+      .then((response) => response.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const category = categories.find(
+        (category) => category.categoryType === selectedCategory
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+    }
+  }, [selectedCategory]);
+  const handleShowResult = () => {
+    setShowResult(true);
+
+    if (selectedCategory && selectedSubCategory) {
+      setFilterCategory([selectedCategory]);
+      setFilterSubCategory(selectedSubCategory);
+    } else if (selectedCategory) {
+      setFilterCategory([selectedCategory]);
+    } else if (selectedSubCategory) {
+      setFilterSubCategory(selectedSubCategory);
+    }
+    setPage(1);
+  };
   const handleWishlist = (plotId) => {
     const action = wishlist?.includes(plotId) ? "remove" : "add";
     fetch(`${url}/api/wishlist`, {
@@ -653,54 +700,61 @@ const Search = ({ userData, keyword, setUserData }) => {
                         />
                       </Box>
 
-                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                      {/* Category */}
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          width: "48%",
+                        }}
+                      >
                         <Typography sx={{ fontFamily: fonts.poppins }}>
                           Category
                         </Typography>
-                        <FormControl size="small" sx={{ width: 200 }}>
+                        <FormControl size="small">
                           <Select
-                            labelId="demo-multiple-checkbox-label"
-                            id="demo-multiple-checkbox"
-                            multiple
-                            value={filterCategory}
-                            onChange={handleChangeCat}
-                            input={<OutlinedInput />}
-                            renderValue={(selected) => selected.join(", ")}
-                            MenuProps={MenuProps}
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            value={selectedCategory}
+                            onChange={(event) =>
+                              setSelectedCategory(event.target.value)
+                            }
                           >
-                            {categories.map((name) => (
-                              <MenuItem key={name} value={name}>
-                                <Checkbox
-                                  checked={filterCategory.includes(name)}
-                                />
-                                <ListItemText primary={name} />
+                            {categories.map((category) => (
+                              <MenuItem
+                                key={category._id}
+                                value={category.categoryType}
+                              >
+                                {category.categoryType}
                               </MenuItem>
                             ))}
                           </Select>
                         </FormControl>
                       </Box>
 
-                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                      {/* Sub Category */}
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          width: "48%",
+                        }}
+                      >
                         <Typography sx={{ fontFamily: fonts.poppins }}>
                           Sub Category
                         </Typography>
-                        <FormControl size="small" sx={{ width: 200 }}>
+                        <FormControl size="small">
                           <Select
-                            labelId="demo-multiple-checkbox-label"
-                            id="demo-multiple-checkbox"
-                            multiple
-                            value={filterCategory}
-                            onChange={handleChangeCat}
-                            input={<OutlinedInput />}
-                            renderValue={(selected) => selected.join(", ")}
-                            MenuProps={MenuProps}
+                            labelId="demo-simple-select-label"
+                            id="demo-simple-select"
+                            value={selectedSubCategory}
+                            onChange={(event) =>
+                              setSelectedSubCategory(event.target.value)
+                            }
                           >
-                            {categories.map((name) => (
-                              <MenuItem key={name} value={name}>
-                                <Checkbox
-                                  checked={filterCategory.includes(name)}
-                                />
-                                <ListItemText primary={name} />
+                            {subCategories.map((subcategory) => (
+                              <MenuItem key={subcategory} value={subcategory}>
+                                {subcategory}
                               </MenuItem>
                             ))}
                           </Select>
@@ -931,7 +985,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     display: "flex",
                     flexDirection: "column ",
                     // alignItems: "center",
-                    justifyContent:'flex-start',
+                    justifyContent: "flex-start",
                     marginBottom: 2,
                   }}
                 >

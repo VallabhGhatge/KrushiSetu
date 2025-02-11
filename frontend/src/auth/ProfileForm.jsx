@@ -121,7 +121,7 @@ const Profile = () => {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`http://localhost:5000/api/user-data`, {
+      const response = await fetch(`${url}/api/user-data`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -259,7 +259,7 @@ const Profile = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginBottom:4
+              marginBottom: 4,
             }}
           >
             {t("updateDetails")}
@@ -271,8 +271,15 @@ const Profile = () => {
             sx={{ display: "flex", flexDirection: "column", gap: 4 }}
           >
             {/* Section 1: Personal Details */}
-            <Paper sx={{padding:'14px', borderRadius:5}}>
-              <Typography sx={{ fontWeight: 600, mb: 2, fontFamily:fonts.poppins, fontSize:size.subtitle }}>
+            <Paper sx={{ padding: "14px", borderRadius: 5 }}>
+              <Typography
+                sx={{
+                  fontWeight: 600,
+                  mb: 2,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                }}
+              >
                 Personal Details
               </Typography>
 
@@ -397,8 +404,15 @@ const Profile = () => {
             </Paper>
 
             {/* Section 2: Address Details */}
-            <Paper sx={{padding:'14px', borderRadius:5}}>
-              <Typography  sx={{ fontWeight: 600, mb: 2, fontFamily:fonts.poppins, fontSize:size.subtitle }}>
+            <Paper sx={{ padding: "14px", borderRadius: 5 }}>
+              <Typography
+                sx={{
+                  fontWeight: 600,
+                  mb: 2,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                }}
+              >
                 Address Details
               </Typography>
 

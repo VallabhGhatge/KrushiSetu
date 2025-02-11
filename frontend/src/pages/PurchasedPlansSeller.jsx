@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material";
+import {
+  Box,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
 import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
@@ -14,7 +24,7 @@ const PurchasedPlansSeller = ({ userData }) => {
       const fetchPurchasedSellerPlans = async () => {
         try {
           const response = await fetch(
-            `http://localhost:5000/api/users/${userId}/purchased-seller-plans`
+            `${url}/api/users/${userId}/purchased-seller-plans`
           );
           if (!response.ok) {
             throw new Error("Failed to fetch purchased seller plans details");
@@ -38,59 +48,87 @@ const PurchasedPlansSeller = ({ userData }) => {
 
   return (
     <Box sx={{ margin: "14px" }}>
-    <Box sx={{ marginBottom: 5 }}>
-      <Typography
-        sx={{
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          color: colors.primary_dark,
-          fontWeight: 600,
-        }}
-      >
-        Purchased Seller Plans
-      </Typography>
-    </Box>
-
-    <Box>
-      {plansData.purchasedSellerPlans.length === 0 ? (
-        <Typography sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}>
-          No seller plans purchased yet.
+      <Box sx={{ marginBottom: 5 }}>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            color: colors.primary_dark,
+            fontWeight: 600,
+          }}
+        >
+          Purchased Seller Plans
         </Typography>
-      ) : (
-        <TableContainer component={Paper} elevation={2} sx={{ borderRadius: 4 }}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ fontWeight: 600, fontFamily: fonts.poppins }}>Plan Name</TableCell>
-                <TableCell sx={{ fontWeight: 600, fontFamily: fonts.poppins }}>Discounted Price</TableCell>
-                <TableCell sx={{ fontWeight: 600, fontFamily: fonts.poppins }}>Sponsored Hours</TableCell>
-                <TableCell sx={{ fontWeight: 600, fontFamily: fonts.poppins }}>Purchase Date</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {plansData.purchasedSellerPlans.map((plan) => (
-                <TableRow key={plan.planId}>
-                  <TableCell sx={{ fontFamily: fonts.poppins }}>{plan.name}</TableCell>
-                  <TableCell sx={{ fontFamily: fonts.poppins }}>${plan.discountedPrice}</TableCell>
-                  <TableCell sx={{ fontFamily: fonts.poppins }}>{plan.sponseredHrs}</TableCell>
-                  <TableCell sx={{ fontFamily: fonts.poppins }}>
-                    {new Date(plan.purchaseDate).toLocaleString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                      hour: "numeric",
-                      minute: "numeric",
-                      hour12: true,
-                    })}
+      </Box>
+
+      <Box>
+        {plansData.purchasedSellerPlans.length === 0 ? (
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            No seller plans purchased yet.
+          </Typography>
+        ) : (
+          <TableContainer
+            component={Paper}
+            elevation={2}
+            sx={{ borderRadius: 4 }}
+          >
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell
+                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                  >
+                    Plan Name
+                  </TableCell>
+                  <TableCell
+                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                  >
+                    Discounted Price
+                  </TableCell>
+                  <TableCell
+                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                  >
+                    Sponsored Hours
+                  </TableCell>
+                  <TableCell
+                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                  >
+                    Purchase Date
                   </TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
+              </TableHead>
+              <TableBody>
+                {plansData.purchasedSellerPlans.map((plan) => (
+                  <TableRow key={plan.planId}>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      {plan.name}
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      ${plan.discountedPrice}
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      {plan.sponseredHrs}
+                    </TableCell>
+                    <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      {new Date(plan.purchaseDate).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        hour: "numeric",
+                        minute: "numeric",
+                        hour12: true,
+                      })}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
+      </Box>
     </Box>
-  </Box>
   );
 };
 
