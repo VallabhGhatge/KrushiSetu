@@ -18,7 +18,11 @@ import {
   LocationOnIcon,
   Chip,
 } from "@mui/material";
-import { Search, StarBorder } from "@mui/icons-material";
+import {
+  Search,
+  StarBorder,
+  SubdirectoryArrowRight,
+} from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { fonts, colors, size } from "../ColorFont/color";
 import Slider from "react-slick";
@@ -58,6 +62,12 @@ const testimonials = [
   },
 ];
 
+const placeholders = [
+  "Search for new plots",
+  "Find what you need...",
+  "Looking for something?",
+];
+
 const Home = (userData, props, setUserData) => {
   // const searchInputRef = useRef(null);
   const navigate = useNavigate();
@@ -71,8 +81,17 @@ const Home = (userData, props, setUserData) => {
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [openPopup, setOpenPopup] = useState(false);
   const [purchasedPlots, setPurchasedPlots] = useState([]);
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const activePage = useActivePage();
   const { onSearchInputClick } = props;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPlaceholderIndex((prevIndex) => (prevIndex + 1) % placeholders.length);
+    }, 1000); // Change placeholder every 3 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   // const handleSearch = () => {
   //   if (onSearchInputClick) {
@@ -181,308 +200,27 @@ const Home = (userData, props, setUserData) => {
   }, []);
   return (
     <Box sx={{ background: colors.background3 }}>
-      <Box sx={{ paddingTop: 5 }}>
+      {/* Banner section */}
+      <Box sx={{paddingTop:'14px'}}>
         <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
           {images.map((image, index) => (
-            <Box key={index}>
+            <Box key={index} sx={{ display: "flex", justifyContent: "center" }}>
               <img
                 src={image.url}
                 alt={image.name}
-                style={{ width: "100%", height: "120px" }}
+                style={{
+                  width: "100%",
+                  height: "200px", // Adjust height as needed
+                  objectFit: "cover",
+                }}
               />
             </Box>
           ))}
         </Slider>
       </Box>
-      <Box sx={{ margin: "20px" }}>
-        <Box
-          sx={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: 5,
-            justifyContent: "center",
-            margin: "20px",
-            marginTop: 0,
-          }}
-        >
-          {sponsoredPlots.slice(0, 3).map((plot, index) => (
-            <Card
-              key={index}
-              sx={{
-                width: "30%",
-                borderRadius: "30px",
-                background: colors.background,
-                boxShadow: 10,
-              }}
-            >
-              <Box sx={{ position: "relative" }}>
-                {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
-                  plot.photos.length > 1 ? (
-                    <Carousel
-                      autoPlay={false}
-                      indicators={false}
-                      navButtonsAlwaysVisible
-                      navButtonsProps={{
-                        style: {
-                          backgroundColor: colors.background,
-                          opacity: "30%",
-                          color: colors.primary_dark,
-                          padding: 3,
-                        },
-                      }}
-                    >
-                      {plot.photos.map((photo, idx) => (
-                        <img
-                          key={idx}
-                          src={`${url}/${photo}`}
-                          alt={`Plot ${index} - Image ${idx}`}
-                          style={{
-                            width: "100%",
-                            height: "200px",
-                            objectFit: "cover",
-                            borderRadius: "30px",
-                            padding: "16px",
-                          }}
-                        />
-                      ))}
-                    </Carousel>
-                  ) : (
-                    <img
-                      src={`${url}/${plot.photos[0]}`}
-                      alt={`Plot ${index} - Image`}
-                      style={{
-                        width: "100%",
-                        height: "200px",
-                        objectFit: "cover",
-                        borderRadius: "30px",
-                        padding: "16px",
-                      }}
-                    />
-                  )
-                ) : (
-                  <img
-                    src="default/default.png"
-                    alt="Default Placeholder"
-                    style={{
-                      width: "100%",
-                      height: "200px",
-                      objectFit: "cover",
-                      borderRadius: "30px",
-                      padding: "16px",
-                    }}
-                  />
-                )}
 
-                <Box
-                  sx={{
-                    position: "absolute",
-                    zIndex: 10,
-                    top: 15,
-                    right: 15,
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    padding: 1,
-                  }}
-                >
-                  <Chip
-                    size="small"
-                    label={plot.isAvailable ? "For Sale" : "Sold"}
-                    sx={{
-                      background: plot.isAvailable
-                        ? `${colors.primary}90`
-                        : `${colors.sold}90`,
-                      color: "black",
-                      fontFamily: fonts.poppins,
-                    }}
-                  />
-                </Box>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "flex-start",
-                    paddingLeft: 2,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: 10,
-                    }}
-                  >
-                    {new Date(plot.createdAt).toLocaleString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </Typography>
-                </Box>
-              </Box>
-
-              <Box>
-                <CardContent>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        color: colors.primary_dark,
-                        fontWeight: 600,
-                        fontFamily: fonts.poppins,
-                        fontSize: size.title,
-                      }}
-                    >
-                      {plot.category.map((category, i) => {
-                        return (
-                          <>
-                            {category}
-                            {i < plot.category.length - 1 && ", "}{" "}
-                          </>
-                        );
-                      })}
-                    </Typography>
-                  </Box>
-
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontWeight: 600,
-                        fontSize: size.formLabel,
-                      }}
-                    >
-                      Address:
-                    </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontSize: 12,
-                        fontFamily: fonts.poppins,
-                        marginLeft: 1,
-                      }}
-                    >
-                      {plot.state || "Unknown State"},{" "}
-                      {plot.taluka || "Unknown Taluka"}
-                    </Typography>
-                  </Box>
-
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginTop: 1,
-                      gap: 1,
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "center",
-                        marginTop: 1,
-                        gap: 1,
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontWeight: 600,
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        Area:
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontSize: 12,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        {plot.area || "N/A"} Ghuntas
-                      </Typography>
-                    </Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontWeight: 600,
-                        fontSize: 30,
-                        color: colors.primary_dark,
-                      }}
-                    >
-                      ₹{plot.amount || "N/A"}
-                    </Typography>
-                  </Box>
-                </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  {userData?.purchasedPlots?.some(
-                    (purchasedPlot) => purchasedPlot.plotId === plot._id
-                  ) ? (
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.title,
-                      }}
-                    >
-                      {plot.contactNumber || "no phone number"}
-                    </Typography>
-                  ) : (
-                    <Button
-                      variant="contained"
-                      sx={{
-                        backgroundImage: colors.button,
-                        width: "100%",
-                        borderRadius: 5,
-                        fontFamily: fonts.poppins,
-                      }}
-                      onClick={() => handleGetContact(plot)}
-                      // onClick={() => {
-                      //   alert(
-                      //     "this page is under maintainance , kindly try from List Plot Page"
-                      //   );
-                      // }}
-                    >
-                      Get Contact
-                    </Button>
-                  )}
-                </CardActions>
-              </Box>
-            </Card>
-          ))}
-        </Box>
-        <ContactPopup
-          open={openPopup}
-          onClose={() => setOpenPopup(false)}
-          contactNumber={selectedPlot?.contactNumber}
-        />
-      </Box>
       <>
+        {/* Heading*/}
         <Box
           sx={{
             display: "flex",
@@ -508,6 +246,8 @@ const Home = (userData, props, setUserData) => {
             </Typography>
           </motion.div>
         </Box>
+
+        {/* Searchbar */}
         <Box
           sx={{
             display: "flex",
@@ -515,35 +255,337 @@ const Home = (userData, props, setUserData) => {
             alignItems: "center",
             justifyContent: "center",
             marginTop: 10,
-            marginBottom: 20,
+            marginBottom: 10,
           }}
         >
-          <Button>
-            <SearchBar />
-          </Button>
-
-          {/* <TextField
-            label="search for plots"
+          <TextField
             variant="outlined"
-            color="#01AA4F"
-            onClick={handleSearch}
+            color="success"
+            placeholder={placeholders[placeholderIndex]} // Dynamic placeholder
             slotProps={{
               input: {
                 endAdornment: (
                   <IconButton type="button" aria-label="search" size="small">
-                    <Search />
+                    <Search sx={{ color: colors.primary_dark }} />
                   </IconButton>
                 ),
-                sx: { pr: 0.5, width: "600px" },
+                sx: {
+                  pr: 0.5,
+                  width: "600px",
+                  borderRadius: "30px",
+                  transition: "all 0.3s ease-in-out",
+                  "&:focus": {
+                    borderColor: colors.primary_dark,
+                    boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)",
+                  },
+                  "&::placeholder": {
+                    color: colors.primary_dark,
+                    opacity: 1,
+                    transition: "opacity 0.5s ease-in-out",
+                  },
+                },
               },
             }}
             sx={{
               display: { xs: "none", md: "inline-block" },
               mr: 1,
+              borderRadius: "30px",
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor: colors.primary_dark,
+                },
+                "&:hover fieldset": {
+                  borderColor: colors.primary_dark,
+                },
+              },
             }}
-          /> */}
+          />
         </Box>
 
+        {/* Sponsored Card section */}
+        <Box sx={{ margin: "14px" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 5,
+              justifyContent: "center",
+              margin: "14px",
+              marginBottom: 10,
+            }}
+          >
+            {sponsoredPlots.slice(0, 3).map((plot, index) => (
+              <Card
+                key={index}
+                sx={{
+                  width: "30%",
+                  borderRadius: "30px",
+                  background: colors.background,
+                  boxShadow: 10,
+                }}
+              >
+                <Box sx={{ position: "relative" }}>
+                  {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                    plot.photos.length > 1 ? (
+                      <Carousel
+                        autoPlay={false}
+                        indicators={false}
+                        navButtonsAlwaysVisible
+                        navButtonsProps={{
+                          style: {
+                            backgroundColor: colors.background,
+                            opacity: "30%",
+                            color: colors.primary_dark,
+                            padding: 3,
+                          },
+                        }}
+                      >
+                        {plot.photos.map((photo, idx) => (
+                          <img
+                            key={idx}
+                            src={`${url}/${photo}`}
+                            alt={`Plot ${index} - Image ${idx}`}
+                            style={{
+                              width: "100%",
+                              height: "200px",
+                              objectFit: "cover",
+                              borderRadius: "30px",
+                              padding: "14px",
+                            }}
+                          />
+                        ))}
+                      </Carousel>
+                    ) : (
+                      <img
+                        src={`${url}/${plot.photos[0]}`}
+                        alt={`Plot ${index} - Image`}
+                        style={{
+                          width: "100%",
+                          height: "200px",
+                          objectFit: "cover",
+                          borderRadius: "30px",
+                          padding: "14px",
+                        }}
+                      />
+                    )
+                  ) : (
+                    <img
+                      src="default/default.png"
+                      alt="Default Placeholder"
+                      style={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "30px",
+                        padding: "14px",
+                      }}
+                    />
+                  )}
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      paddingInline: "14px",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: 10,
+                      }}
+                    >
+                      {new Date(plot.createdAt).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </Typography>
+                    <Chip
+                      size="small"
+                      label={plot.isAvailable ? "For Sale" : "Sold"}
+                      sx={{
+                        background: plot.isAvailable
+                          ? `${colors.primary}90`
+                          : `${colors.sold}90`,
+                        color: "black",
+                        fontFamily: fonts.poppins,
+                      }}
+                    />
+                  </Box>
+                </Box>
+
+                <Box>
+                  <CardContent>
+                    <Box sx={{ marginBottom: 2 }}>
+                      <Typography
+                        sx={{
+                          fontWeight: 500,
+                          fontFamily: fonts.poppins,
+                          fontSize: size.label,
+                        }}
+                      >
+                        {plot.category.map((category, i) => {
+                          return (
+                            <>
+                              {category}
+                              {i < plot.category.length - 1 && ", "}{" "}
+                            </>
+                          );
+                        })}
+                      </Typography>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                        }}
+                      >
+                        <SubdirectoryArrowRight />
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.subtitle,
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          {plot.subCategory}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        gap: 1,
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.text,
+                        }}
+                      >
+                        Address:
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        {plot.state || "Unknown State"},{" "}
+                        {plot.taluka || "Unknown Taluka"}
+                      </Typography>
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        justifyContent: "space-between",
+                        marginTop: 2,
+                        gap: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          marginTop: 1,
+                          gap: 1,
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontWeight: 600,
+                            fontFamily: fonts.poppins,
+                            fontSize: size.text,
+                          }}
+                        >
+                          Area:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: size.formLabel,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          {plot.area || "N/A"} {plot.areaUnit}
+                        </Typography>
+                      </Box>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.title,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        ₹{plot.amount || "N/A"}
+                      </Typography>
+                    </Box>
+                  </CardContent>
+                  <CardActions
+                    disableSpacing
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      padding: "14px",
+                    }}
+                  >
+                    {userData?.purchasedPlots?.some(
+                      (purchasedPlot) => purchasedPlot.plotId === plot._id
+                    ) ? (
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.title,
+                        }}
+                      >
+                        {plot.contactNumber || "no phone number"}
+                      </Typography>
+                    ) : (
+                      <Button
+                        variant="contained"
+                        sx={{
+                          backgroundImage: colors.button,
+                          width: "100%",
+                          borderRadius: 5,
+                          fontFamily: fonts.poppins,
+                        }}
+                        onClick={() => handleGetContact(plot)}
+                        // onClick={() => {
+                        //   alert(
+                        //     "this page is under maintainance , kindly try from List Plot Page"
+                        //   );
+                        // }}
+                      >
+                        Get Contact
+                      </Button>
+                    )}
+                  </CardActions>
+                </Box>
+              </Card>
+            ))}
+          </Box>
+          <ContactPopup
+            open={openPopup}
+            onClose={() => setOpenPopup(false)}
+            contactNumber={selectedPlot?.contactNumber}
+          />
+        </Box>
+
+        {/* Key suppot service section */}
         <Box sx={{ background: colors.primary_light, padding: 1 }}>
           <Box
             sx={{
@@ -565,7 +607,6 @@ const Home = (userData, props, setUserData) => {
             </Typography>
           </Box>
         </Box>
-
         <Box
           sx={{
             display: "flex",
@@ -698,6 +739,7 @@ const Home = (userData, props, setUserData) => {
 
         <Divider />
 
+        {/* why use krushisetu section */}
         <Box
           sx={{
             display: "flex",
@@ -718,7 +760,6 @@ const Home = (userData, props, setUserData) => {
             Why Use KrushiSetu
           </Typography>
         </Box>
-
         <Box
           sx={{
             display: "flex",
@@ -883,6 +924,7 @@ const Home = (userData, props, setUserData) => {
         </Box>
         <Divider />
 
+        {/* We make different section */}
         <Box
           sx={{
             display: "flex",
@@ -977,6 +1019,7 @@ const Home = (userData, props, setUserData) => {
           </Box>
         </Box>
 
+        {/* our customers love us section */}
         <Box sx={{ background: colors.primary_light, padding: 5 }}>
           <Box sx={{ textAlign: "center", marginBottom: 3 }}>
             <Typography
@@ -1042,6 +1085,8 @@ const Home = (userData, props, setUserData) => {
             ))}
           </Slider>
         </Box>
+
+        {/*   download app section */}
         <Box
           sx={{
             display: "flex",
@@ -1103,6 +1148,7 @@ const Home = (userData, props, setUserData) => {
           </Box>
         </Box>
 
+        {/* find plots and post plots section */}
         <Box
           sx={{
             display: "flex",
@@ -1200,6 +1246,7 @@ const Home = (userData, props, setUserData) => {
           </Box>
         </Box>
 
+        {/* aboutus t&c p&p faqs section */}
         <Box
           sx={{
             display: "flex",
@@ -1249,6 +1296,7 @@ const Home = (userData, props, setUserData) => {
         </Box>
         <Divider sx={{ margin: 5 }} />
 
+        {/* footer section */}
         <Box
           sx={{
             display: "flex",
@@ -1304,7 +1352,6 @@ const Home = (userData, props, setUserData) => {
             }}
           />
         </Box>
-
         <Box
           sx={{
             display: "flex",

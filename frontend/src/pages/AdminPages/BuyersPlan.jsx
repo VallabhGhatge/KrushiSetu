@@ -172,9 +172,9 @@ const BuyersPlan = () => {
 
   if (loading) {
     return (
-      <Box sx={{ margin: "20px" }}>
+      <Box sx={{ margin: "14px" }}>
         <Skeleton variant="text" sx={{ widows: 300, height: 40 }} />
-        <Paper sx={{ padding: "20px", marginTop: 2 }}>
+        <Paper sx={{ padding: "14px", marginTop: 2 }}>
           <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
@@ -211,7 +211,7 @@ const BuyersPlan = () => {
 
         <Paper
           sx={{
-            padding: 2,
+            padding: '14px',
             marginTop: 2,
             marginTop: 8,
           }}
@@ -219,7 +219,7 @@ const BuyersPlan = () => {
           <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
 
           {plans.map((plan) => (
-            <Box key={plan._id} sx={{ marginBottom: 2, padding: 2 }}>
+            <Box key={plan._id} sx={{ marginBottom: 2, padding: '14px' }}>
               <Box
                 sx={{
                   display: "flex",
@@ -255,7 +255,7 @@ const BuyersPlan = () => {
         </Paper>
 
         {editingPlan && (
-          <Paper ref={updateFormRef} sx={{ padding: 2, marginTop: 2 }}>
+          <Paper ref={updateFormRef} sx={{ padding: '14px', marginTop: 2 }}>
             <Skeleton variant="text" sx={{ widows: 250, height: 40 }} />
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
@@ -299,7 +299,7 @@ const BuyersPlan = () => {
   }
 
   return (
-    <Box sx={{ margin: "20px" }}>
+    <Box sx={{ margin: "14px" }}>
       <Box sx={{display:'flex', flexDirection:'row', justifyContent:'space-between', alignItems:'center', marginBottom:5}}>
         <Typography
           sx={{
@@ -331,7 +331,7 @@ const BuyersPlan = () => {
             Add New Plan
           </DialogTitle>
           <DialogContent>
-            <Paper sx={{ padding: "20px" }}>
+            <Paper sx={{ padding: "14px" }}>
               {" "}
               {/* Keep the Paper for styling */}
               <Grid container spacing={2}>
@@ -345,6 +345,11 @@ const BuyersPlan = () => {
                     onChange={handleChange}
                     fullWidth
                     required
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "8px", // Adjust this value for the desired border radius
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -356,6 +361,11 @@ const BuyersPlan = () => {
                     onChange={handleChange}
                     fullWidth
                     required
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "8px", // Adjust this value for the desired border radius
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -367,6 +377,11 @@ const BuyersPlan = () => {
                     onChange={handleChange}
                     fullWidth
                     required
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "8px", // Adjust this value for the desired border radius
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -378,16 +393,22 @@ const BuyersPlan = () => {
                     onChange={handleChange}
                     fullWidth
                     required
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "8px", // Adjust this value for the desired border radius
+                      },
+                    }}
                   />
                 </Grid>
               </Grid>
             </Paper>
           </DialogContent>
-          <DialogActions sx={{ padding: "16px" }}>
+          <DialogActions sx={{ padding: "14px" }}>
             {" "}
             {/* Added padding to DialogActions */}
             <Button
               variant="contained"
+              size="small"
               onClick={handleClose}
               sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
             >
@@ -395,6 +416,7 @@ const BuyersPlan = () => {
             </Button>
             <Button
               variant="contained"
+              size="small"
               color="primary"
               onClick={handleAdd}
               startIcon={<AddIcon />}
@@ -420,7 +442,7 @@ const BuyersPlan = () => {
           <Paper
             elevation={4}
             sx={{
-              padding: 2,
+              padding:'14px',
               width: "30%",
               borderRadius: 5,
               border: "1px solid green",
@@ -456,7 +478,7 @@ const BuyersPlan = () => {
                       <Paper
                         ref={updateFormRef}
                         sx={{
-                          padding: 2,
+                          padding: '14px',
                           marginTop: 2,
                           border: "1px solid gray",
                           width: "65%",

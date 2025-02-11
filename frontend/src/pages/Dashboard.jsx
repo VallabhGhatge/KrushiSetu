@@ -240,7 +240,7 @@ function ToolbarActionsSearch({
               input: {
                 endAdornment: (
                   <IconButton type="button" aria-label="search" size="small">
-                    <SearchIcon sx={{ color: "#01AA4F" }} />{" "}
+                    <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
                     {/* Color of the search icon */}
                   </IconButton>
                 ),
@@ -250,7 +250,7 @@ function ToolbarActionsSearch({
                   borderRadius: "30px", // Adding a rounded border radius
                   transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
                   "&:focus": {
-                    borderColor: "#01AA4F", // Focus border color
+                    borderColor: colors.primary_dark, // Focus border color
                     boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
                   },
                 },
@@ -262,10 +262,10 @@ function ToolbarActionsSearch({
               borderRadius: "30px", // Applying same border radius to the textfield container
               "& .MuiOutlinedInput-root": {
                 "& fieldset": {
-                  borderColor: "#01AA4F", // Border color when not focused
+                  borderColor:colors.primary_dark, // Border color when not focused
                 },
                 "&:hover fieldset": {
-                  borderColor: "#01AA4F", // Hover effect
+                  borderColor: colors.primary_dark, // Hover effect
                 },
               },
             }}
