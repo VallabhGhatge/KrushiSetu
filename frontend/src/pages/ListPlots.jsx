@@ -183,6 +183,9 @@ const ListPlots = ({ userData, setUserData }) => {
       URI += `&user=${userId}`;
     } else if (role == "Buyer") {
       setIsBuyer(true);
+      URI += `&disabled=false`;
+    } else {
+      URI += `&disabled=false`;
     }
 
     // console.log("Url: " + url);
