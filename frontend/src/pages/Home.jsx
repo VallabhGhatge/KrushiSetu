@@ -147,30 +147,32 @@ const Home = (userData, props, setUserData) => {
         alert("buy plan");
         return;
       }
-    }
-
-    fetch(`${url}/api/view-plot-details`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId,
-        plotId,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.message === "Plot details already viewed") {
-          setSelectedPlot(plot);
-          setOpenPopup(true);
-        } else {
-          // Decrement noOfContacts and update userData
-          setSelectedPlot(plot);
-          setOpenPopup(true);
-        }
+    } else if (userData.role === "Buyer") {
+      fetch(`${url}/api/view-plot-details`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userId,
+          plotId,
+        }),
       })
-      .catch((error) => console.error(error));
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.message === "Plot details already viewed") {
+            setSelectedPlot(plot);
+            setOpenPopup(true);
+          } else {
+            // Decrement noOfContacts and update userData
+            setSelectedPlot(plot);
+            setOpenPopup(true);
+          }
+        })
+        .catch((error) => console.error(error));
+    } else {
+      alert("Only Buyer Can View Contact");
+    }
   };
   useEffect(() => {
     fetch(`http://localhost:5000/api/images`).then((response) =>
