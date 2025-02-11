@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import User from "./auth/ProfileForm.jsx";
 import LanguageSelector from "./language/LanguageSelector.jsx";
 import Wishlist from "./pages/Wishlist.jsx";
+import Search from "./pages/Search.jsx";
 
 const App = () => {
   return (
@@ -17,6 +18,10 @@ const App = () => {
           <Route path="/home" element={<Dashboard />} />
           <Route path="/userform" element={<User />} />
           <Route path="/" element={<LanguageSelector />} />
+          {/* <Route
+            path="/search"
+            element={<Dashboard onSearchInputClick={() => {}} />}
+          /> */}
         </Routes>
       </Router>
     </div>
