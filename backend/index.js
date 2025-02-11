@@ -414,9 +414,18 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
 
 // fetch plots
 app.get("/api/plots", async (req, res) => {
-  console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby, search, user, disabled } =
-    req.query;
+  // console.log("GET Filter api", req.query);
+  const {
+    category,
+    state,
+    tehsil,
+    page,
+    sortby,
+    search,
+    user,
+    disabled,
+    subCategory,
+  } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -441,6 +450,9 @@ app.get("/api/plots", async (req, res) => {
       if (categories.length > 0) {
         query.category = { $in: categories };
       }
+    }
+    if (subCategory) {
+      query.subCategory = subCategory;
     }
 
     if (state) query.state = state;

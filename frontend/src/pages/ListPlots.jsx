@@ -118,6 +118,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
+  const [filterSubCategory, setFilterSubCategory] = useState([]);
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
@@ -142,6 +143,29 @@ const ListPlots = ({ userData, setUserData }) => {
   const [placement, setPlacement] = React.useState();
   const [showResult, setShowResult] = useState(false);
   // const [clearFilter, setClearFilter] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+  const [subCategories, setSubCategories] = useState([]);
+  const [categories, setCategories] = useState([]); // To store fetched categories
+  const [selectedSubCategory, setSelectedSubCategory] = useState("");
+  useEffect(() => {
+    fetch(`http://localhost:5000/api/get-categories`)
+      .then((response) => response.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const category = categories.find(
+        (category) => category.categoryType === selectedCategory
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+    }
+  }, [selectedCategory]);
 
   const handleCancel = () => {
     setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
@@ -154,10 +178,16 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   const handleClearFilter = (event) => {
+    setShowResult(true);
+
     setFilterCategory([]);
+    setFilterSubCategory([]);
     setState("");
     setTehsil("");
+    setSelectedCategory("");
+    setSelectedSubCategory("");
     setPage(1);
+    // setSortBy("");
   };
 
   const handleAddPlotClick = () => {
@@ -169,13 +199,23 @@ const ListPlots = ({ userData, setUserData }) => {
 
   const handleShowResult = () => {
     setShowResult(true);
+
+    if (selectedCategory && selectedSubCategory) {
+      setFilterCategory([selectedCategory]);
+      setFilterSubCategory(selectedSubCategory);
+    } else if (selectedCategory) {
+      setFilterCategory([selectedCategory]);
+    } else if (selectedSubCategory) {
+      setFilterSubCategory(selectedSubCategory);
+    }
+    setPage(1);
   };
 
   // Fetch data from the backend
   useEffect(() => {
     // Construct the URL dynamically
     // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
-    let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
@@ -183,6 +223,9 @@ const ListPlots = ({ userData, setUserData }) => {
       URI += `&user=${userId}`;
     } else if (role == "Buyer") {
       setIsBuyer(true);
+      URI += `&disabled=false`;
+    } else {
+      URI += `&disabled=false`;
     }
 
     // console.log("Url: " + url);
@@ -214,11 +257,12 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
     setIsModalClosed(false);
   }, [
-    // filterCategory,
+    filterCategory,
+    filterSubCategory,
     // state,
     // tehsil,
     page,
-    // sortBy,
+    sortBy,
     available,
     userData,
     isModalClosed,
@@ -360,13 +404,6 @@ const ListPlots = ({ userData, setUserData }) => {
     setIsModalClosed((prev) => !prev);
   };
 
-  const handleChangeCat = (event) => {
-    const {
-      target: { value },
-    } = event;
-    setFilterCategory(typeof value === "string" ? value.split(",") : value);
-    setPage(1);
-  };
   const handleSort = (event) => {
     const {
       target: { value },
@@ -997,19 +1034,19 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Typography>
                           <FormControl size="small">
                             <Select
-                              multiple
-                              value={filterCategory}
-                              onChange={handleChangeCat}
-                              input={<OutlinedInput />}
-                              renderValue={(selected) => selected.join(", ")}
-                              MenuProps={MenuProps}
+                              labelId="demo-simple-select-label"
+                              id="demo-simple-select"
+                              value={selectedCategory}
+                              onChange={(event) =>
+                                setSelectedCategory(event.target.value)
+                              }
                             >
-                              {categories.map((name) => (
-                                <MenuItem key={name} value={name}>
-                                  <Checkbox
-                                    checked={filterCategory.includes(name)}
-                                  />
-                                  <ListItemText primary={name} />
+                              {categories.map((category) => (
+                                <MenuItem
+                                  key={category._id}
+                                  value={category.categoryType}
+                                >
+                                  {category.categoryType}
                                 </MenuItem>
                               ))}
                             </Select>
@@ -1029,19 +1066,16 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Typography>
                           <FormControl size="small">
                             <Select
-                              multiple
-                              value={filterCategory}
-                              onChange={handleChangeCat}
-                              input={<OutlinedInput />}
-                              renderValue={(selected) => selected.join(", ")}
-                              MenuProps={MenuProps}
+                              labelId="demo-simple-select-label"
+                              id="demo-simple-select"
+                              value={selectedSubCategory}
+                              onChange={(event) =>
+                                setSelectedSubCategory(event.target.value)
+                              }
                             >
-                              {categories.map((name) => (
-                                <MenuItem key={name} value={name}>
-                                  <Checkbox
-                                    checked={filterCategory.includes(name)}
-                                  />
-                                  <ListItemText primary={name} />
+                              {subCategories.map((subcategory) => (
+                                <MenuItem key={subcategory} value={subcategory}>
+                                  {subcategory}
                                 </MenuItem>
                               ))}
                             </Select>
