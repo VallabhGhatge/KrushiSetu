@@ -181,7 +181,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               <Paper
                 key={plan._id}
                 sx={{
-                  padding: 4,
+                  padding: 2,
                   display: "flex",
                   flexDirection: "column",
                   borderRadius: 5,
@@ -219,7 +219,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                   >
                   
                     
-                  Number of Contacts up to <Typography
+                  Number of Contacts <Typography
                       component="span"
                       sx={{
                         fontFamily: fonts.poppins,
@@ -350,14 +350,16 @@ const PlansPricing = ({ userData, setUserData }) => {
               <Paper
                 key={plan._id}
                 sx={{
-                  padding: 4,
+                  padding: 2,
                   display: "flex",
                   flexDirection: "column",
                   borderRadius: 5,
                   border: "1px solid green",
                   background: colors.background3,
                   boxShadow:10,
-                  width:'30%'
+                  width:'30%',
+                  // alignItems:'center', 
+                  // justifyContent:'center'
                 }}
               >
                 <Typography
@@ -449,7 +451,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     sx={{
                       width: "100%",
                       backgroundImage: colors.button,
-                      borderRadius: 2,
+                      borderRadius: 5,
                     }}
                     onClick={() => handleChoosePlanSeller(plan)}
                   >

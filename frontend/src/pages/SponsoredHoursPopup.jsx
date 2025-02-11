@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal, Button, TextField, Typography } from "@mui/material";
+import { Modal, Button, TextField, Typography, Grid, Box } from "@mui/material";
 import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
@@ -7,6 +7,7 @@ import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { colors, fonts, size } from "../ColorFont/color";
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
   const [startDate, setStartDate] = useState(new Date());
@@ -61,44 +62,75 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div
-        style={{
+      <Box
+        sx={{
           position: "absolute",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: 400,
-          background: "#fff",
-          padding: 20,
-          borderRadius: 10,
+          width: 500,
+          bgcolor: "background.paper",
+          // boxShadow: 24,
+          p: '14px',
+          borderRadius: 2,
         }}
       >
-        <Typography variant="h6">Sponsor Hours</Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            color: colors.primary_dark,
+            marginBottom:2
+          }}
+        >
+          Sponsor Hours
+        </Typography>
         <form onSubmit={handleSubmit}>
-          <TextField
-            label="Hours"
-            type="number"
-            value={hours}
-            onChange={(event) => setHours(event.target.value)}
-          />
-          <LocalizationProvider dateAdapter={AdapterDayjs}>
-            <DemoContainer components={["DatePicker"]}>
-              <DatePicker
-                value={value}
-                onChange={(newValue) => setValue(newValue)}
+          <Grid container spacing={2}>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Hours"
+                type="number"
+                value={hours}
+                onChange={(event) => setHours(event.target.value)}
+                variant="outlined"
               />
-            </DemoContainer>
-            <DemoContainer components={["TimePicker"]}>
-              <TimePicker label="Basic time picker" />
-            </DemoContainer>
-          </LocalizationProvider>
-
-          {error && <Typography color="error">{error}</Typography>}
-          <Button variant="contained" type="submit" onClick={handleSubmit}>
-            Submit
-          </Button>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DatePicker
+                  label="Select Date"
+                  value={value}
+                  onChange={(newValue) => setValue(newValue)}
+                  fullWidth
+                />
+              </LocalizationProvider>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <TimePicker
+                  label="Select Time"
+                  value={value}
+                  onChange={(newValue) => setValue(newValue)}
+                  fullWidth
+                />
+              </LocalizationProvider>
+            </Grid>
+            {error && (
+              <Grid item xs={12}>
+                <Typography color="error">{error}</Typography>
+              </Grid>
+            )}
+            <Grid item xs={12} sx={{ textAlign: "right" }}>
+              <Button variant="contained" type="submit" sx={{fontFamily:fonts.poppins, backgroundImage:colors.button}}>
+                Submit
+              </Button>
+            </Grid>
+          </Grid>
         </form>
-      </div>
+      </Box>
     </Modal>
   );
 };

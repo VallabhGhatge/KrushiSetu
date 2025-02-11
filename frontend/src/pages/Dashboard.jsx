@@ -220,24 +220,11 @@ function ToolbarActionsSearch({
             justifyContent: "flex-start",
           }}
         >
-          <Tooltip title="Search" enterDelay={1000}>
-            <div>
-              <IconButton
-                type="button"
-                aria-label="search"
-                sx={{
-                  display: { xs: "inline", md: "none" },
-                }}
-              >
-                <SearchIcon />
-              </IconButton>{" "}
-            </div>
-          </Tooltip>
           <TextField
-            label={t("search")}
+            // label={t("search")}
             variant="outlined"
             size="small"
-            color="#01AA4F"
+            color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
             value={keyword}
             onClick={() => {
               onSearchInputClick();
@@ -247,20 +234,40 @@ function ToolbarActionsSearch({
               onSearchInputClick();
               setKeyword(e.target.value);
             }}
-            inputRef={searchInputRef}
+            inputRef={inputRef}
+            placeholder="Search here..." // Placeholder text for the search bar
             slotProps={{
               input: {
                 endAdornment: (
                   <IconButton type="button" aria-label="search" size="small">
-                    <SearchIcon />
+                    <SearchIcon sx={{ color: "#01AA4F" }} />{" "}
+                    {/* Color of the search icon */}
                   </IconButton>
                 ),
-                sx: { pr: 0.5, width: "500px" },
+                sx: {
+                  pr: 0.5,
+                  width: "500px",
+                  borderRadius: "30px", // Adding a rounded border radius
+                  transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
+                  "&:focus": {
+                    borderColor: "#01AA4F", // Focus border color
+                    boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
+                  },
+                },
               },
             }}
             sx={{
               display: { xs: "none", md: "inline-block" },
               mr: 1,
+              borderRadius: "30px", // Applying same border radius to the textfield container
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor: "#01AA4F", // Border color when not focused
+                },
+                "&:hover fieldset": {
+                  borderColor: "#01AA4F", // Hover effect
+                },
+              },
             }}
           />
         </Box>
@@ -273,6 +280,66 @@ function ToolbarActionsSearch({
             gap: 2,
           }}
         >
+          <Divider orientation="vertical" flexItem />
+          <Box>
+            <IconButton
+              title={t("changeLanguage")}
+              onClick={handleOpenLanguage}
+            >
+              <GTranslate style={{ color: colors.primary_dark }} />
+            </IconButton>
+
+            <Dialog
+              open={isOpen}
+              onClose={handleCloseLanguage}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: {
+                  width: "60%",
+                  maxWidth: "none",
+                  margin: "auto",
+                  overflow: "hidden",
+                  borderRadius: 5,
+                },
+              }}
+            >
+              <DialogContent sx={{ overflow: "hidden" }}>
+                <LanguageSelector />
+              </DialogContent>
+            </Dialog>
+          </Box>
+          <Divider orientation="vertical" flexItem />
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <FavoriteIcon
+              sx={{ color: colors.primary_dark, cursor: "pointer" }}
+              onClick={() => {
+                onWishlistClick();
+              }}
+            />
+          </Box>
+          <Divider orientation="vertical" flexItem />
+
+          <Box>
+            <StyledButton
+              onClick={() => {
+                onUpgradePlansClick();
+              }}
+              variant="contained"
+            >
+              {t("upgrade")}
+              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
+            </StyledButton>
+            <Divider orientation="vertical" flexItem />
+          </Box>
+
           <Box>
             <Typography
               sx={{
@@ -325,58 +392,6 @@ function ToolbarActionsSearch({
                 <SignUp /> {/* Render Signup inside popup */}
               </DialogContent>
             </Dialog>
-          </Box>
-          <Divider orientation="vertical" flexItem />
-          <Box>
-            <IconButton
-              title={t("changeLanguage")}
-              onClick={handleOpenLanguage}
-            >
-              <GTranslate style={{ color: colors.primary_dark }} />
-            </IconButton>
-
-            <Dialog
-              open={isOpen}
-              onClose={handleCloseLanguage}
-              fullWidth
-              maxWidth={false}
-              PaperProps={{
-                sx: {
-                  width: "60%",
-                  maxWidth: "none",
-                  margin: "auto",
-                  overflow: "hidden",
-                  borderRadius: 5,
-                },
-              }}
-            >
-              <DialogContent sx={{ overflow: "hidden" }}>
-                <LanguageSelector />
-              </DialogContent>
-            </Dialog>
-          </Box>
-          <Divider orientation="vertical" flexItem />
-          <Box>
-            <FavoriteIcon
-              sx={{ color: colors.primary_dark, cursor: "pointer" }}
-              onClick={() => {
-                onWishlistClick();
-              }}
-            />
-          </Box>
-          <Divider orientation="vertical" flexItem />
-
-          <Box>
-            <StyledButton
-              onClick={() => {
-                onUpgradePlansClick();
-              }}
-              variant="contained"
-            >
-              {t("upgrade")}
-              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-            </StyledButton>
-            <Divider orientation="vertical" flexItem />
           </Box>
         </Box>
       </Box>
@@ -461,7 +476,6 @@ function ToolbarActionsSearch({
                 margin: "auto",
                 overflow: "hidden",
                 borderRadius: 5,
-                backgroundImage: colors.button2,
               },
             }}
           >
@@ -710,7 +724,7 @@ function ToolbarActionsSearch({
           <Button
             variant="contained"
             sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
-            onClick={() => navigate("/signup")}
+            // onClick={() => navigate("/signup")}
           >
             {t("login")}
           </Button>

@@ -219,7 +219,7 @@ const Profile = ({ userData }) => {
   }
 
   return (
-    <Box sx={{ margin: "20px" }}>
+    <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
           fontFamily: fonts.poppins,
