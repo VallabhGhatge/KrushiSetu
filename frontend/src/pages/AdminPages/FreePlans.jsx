@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Box, Paper, Typography, Button, TextField, Grid } from "@mui/material";
+import { fonts, size, colors } from "../../ColorFont/color";
 
 const FreePlans = () => {
   const [defaultValues, setDefaultValues] = useState({});
@@ -56,10 +57,21 @@ const FreePlans = () => {
   }
 
   return (
-    <Box sx={{ margin: "20px" }}>
-      <Typography variant="h4">Free Plans</Typography>
-      <Paper sx={{ padding: "20px", marginTop: "20px" }}>
-        <Grid container spacing={2}>
+    <Box sx={{ margin: "14px" }}>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: size.title,
+          color: colors.primary_dark,
+          fontWeight: 600,
+          marginBottom: "20px",
+        }}
+      >
+        Free Plans
+      </Typography>
+
+      <Paper sx={{ padding: "20px", borderRadius: "8px", boxShadow: 3 }}>
+        <Grid container spacing={3}>
           <Grid item xs={12} sm={6}>
             <TextField
               label="No of Contacts"
@@ -71,8 +83,16 @@ const FreePlans = () => {
                 })
               }
               fullWidth
+              variant="outlined"
+              sx={{
+                marginBottom: "16px",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "16px", // Adjust this value for the desired border radius
+                },
+              }}
             />
           </Grid>
+
           <Grid item xs={12} sm={6}>
             <TextField
               label="Sponsored Hours"
@@ -84,16 +104,49 @@ const FreePlans = () => {
                 })
               }
               fullWidth
+              variant="outlined"
+              sx={{
+                marginBottom: "16px",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "16px", // Adjust this value for the desired border radius
+                },
+              }}
             />
           </Grid>
-          <Grid item xs={12}>
-            <Button variant="contained" onClick={handleUpdate}>
+
+          <Grid
+            item
+            xs={12}
+            sx={{ display: "flex", justifyContent: "flex-end" }}
+          >
+            <Button
+              variant="contained"
+              size="small"
+              onClick={handleUpdate}
+              sx={{ backgroundImage: colors.button }}
+            >
               Update
             </Button>
           </Grid>
         </Grid>
-        <p>{freePlans.noOfContacts}</p>
-        <p>{freePlans.sponsoredHours}</p>
+
+        <Box
+          sx={{
+            marginTop: "24px",
+            paddingTop: "10px",
+            borderTop: "1px solid #e0e0e0",
+          }}
+        >
+          <Typography variant="body1" sx={{ fontWeight: 500 }}>
+            <strong>No of Contacts:</strong> {freePlans.noOfContacts}
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{ fontWeight: 500, marginTop: "8px" }}
+          >
+            <strong>Sponsored Hours:</strong> {freePlans.sponsoredHours}
+          </Typography>
+        </Box>
       </Paper>
     </Box>
   );

@@ -8,7 +8,7 @@ export const colors = {
   link: "#1A0DAB",
   border: "#EBEBEB",
   primary: "#AEDC81",
-  primary_dark: "#357C51",
+  primary_dark: "#49A74C",
   primary_light: "#EBFFD7",
   button: "linear-gradient(to right,#49A74C, #49A74C)",
   button1: "linear-gradient(to top ,#49A74C,#357C51)",

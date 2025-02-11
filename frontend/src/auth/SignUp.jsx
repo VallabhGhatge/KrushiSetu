@@ -37,7 +37,7 @@ import { url } from "../ConstUrl/Url";
 
 const SignUp = () => {
   const [role, setRole] = useState("");
-
+  const [selectedRole, setSelectedRole] = useState("");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [verificationId, setVerificationId] = useState("");
@@ -48,9 +48,13 @@ const SignUp = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const handleRoleChange = (event) => {
-    setRole(event.target.value);
+  const handleRoleChange = (role) => {
+    setSelectedRole(role);
   };
+
+  // const handleRoleChange = (event) => {
+  //   setRole(event.target.value);
+  // };
 
   const requestOTP = async () => {
     if (!phone) {
@@ -147,183 +151,223 @@ const SignUp = () => {
         alignItems: "center",
         justifyContent: "center",
         // height: "100vh",
-        marginBottom:5
+        marginBottom: 5,
       }}
     >
-      
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: 20,
-          }}
-        >
-          {/* //left content */}
-          <Box>
-            <Box sx={{ marginLeft: 3, marginBottom: 1 }}>
-              <img src="fruit.png" alt="" style={{ width: 70, height: 70 }} />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  fontWeight: 600,
-                }}
-              >
-                SignUp
-              </Typography>
-            </Box>
-            <Box
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 20,
+        }}
+      >
+        {/* //left content */}
+        {/* <Box>
+          <Box sx={{ marginLeft: 3, marginBottom: 1 }}>
+            <img src="fruit.png" alt="" style={{ width: 70, height: 70 }} />
+            <Typography
               sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 1,
-                padding: 2,
+                fontFamily: fonts.poppins,
+                fontSize: size.subtitle,
+                fontWeight: 600,
               }}
             >
-              <Typography
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "flex-start",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: "gray",
-                }}
-              >
-                <Check />
-                Zero Brokerage
-              </Typography>
-              <Typography
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "flex-start",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: "gray",
-                }}
-              >
-                <Check />
-                Hundreds of New Listing Daily
-              </Typography>
-              <Typography
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "flex-start",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: "gray",
-                }}
-              >
-                <Check />
-                10Lakh+ Brokerage saved monthly
-              </Typography>
-            </Box>
+              SignUp
+            </Typography>
           </Box>
-          {/* right content */}
-          <Box>
-            <Box
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 1,
+              padding: 2,
+            }}
+          >
+            <Typography
               sx={{
                 display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
+                flexDirection: "row",
                 alignItems: "center",
-                padding: 2,
+                justifyContent: "flex-start",
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                color: "gray",
               }}
             >
-              <FormControl component="fieldset" margin="normal" fullWidth>
-                <Box>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.title,
-                      fontWeight: 600,
-                      color: colors.primary_dark,
-                      marginBottom: 3,
-                    }}
-                  >
-                    Welcome to KrushiSetu
-                  </Typography>
-                </Box>
-
-                <Box
+              <Check />
+              Zero Brokerage
+            </Typography>
+            <Typography
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                color: "gray",
+              }}
+            >
+              <Check />
+              Hundreds of New Listing Daily
+            </Typography>
+            <Typography
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                color: "gray",
+              }}
+            >
+              <Check />
+              10Lakh+ Brokerage saved monthly
+            </Typography>
+          </Box>
+        </Box> */}
+        {/* right content */}
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: 2,
+            }}
+          >
+            <FormControl component="fieldset" margin="normal" fullWidth>
+              <Box>
+                <Typography
                   sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    fontFamily: "Poppins", // Adjust your font if needed
+                    fontSize: "24px", // Adjust your size if needed
+                    fontWeight: 600,
+                    color: "#333", // Adjust color as needed
+                    marginBottom: 3,
                   }}
                 >
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      marginBottom: 1,
-                    }}
-                  >
-                    Are you Farmer/Supplier ?
-                  </Typography>
-                </Box>
-                <Box
+                  Welcome to KrushiSetu
+                </Typography>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Typography
                   sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    fontFamily: "Poppins",
+                    fontSize: "18px", // Adjust size if needed
+                    marginBottom: 1,
                   }}
                 >
-                  <RadioGroup
-                    row
-                    name="role"
-                    value={role}
-                    onChange={handleRoleChange}
-                    sx={{ gap: 2, marginBottom: 4 }}
+                  Are you a Farmer/Supplier?
+                </Typography>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 2,
+                  marginBottom: 4,
+                }}
+              >
+                <Paper
+                  elevation={3}
+                  sx={{
+                    padding: 2,
+                    borderRadius: 5,
+                    cursor: "pointer",
+                    backgroundColor:
+                      selectedRole === "Seller" ? "#49A74C" : "white",
+                    border:
+                      selectedRole === "Seller"
+                        ? "2px solid #49A74C"
+                        : "2px solid gray",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                      backgroundColor:
+                        selectedRole === "Seller" ? "#49A74C" : "#f0f0f0",
+                      borderColor: "#49A74C",
+                    },
+                  }}
+                  onClick={() => handleRoleChange("Seller")}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
                   >
-                    <Paper elevation={3} sx={{ padding: 2, borderRadius:5 }}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          justifyContent: "center",
-                          alignItems: "center",
-                        }}
-                      >
-                        <img src="farmer1.png" alt="" style={{ width: 50 }} />
-                      </Box>
-                      <FormControlLabel
-                        value="Seller"
-                        control={<Radio />}
-                        label="Farmer"
-                        sx={{ color: "gray", }}
-                      />
-                    </Paper>
+                    <img src="farmer1.png" alt="" style={{ width: 50 }} />
+                  </Box>
+                  <Box
+                    sx={{
+                      textAlign: "center",
+                      color: selectedRole === "Seller" ? "white" : "gray",
+                    }}
+                  >
+                    Farmer
+                  </Box>
+                </Paper>
 
-                    <Paper elevation={3} sx={{ padding: 2, borderRadius:5 }}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          justifyContent: "center",
-                          alignItems: "center",
-                        }}
-                      >
-                        <img src="supplier.png" alt="" style={{ width: 50 }} />
-                      </Box>
-                      <FormControlLabel
-                        value="Buyer"
-                        control={<Radio />}
-                        label="Supplier"
-                        sx={{ color: "gray" }}
-                      />
-                    </Paper>
-                  </RadioGroup>
-                </Box>
+                <Paper
+                  elevation={3}
+                  sx={{
+                    padding: 2,
+                    borderRadius: 5,
+                    cursor: "pointer",
+                    backgroundColor:
+                      selectedRole === "Buyer" ? "#49A74C" : "white",
+                    border:
+                      selectedRole === "Buyer"
+                        ? "2px solid #49A74C"
+                        : "2px solid gray",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                      backgroundColor:
+                        selectedRole === "Buyer" ? "#49A74C" : "#f0f0f0",
+                      borderColor: "#49A74C",
+                    },
+                  }}
+                  onClick={() => handleRoleChange("Buyer")}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "center",
+                      alignItems: "center",
+                    }}
+                  >
+                    <img src="supplier.png" alt="" style={{ width: 50 }} />
+                  </Box>
+                  <Box
+                    sx={{
+                      textAlign: "center",
+                      color: selectedRole === "Buyer" ? "white" : "gray",
+                    }}
+                  >
+                    Supplier
+                  </Box>
+                </Paper>
+              </Box>
+
+              {/* Conditionally render Google button only if a role is selected */}
+              {selectedRole && (
                 <Box>
                   <Button
                     variant="contained"
@@ -332,10 +376,10 @@ const SignUp = () => {
                     sx={{
                       width: "100%",
                       gap: 1,
-                      background: "#2E67F8",
-                      fontFamily: fonts.poppins,
-                      borderRadius:5,
-                      backgroundImage:colors.button
+                      fontFamily: "Poppins",
+                      borderRadius: 5,
+                      backgroundImage:
+                        "linear-gradient(45deg, #49A74C, #33A44C)",
                     }}
                   >
                     {loadingGoogle ? (
@@ -348,103 +392,61 @@ const SignUp = () => {
                     )}
                   </Button>
                 </Box>
-              </FormControl>
-
-              {/* <Avatar sx={{ marginBottom: 2, backgroundImage: colors.button }}>
-                <LockOutlinedIcon />
-              </Avatar>
-              <Typography
-                sx={{
-                  fontSize: 25,
-                  fontWeight: 600,
-                  marginBottom: 4,
-                  color: colors.primary_dark,
-                  fontFamily: fonts.poppins,
-                }}
-              >
-                {t("signup")}
-              </Typography>
-
-              <TextField
-                label={t("phone")}
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+919988776655"
-                size="small"
-                sx={{
-                  width: "100%",
-                  marginBottom: 1,
-                  fontFamily: fonts.poppins,
-                }}
-              />
-
-              <div ref={recaptchaRef} style={{ marginTop: "10px" }}></div>
-              <Button
-                variant="contained"
-                color="primary"
-                onClick={requestOTP}
-                disabled={loadingOTP}
-                sx={{
-                  width: "100%",
-                  gap: 1,
-                  backgroundImage: colors.button,
-                  fontFamily: fonts.poppins,
-                  marginBottom: 2,
-                }}
-              >
-                {loadingOTP ? (
-                  <CircularProgress size={24} style={{ color: "white" }} />
-                ) : (
-                  <>
-                    {t("otp")}
-                    <SendIcon />
-                  </>
-                )}
-              </Button>
-
-              {showOtpField && (
-                <>
-                  <TextField
-                    label={t("enterotp")}
-                    type="number"
-                    value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
-                    size="small"
-                    sx={{ fontFamily: fonts.poppins }}
-                  />
-                  <Button
-                    variant="contained"
-                    sx={{
-                      width: "100%",
-                      marginTop: 2,
-                      gap: 1,
-                      backgroundImage: colors.button,
-                      fontFamily: fonts.poppins,
-                    }}
-                    onClick={verifyOTP}
-                  >
-                    {t("verify")}
-                    <CheckCircleOutline />
-                  </Button>
-                </>
               )}
-
-              <Typography
-                sx={{
-                  margin: 2,
-                  fontFamily: fonts.poppins,
-                  color: colors.primary_dark,
-                }}
-              >
-                {t("or")}
-              </Typography> */}
-            </Box>
+            </FormControl>
           </Box>
         </Box>
-      
+      </Box>
     </Box>
   );
 };
 
 export default SignUp;
+
+{
+  /* <RadioGroup
+  row
+  name="role"
+  value={role}
+  onChange={handleRoleChange}
+  sx={{ gap: 2, marginBottom: 4 }}
+>
+  <Paper elevation={3} sx={{ padding: 2, borderRadius: 5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <img src="farmer1.png" alt="" style={{ width: 50 }} />
+    </Box>
+    <FormControlLabel
+      value="Seller"
+      control={<Radio />}
+      label="Farmer"
+      sx={{ color: "gray" }}
+    />
+  </Paper>
+
+  <Paper elevation={3} sx={{ padding: 2, borderRadius: 5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <img src="supplier.png" alt="" style={{ width: 50 }} />
+    </Box>
+    <FormControlLabel
+      value="Buyer"
+      control={<Radio />}
+      label="Supplier"
+      sx={{ color: "gray" }}
+    />
+  </Paper>
+</RadioGroup>; */
+}
