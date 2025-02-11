@@ -139,6 +139,8 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
         break;
     }
   };
+
+  
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -424,8 +426,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                   </Select>
                 </FormControl>
               </Box>
-
-              
             </Box>
             <Box
               sx={{
@@ -435,8 +435,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                 marginBottom: 2,
               }}
             >
-
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <Box sx={{ display: "flex", flexDirection: "column", flex:1 }}>
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
@@ -452,7 +451,25 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                   <OutlinedInput
                     id="outlined-adornment-weight"
                     endAdornment={
-                      <InputAdornment position="end">Gunthas</InputAdornment>
+                    
+                        <FormControl fullWidth size="small">
+                          <InputLabel>Unit</InputLabel>
+                        <Select
+                          labelId="demo-simple-select-label"
+                          id="demo-simple-select"
+                          value={selectedAreaUnit}
+                          // label="Unit"
+                          onChange={handleChange}
+                          name="areaUnit"
+                          placeholder="Unit"
+                        >
+                          <MenuItem value="Acre">Acre</MenuItem>
+                          <MenuItem value="Hector">Hector</MenuItem>
+                          <MenuItem value="Ghuntas">Ghuntas</MenuItem>
+                        </Select>
+                      </FormControl>
+                      
+                      
                     }
                     aria-describedby="outlined-weight-helper-text"
                     inputProps={{
@@ -462,23 +479,6 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
                     onChange={handleChange}
                     name="area"
                   />
-                </FormControl>
-                <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">
-                    Area Unit
-                  </InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    value={selectedAreaUnit}
-                    label="Unit"
-                    onChange={handleChange}
-                    name="areaUnit"
-                  >
-                    <MenuItem value="Acre">Acre</MenuItem>
-                    <MenuItem value="Hector">Hector</MenuItem>
-                    <MenuItem value="Ghuntas">Ghuntas</MenuItem>
-                  </Select>
                 </FormControl>
               </Box>
 
