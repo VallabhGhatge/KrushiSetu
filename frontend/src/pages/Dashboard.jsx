@@ -57,7 +57,7 @@ import {
 } from "@mui/icons-material";
 import LocalMallIcon from "@mui/icons-material/LocalMall";
 import StorefrontIcon from "@mui/icons-material/Storefront";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ManagePlans from "./AdminPages/ManagePlans";
 import ListBuyers from "./AdminPages/ListBuyers";
@@ -81,6 +81,7 @@ import SignUp from "../auth/SignUp";
 import LanguageSelector from "../language/LanguageSelector";
 import FreePlans from "./AdminPages/FreePlans";
 import ManageDashboard from "./AdminPages/ManageDashboard";
+import SearchBar from "./SearchBar";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -123,17 +124,18 @@ function ToolbarActionsSearch({
   userSupporPage,
   userData,
 }) {
+  const inputRef = React.useRef(null);
+  const searchInputRef = React.useRef(inputRef);
+
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [userDetails, setUserDetails] = useState(null);
   const [userDataMongoDb, setUserDataMongoDb] = useState(null);
   const [showFavBtn, setShowFavBtn] = useState(false);
-  const inputRef = React.useRef(null);
   const [open, setOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   const adminEmail = "iampratik70@gmail.com"; //set up for admin email
-  console.log("userdata for fav  ", userData);
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -763,8 +765,11 @@ const demoTheme = extendTheme({
 });
 
 const Dashboard = (props) => {
+  const searchInputRef = React.useRef(null);
+
   const { window } = props;
   const { t } = useTranslation();
+  const location = useLocation();
 
   const router = useDemoRouter("/home");
   const activePage = useActivePage();
@@ -775,7 +780,37 @@ const Dashboard = (props) => {
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   // Define a function to update the router's pathname to "/search"
+  const [searchInputFocused, setSearchInputFocused] = useState(false);
+  // useEffect(() => {
+  //   if (
+  //     location.state &&
+  //     location.state.focusSearch &&
+  //     searchInputRef.current
+  //   ) {
+  //     searchInputRef.current.focus();
+  //   }
+  // }, [location.state, searchInputRef]);
+  // *****************************************************
+  const focusSearchInput = React.useCallback(() => {
+    if (searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [searchInputRef]);
+
+  useEffect(() => {
+    if (location.state && location.state.focusSearch) {
+      focusSearchInput();
+    }
+  }, [location.state, focusSearchInput]);
+
+  // *****************************************************
+
   const handleSearchInputClick = () => {
+    if (router.pathname !== "/search") {
+      router.navigate("/search");
+    }
+  };
+  const handleSearchInputClickHome = () => {
     if (router.pathname !== "/search") {
       router.navigate("/search");
     }
@@ -955,14 +990,38 @@ const Dashboard = (props) => {
             title: t("support"),
             icon: <SupportAgentIcon />,
           },
+          {
+            // segment: "search-bar",
+          },
         ]),
   ];
 
   const renderPageContent = () => {
     console.log("router:", router.pathname);
     switch (router.pathname) {
-      case "/home":
-        return <Home />;
+      // case "/home":
+      //   return <Home userData={userDataMongoDb} />;
+      case "/dashboard":
+        return (
+          <Home
+            userData={userDataMongoDb}
+            setUserData={setUserDataMongoDb}
+            searchInputRef={searchInputRef}
+            router={router}
+            handleSearchInputClick={handleSearchInputClick}
+          />
+        );
+      case "/searchbar":
+        return (
+          <SearchBar
+            keyword={keyword}
+            setKeyword={setKeyword}
+            isAutoFocusSearchOn={isAutoFocusSearchOn}
+            setIsAutoFocusSearchOn={setIsAutoFocusSearchOn}
+          />
+        );
+      case "/settings":
+
       case "/search":
         return (
           <Search
@@ -1020,7 +1079,15 @@ const Dashboard = (props) => {
       case "/viewDetails":
         return <ViewDetails />;
       default:
-        return <Home />;
+        return (
+          <Home
+            userData={userDataMongoDb}
+            setUserData={setUserDataMongoDb}
+            searchInputRef={searchInputRef}
+            router={router}
+            onSearchInputClick={handleSearchInputClick}
+          />
+        );
     }
   };
 
@@ -1057,6 +1124,7 @@ const Dashboard = (props) => {
           toolbarActions: () => (
             <ToolbarActionsSearch
               onSearchInputClick={handleSearchInputClick}
+              onSearchInputClickHome={handleSearchInputClickHome}
               keyword={keyword}
               setKeyword={setKeyword}
               isAutoFocusSearchOn={isAutoFocusSearchOn}
@@ -1064,12 +1132,14 @@ const Dashboard = (props) => {
               onWishlistClick={handleWishlistPage}
               userProfilePage={handleUserProfilePage}
               userSupporPage={handleUserSupporPage}
+              inputRef={searchInputRef}
             />
           ),
 
           sidebarFooter: SidebarFooter,
         }}
       >
+        {" "}
         {renderPageContent()}
       </DashboardLayout>
     </AppProvider>

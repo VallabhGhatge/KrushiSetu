@@ -887,141 +887,228 @@ const ListPlots = ({ userData, setUserData }) => {
             }}
           >
             <Popper
-  sx={{ zIndex: 1200, width: "600px" }}
-  open={open}
-  anchorEl={anchorEl}
-  placement={placement}
-  transition
->
-  {({ TransitionProps }) => (
-    <Fade {...TransitionProps} timeout={350}>
-      <Paper elevation={20}>
-        <Box sx={{ display: "flex", flexDirection: "column", p: 2 }}>
-          <Box sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
-            <Typography onClick={handleCancel} sx={{ cursor: "pointer", fontWeight: 600, color: colors.primary_dark }}>
-              Cancel
-            </Typography>
-            <Typography onClick={handleClearFilter} sx={{ cursor: "pointer", fontWeight: 600, color: colors.primary_dark }}>
-              Reset
-            </Typography>
-          </Box>
-          <Divider flexItem />
-          
-          <Box sx={{ display: "flex", flexDirection: "row", flexWrap: "wrap", gap: 3, mt: 2 }}>
-            {/* Select State */}
-            <Box sx={{ display: "flex", flexDirection: "column", width: "48%" }}>
-              <Typography sx={{ fontFamily: fonts.poppins }}>Select State</Typography>
-              <StateSelect
-                countryid={countryid}
-                onChange={(e) => {
-                  setState(e.name);
-                  setstateid(e.id);
-                  setPage(1);
-                }}
-                placeHolder="Select State"
-                required
-              />
-            </Box>
-
-            {/* Select Taluka */}
-            <Box sx={{ display: "flex", flexDirection: "column", width: "48%" }}>
-              <Typography sx={{ fontFamily: fonts.poppins }}>Select Taluka</Typography>
-              <CitySelect
-                countryid={countryid}
-                stateid={stateid}
-                onChange={(e) => {
-                  setTehsil(e.name);
-                  setPage(1);
-                }}
-                placeHolder="Select City"
-                required
-              />
-            </Box>
-
-            {/* Category */}
-            <Box sx={{ display: "flex", flexDirection: "column", width: "48%" }}>
-              <Typography sx={{ fontFamily: fonts.poppins }}>Category</Typography>
-              <FormControl size="small">
-                <Select
-                  multiple
-                  value={filterCategory}
-                  onChange={handleChangeCat}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => selected.join(", ")}
-                  MenuProps={MenuProps}
-                >
-                  {categories.map((name) => (
-                    <MenuItem key={name} value={name}>
-                      <Checkbox checked={filterCategory.includes(name)} />
-                      <ListItemText primary={name} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-
-            {/* Sub Category */}
-            <Box sx={{ display: "flex", flexDirection: "column", width: "48%" }}>
-              <Typography sx={{ fontFamily: fonts.poppins }}>Sub Category</Typography>
-              <FormControl size="small">
-                <Select
-                  multiple
-                  value={filterCategory}
-                  onChange={handleChangeCat}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => selected.join(", ")}
-                  MenuProps={MenuProps}
-                >
-                  {categories.map((name) => (
-                    <MenuItem key={name} value={name}>
-                      <Checkbox checked={filterCategory.includes(name)} />
-                      <ListItemText primary={name} />
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-
-            {/* Sort By */}
-            <Box sx={{ display: "flex", flexDirection: "column", width: "48%" }}>
-              <Typography sx={{ fontFamily: fonts.poppins }}>Sort By</Typography>
-              <FormControl size="small">
-                <Select
-                  value={sortBy}
-                  onChange={handleSort}
-                  placeHolder="Select"
-                >
-                  <MenuItem value={""}>Default</MenuItem>
-                  <MenuItem value={"area"}>Area: Low To High</MenuItem>
-                  <MenuItem value={"-area"}>Area: High To Low</MenuItem>
-                  <MenuItem value={"amount"}>Amount: Low To High</MenuItem>
-                  <MenuItem value={"-amount"}>Amount: High To Low</MenuItem>
-                </Select>
-              </FormControl>
-            </Box>
-          </Box>
-
-          <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{
-                fontFamily: fonts.poppins,
-                backgroundImage: colors.button,
-                color: "white",
-                width: 250,
-              }}
-              onClick={handleShowResult}
+              sx={{ zIndex: 1200, width: "600px" }}
+              open={open}
+              anchorEl={anchorEl}
+              placement={placement}
+              transition
             >
-              Show Result
-            </Button>
-          </Box>
-        </Box>
-      </Paper>
-    </Fade>
-  )}
-</Popper>
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={350}>
+                  <Paper elevation={20}>
+                    <Box
+                      sx={{ display: "flex", flexDirection: "column", p: 2 }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          mb: 2,
+                        }}
+                      >
+                        <Typography
+                          onClick={handleCancel}
+                          sx={{
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          Cancel
+                        </Typography>
+                        <Typography
+                          onClick={handleClearFilter}
+                          sx={{
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          Reset
+                        </Typography>
+                      </Box>
+                      <Divider flexItem />
 
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          flexWrap: "wrap",
+                          gap: 3,
+                          mt: 2,
+                        }}
+                      >
+                        {/* Select State */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Select State
+                          </Typography>
+                          <StateSelect
+                            countryid={countryid}
+                            onChange={(e) => {
+                              setState(e.name);
+                              setstateid(e.id);
+                              setPage(1);
+                            }}
+                            placeHolder="Select State"
+                            required
+                          />
+                        </Box>
+
+                        {/* Select Taluka */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Select Taluka
+                          </Typography>
+                          <CitySelect
+                            countryid={countryid}
+                            stateid={stateid}
+                            onChange={(e) => {
+                              setTehsil(e.name);
+                              setPage(1);
+                            }}
+                            placeHolder="Select City"
+                            required
+                          />
+                        </Box>
+
+                        {/* Category */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Category
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              multiple
+                              value={filterCategory}
+                              onChange={handleChangeCat}
+                              input={<OutlinedInput />}
+                              renderValue={(selected) => selected.join(", ")}
+                              MenuProps={MenuProps}
+                            >
+                              {categories.map((name) => (
+                                <MenuItem key={name} value={name}>
+                                  <Checkbox
+                                    checked={filterCategory.includes(name)}
+                                  />
+                                  <ListItemText primary={name} />
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Box>
+
+                        {/* Sub Category */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Sub Category
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              multiple
+                              value={filterCategory}
+                              onChange={handleChangeCat}
+                              input={<OutlinedInput />}
+                              renderValue={(selected) => selected.join(", ")}
+                              MenuProps={MenuProps}
+                            >
+                              {categories.map((name) => (
+                                <MenuItem key={name} value={name}>
+                                  <Checkbox
+                                    checked={filterCategory.includes(name)}
+                                  />
+                                  <ListItemText primary={name} />
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Box>
+
+                        {/* Sort By */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Sort By
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              value={sortBy}
+                              onChange={handleSort}
+                              placeHolder="Select"
+                            >
+                              <MenuItem value={""}>Default</MenuItem>
+                              <MenuItem value={"area"}>
+                                Area: Low To High
+                              </MenuItem>
+                              <MenuItem value={"-area"}>
+                                Area: High To Low
+                              </MenuItem>
+                              <MenuItem value={"amount"}>
+                                Amount: Low To High
+                              </MenuItem>
+                              <MenuItem value={"-amount"}>
+                                Amount: High To Low
+                              </MenuItem>
+                            </Select>
+                          </FormControl>
+                        </Box>
+                      </Box>
+
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          mt: 3,
+                        }}
+                      >
+                        <Button
+                          variant="contained"
+                          size="small"
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            backgroundImage: colors.button,
+                            color: "white",
+                            width: 250,
+                          }}
+                          onClick={handleShowResult}
+                        >
+                          Show Result
+                        </Button>
+                      </Box>
+                    </Box>
+                  </Paper>
+                </Fade>
+              )}
+            </Popper>
 
             <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
               <Grid item>
