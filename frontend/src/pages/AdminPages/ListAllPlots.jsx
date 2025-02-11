@@ -66,6 +66,7 @@ const ListPlots = ({ userData }) => {
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
   const [sortBy, setSortBy] = useState("");
+  const [disabledPlots, setDisabledPlots] = useState({});
 
   const handleClearFilter = (event) => {
     setFilterCategory([]);
@@ -109,9 +110,14 @@ const ListPlots = ({ userData }) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
         // console.log("Output of API CALL", data);
+        const disabledPlotsObj = {};
+        data.paginatedPlots.forEach((plot) => {
+          disabledPlotsObj[plot._id] = plot.isDisabled;
+        });
+        setDisabledPlots(disabledPlotsObj);
       })
       .catch((error) => console.error(error));
-  }, [filterCategory, state, tehsil, page, sortBy]);
+  }, [filterCategory, state, tehsil, page, sortBy, disabledPlots]);
 
   // ******for testing purposes ****
   useEffect(() => {
@@ -123,27 +129,21 @@ const ListPlots = ({ userData }) => {
     }
   }, [userData]);
 
-  const handleWishlist = (plotId) => {
-    const action = wishlist.includes(plotId) ? "remove" : "add";
-    fetch(`${url}/api/wishlist`, {
-      method: "POST",
+  const handleDisable = (plotId, isDisabled) => {
+    setDisabledPlots((prevDisabledPlots) => ({
+      ...prevDisabledPlots,
+      [plotId]: isDisabled,
+    }));
+
+    fetch(`http://localhost:5000/api/plots/${plotId}/disable`, {
+      method: "PUT",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        userId: userData._id,
-        plotId,
-        action,
-      }),
+      body: JSON.stringify({ isDisabled }),
     })
       .then((response) => response.json())
-      .then((data) => {
-        if (action === "add") {
-          setWishlist([...wishlist, plotId]);
-        } else {
-          setWishlist(wishlist.filter((id) => id !== plotId));
-        }
-      })
+      .then((data) => console.log(data))
       .catch((error) => console.error(error));
   };
 
@@ -681,51 +681,66 @@ const ListPlots = ({ userData }) => {
                       </Typography>
                     </Box>
 
-
-                    <Box sx={{display:'flex', flexDirection:'row', justifyContent:'space-between', alignItems:'center'}}>
-                      <Box
+                    <Box
                       sx={{
                         display: "flex",
                         flexDirection: "row",
+                        justifyContent: "space-between",
                         alignItems: "center",
-                        marginTop: 1,
-                        gap: 1,
                       }}
                     >
-                      <Typography
+                      <Box
                         sx={{
-                          fontWeight: 600,
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          marginTop: 1,
+                          gap: 1,
                         }}
                       >
-                        Area:
-                      </Typography>
-                      <Typography
+                        <Typography
+                          sx={{
+                            fontWeight: 600,
+                            fontFamily: fonts.poppins,
+                            fontSize: size.formLabel,
+                          }}
+                        >
+                          Area:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: 12,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          {plot.area || "N/A"} Ghuntas
+                        </Typography>
+                      </Box>
+                      <Box sx={{ marginTop: 1 }}>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            color: colors.primary_dark,
+                            fontWeight: 600,
+                            fontSize: 30,
+                          }}
+                        >
+                          ₹{plot.amount || "N/A"}
+                        </Typography>
+                      </Box>
+                      <Button
+                        onClick={() =>
+                          handleDisable(plot._id, !plot.isDisabled)
+                        }
+                        variant="contained"
                         sx={{
-                          fontSize: 12,
+                          backgroundImage: colors.button,
                           fontFamily: fonts.poppins,
                         }}
                       >
-                        {plot.area || "N/A"} Ghuntas
-                      </Typography>
+                        {plot.isDisabled ? "Enable Plot" : "Disable Plot"}
+                      </Button>
                     </Box>
-
-                   <Box sx={{marginTop:1}}>
-                   <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          color: colors.primary_dark,
-                          fontWeight: 600,
-                          fontSize:30
-                        }}
-                      >
-                        ₹{plot.amount || "N/A"}
-                      </Typography>
-                   </Box>
-                    </Box>
-                    
-                    
                   </CardContent>
                 </Box>
               </Card>

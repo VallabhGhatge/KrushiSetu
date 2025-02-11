@@ -217,6 +217,7 @@ const plotSchema = new mongoose.Schema(
 
     sponsoredHoursExpiresAt: { type: Date },
     sponsoredHoursStartedAt: { type: Date },
+    isDisabled: { type: Boolean, default: false },
 
     user: String,
   },
@@ -227,8 +228,27 @@ const plotSchema = new mongoose.Schema(
 
 const Plot = mongoose.model("Plot", plotSchema);
 
-// test****************************
+// enable disable***************************
+// Update plot status
+app.put("/api/plots/:id/disable", async (req, res) => {
+  const { id } = req.params;
+  const { isDisabled } = req.body;
 
+  try {
+    const plot = await Plot.findByIdAndUpdate(
+      id,
+      { isDisabled },
+      { new: true }
+    );
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+    res.status(200).json({ message: "Plot status updated successfully", plot });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error updating plot status", error });
+  }
+});
 // *************************************
 
 const cropCategorySchema = new mongoose.Schema({
@@ -395,7 +415,8 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
 // fetch plots
 app.get("/api/plots", async (req, res) => {
   console.log("GET Filter api", req.query);
-  const { category, state, tehsil, page, sortby, search, user } = req.query;
+  const { category, state, tehsil, page, sortby, search, user, disabled } =
+    req.query;
   const limit = 6;
   const intPage = parseInt(page);
   const startIndex = (intPage - 1) * limit;
@@ -405,14 +426,16 @@ app.get("/api/plots", async (req, res) => {
     const query = {};
     // sorting using created at field newes first
     // let sorting = { createdAt: -1 };
-    let sorting = { sponsoredHoursRemaining: 1, createdAt: -1 };
+    let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
 
     // sorting using updatedAt updated one is first
     // let sorting = { updatedAt: -1 };
     if (user) {
       query.user = user;
     }
-
+    if (disabled === "false") {
+      query.isDisabled = false;
+    }
     if (category) {
       const categories = category.split(",");
       if (categories.length > 0) {
@@ -435,6 +458,9 @@ app.get("/api/plots", async (req, res) => {
     // Sort plots by sponsored hours
     // if (sortby === "sponsoredHoursRemaining") {
     //   sorting = { sponsoredHoursRemaining: -1 };
+    // }
+    // if (sponsored === "true") {
+    //   query.sponsoredHoursRemaining = { $gt: 0 };
     // }
 
     if (search) {
@@ -1389,17 +1415,17 @@ async function reduceSponsoredHours(plotId) {
     console.error(err);
   }
 }
-// **********************************************************************************
+// *******************************************************************************************************************************************
 
 async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
   const date = new Date(`${startDate}T${startTime}:00.000Z`);
   const job = schedule.scheduleJob(date, () => {
-    // Run the reduction function every minute
+    // run the reduction function every hour
     const intervalId = setInterval(() => {
       reduceSponsoredHours(plotId);
-    }, 60 * 1000); // 1 minute
+    }, 60 * 60 * 1000);
 
-    // Clear the interval when the sponsored hours reach 0
+    // to clear the interval when the sponsored hours reach 0
     Plot.findById(plotId).then((plot) => {
       if (plot.sponsoredHoursRemaining <= 0) {
         clearInterval(intervalId);
@@ -1407,9 +1433,9 @@ async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
     });
   });
 
-  // Schedule the reduction of sponsored hours every minute
+  // schedule the reduction of sponsored hours every hour
   const rule = new schedule.RecurrenceRule();
-  rule.minute = new schedule.Range(0, 59, 1);
+  rule.hour = new schedule.Range(0, 23, 1);
   const job2 = schedule.scheduleJob(rule, () => {
     reduceSponsoredHours(plotId);
   });
@@ -1426,7 +1452,8 @@ async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
 //   });
 // });
 
-// **********************************************************************************
+// ***********************************************************************************************************************************
+
 app.get("/api/get-sponsor-hours", async (req, res) => {
   const userId = req.query.userId;
 
@@ -1453,50 +1480,6 @@ app.get("/api/get-sponsor-hours", async (req, res) => {
   }
 });
 
-app.put("/api/update-sponsor-hours", async (req, res) => {
-  const { userId, sponsoredHoursRemaining } = req.body;
-
-  try {
-    const user = await User.findById(userId);
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    user.sponseredHours = Math.floor(
-      user.sponseredHours + sponsoredHoursRemaining
-    );
-    await user.save();
-
-    res
-      .status(200)
-      .json({ message: "User  sponsored hours updated successfully" });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
-  }
-});
-
-// updatating hrs sponser ship testing
-app.put("/api/plots/update-remaining-hrs/:id", async (req, res) => {
-  const { id } = req.params;
-  const { sponsoredHoursRemaining } = req.body;
-
-  try {
-    const plot = await Plot.findByIdAndUpdate(
-      id,
-      { $set: { sponsoredHoursRemaining } },
-      { new: true }
-    );
-    if (!plot) {
-      return res.status(404).json({ message: "Plot not found" });
-    }
-    res.status(200).json(plot);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Error updating plot", error });
-  }
-});
-
 // seller plans purchased
 // API endpoint to fetch seller plans purchased by a user
 app.get("/api/users/:userId/purchased-seller-plans", async (req, res) => {
@@ -1506,7 +1489,7 @@ app.get("/api/users/:userId/purchased-seller-plans", async (req, res) => {
     const user = await User.findById(userId).populate({
       path: "purchasedPlans.planId",
       select: "name originalPrice discountedPrice sponseredHrs",
-      model: "PlansSeller", // Specify the model name as PlansSeller
+      model: "PlansSeller",
     });
 
     if (!user) {
@@ -1583,7 +1566,7 @@ const freePlan = new FreePlan({
 });
 freePlan.save();
 
-// ********************** DASHBOARD ********************************
+// ********************** DASHBOARD MANAGEMENT BY ADMIN********************************
 
 const imageSchema = new mongoose.Schema({
   name: String,
@@ -1603,6 +1586,7 @@ app.post("/api/images", async (req, res) => {
     res.status(500).json({ message: "Error adding image", error });
   }
 });
+// *******************************************************************************************
 
 // Edit image
 app.put("/api/images/:id", async (req, res) => {
@@ -1639,6 +1623,46 @@ app.get("/api/images", async (req, res) => {
     res.status(500).json({ message: "Error fetching images", error });
   }
 });
+// *******************************************************************************************
+
+// *********************************Modified API FOR IMAGES***********************************
+
+const images = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "bannerImages/");
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname));
+  },
+});
+
+const addImages = multer({
+  images: images,
+  limits: { fileSize: 1024 * 1024 * 5 },
+});
+
+// API endpoint to handle form data and file uploads
+app.post("/api/images", addImages.array("photos", 5), async (req, res) => {
+  try {
+    const image = {
+      name: req.body.name,
+      url: req.files.map((file) => file.path),
+    };
+
+    const newImage = new Image(image);
+    await newImage.save();
+
+    res.status(201).send({
+      message: "Image details saved successfully!",
+      newImage,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send({ error: "Failed to save image details" });
+  }
+});
+
+// *******************************************************************************************
 
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
