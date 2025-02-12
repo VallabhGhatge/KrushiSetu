@@ -107,9 +107,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const role = userData?.role;
   const userId = userData?._id;
   const email = userData?.email;
-  console.log("email", email);
   // const URI = "${url}";
-  console.log("userdata", userData);
 
   const [editPlot, setEditPlot] = useState(null);
   const [wishlist, setWishlist] = useState(userData?.wishlist);
@@ -239,7 +237,6 @@ const ListPlots = ({ userData, setUserData }) => {
     // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
     let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
-    //modify when we add some fuctionality in same page for admin
     if (email == "iampratik70@gmail.com") {
       URI += `&disabled=true&disabled=false`;
     } else if (role == "Seller") {
@@ -1491,6 +1488,10 @@ const ListPlots = ({ userData, setUserData }) => {
                                 >
                                   {plot.contactNumber}
                                 </Typography>
+                                <p>abcd</p>
+                                {plot.isDisabled == "true" && (
+                                  <p>disable by admin</p>
+                                )}
                                 {plot.sponsoredHoursRemaining > 0 && (
                                   <Typography
                                     variant="body2"
@@ -1623,18 +1624,30 @@ const ListPlots = ({ userData, setUserData }) => {
                             </Box>
                           </Box>
                         ) : (
-                          <Button
-                            variant="contained"
-                            sx={{
-                              backgroundImage: colors.button,
-                              width: "100%",
-                              borderRadius: 5,
-                              fontFamily: fonts.poppins,
-                            }}
-                            onClick={() => handleGetContact(plot)}
-                          >
-                            Get Contact
-                          </Button>
+                          <>
+                            <Button
+                              variant="contained"
+                              sx={{
+                                backgroundImage: colors.button,
+                                width: "100%",
+                                borderRadius: 5,
+                                fontFamily: fonts.poppins,
+                              }}
+                              onClick={() => handleGetContact(plot)}
+                            >
+                              Get Contact
+                            </Button>
+                            <Box>
+                              {plot.sponsoredHoursRemaining > 0 && (
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                >
+                                  Sponsored
+                                </Typography>
+                              )}
+                            </Box>
+                          </>
                         )}
                       </>
                     )}
