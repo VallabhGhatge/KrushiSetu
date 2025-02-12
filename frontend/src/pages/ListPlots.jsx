@@ -1264,7 +1264,6 @@ const ListPlots = ({ userData, setUserData }) => {
                         padding: "5px 40px",
                         transform: "rotate(-45deg)", // Rotate for ribbon effect
                         transformOrigin: "0 0",
-                        // zIndex: 10,
                         fontWeight: "bold",
                         fontSize: "12px", // Adjust font size to fit within the ribbon
                       }}
