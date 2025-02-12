@@ -17,9 +17,12 @@ import {
   Typography,
   LocationOnIcon,
   Chip,
+  Stack,
+  Rating,
 } from "@mui/material";
 import {
   Search,
+  Star,
   StarBorder,
   SubdirectoryArrowRight,
 } from "@mui/icons-material";
@@ -62,6 +65,19 @@ const testimonials = [
   },
 ];
 
+const labels = {
+  0.5: 'Useless',
+  1: 'Useless+',
+  1.5: 'Poor',
+  2: 'Poor+',
+  2.5: 'Ok',
+  3: 'Ok+',
+  3.5: 'Good',
+  4: 'Good+',
+  4.5: 'Excellent',
+  5: 'Excellent+',
+};
+
 const placeholders = [
   "Search for new plots",
   "Find what you need...",
@@ -84,6 +100,9 @@ const Home = (userData, props, setUserData) => {
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const activePage = useActivePage();
   const { onSearchInputClick } = props;
+
+  const value = 5;
+
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -380,6 +399,27 @@ const Home = (userData, props, setUserData) => {
                         padding: "14px",
                       }}
                     />
+                  )}
+
+                  {plot.sponsoredHoursRemaining > 0 && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        zIndex: 10,
+                        top: 80,
+                        left: -25, // Adjust left position for the corner
+                        background: "linear-gradient(to left,#FFD700,#FFD700)",  
+                        fontFamily:fonts.poppins,                     
+                        color: "black",
+                        padding: "5px 40px",
+                        transform: "rotate(-45deg)", // Rotate for ribbon effect
+                        transformOrigin: "0 0",
+                        fontWeight: "bold",
+                        fontSize: "12px", // Adjust font size to fit within the ribbon
+                      }}
+                    >
+                      SPONSORED
+                    </Box>
                   )}
 
                   <Box
@@ -1061,8 +1101,17 @@ const Home = (userData, props, setUserData) => {
                   className="card"
                 >
                   <Box sx={{ display: "flex", gap: 0.5, marginBottom: 1 }}>
-                    {[...Array(5)].map((_, i) => (
-                      <StarBorder key={i} />
+                    {[...Array(1)].map((_, i) => (
+                      <Box sx={{ width: 200, display: 'flex', alignItems: 'center', justifyContent:'center' }}>
+                      <Rating
+                        name="text-feedback"
+                        value={value}
+                        readOnly
+                        precision={0.5}
+                        emptyIcon={<Star style={{ opacity: 0.55 }} fontSize="inherit" />}
+                      />
+                      {/* <Box sx={{ ml: 2 }}>{labels[value]}</Box> */}
+                    </Box>
                     ))}
                   </Box>
                   <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />

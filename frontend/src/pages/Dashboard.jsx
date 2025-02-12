@@ -22,6 +22,7 @@ import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
 import {
   Avatar,
+  Badge,
   Box,
   Button,
   Dialog,
@@ -262,7 +263,7 @@ function ToolbarActionsSearch({
               borderRadius: "30px", // Applying same border radius to the textfield container
               "& .MuiOutlinedInput-root": {
                 "& fieldset": {
-                  borderColor:colors.primary_dark, // Border color when not focused
+                  borderColor: colors.primary_dark, // Border color when not focused
                 },
                 "&:hover fieldset": {
                   borderColor: colors.primary_dark, // Hover effect
@@ -282,12 +283,12 @@ function ToolbarActionsSearch({
         >
           <Divider orientation="vertical" flexItem />
           <Box>
-            <IconButton
-              title={t("changeLanguage")}
-              onClick={handleOpenLanguage}
-            >
-              <GTranslate style={{ color: colors.primary_dark }} />
-            </IconButton>
+            <Tooltip title="Language Selector">
+              <GTranslate
+                onClick={handleOpenLanguage}
+                style={{ color: colors.primary_dark }}
+              />
+            </Tooltip>
 
             <Dialog
               open={isOpen}
@@ -318,25 +319,48 @@ function ToolbarActionsSearch({
               alignItems: "center",
             }}
           >
-            <FavoriteIcon
-              sx={{ color: colors.primary_dark, cursor: "pointer" }}
-              onClick={() => {
-                onWishlistClick();
-              }}
-            />
+            <Tooltip title="Wishlist">
+              <Badge
+                badgeContent={4}
+                sx={{
+                  "& .MuiBadge-badge": {
+                    fontSize: "10px", // Adjust font size
+                    height: "16px", // Reduce height
+                    minWidth: "16px", // Reduce width
+                    padding: "0 4px", // Adjust padding for a better fit
+                    background: "#C91A1A",
+                    color: "white",
+                  },
+                }}
+              >
+                <FavoriteIcon
+                  sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                  onClick={() => {
+                    onWishlistClick();
+                  }}
+                />
+              </Badge>
+            </Tooltip>
           </Box>
           <Divider orientation="vertical" flexItem />
 
           <Box>
-            <StyledButton
-              onClick={() => {
-                onUpgradePlansClick();
-              }}
-              variant="contained"
-            >
-              {t("upgrade")}
-              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-            </StyledButton>
+            <Tooltip title="Plans">
+              <StyledButton
+                onClick={() => {
+                  onUpgradePlansClick();
+                }}
+                variant="contained"
+              >
+                {t("upgrade")}
+                <img
+                  src="crown.png"
+                  alt="logo"
+                  height={"20px"}
+                  width={"20px"}
+                />
+              </StyledButton>
+            </Tooltip>
             <Divider orientation="vertical" flexItem />
           </Box>
 
@@ -421,55 +445,55 @@ function ToolbarActionsSearch({
         </div>
       </Tooltip>
       <TextField
-            // label={t("search")}
-            variant="outlined"
-            size="small"
-            color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
-            value={keyword}
-            onClick={() => {
-              onSearchInputClick();
-            }}
-            autoFocus={isAutoFocusSearchOn}
-            onChange={(e) => {
-              onSearchInputClick();
-              setKeyword(e.target.value);
-            }}
-            inputRef={inputRef}
-            placeholder="Search here..." // Placeholder text for the search bar
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <IconButton type="button" aria-label="search" size="small">
-                    <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
-                    {/* Color of the search icon */}
-                  </IconButton>
-                ),
-                sx: {
-                  pr: 0.5,
-                  width: "500px",
-                  borderRadius: "30px", // Adding a rounded border radius
-                  transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
-                  "&:focus": {
-                    borderColor: colors.primary_dark, // Focus border color
-                    boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
-                  },
-                },
+        // label={t("search")}
+        variant="outlined"
+        size="small"
+        color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
+        value={keyword}
+        onClick={() => {
+          onSearchInputClick();
+        }}
+        autoFocus={isAutoFocusSearchOn}
+        onChange={(e) => {
+          onSearchInputClick();
+          setKeyword(e.target.value);
+        }}
+        inputRef={inputRef}
+        placeholder="Search here..." // Placeholder text for the search bar
+        slotProps={{
+          input: {
+            endAdornment: (
+              <IconButton type="button" aria-label="search" size="small">
+                <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
+                {/* Color of the search icon */}
+              </IconButton>
+            ),
+            sx: {
+              pr: 0.5,
+              width: "500px",
+              borderRadius: "30px", // Adding a rounded border radius
+              transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
+              "&:focus": {
+                borderColor: colors.primary_dark, // Focus border color
+                boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
               },
-            }}
-            sx={{
-              display: { xs: "none", md: "inline-block" },
-              mr: 1,
-              borderRadius: "30px", // Applying same border radius to the textfield container
-              "& .MuiOutlinedInput-root": {
-                "& fieldset": {
-                  borderColor:colors.primary_dark, // Border color when not focused
-                },
-                "&:hover fieldset": {
-                  borderColor: colors.primary_dark, // Hover effect
-                },
-              },
-            }}
-          />
+            },
+          },
+        }}
+        sx={{
+          display: { xs: "none", md: "inline-block" },
+          mr: 1,
+          borderRadius: "30px", // Applying same border radius to the textfield container
+          "& .MuiOutlinedInput-root": {
+            "& fieldset": {
+              borderColor: colors.primary_dark, // Border color when not focused
+            },
+            "&:hover fieldset": {
+              borderColor: colors.primary_dark, // Hover effect
+            },
+          },
+        }}
+      />
       <Stack
         sx={{
           display: "flex",
@@ -480,9 +504,12 @@ function ToolbarActionsSearch({
         }}
       >
         <Box>
-          <IconButton title={t("changeLanguage")} onClick={handleOpenLanguage}>
-            <GTranslate style={{ color: colors.primary_dark }} />
-          </IconButton>
+          <Tooltip title="Language Selector">
+            <GTranslate
+              onClick={handleOpenLanguage}
+              style={{ color: colors.primary_dark }}
+            />
+          </Tooltip>
 
           <Dialog
             open={isOpen}
@@ -504,37 +531,63 @@ function ToolbarActionsSearch({
             </DialogContent>
           </Dialog>
         </Box>
-        <Divider orientation="vertical" flexItem />
+        {/* <Divider orientation="vertical" flexItem /> */}
         {/* admin dashboard */}
 
         {userDetails.email !== adminEmail && (
           <>
+            <Divider orientation="vertical" flexItem />
+
             {showFavBtn && (
               <Box>
-                <FavoriteIcon
-                  sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                  onClick={() => {
-                    onWishlistClick();
-                  }}
-                />
+                <Tooltip title="Wishlist">
+                  <Badge
+                    badgeContent={4}
+                    sx={{
+                      "& .MuiBadge-badge": {
+                        fontSize: "10px", // Adjust font size
+                        height: "16px", // Reduce height
+                        minWidth: "16px", // Reduce width
+                        padding: "0 4px", // Adjust padding for a better fit
+                        background: "#C91A1A",
+                        color: "white",
+                      },
+                    }}
+                  >
+                    <FavoriteIcon
+                      sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                      onClick={() => {
+                        onWishlistClick();
+                      }}
+                    />
+                  </Badge>
+                </Tooltip>
               </Box>
             )}
+            <Divider orientation="vertical" flexItem />
 
-            <Button
-              variant="contained"
-              sx={{
-                backgroundImage: colors.button,
-                gap: 1,
-                fontFamily: fonts.poppins,
-                borderRadius: 20,
-              }}
-              onClick={() => {
-                onUpgradePlansClick();
-              }}
-            >
-              {t("upgrade")}
-              <img src="crown.png" alt="logo" height={"20px"} width={"20px"} />
-            </Button>
+            <Tooltip title="Plans">
+              <Button
+                variant="contained"
+                sx={{
+                  backgroundImage: colors.button,
+                  gap: 1,
+                  fontFamily: fonts.poppins,
+                  borderRadius: 20,
+                }}
+                onClick={() => {
+                  onUpgradePlansClick();
+                }}
+              >
+                {t("upgrade")}
+                <img
+                  src="crown.png"
+                  alt="logo"
+                  height={"20px"}
+                  width={"20px"}
+                />
+              </Button>
+            </Tooltip>
             <Divider orientation="vertical" flexItem />
           </>
         )}
@@ -543,20 +596,22 @@ function ToolbarActionsSearch({
           <PopupState variant="popover" popupId="demo-popup-popover">
             {(popupState) => (
               <>
-                <Avatar
-                  src={userDetails.photoURL}
-                  sx={{
-                    width: 40,
-                    height: 40,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                  }}
-                  {...bindTrigger(popupState)}
-                >
-                  {userDetails.username.charAt(0).toUpperCase()}
-                </Avatar>
+                <Tooltip title="Profile">
+                  <Avatar
+                    src={userDetails.photoURL}
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                    }}
+                    {...bindTrigger(popupState)}
+                  >
+                    {userDetails.username.charAt(0).toUpperCase()}
+                  </Avatar>
+                </Tooltip>
                 <Popover
                   {...bindPopover(popupState)}
                   anchorOrigin={{
@@ -1009,9 +1064,6 @@ const Dashboard = (props) => {
             segment: "support",
             title: t("support"),
             icon: <SupportAgentIcon />,
-          },
-          {
-            // segment: "search-bar",
           },
         ]),
   ];
