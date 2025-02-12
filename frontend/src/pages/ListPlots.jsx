@@ -147,6 +147,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const [subCategories, setSubCategories] = useState([]);
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
+  const [formClose, setFormClose] = useState(false);
   useEffect(() => {
     // ***********************Local Server***********************
 
@@ -421,71 +422,8 @@ const ListPlots = ({ userData, setUserData }) => {
   // ************************************************************************************************
   // ************************************************************************************************
 
-  const handleUpdateSponsoredHours = (plot, sponsoredHoursRemaining) => {
-    fetch(`${url}/api/update/`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        plotId: plot._id,
-        sponsoredHoursRemaining,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.message === "Sponsored hours updated successfully") {
-          setSponsoredHoursRemaining(sponsoredHoursRemaining);
-        }
-      })
-      .catch((error) => console.error(error));
-  };
-
-  const Timer = () => {
-    const [time, setTime] = useState(sponsoredHoursRemaining * 60 * 60); // convert hours to seconds
-    const [intervalId, setIntervalId] = useState(null);
-
-    const intervalIdRef = useRef(null);
-
-    useEffect(() => {
-      const id = setInterval(() => {
-        setTime((prevTime) => {
-          if (prevTime <= 0) {
-            clearInterval(id);
-            handleUpdateSponsoredHours(plots, 0);
-            return 0;
-          }
-          return prevTime - 1;
-        });
-      }, 1000);
-
-      intervalIdRef.current = id;
-
-      return () => clearInterval(id);
-    }, []);
-
-    const handleStopTimer = () => {
-      clearInterval(intervalIdRef.current);
-      const remainingHours = Math.floor(time / 3600);
-      handleUpdateSponsoredHours(plots, remainingHours);
-    };
-
-    return (
-      <div>
-        <h2> Sponsored Hours Remaining: {formatTime(time)} </h2>
-        <button onClick={handleStopTimer}>Stop Timer</button>
-      </div>
-    );
-  };
-
-  const formatTime = (time) => {
-    const hours = Math.floor(time / 3600);
-    const minutes = Math.floor((time % 3600) / 60);
-    const seconds = time % 60;
-
-    return `${hours.toString().padStart(2, "0")}:${minutes
-      .toString()
-      .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  const handleFileCancel = () => {
+    setIsModalClosed(true);
   };
 
   useEffect(() => {
@@ -511,29 +449,29 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   // ***********************************************************************************************
-  // ***********************************************************************************************
-  useEffect(() => {
-    const timers = {};
-    plots.forEach((plot) => {
-      if (plot.sponsoredHoursRemaining > 0) {
-        const timer = setInterval(() => {
-          const remainingHours = plot.sponsoredHoursRemaining - 1;
-          if (remainingHours > 0) {
-            setPlotTimers((prevTimers) => ({
-              ...prevTimers,
-              [plot._id]: remainingHours,
-            }));
-          } else {
-            clearInterval(timer);
-          }
-        }, 3600000); // 1 hour interval
-        timers[plot._id] = timer;
-      }
-    });
-    return () => {
-      Object.values(timers).forEach((timer) => clearInterval(timer));
-    };
-  }, [plots]);
+  // *****************************TEST PURPOSE ONLY*************************************************
+  // useEffect(() => {
+  //   const timers = {};
+  //   plots.forEach((plot) => {
+  //     if (plot.sponsoredHoursRemaining > 0) {
+  //       const timer = setInterval(() => {
+  //         const remainingHours = plot.sponsoredHoursRemaining - 1;
+  //         if (remainingHours > 0) {
+  //           setPlotTimers((prevTimers) => ({
+  //             ...prevTimers,
+  //             [plot._id]: remainingHours,
+  //           }));
+  //         } else {
+  //           clearInterval(timer);
+  //         }
+  //       }, 3600000); // 1 hour interval
+  //       timers[plot._id] = timer;
+  //     }
+  //   });
+  //   return () => {
+  //     Object.values(timers).forEach((timer) => clearInterval(timer));
+  //   };
+  // }, [plots]);
 
   // ***********************************************************************************************
   // ***********************************************************************************************
@@ -870,9 +808,6 @@ const ListPlots = ({ userData, setUserData }) => {
             >
               Your Plots
             </Typography>
-            <Typography sx={{ fontFamily: fonts.poppins }}>
-              {sponsoredHoursRemaining > 0 && <Timer />}
-            </Typography>
 
             <Box
               sx={{
@@ -916,6 +851,7 @@ const ListPlots = ({ userData, setUserData }) => {
             setShowCard={setShowCard}
             setAddPlots={setAddPlots}
             userData={userData}
+            onFileCancel={handleFileCancel}
           />
         )}
       </Box>
