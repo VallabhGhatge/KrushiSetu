@@ -36,7 +36,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
 
         // Update plot database with sponsored hours
         // fetch(`${url}/api/assign-sponsor-hours`, {
-        fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
+        // fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
+        fetch(`${url}/api/assign-sponsor-hours`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

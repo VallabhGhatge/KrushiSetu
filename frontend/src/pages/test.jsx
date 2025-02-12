@@ -1,1 +1,1692 @@
- 
+/* eslint-disable jsx-a11y/img-redundant-alt */
+import React, { useState, useEffect, useRef } from "react";
+import {
+  Box,
+  Checkbox,
+  CircularProgress,
+  Divider,
+  Fade,
+  FormControl,
+  FormControlLabel,
+  Grid,
+  ListItemText,
+  Modal,
+  Pagination,
+  Paper,
+  Popper,
+  Skeleton,
+  styled,
+  Switch,
+} from "@mui/material";
+import Backdrop from "@mui/material/Backdrop";
+
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardActions from "@mui/material/CardActions";
+import Typography from "@mui/material/Typography";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import Chip from "@mui/material/Chip";
+import { colors, fonts, size } from "../ColorFont/color";
+import Carousel from "react-material-ui-carousel";
+import AddPlots from "../components/AddPlots";
+import AddIcon from "@mui/icons-material/Add";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import TuneIcon from "@mui/icons-material/Tune";
+import { CitySelect, StateSelect } from "react-country-state-city";
+import {
+  Campaign,
+  CenterFocusStrong,
+  Close,
+  Edit,
+  Favorite,
+  FavoriteBorder,
+  FormatListNumbered,
+  RestartAlt,
+  SixK,
+  SubdirectoryArrowRight,
+  SwapHorizRounded,
+  SwapVert,
+  Tune,
+} from "@mui/icons-material";
+import ContactPopup from "../components/ViewDetails";
+import EditPlot from "./EditPlot";
+import { Link } from "react-router-dom";
+import SponsoredHoursPopup from "./SponsoredHoursPopup";
+import { url } from "../ConstUrl/Url";
+
+const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250,
+    },
+  },
+};
+
+const Android12Switch = styled(Switch)(({ theme }) => ({
+  padding: 8,
+  "& .MuiSwitch-track": {
+    borderRadius: 22 / 2,
+    "&::before, &::after": {
+      content: '""',
+      position: "absolute",
+      top: "50%",
+      transform: "translateY(-50%)",
+      width: 16,
+      height: 16,
+    },
+    "&::before": {
+      backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+        theme.palette.getContrastText(theme.palette.primary.main)
+      )}" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/></svg>')`,
+      left: 12,
+    },
+    "&::after": {
+      backgroundImage: `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 24 24"><path fill="${encodeURIComponent(
+        theme.palette.getContrastText(theme.palette.primary.main)
+      )}" d="M19,13H5V11H19V13Z" /></svg>')`,
+      right: 12,
+    },
+  },
+  "& .MuiSwitch-thumb": {
+    boxShadow: "none",
+    width: 16,
+    height: 16,
+    margin: 2,
+  },
+}));
+
+const ListPlots = ({ userData, setUserData }) => {
+  const role = userData?.role;
+  const userId = userData?._id;
+  const email = userData?.email;
+  // const URI = "${url}";
+
+  const [editPlot, setEditPlot] = useState(null);
+  const [wishlist, setWishlist] = useState(userData?.wishlist);
+  const [isChange, setIsChange] = useState(false);
+  const [addPlots, setAddPlots] = useState(false);
+  const [showBtn, setShowBtn] = useState(true);
+  const [showCard, setShowCard] = useState(true);
+  const [plots, setPlots] = useState([]);
+  const [isSeller, setIsSeller] = useState(false);
+  const [isBuyer, setIsBuyer] = useState(false);
+  const [filterCategory, setFilterCategory] = useState([]);
+  const [filterSubCategory, setFilterSubCategory] = useState([]);
+  const [countryid, setCountryid] = useState(101);
+  const [stateid, setstateid] = useState(0);
+  const [state, setState] = useState("");
+  const [showDetails, setShowDetails] = useState(false);
+  const [search, setSearch] = useState("");
+  const [tehsil, setTehsil] = useState("");
+  const [page, setPage] = useState(1);
+  const [pageData, setPageData] = useState(null);
+  const [sortBy, setSortBy] = useState("");
+  const [available, setAvailable] = useState(false);
+  const [openPopup, setOpenPopup] = useState(false);
+  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [plotDetails, setPlotDetails] = useState();
+  const [isModalClosed, setIsModalClosed] = useState(false);
+  const [openSponsoredHoursPopup, setOpenSponsoredHoursPopup] = useState(false);
+  const [sponsoredHoursRemaining, setSponsoredHoursRemaining] = useState(0);
+  const [plotTimers, setPlotTimers] = useState({});
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [open, setOpen] = React.useState(false);
+  const [placement, setPlacement] = React.useState();
+  const [showResult, setShowResult] = useState(false);
+  // const [clearFilter, setClearFilter] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+  const [subCategories, setSubCategories] = useState([]);
+  const [categories, setCategories] = useState([]); // To store fetched categories
+  const [selectedSubCategory, setSelectedSubCategory] = useState("");
+  const [formClose, setFormClose] = useState(false);
+  const [isAddPlotClosed, setIsAddPlotClosed] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [disabledPlots, setDisabledPlots] = useState({});
+
+  const handleAddPlotClose = () => {
+    setIsAddPlotClosed(true);
+  };
+  useEffect(() => {
+    // ***********************Local Server***********************
+
+    // fetch(`http://localhost:5000/api/get-categories`)
+
+    // ***********************Live Server***********************
+
+    fetch(`${url}/api/get-categories`)
+      .then((response) => response.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const category = categories.find(
+        (category) => category.categoryType === selectedCategory
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+    }
+  }, [selectedCategory]);
+
+  const handleCancel = () => {
+    setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
+  };
+
+  const handleClick = (newPlacement) => (event) => {
+    setAnchorEl(event.currentTarget);
+    setOpen((prev) => placement !== newPlacement || !prev);
+    setPlacement(newPlacement);
+  };
+
+  const handleClearFilter = (event) => {
+    setShowResult(true);
+
+    setFilterCategory([]);
+    setFilterSubCategory([]);
+    setState("");
+    setTehsil("");
+    setSelectedCategory("");
+    setSelectedSubCategory("");
+    setPage(1);
+    // setSortBy("");
+  };
+
+  const handleAddPlotClick = () => {
+    setAddPlots(true);
+    setShowBtn(false);
+    setShowCard(false);
+    setShowDetails(true);
+  };
+
+  const handleShowResult = () => {
+    setShowResult(true);
+
+    if (selectedCategory && selectedSubCategory) {
+      setFilterCategory([selectedCategory]);
+      setFilterSubCategory(selectedSubCategory);
+    } else if (selectedCategory) {
+      setFilterCategory([selectedCategory]);
+    } else if (selectedSubCategory) {
+      setFilterSubCategory(selectedSubCategory);
+    }
+    setPage(1);
+  };
+
+  // Fetch data from the backend
+  useEffect(() => {
+    if (isAddPlotClosed) {
+      setIsAddPlotClosed(false);
+    }
+
+    // Construct the URL dynamically
+    // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `http://localhost:5000/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+
+    if (email == "iampratik70@gmail.com") {
+      URI += `&disabled=true&disabled=false`;
+    } else if (role == "Seller") {
+      setIsSeller(true);
+
+      console.log("Seller", role);
+      URI += `&user=${userId}&disabled=true&disabled=false`;
+    } else if (role == "Buyer") {
+      setIsBuyer(true);
+
+      URI += `&disabled=false`;
+    }
+    // else if (email == "iampratik70@gmail") {
+    //   URI += `&disabled=true`;
+    //   setIsAdmin(true);
+    // }
+    else {
+      URI += `&disabled=false`;
+    }
+
+    // console.log("Url: " + url);
+    //filter data according to category
+    fetch(URI)
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        } else {
+          throw new Error("Failed to fetch plots.");
+        }
+      })
+      .then((data) => {
+        // *************************test purpose for sponser*********************************************
+        plots.sort((a, b) => {
+          if (a.sponsoredHoursRemaining > b.sponsoredHoursRemaining) {
+            return -1;
+          } else if (a.sponsoredHoursRemaining < b.sponsoredHoursRemaining) {
+            return 1;
+          } else {
+            return new Date(b.createdAt) - new Date(a.createdAt);
+          }
+        });
+        // **********************************************************************
+
+        setPlots(data.paginatedPlots);
+        setPageData(data);
+        const disabledPlotsObj = {};
+        data.paginatedPlots.forEach((plot) => {
+          disabledPlotsObj[plot._id] = plot.isDisabled;
+        });
+        setDisabledPlots(disabledPlotsObj);
+      })
+      .catch((error) => console.error(error));
+    setIsModalClosed(false);
+  }, [
+    filterCategory,
+    filterSubCategory,
+    // state,
+    // tehsil,
+    page,
+    sortBy,
+    available,
+    userData,
+    isModalClosed,
+    showResult,
+    isAddPlotClosed,
+    disabledPlots,
+  ]);
+
+  const handleUpdatePlot = (updatedPlot) => {
+    setPlots((prevPlots) =>
+      prevPlots.map((plot) =>
+        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
+      )
+    );
+  };
+  const handleWishlist = (plotId) => {
+    const action = wishlist?.includes(plotId) ? "remove" : "add";
+    fetch(`${url}/api/wishlist`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: userData?._id,
+        plotId,
+        action,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (action === "add") {
+          setWishlist([...wishlist, plotId]);
+        } else {
+          setWishlist(wishlist.filter((id) => id !== plotId));
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  const handleActivePlot = (plotId, isAvailable) => {
+    fetch(`${url}/api/update-plot`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user: userData._id,
+        plotId,
+        isAvailable: !isAvailable,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setAvailable(!available);
+      })
+      .catch((error) => console.error(error));
+  };
+
+  const handleGetContact = (plot) => {
+    const userId = userData?._id;
+    const plotId = plot?._id;
+
+    if (!userData) {
+      alert("Please login to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
+
+    fetch(`${url}/api/view-plot-details`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        } else {
+          // Decrement noOfContacts and update userData
+          setUserData(data.user);
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  // delete btn
+  // const handleDelete = (id) => {
+  //   fetch(`${URI}/api/plots/${id}`, {
+  //     method: "DELETE",
+  //   })
+  //     .then((response) => {
+  //       if (response.ok) {
+  //         return response.json();
+  //       } else {
+  //         throw new Error("Failed to delete plot.");
+  //       }
+  //     })
+  //     .then(() => {
+  //       console.log("Plot deleted successfully");
+  //       setPlots(plots.filter((plot) => plot.id !== id));
+  //     })
+  //     .catch((error) => console.error(error));
+  // };
+
+  // pagination
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    // console.log("Page changed", value);
+  };
+  const handleDisable = (plotId, isDisabled) => {
+    setDisabledPlots((prevDisabledPlots) => ({
+      ...prevDisabledPlots,
+      [plotId]: isDisabled,
+    }));
+
+    fetch(`${url}/api/plots/${plotId}/disable`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ isDisabled }),
+    })
+      .then((response) => response.json())
+      .then((data) => console.log(data))
+      .catch((error) => console.error(error));
+  };
+
+  // edit form function
+
+  const handleEditPlot = (plot) => {
+    console.log("plot details after click on edit plot", plot);
+    setEditPlot(plot);
+    setPlotDetails(plot);
+
+    setOpenEditModal(true);
+  };
+
+  const handleCloseEditModal = () => {
+    setOpenEditModal(false);
+    setIsModalClosed((prev) => !prev);
+  };
+
+  const handleSort = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setSortBy(value);
+    setPage(1);
+  };
+
+  // ************************************************************************************************
+  // ************************************************************************************************
+
+  const handleFileCancel = () => {
+    setIsModalClosed(true);
+  };
+
+  useEffect(() => {
+    fetch(`${url}/api/get-sponsor-hours`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setSponsoredHoursRemaining(data.sponsoredHoursRemaining);
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  const handleAssignSponsoredHours = (plot) => {
+    setOpenSponsoredHoursPopup(true);
+    setSelectedPlot(plot);
+  };
+  const handleUpdateUser = (newUserData) => {
+    setUserData(newUserData);
+  };
+
+  // ***********************************************************************************************
+  // *****************************TEST PURPOSE ONLY*************************************************
+  // useEffect(() => {
+  //   const timers = {};
+  //   plots.forEach((plot) => {
+  //     if (plot.sponsoredHoursRemaining > 0) {
+  //       const timer = setInterval(() => {
+  //         const remainingHours = plot.sponsoredHoursRemaining - 1;
+  //         if (remainingHours > 0) {
+  //           setPlotTimers((prevTimers) => ({
+  //             ...prevTimers,
+  //             [plot._id]: remainingHours,
+  //           }));
+  //         } else {
+  //           clearInterval(timer);
+  //         }
+  //       }, 3600000); // 1 hour interval
+  //       timers[plot._id] = timer;
+  //     }
+  //   });
+  //   return () => {
+  //     Object.values(timers).forEach((timer) => clearInterval(timer));
+  //   };
+  // }, [plots]);
+
+  // ***********************************************************************************************
+  // ***********************************************************************************************
+
+  if (!pageData) {
+    return (
+      <Box
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (!pageData) {
+    return (
+      <Box sx={{ margin: "14px" }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-end",
+          }}
+        >
+          <Button>
+            <Skeleton variant="text" sx={{ width: 100, height: 50 }} />
+          </Button>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            margin: "14px",
+            gap: 2,
+            marginBottom: 5,
+          }}
+        >
+          <Box>
+            <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+          </Box>
+
+          <Box>
+            <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+          </Box>
+
+          <Box sx={{ display: "flex", flexDirection: "row" }}>
+            <FormControl size="small" sx={{ width: 200 }}>
+              <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+            </FormControl>
+          </Box>
+          <Box>
+            <Button sx={{ borderRadius: 6 }}>
+              <Skeleton sx={{ width: 80, height: 40 }} />
+            </Button>
+          </Box>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 4,
+          }}
+        >
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{ width: 200, height: 100 }} />
+                <Button>
+                  <Skeleton sx={{ width: 100, height: 50 }} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{ width: 200, height: 100 }} />
+                <Button>
+                  <Skeleton sx={{ width: 100, height: 50 }} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+
+          <Card
+            sx={{
+              width: 320,
+              borderRadius: 3,
+              background: colors.background,
+              boxShadow: 1,
+            }}
+          >
+            <Box>
+              <CardContent>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 2,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    marginTop: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+                </Box>
+              </CardContent>
+              <CardActions
+                disableSpacing
+                sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  borderTop: "0.5px solid gray",
+                }}
+              >
+                <Skeleton sx={{ width: 200, height: 100 }} />
+                <Button>
+                  <Skeleton sx={{ width: 100, height: 50 }} />
+                </Button>
+              </CardActions>
+            </Box>
+          </Card>
+        </Box>
+      </Box>
+    );
+  }
+
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
+          <Card sx={{ boxShadow: 4, p: 3 }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 2,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.title,
+                }}
+              >
+                Upgrade Your Plan
+              </Typography>
+              <Button onClick={onClose} sx={{ minWidth: "auto", p: 0 }}>
+                <Close sx={{ color: colors.primary_dark }} />
+              </Button>
+            </Box>
+            <Typography
+              sx={{ mb: 3, fontFamily: fonts.poppins, color: colors.text }}
+            >
+              You need to purchase a plan to view plot contact details.
+            </Typography>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}>
+              <Button
+                variant="contained"
+                color="primary"
+                sx={{ borderRadius: 2, backgroundImage: colors.button }}
+              >
+                Upgrade Plan
+              </Button>
+            </Box>
+          </Card>
+        </Box>
+      </Modal>
+    );
+  };
+  return (
+    <>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
+      <Box sx={{ margin: "14px" }}>
+        {isSeller && showBtn && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.title,
+                fontWeight: 600,
+                color: colors.primary_dark,
+              }}
+            >
+              Your Plots
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <Box>
+                <Button
+                  variant="contained"
+                  size="small"
+                  sx={{
+                    backgroundImage: colors.button, // Make sure colors.button is defined correctly
+                    fontFamily: fonts.poppins, // Make sure fonts.poppins is defined
+                    whiteSpace: "nowrap", // Prevent text from wrapping
+                    padding: "6px 12px", // Adjust padding as needed
+                    backgroundColor: "#4CAF50", // Example green color - replace with your colors.button
+                    color: "white", // White text
+                    "&:hover": {
+                      backgroundColor: "#45a049", // Darker green on hover
+                    },
+                  }}
+                  startIcon={
+                    <AddIcon sx={{ fontSize: "small", color: "white" }} />
+                  } // White icon
+                  onClick={handleAddPlotClick}
+                >
+                  ADD PLOT {/* Text as shown in the image */}
+                </Button>
+              </Box>
+            </Box>
+          </Box>
+        )}
+
+        {addPlots && (
+          <AddPlots
+            setShowBtn={setShowBtn}
+            setShowCard={setShowCard}
+            setAddPlots={setAddPlots}
+            userData={userData}
+            onFileCancel={handleFileCancel}
+            onClose={handleAddPlotClose}
+          />
+        )}
+      </Box>
+
+      {showCard && (
+        <>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "flex-end",
+            }}
+          >
+            <Popper
+              sx={{ zIndex: 1200, width: "600px" }}
+              open={open}
+              anchorEl={anchorEl}
+              placement={placement}
+              transition
+            >
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={350}>
+                  <Paper elevation={20}>
+                    <Box
+                      sx={{ display: "flex", flexDirection: "column", p: 2 }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          mb: 2,
+                        }}
+                      >
+                        <Typography
+                          onClick={handleCancel}
+                          sx={{
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          Cancel
+                        </Typography>
+                        <Typography
+                          onClick={handleClearFilter}
+                          sx={{
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          Reset
+                        </Typography>
+                      </Box>
+                      <Divider flexItem />
+
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          flexWrap: "wrap",
+                          gap: 3,
+                          mt: 2,
+                        }}
+                      >
+                        {/* Select State */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Select State
+                          </Typography>
+                          <StateSelect
+                            countryid={countryid}
+                            onChange={(e) => {
+                              setState(e.name);
+                              setstateid(e.id);
+                              setPage(1);
+                            }}
+                            placeHolder="Select State"
+                            required
+                          />
+                        </Box>
+
+                        {/* Select Taluka */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Select Taluka
+                          </Typography>
+                          <CitySelect
+                            countryid={countryid}
+                            stateid={stateid}
+                            onChange={(e) => {
+                              setTehsil(e.name);
+                              setPage(1);
+                            }}
+                            placeHolder="Select City"
+                            required
+                          />
+                        </Box>
+
+                        {/* Category */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Category
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              labelId="demo-simple-select-label"
+                              id="demo-simple-select"
+                              value={selectedCategory}
+                              onChange={(event) =>
+                                setSelectedCategory(event.target.value)
+                              }
+                            >
+                              {categories.map((category) => (
+                                <MenuItem
+                                  key={category._id}
+                                  value={category.categoryType}
+                                >
+                                  {category.categoryType}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Box>
+
+                        {/* Sub Category */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Sub Category
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              labelId="demo-simple-select-label"
+                              id="demo-simple-select"
+                              value={selectedSubCategory}
+                              onChange={(event) =>
+                                setSelectedSubCategory(event.target.value)
+                              }
+                            >
+                              {subCategories.map((subcategory) => (
+                                <MenuItem key={subcategory} value={subcategory}>
+                                  {subcategory}
+                                </MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Box>
+
+                        {/* Sort By */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            width: "48%",
+                          }}
+                        >
+                          <Typography sx={{ fontFamily: fonts.poppins }}>
+                            Sort By
+                          </Typography>
+                          <FormControl size="small">
+                            <Select
+                              value={sortBy}
+                              onChange={handleSort}
+                              placeHolder="Select"
+                            >
+                              <MenuItem value={""}>Default</MenuItem>
+                              <MenuItem value={"area"}>
+                                Area: Low To High
+                              </MenuItem>
+                              <MenuItem value={"-area"}>
+                                Area: High To Low
+                              </MenuItem>
+                              <MenuItem value={"amount"}>
+                                Amount: Low To High
+                              </MenuItem>
+                              <MenuItem value={"-amount"}>
+                                Amount: High To Low
+                              </MenuItem>
+                            </Select>
+                          </FormControl>
+                        </Box>
+                      </Box>
+
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center",
+                          mt: 3,
+                        }}
+                      >
+                        <Button
+                          variant="contained"
+                          size="small"
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            backgroundImage: colors.button,
+                            color: "white",
+                            width: 250,
+                          }}
+                          onClick={handleShowResult}
+                        >
+                          Show Result
+                        </Button>
+                      </Box>
+                    </Box>
+                  </Paper>
+                </Fade>
+              )}
+            </Popper>
+
+            <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
+              <Grid item>
+                <Box
+                  sx={{ display: "flex", flexDirection: "row", gap: 0.5 }}
+                  onClick={handleClick("bottom-end")}
+                >
+                  <Tune
+                    sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                  />
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                      cursor: "pointer",
+                    }}
+                  >
+                    Filter
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 5,
+              justifyContent: "center",
+              margin: "14px",
+            }}
+          >
+            {plots.map((plot, index) => (
+              <Card
+                key={index}
+                sx={{
+                  width: "30%",
+                  borderRadius: "30px",
+                  background: colors.background,
+                  boxShadow: 10,
+                }}
+              >
+                <Box sx={{ position: "relative" }}>
+                  {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                    plot.photos.length > 1 ? (
+                      <Carousel
+                        autoPlay={false}
+                        indicators={false}
+                        navButtonsAlwaysVisible
+                        navButtonsProps={{
+                          style: {
+                            backgroundColor: colors.background,
+                            opacity: "30%",
+                            color: colors.primary_dark,
+                            padding: 2,
+                          },
+                        }}
+                      >
+                        {plot.photos.map((photo, idx) => (
+                          <img
+                            key={idx}
+                            src={`${url}/${photo}`}
+                            alt={`Plot ${index} - Image ${idx}`}
+                            style={{
+                              width: "100%",
+                              height: "200px",
+                              objectFit: "cover",
+                              borderRadius: "30px",
+                              padding: "14px",
+                            }}
+                          />
+                        ))}
+                      </Carousel>
+                    ) : (
+                      <img
+                        src={`${url}/${plot.photos[0]}`}
+                        alt={`Plot ${index} - Image`}
+                        style={{
+                          width: "100%",
+                          height: "200px",
+                          objectFit: "cover",
+                          borderRadius: "30px",
+                          padding: "14px",
+                        }}
+                      />
+                    )
+                  ) : (
+                    <img
+                      src="default/default.png"
+                      alt="Default Placeholder"
+                      style={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "30px",
+                        padding: "14px",
+                      }}
+                    />
+                  )}
+
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      zIndex: 10,
+                      top: 15,
+                      right: 15,
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      padding: 1,
+                    }}
+                  >
+                    {isBuyer && (
+                      <Button
+                        onClick={() => handleWishlist(plot._id)}
+                        sx={{ minWidth: 0, padding: 0.5 }}
+                      >
+                        {wishlist?.includes(plot._id) ? (
+                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                        ) : (
+                          <FavoriteBorder sx={{ color: "black" }} /> // Green if plot is not in wishlist
+                        )}
+                      </Button>
+                    )}
+                  </Box>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      paddingInline: "14px",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                      }}
+                    >
+                      {/* Posted at :{" "} */}
+                      {new Date(plot.createdAt).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        // hour: "numeric",
+                        // minute: "numeric",
+                        // hour12: true,
+                      })}
+                    </Typography>
+
+                    {isSeller ? (
+                      <FormControlLabel
+                        control={
+                          <Android12Switch
+                            onChange={() =>
+                              handleActivePlot(plot._id, plot?.isAvailable)
+                            }
+                            checked={plot?.isAvailable}
+                          />
+                        }
+                        label={plot?.isAvailable ? "For Sale" : "Sold"}
+                        sx={{
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      />
+                    ) : (
+                      <Chip
+                        size="small"
+                        label={plot?.isAvailable ? "For Sale" : "Sold"}
+                        sx={{
+                          background: plot?.isAvailable
+                            ? `${colors.primary}90`
+                            : `${colors.sold}90`,
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                          // opacity:'50%'
+                        }}
+                      />
+                    )}
+                  </Box>
+                </Box>
+
+                <Box>
+                  <CardContent>
+                    <Box sx={{ marginBottom: 2 }}>
+                      <Typography
+                        sx={{
+                          fontWeight: 500,
+                          fontFamily: fonts.poppins,
+                          fontSize: size.label,
+                        }}
+                      >
+                        {plot.category.map((category, i) => {
+                          return (
+                            <>
+                              {category}
+                              {i < plot.category.length - 1 && ", "}{" "}
+                            </>
+                          );
+                        })}
+                      </Typography>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                        }}
+                      >
+                        <SubdirectoryArrowRight />
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.subtitle,
+                            fontWeight: 600,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          {plot.subCategory}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        gap: 1,
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.text,
+                        }}
+                      >
+                        Address:
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        {plot.state || "Unknown State"},{" "}
+                        {plot.taluka || "Unknown Taluka"}
+                      </Typography>
+                    </Box>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        justifyContent: "space-between",
+                        marginTop: 2,
+                        gap: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          marginTop: 1,
+                          gap: 1,
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontWeight: 600,
+                            fontFamily: fonts.poppins,
+                            fontSize: size.text,
+                          }}
+                        >
+                          Area:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: size.formLabel,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          {plot.area || "N/A"} {plot.areaUnit}
+                        </Typography>
+                      </Box>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.title,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        ₹{plot.amount || "N/A"}
+                      </Typography>
+                    </Box>
+                  </CardContent>
+                  <Box
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      p: 2,
+                    }}
+                  >
+                    {/* Conditional Rendering */}
+                    {userData?.email == "iampratik70@gmail.com" ? (
+                      <Button
+                        onClick={() =>
+                          handleDisable(plot._id, !plot.isDisabled)
+                        }
+                        variant="contained"
+                        sx={{
+                          backgroundImage: plot.isDisabled
+                            ? "#696969"
+                            : colors.button,
+
+                          // backgroundImage: colors.button,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        {plot.isDisabled ? "Enable Plot" : "Disable Plot"}
+                      </Button>
+                    ) : (
+                      // <button>not</button>
+                      <>
+                        {userData?.role == "Seller" ? (
+                          <>
+                            <Box>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  gap: 2,
+                                }}
+                              >
+                                <Typography
+                                  sx={{
+                                    fontFamily: fonts.poppins,
+                                    fontWeight: 600,
+                                    fontSize: size.title,
+                                  }}
+                                >
+                                  {plot.contactNumber}
+                                </Typography>
+                                <p>abcd</p>
+                                {plot.isDisabled == "true" && (
+                                  <p>disable by admin</p>
+                                )}
+                                {plot.sponsoredHoursRemaining > 0 && (
+                                  <Typography
+                                    variant="body2"
+                                    color="text.secondary"
+                                  >
+                                    Sponsored Hours Remaining:{" "}
+                                    {plotTimers[plot._id] ||
+                                      plot.sponsoredHoursRemaining}{" "}
+                                    hours
+                                  </Typography>
+                                )}
+                                <Box>
+                                  <Edit
+                                    sx={{
+                                      color: colors.primary_dark,
+                                      marginRight: 1,
+                                    }}
+                                    onClick={() => handleEditPlot(plot)}
+                                  />
+                                  <Campaign
+                                    sx={{ color: colors.primary_dark }}
+                                    onClick={() =>
+                                      handleAssignSponsoredHours(plot)
+                                    }
+                                  />
+                                  <SponsoredHoursPopup
+                                    open={openSponsoredHoursPopup}
+                                    onClose={() =>
+                                      setOpenSponsoredHoursPopup(false)
+                                    }
+                                    user={userData}
+                                    plot={selectedPlot}
+                                    onUpdateUser={handleUpdateUser}
+                                  />
+                                </Box>
+                              </Box>
+
+                              <Modal
+                                open={openEditModal}
+                                onClose={handleCloseEditModal}
+                              >
+                                <Box
+                                  sx={{
+                                    position: "absolute",
+                                    top: "50%",
+                                    left: "50%",
+                                    transform: "translate(-50%, -50%)",
+                                    width: "60%",
+                                    background: colors.background3,
+                                    border: "2px solid #000",
+                                    boxShadow: 5,
+                                    p: "14px",
+                                  }}
+                                >
+                                  <Box
+                                    sx={{
+                                      display: "flex",
+                                      flexDirection: "row",
+                                      justifyContent: "space-between",
+                                      alignItems: "center",
+                                      marginBottom: 2,
+                                    }}
+                                  >
+                                    <Typography
+                                      sx={{ fontFamily: fonts.poppins }}
+                                    >
+                                      Created At :{" "}
+                                      {new Date(plot.createdAt).toLocaleString(
+                                        "en-US",
+                                        {
+                                          year: "numeric",
+                                          month: "long",
+                                          day: "numeric",
+                                          hour: "numeric",
+                                          minute: "numeric",
+                                          hour12: true,
+                                        }
+                                      )}
+                                    </Typography>
+                                    <Typography
+                                      sx={{ fontFamily: fonts.poppins }}
+                                    >
+                                      Updated At :
+                                      {new Date(plot.updatedAt).toLocaleString(
+                                        "en-US",
+                                        {
+                                          year: "numeric",
+                                          month: "long",
+                                          day: "numeric",
+                                          hour: "numeric",
+                                          minute: "numeric",
+                                          hour12: true,
+                                        }
+                                      )}
+                                    </Typography>
+                                  </Box>
+
+                                  <EditPlot
+                                    plot={editPlot}
+                                    onClose={handleCloseEditModal}
+                                    onUpdate={handleUpdatePlot}
+                                  />
+                                </Box>
+                              </Modal>
+                            </Box>
+                          </>
+                        ) : userData?.purchasedPlots?.some(
+                            (purchasedPlot) => purchasedPlot.plotId === plot._id
+                          ) ? (
+                          <Box sx={{ textAlign: "center" }}>
+                            <Typography
+                              sx={{
+                                fontFamily: fonts.poppins,
+                                fontWeight: 600,
+                                fontSize: size.text,
+                              }}
+                            >
+                              {plot.contactNumber || "no phone number"}
+                            </Typography>
+
+                            <Box>
+                              {plot.sponsoredHoursRemaining > 0 && (
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                >
+                                  Sponsored
+                                </Typography>
+                              )}
+                            </Box>
+                          </Box>
+                        ) : (
+                          <>
+                            <Button
+                              variant="contained"
+                              sx={{
+                                backgroundImage: colors.button,
+                                width: "100%",
+                                borderRadius: 5,
+                                fontFamily: fonts.poppins,
+                              }}
+                              onClick={() => handleGetContact(plot)}
+                            >
+                              Get Contact
+                            </Button>
+                            <Box>
+                              {plot.sponsoredHoursRemaining > 0 && (
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                >
+                                  Sponsored
+                                </Typography>
+                              )}
+                            </Box>
+                          </>
+                        )}
+                      </>
+                    )}
+                  </Box>
+                </Box>
+              </Card>
+            ))}
+
+            <ContactPopup
+              open={openPopup}
+              onClose={() => {
+                setIsChange(!isChange);
+                setOpenPopup(false);
+                setSelectedPlot(null);
+              }}
+              contactNumber={selectedPlot?.contactNumber}
+            />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              margin: 4,
+            }}
+          >
+            <Pagination
+              count={pageData?.pageCount}
+              variant="outlined"
+              shape="rounded"
+              onChange={handleChange}
+              page={page}
+            />
+          </Box>
+        </>
+      )}
+    </>
+  );
+};
+
+export default ListPlots;
