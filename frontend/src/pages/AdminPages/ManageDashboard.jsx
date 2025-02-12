@@ -1,4 +1,16 @@
 import React, { useState, useEffect } from "react";
+import {
+  TextField,
+  Button,
+  Grid,
+  Box,
+  Card,
+  CardMedia,
+  CardContent,
+  Typography,
+  CardActions,
+  Paper,
+} from "@mui/material";
 import { url } from "../../ConstUrl/Url";
 
 const ManageDashboard = () => {
@@ -58,49 +70,90 @@ const ManageDashboard = () => {
   };
 
   return (
-    <div>
+    <Box sx={{ padding: 3, maxWidth: 600, margin: "auto" }}>
+    {/* Add Image Form */}
+    <Paper sx={{ padding: 3, marginBottom: 3 }} elevation={3}>
+      <Typography variant="h6" fontWeight={600} textAlign="center">
+        Add New Image
+      </Typography>
       <form onSubmit={handleAddImage}>
-        <input
-          type="text"
+        <TextField
+          fullWidth
+          label="Image Name"
+          variant="outlined"
+          margin="normal"
           value={imageName}
           onChange={(e) => setImageName(e.target.value)}
-          placeholder="Image Name"
         />
-        <input
-          type="text"
+        <TextField
+          fullWidth
+          label="Image URL"
+          variant="outlined"
+          margin="normal"
           value={imageUrl}
           onChange={(e) => setImageUrl(e.target.value)}
-          placeholder="Image URL"
         />
-        <button type="submit">Add Image</button>
+        <Button type="submit" variant="contained" color="primary" fullWidth>
+          Add Image
+        </Button>
       </form>
+    </Paper>
+
+    {/* Edit Image Form */}
+    <Paper sx={{ padding: 3, marginBottom: 3 }} elevation={3}>
+      <Typography variant="h6" fontWeight={600} textAlign="center">
+        Edit Image
+      </Typography>
       <form onSubmit={handleEditImage}>
-        <input
-          type="text"
+        <TextField
+          fullWidth
+          label="Image Name"
+          variant="outlined"
+          margin="normal"
           value={editedImageName}
           onChange={(e) => setEditedImageName(e.target.value)}
-          placeholder="Image Name"
         />
-        <input
-          type="text"
+        <TextField
+          fullWidth
+          label="Image URL"
+          variant="outlined"
+          margin="normal"
           value={editedImageUrl}
           onChange={(e) => setEditedImageUrl(e.target.value)}
-          placeholder="Image URL"
         />
-        <button type="submit">Edit Image</button>
+        <Button  type="submit" variant="contained" color="secondary" fullWidth>
+          Edit Image
+        </Button>
       </form>
-      <button onClick={() => handleDeleteImage(editedImageId)}>
-        Delete Image
-      </button>
-      <ul>
-        {images.map((image) => (
-          <li key={image._id}>
-            <img src={image.url} alt={image.name} />
-            <button onClick={() => handleDeleteImage(image._id)}>Delete</button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </Paper>
+
+
+    {/* Image List */}
+    <Grid container spacing={3} sx={{ marginTop: 3 }}>
+      {images.map((image) => (
+        <Grid item xs={12} sm={6} md={4} key={image._id}>
+          <Card sx={{ maxWidth: 250 }}>
+            <CardMedia component="img" height="140" image={image.url} alt={image.name} />
+            <CardContent>
+              <Typography variant="subtitle1" fontWeight={600} textAlign="center">
+                {image.name}
+              </Typography>
+            </CardContent>
+            <CardActions sx={{ justifyContent: "center" }}>
+              <Button
+                size="small"
+                color="error"
+                variant="contained"
+                onClick={() => handleDeleteImage(image._id)}
+              >
+                Delete
+              </Button>
+            </CardActions>
+          </Card>
+        </Grid>
+      ))}
+    </Grid>
+  </Box>
   );
 };
 

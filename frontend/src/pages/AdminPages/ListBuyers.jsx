@@ -6,6 +6,10 @@ import {
   Avatar,
   Box,
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Fade,
   Modal,
   Paper,
@@ -16,6 +20,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
@@ -354,95 +359,70 @@ const ListBuyers = (userData) => {
               </TableBody>
             </Table>
             <Box>
-              <Popup
+              <Dialog
                 open={isOpen}
                 onClose={() => setIsOpen(false)}
-                modal
-                nested
-              >
-                {(close) => (
-                  <Box>
-                    <Paper sx={{ padding: 2, width: "100%" }}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          marginBottom: 2,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            color: colors.primary_dark,
-                            fontWeight: 600,
-                            fontSize: size.subtitle,
-                          }}
-                        >
-                          Edit No Of Contacts
-                        </Typography>
-                      </Box>
+                >
+                <DialogTitle
+                  sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600, color:colors.primary_dark}}
+                >
+                  Edit No Of Contacts
+                </DialogTitle>
 
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          marginBottom: 1,
-                        }}
-                      >
-                        <input
-                          type="number"
-                          value={newNoOfContacts}
-                          onChange={(e) => setNewNoOfContacts(e.target.value)}
-                          placeholder="Enter number"
-                        />
-                      </Box>
+                <DialogContent>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginBottom:3
+                      }}
+                    >
+                      <TextField
+                        type="number"
+                        value={newNoOfContacts}
+                        onChange={(e) => setNewNoOfContacts(e.target.value)}
+                        placeholder="Enter number"
+                      />
+                    </Box>
 
-                      <Box
+                    <Box
+                      sx={{ display: "flex", justifyContent: 'flex-end', gap: 2 }}
+                    >
+                      <Button
+                        onClick={handleUpdateNoOfContacts}
+                        variant="contained"
+                        size="small"
                         sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: 2,
+                          backgroundImage: colors.button,
+                          fontFamily: fonts.poppins,
                         }}
                       >
-                        <Button
-                          onClick={handleUpdateNoOfContacts}
-                          variant="contained"
-                          size="small"
-                          sx={{
-                            backgroundImage: colors.button,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          Update
-                        </Button>
-                        <Button
-                          onClick={() => setIsOpen(false)}
-                          variant="contained"
-                          size="small"
-                          sx={{
-                            backgroundImage: colors.button,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          Cancel
-                        </Button>
-                      </Box>
-                    </Paper>
-                    <CardMembership
-                      onClick={() =>
-                        handleViewPurchasedPlans(selectedBuyer._id)
-                      }
-                      sx={{ color: colors.primary_dark }}
-                    />
-                  </Box>
-                )}
-              </Popup>
+                        Update
+                      </Button>
+                      <Button
+                        onClick={() => setIsOpen(false)}
+                        variant="contained"
+                        size="small"
+                        sx={{
+                          backgroundImage: colors.button,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        Cancel
+                      </Button>
+                    </Box>
+                 
+                </DialogContent>
+
+                {/* <DialogActions>
+                  <Button
+                    onClick={() => handleViewPurchasedPlans(selectedBuyer._id)}
+                    sx={{ color: colors.primary_dark }}
+                  >
+                    View Purchased Plans
+                  </Button>
+                </DialogActions> */}
+              </Dialog>
             </Box>
           </Box>
         ) : (
