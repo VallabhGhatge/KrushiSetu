@@ -421,35 +421,55 @@ function ToolbarActionsSearch({
         </div>
       </Tooltip>
       <TextField
-        label="Search for Plots"
-        variant="outlined"
-        size="small"
-        color="#01AA4F"
-        value={keyword}
-        onClick={() => {
-          onSearchInputClick();
-        }}
-        autoFocus={isAutoFocusSearchOn}
-        onChange={(e) => {
-          onSearchInputClick();
-          setKeyword(e.target.value);
-        }}
-        inputRef={inputRef}
-        slotProps={{
-          input: {
-            endAdornment: (
-              <IconButton type="button" aria-label="search" size="small">
-                <SearchIcon />
-              </IconButton>
-            ),
-            sx: { pr: 0.5, width: "500px" },
-          },
-        }}
-        sx={{
-          display: { xs: "none", md: "inline-block" },
-          mr: 1,
-        }}
-      />
+            // label={t("search")}
+            variant="outlined"
+            size="small"
+            color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
+            value={keyword}
+            onClick={() => {
+              onSearchInputClick();
+            }}
+            autoFocus={isAutoFocusSearchOn}
+            onChange={(e) => {
+              onSearchInputClick();
+              setKeyword(e.target.value);
+            }}
+            inputRef={inputRef}
+            placeholder="Search here..." // Placeholder text for the search bar
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <IconButton type="button" aria-label="search" size="small">
+                    <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
+                    {/* Color of the search icon */}
+                  </IconButton>
+                ),
+                sx: {
+                  pr: 0.5,
+                  width: "500px",
+                  borderRadius: "30px", // Adding a rounded border radius
+                  transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
+                  "&:focus": {
+                    borderColor: colors.primary_dark, // Focus border color
+                    boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
+                  },
+                },
+              },
+            }}
+            sx={{
+              display: { xs: "none", md: "inline-block" },
+              mr: 1,
+              borderRadius: "30px", // Applying same border radius to the textfield container
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor:colors.primary_dark, // Border color when not focused
+                },
+                "&:hover fieldset": {
+                  borderColor: colors.primary_dark, // Hover effect
+                },
+              },
+            }}
+          />
       <Stack
         sx={{
           display: "flex",

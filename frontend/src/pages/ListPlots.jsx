@@ -1251,6 +1251,29 @@ const ListPlots = ({ userData, setUserData }) => {
                     />
                   )}
 
+                  {/* Sponsored Tag (Ribbon) */}
+                  {plot.sponsoredHoursRemaining > 0 && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        zIndex: 10,
+                        top: 80,
+                        left: -20, // Adjust left position for the corner
+                        background: "#C91A1A", // Ribbon color
+                        color: "white",
+                        padding: "5px 40px",
+                        transform: "rotate(-45deg)", // Rotate for ribbon effect
+                        transformOrigin: "0 0",
+                        // zIndex: 10,
+                        fontWeight: "bold",
+                        fontSize: "12px", // Adjust font size to fit within the ribbon
+                      }}
+                    >
+                      Sponsored
+                    </Box>
+                  )}
+
+                  {/* Wishlist Button */}
                   <Box
                     sx={{
                       position: "absolute",
@@ -1266,17 +1289,18 @@ const ListPlots = ({ userData, setUserData }) => {
                     {isBuyer && (
                       <Button
                         onClick={() => handleWishlist(plot._id)}
-                        sx={{ minWidth: 0, padding: 0.5 }}
+                        sx={{ minWidth: 0, padding: 0.5, backgroundColor:'#ffffff', borderRadius:3, opacity:'90%' }}
                       >
                         {wishlist?.includes(plot._id) ? (
-                          <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
+                          <Favorite sx={{ color: "#C91A1A" }} />
                         ) : (
-                          <FavoriteBorder sx={{ color: "black" }} /> // Green if plot is not in wishlist
+                          <FavoriteBorder sx={{ color: "black" }} />
                         )}
                       </Button>
                     )}
                   </Box>
 
+                  {/* Date and Sale Status */}
                   <Box
                     sx={{
                       display: "flex",
@@ -1292,14 +1316,10 @@ const ListPlots = ({ userData, setUserData }) => {
                         fontSize: size.formLabel,
                       }}
                     >
-                      {/* Posted at :{" "} */}
                       {new Date(plot.createdAt).toLocaleString("en-US", {
                         year: "numeric",
                         month: "long",
                         day: "numeric",
-                        // hour: "numeric",
-                        // minute: "numeric",
-                        // hour12: true,
                       })}
                     </Typography>
 
@@ -1330,7 +1350,6 @@ const ListPlots = ({ userData, setUserData }) => {
                             : `${colors.sold}90`,
                           color: "black",
                           fontFamily: fonts.poppins,
-                          // opacity:'50%'
                         }}
                       />
                     )}
@@ -1589,24 +1608,44 @@ const ListPlots = ({ userData, setUserData }) => {
                     ) : userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                      <Box sx={{ textAlign: "center" }}>
-                        <Typography
+                      <Box
+                        sx={{
+                          display: "flex",
+                          justifyContent: "center", // Centers the Chip horizontally
+                          alignItems: "center", // Centers the Chip vertically (if needed)
+                          width: "100%", // Make sure the Box takes up the full width
+                          height: "100%", // Ensure height is set to center vertically if necessary
+                        }}
+                      >
+                        <Chip
+                          label={
+                            <Typography
+                              sx={{
+                                fontFamily: fonts.poppins,
+                                fontWeight: 600,
+                                fontSize: size.text,
+                                textAlign: "center", // Ensures the text inside is centered
+                              }}
+                            >
+                              {plot.contactNumber || "No phone number"}
+                            </Typography>
+                          }
                           sx={{
+                            backgroundColor:'#78c47b', // Set the background color of the chip
+                            color: "white", // Text color inside the chip
                             fontFamily: fonts.poppins,
                             fontWeight: 600,
                             fontSize: size.text,
+                            padding: "8px 40px", // Adjust padding if needed
+                            // maxWidth: "200px", // Ensure the chip doesn't get too wide if the phone number is long
+                            textOverflow: "ellipsis", // Handle overflow text gracefully
+                            whiteSpace: "nowrap", // Prevent the text from wrapping inside the chip
+                            overflow: "hidden", // Hide overflowed text
+                            width:'100%',
+                            height:'36.5px',
+                            borderRadius:10
                           }}
-                        >
-                          {plot.contactNumber || "no phone number"}
-                        </Typography>
-
-                        <Box>
-                          {plot.sponsoredHoursRemaining > 0 && (
-                            <Typography variant="body2" color="text.secondary">
-                              Sponsored
-                            </Typography>
-                          )}
-                        </Box>
+                        />
                       </Box>
                     ) : (
                       <Button

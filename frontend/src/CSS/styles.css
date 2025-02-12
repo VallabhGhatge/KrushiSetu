@@ -24,4 +24,21 @@
     transform: scale(1.1);
 }
 
+.sponsor-ribbon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px; /* Adjust width as needed */
+    height: 150px; /* Adjust height as needed */
+    transform: rotate(45deg); /* Rotate the ribbon */
+    background-color: #e74c3c; /* Red color */
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 150px; /* Center text vertically */
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
 

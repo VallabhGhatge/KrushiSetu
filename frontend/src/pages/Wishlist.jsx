@@ -148,6 +148,81 @@ const Wishlist = ({ userData }) => {
                     }}
                   />
                 )}
+
+                <Box
+                  sx={{
+                    position: "absolute",
+                    zIndex: 10,
+                    top: 15,
+                    right: 15,
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    padding: 1,
+                  }}
+                >
+                  <Button sx={{minWidth: 0, padding: 0.5, backgroundColor:'#ffffff', borderRadius:3, opacity:'90%'}}>
+                      <Favorite
+                      onClick={() => handleRemoveFromWishlist(plot._id)}
+                      sx={{color:'#C91A1A',}}
+                    />
+                  </Button>
+               
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    paddingInline: "14px",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                    }}
+                  >
+                    {new Date(plot.createdAt).toLocaleString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </Typography>
+
+                  {/* {isSeller ? (
+                      <FormControlLabel
+                        control={
+                          <Android12Switch
+                            onChange={() =>
+                              handleActivePlot(plot._id, plot?.isAvailable)
+                            }
+                            checked={plot?.isAvailable}
+                          />
+                        }
+                        label={plot?.isAvailable ? "For Sale" : "Sold"}
+                        sx={{
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      />
+                    ) : ( */}
+                  <Chip
+                    size="small"
+                    label={plot?.isAvailable ? "For Sale" : "Sold"}
+                    sx={{
+                      background: plot?.isAvailable
+                        ? `${colors.primary}90`
+                        : `${colors.sold}90`,
+                      color: "black",
+                      fontFamily: fonts.poppins,
+                    }}
+                  />
+                  {/* )} */}
+                </Box>
               </Box>
 
               <CardContent>
@@ -214,13 +289,6 @@ const Wishlist = ({ userData }) => {
                   >
                     ₹{plot.amount}
                   </Typography>
-
-                  <Box>
-                    <Favorite
-                      onClick={() => handleRemoveFromWishlist(plot._id)}
-                      sx={{color:'red'}}
-                    />
-                  </Box>
                 </Box>
               </CardContent>
             </Card>
