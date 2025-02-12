@@ -7,7 +7,6 @@ const app = express();
 const path = require("path");
 const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
-const sponsoredHoursReducer = require("./sponsoredHoursReducer");
 const schedule = require("node-schedule");
 const moment = require("moment");
 
