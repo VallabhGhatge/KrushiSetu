@@ -444,6 +444,8 @@ app.get("/api/plots", async (req, res) => {
     }
     if (disabled === "false") {
       query.isDisabled = false;
+    } else if (disabled === "true") {
+      query.isDisabled = true;
     }
     if (category) {
       const categories = category.split(",");
@@ -1427,31 +1429,46 @@ async function reduceSponsoredHours(plotId) {
     console.error(err);
   }
 }
+
 // *******************************************************************************************************************************************
+// async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
+//   const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
+//   const rule = new schedule.RecurrenceRule();
+//   rule.hour = new schedule.Range(0, 23, 1);
+//   const job = schedule.scheduleJob(rule, () => {
+//     reduceSponsoredHours(plotId);
+//   });
+// }
 
 async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
-  const date = new Date(`${startDate}T${startTime}:00.000Z`);
-  const job = schedule.scheduleJob(date, () => {
-    // run the reduction function every hour
-    const intervalId = setInterval(() => {
-      reduceSponsoredHours(plotId);
-    }, 60 * 60 * 1000);
-
-    // to clear the interval when the sponsored hours reach 0
-    Plot.findById(plotId).then((plot) => {
-      if (plot.sponsoredHoursRemaining <= 0) {
-        clearInterval(intervalId);
-      }
-    });
-  });
-
-  // schedule the reduction of sponsored hours every hour
-  const rule = new schedule.RecurrenceRule();
-  rule.hour = new schedule.Range(0, 23, 1);
-  const job2 = schedule.scheduleJob(rule, () => {
+  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
+  const cron = require("node-cron");
+  cron.schedule("0 * * * *", () => {
     reduceSponsoredHours(plotId);
   });
 }
+// *******************************************************************************************************************************************
+
+// async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
+//   const date = new Date(`${startDate}T${startTime}:00.000Z`);
+//   const job = schedule.scheduleJob(date, () => {
+//     const intervalId = setInterval(() => {
+//       reduceSponsoredHours(plotId);
+//     }, 60 * 60 * 1000);
+
+//     Plot.findById(plotId).then((plot) => {
+//       if (plot.sponsoredHoursRemaining <= 0) {
+//         clearInterval(intervalId);
+//       }
+//     });
+//   });
+
+//   const rule = new schedule.RecurrenceRule();
+//   rule.hour = new schedule.Range(0, 23, 1);
+//   const job2 = schedule.scheduleJob(rule, () => {
+//     reduceSponsoredHours(plotId);
+//   });
+// }
 // *************************Testing Purpose Funtional code For Hour Reducing *********************************************************
 
 // Schedule the function to run every minute

@@ -56,7 +56,14 @@ const MenuProps = {
   },
 };
 
-const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
+const AddPlots = ({
+  setShowCard,
+  setShowBtn,
+  setAddPlots,
+  userData,
+  onFileCancel,
+  onClose,
+}) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
@@ -193,6 +200,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     setAddPlots(false);
     setShowBtn(true);
     setShowCard(true);
+    onClose();
   };
 
   const handleFileChange = (event) => {
@@ -203,6 +211,7 @@ const AddPlots = ({ setShowCard, setShowBtn, setAddPlots, userData }) => {
     const newSelectedFiles = [...selectedFiles];
     newSelectedFiles.splice(index, 1);
     setSelectedFiles(newSelectedFiles);
+    onFileCancel();
   };
 
   const renderUploadedFiles = () => {

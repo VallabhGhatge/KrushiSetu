@@ -262,7 +262,7 @@ function ToolbarActionsSearch({
               borderRadius: "30px", // Applying same border radius to the textfield container
               "& .MuiOutlinedInput-root": {
                 "& fieldset": {
-                  borderColor:colors.primary_dark, // Border color when not focused
+                  borderColor: colors.primary_dark, // Border color when not focused
                 },
                 "&:hover fieldset": {
                   borderColor: colors.primary_dark, // Hover effect
@@ -1053,7 +1053,9 @@ const Dashboard = (props) => {
       case "/list-sellers":
         return isAdmin ? <ListSellers /> : <Home />;
       case "/list-all-plots":
-        return isAdmin ? <ListAllPlots /> : <Home />;
+        // return isAdmin ? <ListAllPlots /> : <Home />;
+        return isAdmin ? <ListPlots userData={userDataMongoDb} /> : <Home />;
+
       case "/signup":
       case "/plans-pricing":
         return (
