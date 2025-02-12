@@ -444,6 +444,8 @@ app.get("/api/plots", async (req, res) => {
     }
     if (disabled === "false") {
       query.isDisabled = false;
+    } else if (disabled === "true") {
+      query.isDisabled = true;
     }
     if (category) {
       const categories = category.split(",");

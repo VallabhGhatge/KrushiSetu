@@ -62,6 +62,7 @@ const AddPlots = ({
   setAddPlots,
   userData,
   onFileCancel,
+  onClose,
 }) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
@@ -199,6 +200,7 @@ const AddPlots = ({
     setAddPlots(false);
     setShowBtn(true);
     setShowCard(true);
+    onClose();
   };
 
   const handleFileChange = (event) => {
