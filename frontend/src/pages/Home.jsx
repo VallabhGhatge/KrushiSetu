@@ -66,16 +66,16 @@ const testimonials = [
 ];
 
 const labels = {
-  0.5: 'Useless',
-  1: 'Useless+',
-  1.5: 'Poor',
-  2: 'Poor+',
-  2.5: 'Ok',
-  3: 'Ok+',
-  3.5: 'Good',
-  4: 'Good+',
-  4.5: 'Excellent',
-  5: 'Excellent+',
+  0.5: "Useless",
+  1: "Useless+",
+  1.5: "Poor",
+  2: "Poor+",
+  2.5: "Ok",
+  3: "Ok+",
+  3.5: "Good",
+  4: "Good+",
+  4.5: "Excellent",
+  5: "Excellent+",
 };
 
 const placeholders = [
@@ -102,7 +102,6 @@ const Home = (userData, props, setUserData) => {
   const { onSearchInputClick } = props;
 
   const value = 5;
-
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -408,8 +407,8 @@ const Home = (userData, props, setUserData) => {
                         zIndex: 10,
                         top: 80,
                         left: -25, // Adjust left position for the corner
-                        background: "linear-gradient(to left,#FFD700,#FFD700)",  
-                        fontFamily:fonts.poppins,                     
+                        background: "linear-gradient(to left,#FFD700,#FFD700)",
+                        fontFamily: fonts.poppins,
                         color: "black",
                         padding: "5px 40px",
                         transform: "rotate(-45deg)", // Rotate for ribbon effect
@@ -1102,16 +1101,28 @@ const Home = (userData, props, setUserData) => {
                 >
                   <Box sx={{ display: "flex", gap: 0.5, marginBottom: 1 }}>
                     {[...Array(1)].map((_, i) => (
-                      <Box sx={{ width: 200, display: 'flex', alignItems: 'center', justifyContent:'center' }}>
-                      <Rating
-                        name="text-feedback"
-                        value={value}
-                        readOnly
-                        precision={0.5}
-                        emptyIcon={<Star style={{ opacity: 0.55 }} fontSize="inherit" />}
-                      />
-                      {/* <Box sx={{ ml: 2 }}>{labels[value]}</Box> */}
-                    </Box>
+                      <Box
+                        sx={{
+                          width: 200,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <Rating
+                          name="text-feedback"
+                          value={value}
+                          readOnly
+                          precision={0.5}
+                          emptyIcon={
+                            <Star
+                              style={{ opacity: 0.55 }}
+                              fontSize="inherit"
+                            />
+                          }
+                        />
+                        {/* <Box sx={{ ml: 2 }}>{labels[value]}</Box> */}
+                      </Box>
                     ))}
                   </Box>
                   <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />

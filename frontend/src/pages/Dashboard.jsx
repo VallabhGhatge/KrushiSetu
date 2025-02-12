@@ -76,7 +76,7 @@ import { changeLanguage } from "i18next";
 import ViewedPlots from "./ViewedPlots";
 import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
-import { url } from "../ConstUrl/Url";
+import { admin, url } from "../ConstUrl/Url";
 import PurchasedPlansSeller from "./PurchasedPlansSeller";
 import SignUp from "../auth/SignUp";
 import LanguageSelector from "../language/LanguageSelector";
@@ -136,7 +136,7 @@ function ToolbarActionsSearch({
   const [open, setOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const adminEmail = "iampratik70@gmail.com"; //set up for admin email
+  const adminEmail = `${admin}`; //set up for admin email
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -915,7 +915,7 @@ const Dashboard = (props) => {
   // if user is an admin
   useEffect(() => {
     auth.onAuthStateChanged((user) => {
-      if (user && user.email === "iampratik70@gmail.com") {
+      if (user && user.email === `${admin}`) {
         setIsAdmin(true);
       } else {
         setIsAdmin(false);

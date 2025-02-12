@@ -56,7 +56,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
             fontSize: size.title,
             color: colors.primary_dark,
             marginBottom: 2,
-            fontWeight:600
+            fontWeight: 600,
           }}
         >
           Purchased Plots
@@ -77,7 +77,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
               display: "flex",
               flexDirection: "row",
               flexWrap: "wrap",
-              justifyContent:'center',
+              justifyContent: "center",
               gap: 5,
             }}
           >
@@ -85,8 +85,8 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
               <Card
                 key={index}
                 sx={{
-                  width:'30%',
-                  borderRadius: '30px',
+                  width: "30%",
+                  borderRadius: "30px",
                   background: colors.background,
                   boxShadow: 10,
                 }}
@@ -103,7 +103,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                             backgroundColor: colors.background,
                             opacity: "30%",
                             color: colors.primary_dark,
-                            padding:2
+                            padding: 2,
                           },
                         }}
                       >
@@ -117,7 +117,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                               height: "200px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding:'16px'
+                              padding: "16px",
                             }}
                           />
                         ))}
@@ -131,7 +131,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                           height: "200px",
                           objectFit: "cover",
                           borderRadius: "30px",
-                          padding:'16px'
+                          padding: "16px",
                         }}
                       />
                     )
@@ -143,8 +143,8 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                         width: "100%",
                         height: "200px",
                         objectFit: "cover",
-                       borderRadius: "30px",
-                        padding:'16px'
+                        borderRadius: "30px",
+                        padding: "16px",
                       }}
                     />
                   )}
@@ -194,7 +194,7 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                       sx={{
                         fontSize: 12,
                         fontFamily: fonts.poppins,
-                        marginLeft:1
+                        marginLeft: 1,
                       }}
                     >
                       {plot.state}, {plot.taluka}, {plot.village}

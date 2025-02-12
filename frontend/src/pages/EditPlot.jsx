@@ -66,7 +66,7 @@ const EditPlot = ({ plot, onClose }) => {
   return (
     <Box
       sx={{
-        padding: '14px',
+        padding: "14px",
         borderRadius: 2,
         boxShadow: 3,
         maxWidth: 800,
@@ -75,7 +75,14 @@ const EditPlot = ({ plot, onClose }) => {
     >
       <Typography
         variant="h5"
-        sx={{ fontFamily: fonts.poppins, marginBottom: 3, fontSize:size.title, fontWeight:600, color:colors.primary_dark, textAlign:'center' }}
+        sx={{
+          fontFamily: fonts.poppins,
+          marginBottom: 3,
+          fontSize: size.title,
+          fontWeight: 600,
+          color: colors.primary_dark,
+          textAlign: "center",
+        }}
       >
         Update Plot Details
       </Typography>
@@ -185,13 +192,24 @@ const EditPlot = ({ plot, onClose }) => {
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", justifyContent: "center", marginTop: 4, alignItems:'center' }}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: 4,
+            alignItems: "center",
+          }}
+        >
           <Button
             variant="contained"
             type="submit"
-            sx={{ fontFamily: fonts.poppins,width:'30%', backgroundImage:colors.button }}
+            sx={{
+              fontFamily: fonts.poppins,
+              width: "30%",
+              backgroundImage: colors.button,
+            }}
           >
-            Update 
+            Update
           </Button>
         </Box>
       </form>

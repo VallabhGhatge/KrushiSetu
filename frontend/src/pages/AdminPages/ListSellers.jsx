@@ -316,7 +316,7 @@ const ListSellers = () => {
                 {sellers.map((seller, index) => (
                   <TableRow key={index}>
                     <TableCell>
-                      <Avatar/>
+                      <Avatar />
                     </TableCell>
                     <TableCell sx={{ fontFamily: fonts.poppins }}>
                       {seller.firstName} {seller.lastName}

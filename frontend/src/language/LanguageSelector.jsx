@@ -15,14 +15,13 @@ const LanguageSelector = () => {
   };
 
   return (
-  
     <Box
       sx={{
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        margin:20
+        margin: 20,
       }}
     >
       <Box>
@@ -32,7 +31,7 @@ const LanguageSelector = () => {
             fontWeight: 600,
             marginBottom: 3,
             fontFamily: fonts.poppins,
-            color:colors.primary_dark
+            color: colors.primary_dark,
           }}
         >
           Select Language/भाषा चुनें/भाषा निवडा
@@ -56,16 +55,14 @@ const LanguageSelector = () => {
               flexDirection: "row",
               fontSize: 20,
               padding: 1,
-              gap:2,
-              borderRadius:5
+              gap: 2,
+              borderRadius: 5,
             }}
           >
-            <img
-              src="letter-aa.png"
-              alt=""
-              style={{ width: 40 }}
-            />
-            <Typography sx={{fontFamily:fonts.poppins}}>{t("english")}</Typography>
+            <img src="letter-aa.png" alt="" style={{ width: 40 }} />
+            <Typography sx={{ fontFamily: fonts.poppins }}>
+              {t("english")}
+            </Typography>
           </Button>
           <Button
             variant="contained"
@@ -77,8 +74,8 @@ const LanguageSelector = () => {
               flexDirection: "row",
               fontSize: 20,
               padding: 1,
-              gap:2,
-              borderRadius:5
+              gap: 2,
+              borderRadius: 5,
             }}
           >
             <img
@@ -86,7 +83,9 @@ const LanguageSelector = () => {
               alt=""
               style={{ width: 40, borderRadius: 15 }}
             />
-            <Typography sx={{fontFamily:fonts.poppins}}>{t("हिन्दी")}</Typography>
+            <Typography sx={{ fontFamily: fonts.poppins }}>
+              {t("हिन्दी")}
+            </Typography>
           </Button>
 
           <Button
@@ -99,8 +98,8 @@ const LanguageSelector = () => {
               flexDirection: "row",
               fontSize: 20,
               padding: 1,
-              gap:2,
-              borderRadius:5
+              gap: 2,
+              borderRadius: 5,
             }}
           >
             <img

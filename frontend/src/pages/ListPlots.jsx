@@ -55,7 +55,7 @@ import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
-import { url } from "../ConstUrl/Url";
+import { admin, url } from "../ConstUrl/Url";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -246,7 +246,7 @@ const ListPlots = ({ userData, setUserData }) => {
 
     //modify when we add some fuctionality in same page for admin
 
-    if (email == "iampratik70@gmail.com") {
+    if (email == `${admin}`) {
       URI += `&disabled=true&disabled=false`;
     } else if (role == "Seller") {
       setIsSeller(true);
@@ -1489,7 +1489,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     }}
                   >
                     {/* Conditional Rendering */}
-                    {userData?.email == "iampratik70@gmail.com" ? (
+                    {userData?.email == `${admin}` ? (
                       <Button
                         onClick={() =>
                           handleDisable(plot._id, !plot.isDisabled)
@@ -1540,6 +1540,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                     hours
                                   </Typography>
                                 )}
+
                                 <Box>
                                   <Edit
                                     sx={{
