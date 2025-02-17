@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   TextField,
@@ -16,10 +16,47 @@ import { url } from "../ConstUrl/Url";
 const EditPlot = ({ plot, onClose }) => {
   const [plotDetails, setPlotDetails] = useState(plot);
   const [photos, setphotos] = useState(plot.photos || []);
+  const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
+  const [categories, setCategories] = useState([]); // To store fetched categories
+  const [subCategories, setSubCategories] = useState([]);
+  const [selectedSubCategory, setSelectedSubCategory] = useState("");
+  const [newPhotos, setNewPhotos] = useState([]); // To store new photos
+
+  useEffect(() => {
+    fetch(`${url}/api/get-categories`)
+      .then((response) => response.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((error) => console.error(error));
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory) {
+      const category = categories.find(
+        (category) => category.categoryType === selectedCategory
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+    }
+  }, [selectedCategory]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setPlotDetails({ ...plotDetails, [name]: value });
+    if (name === "category") {
+      const category = categories.find(
+        (category) => category.categoryType === value
+      );
+      if (category) {
+        setSubCategories(category.subCategories);
+      }
+      setPlotDetails({ ...plotDetails, category: value });
+    } else if (name === "subCategory") {
+      setPlotDetails({ ...plotDetails, subCategory: value });
+    } else {
+      setPlotDetails({ ...plotDetails, [name]: value });
+    }
   };
 
   const handleRemovephoto = (index) => {
@@ -27,11 +64,18 @@ const EditPlot = ({ plot, onClose }) => {
     newphotos.splice(index, 1);
     setphotos(newphotos);
   };
+  useEffect(() => {
+    setphotos(plot.photos || []);
+    setNewPhotos(plot.photos || []);
+  }, [plot]);
 
   const handlephotoChange = (event) => {
     const newphotos = Array.from(event.target.files);
-    setphotos([...photos, ...newphotos]);
+    if (newphotos.length > 0) {
+      setNewPhotos([...photos, ...newphotos]);
+    }
   };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData();
@@ -40,15 +84,25 @@ const EditPlot = ({ plot, onClose }) => {
       formData.append(key, value);
     });
 
-    for (const photo of photos) {
-      formData.append("photos", photo, photo.name);
+    // Append the updated photos to the form data
+    for (const photo of newPhotos) {
+      if (typeof photo === "string") {
+        // If photo is a string, append it as a string
+        formData.append("photos", photo);
+      } else {
+        // If photo is a file object, append it as a file
+        formData.append("photos", photo, photo.name);
+      }
     }
 
     try {
-      const response = await fetch(`${url}/api/plots/update/${plot._id}`, {
-        method: "PUT",
-        body: formData,
-      });
+      const response = await fetch(
+        `http://localhost:5000/api/plots/update/${plot._id}`,
+        {
+          method: "PUT",
+          body: formData,
+        }
+      );
       if (response.ok) {
         alert("Plot details updated successfully!");
         console.log("Plot details updated successfully", plotDetails);
@@ -100,20 +154,59 @@ const EditPlot = ({ plot, onClose }) => {
               variant="outlined"
             />
           </Box>
-          <Box sx={{ flex: "1 1 calc(50% - 8px)" }}>
-            <Typography sx={{ fontFamily: fonts.poppins, marginBottom: 1 }}>
-              Category
+          <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                fontWeight: 500,
+                marginBottom: "4px",
+                color: colors.primary_dark,
+              }}
+            >
+              Select Crop
             </Typography>
-            <FormControl fullWidth>
+            <FormControl size="small">
               <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
                 value={plotDetails.category}
-                onChange={handleChange}
+                onChange={(event) => handleChange(event)}
                 name="category"
-                variant="outlined"
               >
-                <MenuItem value="Pomegranate Farm">Pomegranate Farm</MenuItem>
-                <MenuItem value="Apple Farm">Apple Farm</MenuItem>
-                <MenuItem value="Orange Farm">Orange Farm</MenuItem>
+                {categories.map((category) => (
+                  <MenuItem key={category._id} value={category.categoryType}>
+                    {category.categoryType}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.formLabel,
+                fontWeight: 500,
+                marginBottom: "4px",
+                color: colors.primary_dark,
+              }}
+            >
+              Select Subcategory
+            </Typography>
+            <FormControl size="small">
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={plotDetails.subCategory}
+                onChange={(event) => handleChange(event)}
+                name="subCategory"
+              >
+                {subCategories.map((subcategory) => (
+                  <MenuItem key={subcategory} value={subcategory}>
+                    {subcategory}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
           </Box>
@@ -153,7 +246,7 @@ const EditPlot = ({ plot, onClose }) => {
           <input
             type="file"
             multiple
-            accept="photo/*"
+            accept="image/*"
             onChange={handlephotoChange}
           />
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, marginTop: 2 }}>
@@ -168,13 +261,23 @@ const EditPlot = ({ plot, onClose }) => {
                   borderRadius: 1,
                 }}
               >
-                <img
-                  src={URL.createObjectURL(photo)}
-                  alt="Plot"
-                  width="100%"
-                  height="100%"
-                  style={{ borderRadius: 4 }}
-                />
+                {typeof photo === "string" ? (
+                  <img
+                    src={photo}
+                    alt="Plot"
+                    width="100%"
+                    height="100%"
+                    style={{ borderRadius: 4 }}
+                  />
+                ) : (
+                  <img
+                    src={URL.createObjectURL(photo)}
+                    alt="Plot"
+                    width="100%"
+                    height="100%"
+                    style={{ borderRadius: 4 }}
+                  />
+                )}
                 <IconButton
                   onClick={() => handleRemovephoto(index)}
                   sx={{
