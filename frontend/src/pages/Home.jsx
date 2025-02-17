@@ -80,11 +80,7 @@ const labels = {
   5: "Excellent+",
 };
 
-const placeholders = [
-  "Search for new plots",
-  "Find what you need...",
-  "Looking for something?",
-];
+const placeholders = ["new plots", "what you need...", "something new ?"];
 
 const Home = ({
   userData,
@@ -411,7 +407,7 @@ const Home = ({
             <TextField
               variant="outlined"
               color="success"
-              placeholder={placeholders[placeholderIndex]} // Dynamic placeholder
+              placeholder={`Search for ${placeholders[placeholderIndex]}`} // Dynamic placeholder
               slotProps={{
                 input: {
                   endAdornment: (
