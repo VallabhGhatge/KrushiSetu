@@ -31,7 +31,8 @@ const ManageCropCategory = () => {
   const [updatedSubCategories, setUpdatedSubCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [open, setOpen] = useState(false);
-
+  const [displaySub, setDisplaySub] = useState(false);
+  const [showEditForm, setShowEditForm] = useState(false);
   useEffect(() => {
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
@@ -82,6 +83,7 @@ const ManageCropCategory = () => {
   };
 
   const handleEditCategory = (id, categoryType, subCategories) => {
+    setShowEditForm(true);
     setEditingCategoryId(id);
     setUpdatedCategoryType(categoryType);
     setUpdatedSubCategories(subCategories);
@@ -116,9 +118,10 @@ const ManageCropCategory = () => {
               : category
           )
         );
-        setEditingCategoryId(null);
-        setUpdatedCategoryType("");
-        setUpdatedSubCategories([]);
+        // setEditingCategoryId(null);
+        // setUpdatedCategoryType("");
+        // setUpdatedSubCategories([]);
+        setShowEditForm(false);
         setSuccess("Crop category updated successfully!");
       })
       .catch((error) => setError(error.message));
@@ -250,7 +253,14 @@ const ManageCropCategory = () => {
                         setSelectedCategory(event.target.value)
                       }
                     >
-                      <MenuItem value="">Create New Category</MenuItem>
+                      <MenuItem
+                        value=""
+                        onClick={() => {
+                          setDisplaySub(true);
+                        }}
+                      >
+                        Create New Category
+                      </MenuItem>
                       {existingCategories.map((category) => (
                         <MenuItem
                           key={category._id}
@@ -264,28 +274,33 @@ const ManageCropCategory = () => {
                 </Box>
 
                 {/* New Category Box */}
-                <Box sx={{ width: { xs: "100%", sm: "48%" } }}>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
-                      fontWeight: 600,
-                      color: "#555",
-                      marginBottom: 1,
-                    }}
-                  >
-                    New Category
-                  </Typography>
-                  {selectedCategory === "" && (
-                    <TextField
-                      value={categoryType}
-                      onChange={(event) => setCategoryType(event.target.value)}
-                      size="small"
-                      fullWidth
-                      sx={{ backgroundColor: "white", borderRadius: 1 }}
-                    />
-                  )}
-                </Box>
+                {displaySub && (
+                  <Box sx={{ width: { xs: "100%", sm: "48%" } }}>
+                    {/* <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        color: "#555",
+                        marginBottom: 1,
+                      }}
+                    >
+                      New Category
+                    </Typography> */}
+                    {selectedCategory === "" && (
+                      <TextField
+                        placeholder="add new category"
+                        value={categoryType}
+                        onChange={(event) =>
+                          setCategoryType(event.target.value)
+                        }
+                        size="small"
+                        fullWidth
+                        sx={{ backgroundColor: "white", borderRadius: 1 }}
+                      />
+                    )}
+                  </Box>
+                )}
 
                 {/* Subcategories Box */}
                 <Box sx={{ width: "100%" }}>
@@ -440,106 +455,101 @@ const ManageCropCategory = () => {
                 ))}
               </Box>
 
-              {editingCategoryId === category._id && (
-                <form
-                  onSubmit={(event) => handleSaveEditCategory(category._id)}
+              {showEditForm && editingCategoryId === category._id && (
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                    background: "rgba(255, 255, 255, 0.9)",
+                    padding: 4,
+                    borderRadius: 10,
+                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.08)",
+                  }}
                 >
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 3,
-                      background: "rgba(255, 255, 255, 0.9)",
-                      padding: 4,
-                      borderRadius: 10,
-                      boxShadow: "0 4px 16px rgba(0, 0, 0, 0.08)",
-                    }}
-                  >
-                    <Box>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.subtitle,
-                          fontWeight: 600,
-                          color: colors.primary_dark,
-                          marginBottom: 1,
-                        }}
-                      >
-                        Category Type
-                      </Typography>
-                      <TextField
-                        value={updatedCategoryType}
-                        onChange={(event) =>
-                          setUpdatedCategoryType(event.target.value)
-                        }
-                        size="small"
-                        fullWidth
-                        sx={{
-                          "& .MuiOutlinedInput-root": {
-                            "& fieldset": { borderColor: colors.border },
-                            "&:hover fieldset": {
-                              borderColor: colors.primary_dark,
-                            },
-                            "&.Mui-focused fieldset": {
-                              borderColor: colors.primary_light,
-                            },
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                        marginBottom: 1,
+                      }}
+                    >
+                      Category Type
+                    </Typography>
+                    <TextField
+                      value={updatedCategoryType}
+                      onChange={(event) =>
+                        setUpdatedCategoryType(event.target.value)
+                      }
+                      size="small"
+                      fullWidth
+                      sx={{
+                        "& .MuiOutlinedInput-root": {
+                          "& fieldset": { borderColor: colors.border },
+                          "&:hover fieldset": {
+                            borderColor: colors.primary_dark,
                           },
-                        }}
-                      />
-                    </Box>
-
-                    <Box>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.subtitle,
-                          fontWeight: 600,
-                          color: colors.primary_dark,
-                          marginBottom: 1,
-                        }}
-                      >
-                        Subcategories
-                      </Typography>
-                      <TextField
-                        value={updatedSubCategories.join(", ")}
-                        onChange={(event) =>
-                          setUpdatedSubCategories(
-                            event.target.value.split(", ")
-                          )
-                        }
-                        size="small"
-                        fullWidth
-                        sx={{
-                          "& .MuiOutlinedInput-root": {
-                            "& fieldset": { borderColor: colors.border },
-                            "&:hover fieldset": {
-                              borderColor: colors.primary_dark,
-                            },
-                            "&.Mui-focused fieldset": {
-                              borderColor: colors.primary_light,
-                            },
+                          "&.Mui-focused fieldset": {
+                            borderColor: colors.primary_light,
                           },
-                        }}
-                      />
-                    </Box>
-
-                    <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
-                      <Button
-                        variant="contained"
-                        size="medium"
-                        type="submit"
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          paddingX: 4,
-                          borderRadius: 6,
-                          backgroundImage: colors.button,
-                        }}
-                      >
-                        Save
-                      </Button>
-                    </Box>
+                        },
+                      }}
+                    />
                   </Box>
-                </form>
+
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                        marginBottom: 1,
+                      }}
+                    >
+                      Subcategories
+                    </Typography>
+                    <TextField
+                      value={updatedSubCategories.join(", ")}
+                      onChange={(event) =>
+                        setUpdatedSubCategories(event.target.value.split(", "))
+                      }
+                      size="small"
+                      fullWidth
+                      sx={{
+                        "& .MuiOutlinedInput-root": {
+                          "& fieldset": { borderColor: colors.border },
+                          "&:hover fieldset": {
+                            borderColor: colors.primary_dark,
+                          },
+                          "&.Mui-focused fieldset": {
+                            borderColor: colors.primary_light,
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+
+                  <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+                    <Button
+                      variant="contained"
+                      size="medium"
+                      type="submit"
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        paddingX: 4,
+                        borderRadius: 6,
+                        backgroundImage: colors.button,
+                      }}
+                      onClick={() => handleSaveEditCategory(category._id)}
+                    >
+                      Save
+                    </Button>
+                  </Box>
+                </Box>
               )}
             </Box>
           </Box>

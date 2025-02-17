@@ -72,7 +72,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
             sx={{
               fontSize: 20,
               fontWeight: 500,
-              fontFamily:fonts.poppins,
+              fontFamily: fonts.poppins,
             }}
           >
             Sponsored Hours:{" "}
@@ -97,7 +97,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
             flexDirection: "row",
             alignItems: "center",
             marginTop: 3,
-            fontFamily: fonts.poppins
+            fontFamily: fonts.poppins,
           }}
         >
           ₹{plan.discountedPrice}
@@ -117,14 +117,23 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
               width: "100%",
               backgroundImage: colors.button,
               borderRadius: 5,
-              fontFamily:fonts.poppins
+              fontFamily: fonts.poppins,
             }}
             onClick={handlePayNow}
           >
             Pay Now
           </Button>
         </Box>
-        <Button variant="contained" sx={{ marginTop: 2, width: "100%",backgroundImage:colors.button, borderRadius:5  }} onClick={onClose}>
+        <Button
+          variant="contained"
+          sx={{
+            marginTop: 2,
+            width: "100%",
+            backgroundImage: colors.button,
+            borderRadius: 5,
+          }}
+          onClick={onClose}
+        >
           Close
         </Button>
       </Paper>

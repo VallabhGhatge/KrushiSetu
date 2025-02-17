@@ -8,7 +8,98 @@ const path = require("path");
 const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
 const schedule = require("node-schedule");
+const jwt = require("jsonwebtoken");
 const moment = require("moment");
+const admin = require("firebase-admin");
+
+const { initializeApp } = require("firebase-admin/app");
+
+// ++++++++++++++++++++++ESTTING UP JWT ++++++++++++++++++++++
+
+const config = {
+  secretKey: "your-secret-key-here",
+};
+
+const generateToken = (user) => {
+  const token = get.sign(
+    {
+      userId: user._id,
+      role: user.role,
+    },
+    config.secretKey,
+    {
+      expiresIn: "1h", //just for a test or example
+    }
+  );
+  return token;
+};
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    const user = await admin.auth().signInWithEmailAndPassword(email, password);
+    const idToken = await user.user.getIdToken();
+    const jwtToken = jwt.sign({ idToken }, process.env.SECRET_KEY, {
+      expiresIn: "1h",
+    });
+    res.json({ jwtToken });
+  } catch (error) {
+    res.status(401).json({ message: "Invalid email or password" });
+  }
+});
+
+// ++++++++++++++++++++++SETTING ++++++++++++++++++++++
+// admin.initializeApp({
+//   credential: admin.credential.cert({
+//     type: "service_account",
+//     project_id: "your-project-id",
+//     private_key_id: "your-private-key-id",
+//     private_key: "your-private-key",
+//     client_email: "your-client-email",
+//     client_id: "your-client-id",
+//     auth_uri: "https://accounts.google.com/o/oauth2/auth",
+//     token_uri: "https://oauth2.googleapis.com/token",
+//     auth_provider_x509_cert_url: "https://www.googleapis.com/oauth2/v1/certs",
+//     client_x509_cert_url:
+//       "https://www.googleapis.com/robot/v1/metadata/x509/your-service-account-email",
+//   }),
+//   databaseURL: "https://your-database-url.firebaseio.com",
+// });
+// +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+app.post("/login", async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    const user = await firebase
+      .auth()
+      .signInWithEmailAndPassword(email, password);
+    const idToken = await user.user.getIdToken();
+    const jwtToken = jwt.sign({ idToken }, process.env.SECRET_KEY, {
+      expiresIn: "1h",
+    });
+    res.json({ jwtToken });
+  } catch (error) {
+    res.status(401).json({ message: "Invalid email or password" });
+  }
+});
+const verifyToken = async (req, res, next) => {
+  const token = req.headers["x-access-token"];
+  if (!token) {
+    return res.status(401).json({ message: "No token provided" });
+  }
+  try {
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({ message: "Invalid token" });
+  }
+};
+
+app.get("/protected", verifyToken, async (req, res) => {
+  res.json({ message: "Hello, authenticated user!" });
+});
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 require("dotenv").config();
 // Middleware
@@ -30,6 +121,14 @@ mongoose
 const purchasedPlanSchema = new mongoose.Schema({
   planId: { type: mongoose.Schema.Types.ObjectId, ref: "Plan" },
   purchaseDate: { type: Date, default: Date.now },
+  expiryDate: {
+    type: Date,
+    default: () => {
+      const currentDate = new Date();
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      return currentDate;
+    },
+  },
 });
 const purchasedPlotSchema = new mongoose.Schema({
   plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
@@ -95,16 +194,71 @@ app.post("/api/wishlist", async (req, res) => {
 });
 
 // API to fetch user's wishlist
+// app.get("/api/wishlist/:userId", async (req, res) => {
+//   const { userId } = req.params;
+
+//   try {
+//     const user = await User.findById(userId).populate("wishlist");
+//     if (!user) {
+//       return res.status(404).json({ message: "User  not found" });
+//     }
+
+//     res.status(200).json({ wishlist: user.wishlist });
+//   } catch (error) {
+//     res.status(500).json({ message: "Error fetching wishlist", error });
+//   }
+// });
 app.get("/api/wishlist/:userId", async (req, res) => {
-  const { userId } = req.params;
+  const { userId, page } = req.params;
+  const { sortby } = req.query;
+  const limit = 6;
+  const intPage = parseInt(page);
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
 
   try {
     const user = await User.findById(userId).populate("wishlist");
     if (!user) {
       return res.status(404).json({ message: "User  not found" });
     }
+    let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+    if (sortby) {
+      if (sortby.startsWith("-")) {
+        const field = sortby.slice(1);
+        sorting = { [field]: -1 };
+      } else {
+        sorting = { [sortby]: 1 };
+      }
+    }
+    const plots = await Plot.find(query)
+      .skip(startIndex) // Pagination: Skip to the starting index
+      .limit(limit); // Pagination: Limit the number of results
 
-    res.status(200).json({ wishlist: user.wishlist });
+    const totalPlot = await Plot.countDocuments(query);
+    const result = {
+      totalPlot,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(totalPlot / limit),
+      paginatedPlots: plots,
+    };
+
+    // Add next page information if applicable
+    if (endIndex < totalPlot) {
+      result.next = {
+        page: intPage + 1,
+      };
+    }
+
+    // Add previous page information if applicable
+    if (startIndex > 0) {
+      result.prev = {
+        page: intPage - 1,
+        limit,
+      };
+    }
+
+    // res.status(200).json({ wishlist: user.wishlist });
+    res.status(200).json(result);
   } catch (error) {
     res.status(500).json({ message: "Error fetching wishlist", error });
   }
@@ -155,7 +309,8 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
   try {
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
-      select: "category state taluka village amount photos contactNumber", // Select the required fields from the plot
+      select:
+        "category subCategory state taluka village amount photos contactNumber isAvailable sponsoredHurs isOnSale",
     });
 
     if (!user) {
@@ -316,6 +471,18 @@ app.delete("/api/delete-category/:id", async (req, res) => {
 
 // ***********************************
 
+// const storage = multer.diskStorage({
+//   destination: (req, file, cb) => {
+//     if (req.body.type === "banner") {
+//       cb(null, "banner-images/");
+//     } else {
+//       cb(null, "uploads/");
+//     }
+//   },
+//   filename: (req, file, cb) => {
+//     cb(null, Date.now() + path.extname(file.originalname));
+//   },
+// });
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
@@ -972,6 +1139,15 @@ app.post("/api/buy-plan", async (req, res) => {
 const sellerPlanPurchasedBySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User " },
   sellerPlanPurchasedDate: { type: Date, default: Date.now },
+  sellerPlanExpiryDate: {
+    type: Date,
+    default: () => {
+      const currentDate = new Date();
+      currentDate.setMonth(currentDate.getMonth() + 1);
+      return currentDate;
+    },
+  },
+
   sponseredHrs: { type: Number },
 });
 
@@ -1392,6 +1568,10 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
   }
 });
 // **********************************************************************************
+// *******************************************************************************************************************************************
+// *******************************************************************************************************************************************
+
+// Function to reduce sponsored hours
 
 // Function to reduce sponsored hours
 async function reduceSponsoredHours(plotId) {
@@ -1429,6 +1609,23 @@ async function reduceSponsoredHours(plotId) {
   }
 }
 
+async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
+  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
+  const cron = require("node-cron");
+  let lastReducedTime = Date.now(); // Track the last time sponsored hours were reduced
+
+  cron.schedule("0 * * * *", () => {
+    const now = Date.now();
+    const oneHourPassed = now - lastReducedTime >= 60 * 60 * 1000; // Check if one hour has passed
+
+    if (oneHourPassed) {
+      reduceSponsoredHours(plotId); // Reduce the sponsored hour
+      lastReducedTime = now; // Update the last reduced time
+    }
+  });
+}
+
+// *******************************************************************************************************************************************
 // *******************************************************************************************************************************************
 // async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
 //   const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
@@ -1438,15 +1635,6 @@ async function reduceSponsoredHours(plotId) {
 //     reduceSponsoredHours(plotId);
 //   });
 // }
-
-async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
-  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
-  const cron = require("node-cron");
-  cron.schedule("0 * * * *", () => {
-    reduceSponsoredHours(plotId);
-  });
-}
-// *******************************************************************************************************************************************
 
 // async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
 //   const date = new Date(`${startDate}T${startTime}:00.000Z`);
@@ -1521,7 +1709,7 @@ app.get("/api/users/:userId/purchased-seller-plans", async (req, res) => {
     });
 
     if (!user) {
-      return res.status(404).json({ message: "User   not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
     const purchasedSellerPlans = user.purchasedPlans.map((plan) => ({
@@ -1603,6 +1791,13 @@ const imageSchema = new mongoose.Schema({
 
 const Image = mongoose.model("Image", imageSchema);
 
+// const imageSchema = new mongoose.Schema({
+//   name: String,
+//   file: String,
+// });
+
+// const Image = mongoose.model("Image", imageSchema);
+
 // Add image
 app.post("/api/images", async (req, res) => {
   const { name, url } = req.body;
@@ -1655,7 +1850,8 @@ app.get("/api/images", async (req, res) => {
 
 // *********************************Modified API FOR IMAGES***********************************
 
-const images = multer.diskStorage({
+// Create a new multer instance for banner images
+const bannerStorage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "bannerImages/");
   },
@@ -1664,29 +1860,65 @@ const images = multer.diskStorage({
   },
 });
 
-const addImages = multer({
-  images: images,
+const bannerUpload = multer({
+  storage: bannerStorage,
   limits: { fileSize: 1024 * 1024 * 5 },
 });
+// Create a new mongoose model for images
+const bannerImage = new mongoose.Schema({
+  name: String,
+  url: String,
+});
 
-// API endpoint to handle form data and file uploads
-app.post("/api/images", addImages.array("photos", 5), async (req, res) => {
+const Banner = mongoose.model("Banner", bannerImage);
+
+// API endpoint to handle banner image uploads
+app.post(
+  "/api/upload-banner-images",
+  upload.array("file", 12), // Accept up to 12 files
+  async (req, res) => {
+    try {
+      const files = req.files;
+      const fileNames = files.map((file) => file.filename);
+      const filePaths = files.map((file) => file.path);
+
+      // Save the files to the database
+      const images = files.map((file) => {
+        return new Banner({
+          name: req.body.name,
+          url: file.path,
+        });
+      });
+      await Promise.all(images.map((image) => image.save()));
+
+      res.status(201).send({
+        message: "Files uploaded successfully!",
+        files: fileNames,
+      });
+    } catch (err) {
+      console.error(err);
+      res.status(500).send({ error: "Failed to upload files" });
+    }
+  }
+);
+// Fetch banner images
+app.get("/api/get-banner-images", async (req, res) => {
   try {
-    const image = {
-      name: req.body.name,
-      url: req.files.map((file) => file.path),
-    };
+    const bannerImages = await Banner.find();
+    res.status(200).json(bannerImages);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching banner images", error });
+  }
+});
 
-    const newImage = new Image(image);
-    await newImage.save();
-
-    res.status(201).send({
-      message: "Image details saved successfully!",
-      newImage,
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).send({ error: "Failed to save image details" });
+// delete banner image
+app.delete("/api/delete-banner-images/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    const deletedImage = await Banner.findByIdAndDelete(id);
+    res.status(200).json({ message: "Image deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ message: "Error deleting image", error });
   }
 });
 

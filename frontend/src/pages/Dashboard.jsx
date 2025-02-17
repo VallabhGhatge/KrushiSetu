@@ -76,7 +76,7 @@ import { changeLanguage } from "i18next";
 import ViewedPlots from "./ViewedPlots";
 import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
-import { url } from "../ConstUrl/Url";
+import { admin, url } from "../ConstUrl/Url";
 import PurchasedPlansSeller from "./PurchasedPlansSeller";
 import SignUp from "../auth/SignUp";
 import LanguageSelector from "../language/LanguageSelector";
@@ -135,8 +135,9 @@ function ToolbarActionsSearch({
   const [showFavBtn, setShowFavBtn] = useState(false);
   const [open, setOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [totalPlots, setTotalPlots] = useState(null);
 
-  const adminEmail = "iampratik70@gmail.com"; //set up for admin email
+  const adminEmail = `${admin}`; //set up for admin email
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -173,9 +174,20 @@ function ToolbarActionsSearch({
         setUserDetails(null);
       }
     });
+    fetchcount();
 
     return () => unsubscribe();
   }, []);
+
+  const fetchcount = () => {
+    fetch("http://localhost:5000/api/wishlist/:userId")
+      .then((response) => response.json())
+      .then((data) => {
+        const totalPlots = data.totalPlot;
+        setTotalPlots(totalPlots);
+        // Use the totalPlots variable as needed
+      });
+  };
 
   const handleOpen = () => {
     setOpen(true);
@@ -321,6 +333,7 @@ function ToolbarActionsSearch({
           >
             <Tooltip title="Wishlist">
               <Badge
+                // badgeContent={totalPlots}
                 badgeContent={4}
                 sx={{
                   "& .MuiBadge-badge": {
@@ -543,6 +556,7 @@ function ToolbarActionsSearch({
                 <Tooltip title="Wishlist">
                   <Badge
                     badgeContent={4}
+                    // badgeContent={totalPlots}
                     sx={{
                       "& .MuiBadge-badge": {
                         fontSize: "10px", // Adjust font size
@@ -915,7 +929,7 @@ const Dashboard = (props) => {
   // if user is an admin
   useEffect(() => {
     auth.onAuthStateChanged((user) => {
-      if (user && user.email === "iampratik70@gmail.com") {
+      if (user && user.email === `${admin}`) {
         setIsAdmin(true);
       } else {
         setIsAdmin(false);

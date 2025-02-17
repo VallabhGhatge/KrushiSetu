@@ -32,6 +32,9 @@ const BuyersPlan = () => {
   const [error, setError] = useState(null); // State to handle error
   const [isOpen, setIsOpen] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const [showForm, setShowForm] = useState(false);
+
   const [newPlan, setNewPlan] = useState({
     name: "",
     originalPrice: "",
@@ -42,24 +45,24 @@ const BuyersPlan = () => {
 
   const updateFormRef = useRef(null);
 
-  useEffect(() => {
-    const fetchPlans = async () => {
-      try {
-        const response = await fetch(`${url}/api/users/seller`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch sellers");
-        }
-        const data = await response.json();
-        setPlans(data); // Update the sellers state with the fetched data
-      } catch (error) {
-        setError(error.message); // Set error message if something goes wrong
-      } finally {
-        setLoading(false); // Set loading to false after the request completes
-      }
-    };
+  // useEffect(() => {
+  //   const fetchPlans = async () => {
+  //     try {
+  //       const response = await fetch(`${url}/api/users/seller`);
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch sellers");
+  //       }
+  //       const data = await response.json();
+  //       setPlans(data); // Update the sellers state with the fetched data
+  //     } catch (error) {
+  //       setError(error.message); // Set error message if something goes wrong
+  //     } finally {
+  //       setLoading(false); // Set loading to false after the request completes
+  //     }
+  //   };
 
-    fetchPlans();
-  }, []);
+  //   fetchPlans();
+  // }, []);
 
   // Fetch all plans
   useEffect(() => {
@@ -69,10 +72,15 @@ const BuyersPlan = () => {
   const fetchPlans = async () => {
     try {
       const response = await fetch(`${url}/api/plans`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch sellers");
+      }
       const data = await response.json();
-      setPlans(data);
+      setPlans(data); // Update the sellers state with the fetched data
     } catch (error) {
-      console.error("Error fetching plans:", error);
+      setError(error.message); // Set error message if something goes wrong
+    } finally {
+      setLoading(false); // Set loading to false after the request completes
     }
   };
 
@@ -168,6 +176,7 @@ const BuyersPlan = () => {
     } catch (error) {
       console.error("Error adding plan:", error);
     }
+    setOpen(false);
   };
 
   if (loading) {
@@ -211,7 +220,7 @@ const BuyersPlan = () => {
 
         <Paper
           sx={{
-            padding: '14px',
+            padding: "14px",
             marginTop: 2,
             marginTop: 8,
           }}
@@ -219,7 +228,7 @@ const BuyersPlan = () => {
           <Skeleton variant="text" sx={{ widows: 200, height: 40 }} />
 
           {plans.map((plan) => (
-            <Box key={plan._id} sx={{ marginBottom: 2, padding: '14px' }}>
+            <Box key={plan._id} sx={{ marginBottom: 2, padding: "14px" }}>
               <Box
                 sx={{
                   display: "flex",
@@ -255,7 +264,7 @@ const BuyersPlan = () => {
         </Paper>
 
         {editingPlan && (
-          <Paper ref={updateFormRef} sx={{ padding: '14px', marginTop: 2 }}>
+          <Paper ref={updateFormRef} sx={{ padding: "14px", marginTop: 2 }}>
             <Skeleton variant="text" sx={{ widows: 250, height: 40 }} />
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
@@ -300,7 +309,15 @@ const BuyersPlan = () => {
 
   return (
     <Box sx={{ margin: "14px" }}>
-      <Box sx={{display:'flex', flexDirection:'row', justifyContent:'space-between', alignItems:'center', marginBottom:5}}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 5,
+        }}
+      >
         <Typography
           sx={{
             fontFamily: fonts.poppins,
@@ -442,7 +459,7 @@ const BuyersPlan = () => {
           <Paper
             elevation={4}
             sx={{
-              padding:'14px',
+              padding: "14px",
               width: "30%",
               borderRadius: 5,
               border: "1px solid green",
@@ -478,7 +495,7 @@ const BuyersPlan = () => {
                       <Paper
                         ref={updateFormRef}
                         sx={{
-                          padding: '14px',
+                          padding: "14px",
                           marginTop: 2,
                           border: "1px solid gray",
                           width: "65%",
