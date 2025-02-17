@@ -164,7 +164,13 @@ const Search = ({ userData, keyword, setUserData }) => {
       setIsBuyer(true);
     }
     handleSearch();
-  }, [keyword, filterCategory, state, tehsil, page, sortBy]);
+  }, [keyword, 
+    filterCategory, 
+    state, 
+    tehsil, 
+    page, 
+    sortBy
+  ]);
 
   const handleSort = (event) => {
     const {
@@ -1113,7 +1119,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                   display: "flex",
                   flexDirection: "row",
                   justifyContent: "space-between",
-                  p: 2,
+                  p: '14px',
                 }}
               >
                 {/* Conditional Rendering */}
