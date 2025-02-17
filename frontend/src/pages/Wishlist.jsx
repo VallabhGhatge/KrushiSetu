@@ -6,6 +6,7 @@ import {
   CardContent,
   CardActions,
   Button,
+  Modal,
 } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
@@ -14,11 +15,21 @@ import Chip from "@mui/material/Chip";
 import { Favorite, SubdirectoryArrowRight } from "@mui/icons-material";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
+import EditPlot from "./EditPlot";
+import Backdrop from "@mui/material/Backdrop";
 
-const Wishlist = ({ userData }) => {
+const Wishlist = ({ userData, setUserData }) => {
   console.log("user data for wishlist", userData);
   const userId = userData?._id;
   const [wishlistPlots, setWishlistPlots] = useState([]);
+  const [plots, setPlots] = useState([]);
+  const [openEditModal, setOpenEditModal] = useState(false);
+  const [isModalClosed, setIsModalClosed] = useState(false);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
+  const [selectedPlot, setSelectedPlot] = useState(null);
+  const [openPopup, setOpenPopup] = useState(false);
+  const [plotDetails, setPlotDetails] = useState();
+  const [editPlot, setEditPlot] = useState(null);
 
   console.log("userId:", userId);
 
@@ -47,6 +58,72 @@ const Wishlist = ({ userData }) => {
         }
       })
       .catch((error) => console.error("Error removing from wishlist:", error));
+  };
+
+  const handleGetContact = (plot) => {
+    const userId = userData?._id;
+    const plotId = plot?._id;
+
+    if (!userData) {
+      alert("Please login using buyers account to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (!userData?.purchasedPlots?.includes(plotId)) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
+
+    fetch(`${url}/api/view-plot-details`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("userdaata", data);
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+
+          setOpenPopup(true);
+        } else {
+          // Decrement noOfContacts and update userData
+
+          console.log("before update", data.user);
+          setUserData(data.user);
+          setSelectedPlot(plot);
+
+          setOpenPopup(true);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  const handleUpdatePlot = (updatedPlot) => {
+    setPlots((prevPlots) =>
+      prevPlots.map((plot) =>
+        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
+      )
+    );
+  };
+
+  const handleCloseEditModal = () => {
+    setOpenEditModal(false);
+    setIsModalClosed((prev) => !prev);
+  };
+
+  const handleEditPlot = (plot) => {
+    console.log("plot details after click on edit plot", plot);
+    setEditPlot(plot);
+    setPlotDetails(plot);
+
+    setOpenEditModal(true);
   };
 
   return (
@@ -348,6 +425,66 @@ const Wishlist = ({ userData }) => {
                   </Typography>
                 </Box>
               </CardContent>
+
+              <Box sx={{
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  p: '14px',
+                }}>
+                {userData?.role == "Seller" ? (
+                  <>
+                    <Typography>{plot.contactNumber}</Typography>
+                    <Box>
+                      <Button onClick={() => handleEditPlot(plot)}>Edit</Button>
+                      <Modal
+                        open={openEditModal}
+                        onClose={handleCloseEditModal}
+                        aria-labelledby="modal-modal-title"
+                        aria-describedby="modal-modal-description"
+                        slots={{ backdrop: Backdrop }}
+                      >
+                        <Box
+                          sx={{
+                            position: "absolute",
+                            top: "50%",
+                            left: "50%",
+                            transform: "translate(-50%, -50%)",
+                            width: 400,
+                            bgcolor: "background.paper",
+                            border: "2px solid #000",
+                            boxShadow: 24,
+                            p: 4,
+                          }}
+                        >
+                          <EditPlot
+                            plot={editPlot}
+                            onClose={handleCloseEditModal}
+                            onUpdate={handleUpdatePlot}
+                          />
+                        </Box>
+                      </Modal>
+                    </Box>
+                  </>
+                ) : userData?.purchasedPlots?.includes(plot._id) ? (
+                  <Typography>
+                    {plot.contactNumber || "no phone number"}
+                  </Typography>
+                ) : (
+                  <Button
+                    variant="contained"
+                    sx={{
+                      backgroundImage: colors.button,
+                      width: "100%",
+                      borderRadius: 5,
+                    }}
+                    onClick={() => handleGetContact(plot)}
+                  >
+                    Get Contact
+                  </Button>
+                )}
+              </Box>
             </Card>
           ))}
         </Box>
