@@ -57,7 +57,7 @@ const PlansPricing = ({ userData, setUserData }) => {
     } else {
       setIsBuyer(true);
     }
-  }, [role]);
+  }, [role, isPopupOpen]);
 
   const handleChoosePlan = (plan, type) => {
     setSelectedPlan(plan);
@@ -92,6 +92,7 @@ const PlansPricing = ({ userData, setUserData }) => {
           alert("Plan purchased successfully!");
 
           setIsPopupOpen(false);
+          setUserData(data.user);
 
           // Update the userData with the new sponsored hours and purchased plans
           // setUserData(data.user);
@@ -116,6 +117,7 @@ const PlansPricing = ({ userData, setUserData }) => {
         alert("Plan purchased successfully!");
 
         setIsPopupOpen(false);
+        setUserData(data.user);
       }
     } catch (error) {
       console.error("Error purchasing plan:", error);
@@ -172,9 +174,9 @@ const PlansPricing = ({ userData, setUserData }) => {
               // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
               gap: 5,
               marginTop: 5,
-              flexDirection:'row',
-              justifyContent:'center',
-              alignItems:'center'
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
             }}
           >
             {buyerPlans.map((plan) => (
@@ -187,8 +189,8 @@ const PlansPricing = ({ userData, setUserData }) => {
                   borderRadius: 5,
                   border: "1px solid green",
                   background: colors.background3,
-                  boxShadow:10,
-                  width:'30%'
+                  boxShadow: 10,
+                  width: "30%",
                 }}
               >
                 <Typography
@@ -217,18 +219,17 @@ const PlansPricing = ({ userData, setUserData }) => {
                       fontFamily: fonts.poppins,
                     }}
                   >
-                  
-                    
-                  Number of Contacts <Typography
+                    Number of Contacts{" "}
+                    <Typography
                       component="span"
                       sx={{
                         fontFamily: fonts.poppins,
                         fontWeight: 600,
-                        fontSize:22,
+                        fontSize: 22,
                         color: colors.primary_dark,
                       }}
                     >
-                       {plan.contacts}
+                      {plan.contacts}
                     </Typography>
                   </Typography>
                 </Box>
@@ -341,9 +342,9 @@ const PlansPricing = ({ userData, setUserData }) => {
               // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
               gap: 5,
               marginTop: 5,
-              flexDirection:'row',
-              alignItems:'center',
-              justifyContent:'center'
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
             {sellerPlans.map((plan) => (
@@ -356,9 +357,9 @@ const PlansPricing = ({ userData, setUserData }) => {
                   borderRadius: 5,
                   border: "1px solid green",
                   background: colors.background3,
-                  boxShadow:10,
-                  width:'30%',
-                  // alignItems:'center', 
+                  boxShadow: 10,
+                  width: "30%",
+                  // alignItems:'center',
                   // justifyContent:'center'
                 }}
               >
@@ -389,14 +390,14 @@ const PlansPricing = ({ userData, setUserData }) => {
                       fontFamily: fonts.poppins,
                     }}
                   >
-                   
-                   Sponsored Hours: <Typography
+                    Sponsored Hours:{" "}
+                    <Typography
                       component="span"
                       sx={{
                         color: colors.primary_dark,
                         fontFamily: fonts.poppins,
                         fontWeight: 600,
-                        fontSize:22
+                        fontSize: 22,
                       }}
                     >
                       {plan.sponseredHrs}

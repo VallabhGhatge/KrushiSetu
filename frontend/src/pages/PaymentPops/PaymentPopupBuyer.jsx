@@ -1,7 +1,7 @@
 // PaymentPopupBuyer.jsx
 import React from "react";
 import { Box, Paper, Typography, Button } from "@mui/material";
-import { colors, fonts } from "../../ColorFont/color";
+import { colors, fonts } from "../ColorFont/color";
 import { CurrencyRupee } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 

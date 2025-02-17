@@ -224,8 +224,8 @@ const Profile = ({ userData }) => {
         sx={{
           display: "flex",
           flexDirection: "row",
-          alignItems:'baseline',
-          justifyContent: 'space-between',
+          alignItems: "baseline",
+          justifyContent: "space-between",
           marginTop: 4,
         }}
       >

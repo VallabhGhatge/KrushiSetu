@@ -359,59 +359,60 @@ const ListBuyers = (userData) => {
               </TableBody>
             </Table>
             <Box>
-              <Dialog
-                open={isOpen}
-                onClose={() => setIsOpen(false)}
-                >
+              <Dialog open={isOpen} onClose={() => setIsOpen(false)}>
                 <DialogTitle
-                  sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600, color:colors.primary_dark}}
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.title,
+                    fontWeight: 600,
+                    color: colors.primary_dark,
+                  }}
                 >
                   Edit No Of Contacts
                 </DialogTitle>
 
                 <DialogContent>
-                    <Box
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginBottom: 3,
+                    }}
+                  >
+                    <TextField
+                      type="number"
+                      value={newNoOfContacts}
+                      onChange={(e) => setNewNoOfContacts(e.target.value)}
+                      placeholder="Enter number"
+                    />
+                  </Box>
+
+                  <Box
+                    sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}
+                  >
+                    <Button
+                      onClick={handleUpdateNoOfContacts}
+                      variant="contained"
+                      size="small"
                       sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        marginBottom:3
+                        backgroundImage: colors.button,
+                        fontFamily: fonts.poppins,
                       }}
                     >
-                      <TextField
-                        type="number"
-                        value={newNoOfContacts}
-                        onChange={(e) => setNewNoOfContacts(e.target.value)}
-                        placeholder="Enter number"
-                      />
-                    </Box>
-
-                    <Box
-                      sx={{ display: "flex", justifyContent: 'flex-end', gap: 2 }}
+                      Update
+                    </Button>
+                    <Button
+                      onClick={() => setIsOpen(false)}
+                      variant="contained"
+                      size="small"
+                      sx={{
+                        backgroundImage: colors.button,
+                        fontFamily: fonts.poppins,
+                      }}
                     >
-                      <Button
-                        onClick={handleUpdateNoOfContacts}
-                        variant="contained"
-                        size="small"
-                        sx={{
-                          backgroundImage: colors.button,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        Update
-                      </Button>
-                      <Button
-                        onClick={() => setIsOpen(false)}
-                        variant="contained"
-                        size="small"
-                        sx={{
-                          backgroundImage: colors.button,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        Cancel
-                      </Button>
-                    </Box>
-                 
+                      Cancel
+                    </Button>
+                  </Box>
                 </DialogContent>
 
                 {/* <DialogActions>

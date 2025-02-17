@@ -55,7 +55,7 @@ import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
-import { url } from "../ConstUrl/Url";
+import { admin, url } from "../ConstUrl/Url";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -150,6 +150,9 @@ const ListPlots = ({ userData, setUserData }) => {
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
   const [disabledPlots, setDisabledPlots] = useState({});
+  const [displayCat, setDisplayCat] = useState(false);
+  const [displayCity, setDisplayCity] = useState(false);
+  const [isRender, setIsRender] = useState(false);
 
   useEffect(() => {
     // ***********************Local Server***********************
@@ -178,6 +181,8 @@ const ListPlots = ({ userData, setUserData }) => {
   }, [selectedCategory]);
 
   const handleCancel = () => {
+    setDisplayCity(false);
+    setDisplayCat(false);
     setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
   };
 
@@ -206,7 +211,9 @@ const ListPlots = ({ userData, setUserData }) => {
 
   const handleClearFilter = (event) => {
     setShowResult(true);
+    setDisplayCity(false);
 
+    setDisplayCat(false);
     setFilterCategory([]);
     setFilterSubCategory([]);
     setState("");
@@ -244,9 +251,7 @@ const ListPlots = ({ userData, setUserData }) => {
     // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
     let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
-    //modify when we add some fuctionality in same page for admin
-
-    if (email == "iampratik70@gmail.com") {
+    if (email == `${admin}`) {
       URI += `&disabled=true&disabled=false`;
     } else if (role == "Seller") {
       setIsSeller(true);
@@ -256,6 +261,8 @@ const ListPlots = ({ userData, setUserData }) => {
     } else if (role == "Buyer") {
       setIsBuyer(true);
 
+      URI += `&disabled=false`;
+    } else {
       URI += `&disabled=false`;
     }
     // console.log("Url: " + url);
@@ -270,15 +277,15 @@ const ListPlots = ({ userData, setUserData }) => {
       })
       .then((data) => {
         // *************************test purpose for sponser*********************************************
-        plots.sort((a, b) => {
-          if (a.sponsoredHoursRemaining > b.sponsoredHoursRemaining) {
-            return -1;
-          } else if (a.sponsoredHoursRemaining < b.sponsoredHoursRemaining) {
-            return 1;
-          } else {
-            return new Date(b.createdAt) - new Date(a.createdAt);
-          }
-        });
+        // plots.sort((a, b) => {
+        //   if (a.sponsoredHoursRemaining > b.sponsoredHoursRemaining) {
+        //     return -1;
+        //   } else if (a.sponsoredHoursRemaining < b.sponsoredHoursRemaining) {
+        //     return 1;
+        //   } else {
+        //     return new Date(b.createdAt) - new Date(a.createdAt);
+        //   }
+        // });
         // **********************************************************************
 
         setPlots(data.paginatedPlots);
@@ -298,6 +305,7 @@ const ListPlots = ({ userData, setUserData }) => {
     isModalClosed,
     showResult,
     disabledPlots,
+    isRender,
   ]);
 
   const handleUpdatePlot = (updatedPlot) => {
@@ -1024,33 +1032,38 @@ const ListPlots = ({ userData, setUserData }) => {
                               setstateid(e.id);
                               setPage(1);
                             }}
+                            onClick={() => {
+                              setDisplayCity(true);
+                            }}
                             placeHolder="Select State"
                             required
                           />
                         </Box>
 
                         {/* Select Taluka */}
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            width: "48%",
-                          }}
-                        >
-                          <Typography sx={{ fontFamily: fonts.poppins }}>
-                            Select Taluka
-                          </Typography>
-                          <CitySelect
-                            countryid={countryid}
-                            stateid={stateid}
-                            onChange={(e) => {
-                              setTehsil(e.name);
-                              setPage(1);
+                        {displayCity && (
+                          <Box
+                            sx={{
+                              display: "flex",
+                              flexDirection: "column",
+                              width: "48%",
                             }}
-                            placeHolder="Select City"
-                            required
-                          />
-                        </Box>
+                          >
+                            <Typography sx={{ fontFamily: fonts.poppins }}>
+                              Select Taluka
+                            </Typography>
+                            <CitySelect
+                              countryid={countryid}
+                              stateid={stateid}
+                              onChange={(e) => {
+                                setTehsil(e.name);
+                                setPage(1);
+                              }}
+                              placeHolder="Select City"
+                              required
+                            />
+                          </Box>
+                        )}
 
                         {/* Category */}
                         <Box
@@ -1071,6 +1084,9 @@ const ListPlots = ({ userData, setUserData }) => {
                               onChange={(event) =>
                                 setSelectedCategory(event.target.value)
                               }
+                              onClick={() => {
+                                setDisplayCat(true);
+                              }}
                             >
                               {categories.map((category) => (
                                 <MenuItem
@@ -1085,33 +1101,38 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Box>
 
                         {/* Sub Category */}
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            width: "48%",
-                          }}
-                        >
-                          <Typography sx={{ fontFamily: fonts.poppins }}>
-                            Sub Category
-                          </Typography>
-                          <FormControl size="small">
-                            <Select
-                              labelId="demo-simple-select-label"
-                              id="demo-simple-select"
-                              value={selectedSubCategory}
-                              onChange={(event) =>
-                                setSelectedSubCategory(event.target.value)
-                              }
-                            >
-                              {subCategories.map((subcategory) => (
-                                <MenuItem key={subcategory} value={subcategory}>
-                                  {subcategory}
-                                </MenuItem>
-                              ))}
-                            </Select>
-                          </FormControl>
-                        </Box>
+                        {displayCat && (
+                          <Box
+                            sx={{
+                              display: "flex",
+                              flexDirection: "column",
+                              width: "48%",
+                            }}
+                          >
+                            <Typography sx={{ fontFamily: fonts.poppins }}>
+                              Sub Category
+                            </Typography>
+                            <FormControl size="small">
+                              <Select
+                                labelId="demo-simple-select-label"
+                                id="demo-simple-select"
+                                value={selectedSubCategory}
+                                onChange={(event) =>
+                                  setSelectedSubCategory(event.target.value)
+                                }
+                              >
+                                {subCategories.map((subcategory) => (
+                                  <MenuItem
+                                    key={subcategory}
+                                    value={subcategory}
+                                  >
+                                    {subcategory}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Box>
+                        )}
 
                         {/* Sort By */}
                         <Box
@@ -1274,6 +1295,26 @@ const ListPlots = ({ userData, setUserData }) => {
                         padding: "14px",
                       }}
                     />
+                  )}
+                  {plot.sponsoredHoursRemaining > 0 && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        zIndex: 10,
+                        top: 80,
+                        left: -25, // Adjust left position for the corner
+                        background: "linear-gradient(to left,#FFD700,#FFD700)",
+                        fontFamily: fonts.poppins,
+                        color: "black",
+                        padding: "5px 40px",
+                        transform: "rotate(-45deg)", // Rotate for ribbon effect
+                        transformOrigin: "0 0",
+                        fontWeight: "bold",
+                        fontSize: "12px", // Adjust font size to fit within the ribbon
+                      }}
+                    >
+                      SPONSORED
+                    </Box>
                   )}
 
                   <Box
@@ -1489,23 +1530,23 @@ const ListPlots = ({ userData, setUserData }) => {
                     }}
                   >
                     {/* Conditional Rendering */}
-                    {userData?.email == "iampratik70@gmail.com" ? (
-                      <Button
-                        onClick={() =>
-                          handleDisable(plot._id, !plot.isDisabled)
+                    {userData?.email == `${admin}` ? (
+                      <FormControlLabel
+                        control={
+                          <Android12Switch
+                            onChange={() =>
+                              handleDisable(plot._id, !plot.isDisabled)
+                            }
+                            checked={!plot.isDisabled}
+                          />
                         }
-                        variant="contained"
+                        label={plot.isDisabled ? "Disabled" : "Enabled"}
                         sx={{
-                          backgroundImage: plot.isDisabled
-                            ? "#696969"
-                            : colors.button,
-
-                          // backgroundImage: colors.button,
+                          color: "black",
                           fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
                         }}
-                      >
-                        {plot.isDisabled ? "Enable Plot" : "Disable Plot"}
-                      </Button>
+                      />
                     ) : (
                       <>
                         {userData?.role == "Seller" ? (
@@ -1540,6 +1581,17 @@ const ListPlots = ({ userData, setUserData }) => {
                                     hours
                                   </Typography>
                                 )}
+                                {/* **********************TEST PURPOSE************************ */}
+                                {userData?.role == `Seller` ? (
+                                  <p>
+                                    {plot.isDisabled ? "Disabled by admin" : ""}
+                                  </p>
+                                ) : (
+                                  <></>
+                                )}
+
+                                {/* **********************TEST PURPOSE************************ */}
+
                                 <Box>
                                   <Edit
                                     sx={{
@@ -1556,12 +1608,15 @@ const ListPlots = ({ userData, setUserData }) => {
                                   />
                                   <SponsoredHoursPopup
                                     open={openSponsoredHoursPopup}
-                                    onClose={() =>
-                                      setOpenSponsoredHoursPopup(false)
-                                    }
+                                    onClose={() => {
+                                      setOpenSponsoredHoursPopup(false);
+                                      setIsRender(true);
+                                    }}
                                     user={userData}
                                     plot={selectedPlot}
                                     onUpdateUser={handleUpdateUser}
+                                    // userData={userData}
+                                    // setUserData={setUserData}
                                   />
                                 </Box>
                               </Box>
@@ -1648,17 +1703,6 @@ const ListPlots = ({ userData, setUserData }) => {
                             >
                               {plot.contactNumber || "no phone number"}
                             </Typography>
-
-                            <Box>
-                              {plot.sponsoredHoursRemaining > 0 && (
-                                <Typography
-                                  variant="body2"
-                                  color="text.secondary"
-                                >
-                                  Sponsored
-                                </Typography>
-                              )}
-                            </Box>
                           </Box>
                         ) : (
                           <Button

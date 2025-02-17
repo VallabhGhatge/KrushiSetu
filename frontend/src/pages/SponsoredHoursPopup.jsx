@@ -23,7 +23,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
     }
 
     // Update user database with new sponsored hours
-    fetch(`${url}/api/users/edit-hrs/` + user._id, {
+    fetch(`http://localhost:5000/api/users/edit-hrs/` + user._id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sponseredHours: user.sponseredHours - hours }),
@@ -35,9 +35,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         onUpdateUser(newUserData);
 
         // Update plot database with sponsored hours
-        // fetch(`${url}/api/assign-sponsor-hours`, {
-        // fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
-        fetch(`${url}/api/assign-sponsor-hours`, {
+        fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -58,6 +56,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
           .catch((error) => console.error(error));
 
         onClose();
+        // setUserData(user.data)
       })
       .catch((error) => console.error(error));
   };

@@ -30,6 +30,7 @@ const Wishlist = ({ userData, setUserData }) => {
   const [openPopup, setOpenPopup] = useState(false);
   const [plotDetails, setPlotDetails] = useState();
   const [editPlot, setEditPlot] = useState(null);
+  const [sortBy, setSortBy] = useState("");
 
   console.log("userId:", userId);
 
@@ -46,6 +47,7 @@ const Wishlist = ({ userData, setUserData }) => {
   }, [userId]);
   const handleRemoveFromWishlist = (plotId) => {
     fetch(`${url}/api/wishlist/${userId}/${plotId}`, {
+      // fetch(`${url}/api/wishlist/${userId}/${plotId}&sortby=${sortBy}`, {
       method: "DELETE",
     })
       .then((response) => response.json())
@@ -224,6 +226,26 @@ const Wishlist = ({ userData, setUserData }) => {
                       padding: "16px",
                     }}
                   />
+                )}
+                {plot.sponsoredHoursRemaining > 0 && (
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      zIndex: 10,
+                      top: 80,
+                      left: -25, // Adjust left position for the corner
+                      background: "linear-gradient(to left,#FFD700,#FFD700)",
+                      fontFamily: fonts.poppins,
+                      color: "black",
+                      padding: "5px 40px",
+                      transform: "rotate(-45deg)", // Rotate for ribbon effect
+                      transformOrigin: "0 0",
+                      fontWeight: "bold",
+                      fontSize: "12px", // Adjust font size to fit within the ribbon
+                    }}
+                  >
+                    SPONSORED
+                  </Box>
                 )}
 
                 <Box
