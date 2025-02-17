@@ -14,10 +14,12 @@ const App = () => {
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          {/* <Route path="/signup" element={<Signup />} /> */}
           <Route path="/home" element={<Dashboard />} />
           <Route path="/userform" element={<User />} />
-          <Route path="/" element={<LanguageSelector />} />
+          {/* <Route path="/" element={<LanguageSelector />} /> */}
+          <Route path="/" element={<Dashboard />} />
+
           {/* <Route
             path="/search"
             element={<Dashboard onSearchInputClick={() => {}} />}

@@ -8,6 +8,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
   Typography,
 } from "@mui/material";
 import { fonts, size, colors } from "../ColorFont/color";
@@ -32,6 +33,7 @@ const PurchasedPlansSeller = ({ userData }) => {
           const data = await response.json();
           setPlansData(data);
           setLoading(false);
+          console.log("datadskm,fkdm");
         } catch (err) {
           console.error(err);
           setError(err.message);
@@ -41,7 +43,7 @@ const PurchasedPlansSeller = ({ userData }) => {
 
       fetchPurchasedSellerPlans();
     }
-  }, [userId]);
+  }, [userId, userData]);
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
@@ -69,63 +71,86 @@ const PurchasedPlansSeller = ({ userData }) => {
             No seller plans purchased yet.
           </Typography>
         ) : (
-          <TableContainer
-            component={Paper}
-            elevation={2}
-            sx={{ borderRadius: 4 }}
-          >
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell
+          <>
+            <Typography>
+              Sponsored Hours Remaining : {userData.sponseredHours}
+            </Typography>
+            <TableContainer
+              component={Paper}
+              elevation={2}
+              sx={{ borderRadius: 4 }}
+            >
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                    >
+                      Plan Name
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                    >
+                      Discounted Price
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                    >
+                      Sponsored Hours
+                    </TableCell>
+                    <TableCell
+                      sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
+                    >
+                      Purchase Date
+                    </TableCell>
+                    {/* <TableCell
                     sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
                   >
-                    Plan Name
-                  </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
-                  >
-                    Discounted Price
-                  </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
-                  >
-                    Sponsored Hours
-                  </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 600, fontFamily: fonts.poppins }}
-                  >
-                    Purchase Date
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {plansData.purchasedSellerPlans.map((plan) => (
-                  <TableRow key={plan.planId}>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {plan.name}
-                    </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      ${plan.discountedPrice}
-                    </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {plan.sponseredHrs}
-                    </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {new Date(plan.purchaseDate).toLocaleString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                        hour: "numeric",
-                        minute: "numeric",
-                        hour12: true,
-                      })}
-                    </TableCell>
+                    Expiry Date
+                  </TableCell> */}
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableHead>
+                <TableBody>
+                  {plansData.purchasedSellerPlans.map((plan) => (
+                    <TableRow key={plan.planId}>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {plan.name}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        ${plan.discountedPrice}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {plan.sponseredHrs}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {new Date(plan.purchaseDate).toLocaleString("en-US", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                          hour: "numeric",
+                          minute: "numeric",
+                          hour12: true,
+                        })}
+                      </TableCell>
+                      {/* <TableCell sx={{ fontFamily: fonts.poppins }}>
+                      {new Date(plan.sellerPlanExpiryDate).toLocaleString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                          hour: "numeric",
+                          minute: "numeric",
+                          hour12: true,
+                        }
+                      )}
+                    </TableCell> */}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </>
         )}
       </Box>
     </Box>

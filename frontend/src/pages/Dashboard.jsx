@@ -135,6 +135,7 @@ function ToolbarActionsSearch({
   const [showFavBtn, setShowFavBtn] = useState(false);
   const [open, setOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [totalPlots, setTotalPlots] = useState(null);
 
   const adminEmail = `${admin}`; //set up for admin email
   useEffect(() => {
@@ -173,9 +174,20 @@ function ToolbarActionsSearch({
         setUserDetails(null);
       }
     });
+    fetchcount();
 
     return () => unsubscribe();
   }, []);
+
+  const fetchcount = () => {
+    fetch("http://localhost:5000/api/wishlist/:userId")
+      .then((response) => response.json())
+      .then((data) => {
+        const totalPlots = data.totalPlot;
+        setTotalPlots(totalPlots);
+        // Use the totalPlots variable as needed
+      });
+  };
 
   const handleOpen = () => {
     setOpen(true);
@@ -321,6 +333,7 @@ function ToolbarActionsSearch({
           >
             <Tooltip title="Wishlist">
               <Badge
+                // badgeContent={totalPlots}
                 badgeContent={4}
                 sx={{
                   "& .MuiBadge-badge": {
@@ -543,6 +556,7 @@ function ToolbarActionsSearch({
                 <Tooltip title="Wishlist">
                   <Badge
                     badgeContent={4}
+                    // badgeContent={totalPlots}
                     sx={{
                       "& .MuiBadge-badge": {
                         fontSize: "10px", // Adjust font size

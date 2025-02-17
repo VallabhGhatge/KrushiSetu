@@ -35,30 +35,30 @@ const SellerPlan = () => {
     name: "",
     originalPrice: "",
     discountedPrice: "",
-    renewalPrice: "",
-    contacts: "",
+
+    sponseredHrs: "",
   });
 
   const updateFormRef = useRef(null);
 
-  useEffect(() => {
-    const fetchPlans = async () => {
-      try {
-        const response = await fetch(`${url}/api/users/seller`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch sellers");
-        }
-        const data = await response.json();
-        setPlans(data); // Update the sellers state with the fetched data
-      } catch (error) {
-        setError(error.message); // Set error message if something goes wrong
-      } finally {
-        setLoading(false); // Set loading to false after the request completes
-      }
-    };
+  // useEffect(() => {
+  //   const fetchPlans = async () => {
+  //     try {
+  //       const response = await fetch(`${url}/api/users/seller`);
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch sellers");
+  //       }
+  //       const data = await response.json();
+  //       setPlans(data); // Update the sellers state with the fetched data
+  //     } catch (error) {
+  //       setError(error.message); // Set error message if something goes wrong
+  //     } finally {
+  //       setLoading(false); // Set loading to false after the request completes
+  //     }
+  //   };
 
-    fetchPlans();
-  }, []);
+  //   fetchPlans();
+  // }, []);
 
   // Fetch all plans
   useEffect(() => {
@@ -72,6 +72,8 @@ const SellerPlan = () => {
       setPlans(data);
     } catch (error) {
       console.error("Error fetching plans:", error);
+    } finally {
+      setLoading(false); // Set loading to false after the request completes
     }
   };
 
@@ -118,7 +120,7 @@ const SellerPlan = () => {
       name: "",
       originalPrice: "",
       discountedPrice: "",
-      contacts: "",
+      sponseredHrs: "",
     });
   };
 
@@ -163,13 +165,14 @@ const SellerPlan = () => {
           name: "",
           originalPrice: "",
           discountedPrice: "",
-          renewalPrice: "",
-          contacts: "",
+
+          sponseredHrs: "",
         });
       }
     } catch (error) {
       console.error("Error adding plan:", error);
     }
+    setOpen(false);
   };
 
   if (loading) {
@@ -398,7 +401,7 @@ const SellerPlan = () => {
                   <TextField
                     size="small"
                     label="No of Hours"
-                    name="hours"
+                    name="sponseredHrs"
                     value={newPlan.sponseredHrs}
                     onChange={handleChange}
                     fullWidth
@@ -540,7 +543,7 @@ const SellerPlan = () => {
                             <TextField
                               size="small"
                               label="No of Hours"
-                              name="hours"
+                              name="sponseredHrs"
                               value={editingPlan.sponseredHrs}
                               onChange={handleEditChange}
                               fullWidth

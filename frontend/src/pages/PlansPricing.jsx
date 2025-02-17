@@ -57,7 +57,7 @@ const PlansPricing = ({ userData, setUserData }) => {
     } else {
       setIsBuyer(true);
     }
-  }, [role]);
+  }, [role, isPopupOpen]);
 
   const handleChoosePlan = (plan, type) => {
     setSelectedPlan(plan);
@@ -92,6 +92,7 @@ const PlansPricing = ({ userData, setUserData }) => {
           alert("Plan purchased successfully!");
 
           setIsPopupOpen(false);
+          setUserData(data.user);
 
           // Update the userData with the new sponsored hours and purchased plans
           // setUserData(data.user);
@@ -116,6 +117,7 @@ const PlansPricing = ({ userData, setUserData }) => {
         alert("Plan purchased successfully!");
 
         setIsPopupOpen(false);
+        setUserData(data.user);
       }
     } catch (error) {
       console.error("Error purchasing plan:", error);

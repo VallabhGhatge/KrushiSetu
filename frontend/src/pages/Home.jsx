@@ -90,7 +90,6 @@ const Home = (userData, props, setUserData) => {
 
   const role = userData?.role;
   const userId = userData?._id;
-  console.log("user fdetails", userData);
   const { t } = useTranslation();
   const [images, setImages] = useState([]);
   const [plots, setPlots] = useState([]);
@@ -123,7 +122,7 @@ const Home = (userData, props, setUserData) => {
   //   navigate("/home", { state: { focusSearch: true } });
   // };
   useEffect(() => {
-    fetch(`${url}/api/plots`)
+    fetch(`${url}/api/plots?disabled=false`)
       .then((response) => response.json())
       .then((data) => setPlots(data.paginatedPlots))
       .catch((error) => console.error(error));
@@ -211,8 +210,13 @@ const Home = (userData, props, setUserData) => {
       alert("Only Buyer Can View Contact");
     }
   };
+  // useEffect(() => {
+  //   fetch(`${url}/api/images`).then((response) =>
+  //     response.json().then((data) => setImages(data))
+  //   );
+  // }, []);
   useEffect(() => {
-    fetch(`${url}/api/images`).then((response) =>
+    fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
@@ -224,12 +228,14 @@ const Home = (userData, props, setUserData) => {
           {images.map((image, index) => (
             <Box key={index} sx={{ display: "flex", justifyContent: "center" }}>
               <img
-                src={image.url}
+                src={`http://localhost:5000/${image.url}`}
                 alt={image.name}
                 style={{
                   width: "100%",
-                  height: "200px", // Adjust height as needed
+                  height: "200px",
                   objectFit: "cover",
+                  borderRadius: "30px",
+                  padding: "14px",
                 }}
               />
             </Box>

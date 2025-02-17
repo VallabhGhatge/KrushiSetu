@@ -32,6 +32,9 @@ const BuyersPlan = () => {
   const [error, setError] = useState(null); // State to handle error
   const [isOpen, setIsOpen] = useState(false);
   const [open, setOpen] = useState(false);
+
+  const [showForm, setShowForm] = useState(false);
+
   const [newPlan, setNewPlan] = useState({
     name: "",
     originalPrice: "",
@@ -42,24 +45,24 @@ const BuyersPlan = () => {
 
   const updateFormRef = useRef(null);
 
-  useEffect(() => {
-    const fetchPlans = async () => {
-      try {
-        const response = await fetch(`${url}/api/users/seller`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch sellers");
-        }
-        const data = await response.json();
-        setPlans(data); // Update the sellers state with the fetched data
-      } catch (error) {
-        setError(error.message); // Set error message if something goes wrong
-      } finally {
-        setLoading(false); // Set loading to false after the request completes
-      }
-    };
+  // useEffect(() => {
+  //   const fetchPlans = async () => {
+  //     try {
+  //       const response = await fetch(`${url}/api/users/seller`);
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch sellers");
+  //       }
+  //       const data = await response.json();
+  //       setPlans(data); // Update the sellers state with the fetched data
+  //     } catch (error) {
+  //       setError(error.message); // Set error message if something goes wrong
+  //     } finally {
+  //       setLoading(false); // Set loading to false after the request completes
+  //     }
+  //   };
 
-    fetchPlans();
-  }, []);
+  //   fetchPlans();
+  // }, []);
 
   // Fetch all plans
   useEffect(() => {
@@ -69,10 +72,15 @@ const BuyersPlan = () => {
   const fetchPlans = async () => {
     try {
       const response = await fetch(`${url}/api/plans`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch sellers");
+      }
       const data = await response.json();
-      setPlans(data);
+      setPlans(data); // Update the sellers state with the fetched data
     } catch (error) {
-      console.error("Error fetching plans:", error);
+      setError(error.message); // Set error message if something goes wrong
+    } finally {
+      setLoading(false); // Set loading to false after the request completes
     }
   };
 
@@ -168,6 +176,7 @@ const BuyersPlan = () => {
     } catch (error) {
       console.error("Error adding plan:", error);
     }
+    setOpen(false);
   };
 
   if (loading) {
