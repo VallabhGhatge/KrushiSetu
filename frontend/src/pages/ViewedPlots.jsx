@@ -1,20 +1,29 @@
 import React, { useEffect, useState } from "react";
-import { Box, Typography, Card, CardContent } from "@mui/material";
+import { Box, Typography, Card, CardContent, Pagination } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
+import { SubdirectoryArrowRight } from "@mui/icons-material";
 
 const ViewedPlots = ({ userData }) => {
   console.log("user data for purchasedPlots", userData);
   const userId = userData?._id;
   const [wishlistPlots, setWishlistPlots] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pageData, setPageData] = useState(null);
 
   console.log("userId:", userId);
 
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    // console.log("Page changed", value);
+  };
+
   useEffect(() => {
     if (userId) {
-      fetch(`${url}/api/purchasedPlots/${userId}`)
+      fetch(`http://localhost:5000/api/purchasedPlots/${userId}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("purchasedPlots data:", data);
@@ -27,7 +36,7 @@ const ViewedPlots = ({ userData }) => {
   }, [userId]);
 
   return (
-    <Box sx={{ margin: "20px" }}>
+    <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
           fontFamily: fonts.poppins,
@@ -55,18 +64,19 @@ const ViewedPlots = ({ userData }) => {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            gap: 3,
-            justifyContent: "space-between",
+            gap: 5,
+            justifyContent: "center",
+            margin: "14px",
           }}
         >
           {wishlistPlots.map((plot, index) => (
             <Card
               key={index}
               sx={{
-                width: 320,
-                borderRadius: 3,
+                width: "30%",
+                borderRadius: "30px",
                 background: colors.background,
-                boxShadow: 1,
+                boxShadow: 10,
               }}
             >
               <Box sx={{ position: "relative" }}>
@@ -93,7 +103,8 @@ const ViewedPlots = ({ userData }) => {
                             width: "100%",
                             height: "200px",
                             objectFit: "cover",
-                            borderRadius: "8px",
+                            borderRadius: "30px",
+                            padding: "14px",
                           }}
                         />
                       ))}
@@ -106,7 +117,8 @@ const ViewedPlots = ({ userData }) => {
                         width: "100%",
                         height: "200px",
                         objectFit: "cover",
-                        borderRadius: "8px",
+                        borderRadius: "30px",
+                        padding: "14px",
                       }}
                     />
                   )
@@ -118,51 +130,111 @@ const ViewedPlots = ({ userData }) => {
                       width: "100%",
                       height: "200px",
                       objectFit: "cover",
-                      borderRadius: "8px",
+                      borderRadius: "30px",
+                      padding: "14px",
                     }}
                   />
                 )}
+
+                <Box
+                  sx={{
+                    position: "absolute",
+                    zIndex: 10,
+                    top: 80,
+                    left: -25, // Adjust left position for the corner
+                    background: "#B40E0E",
+                    fontFamily: fonts.poppins,
+                    color: "white",
+                    padding: "5px 40px",
+                    transform: "rotate(-45deg)", // Rotate for ribbon effect
+                    transformOrigin: "0 0",
+                    fontWeight: "bold",
+                    fontSize: "12px", // Adjust font size to fit within the ribbon
+                  }}
+                >
+                  PURCHASED
+                </Box>
+
+                <Box sx={{ paddingInline: "14px" }}>
+                  <Typography
+                    sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                  >
+                    {new Date(plot.purchaseDate).toLocaleString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "numeric",
+                      hour12: true,
+                    })}
+                  </Typography>
+                </Box>
               </Box>
 
               <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 2,
-                  }}
-                >
+                <Box sx={{ marginBottom: "14px" }}>
                   <Typography
                     sx={{
-                      color: colors.primary_dark,
-                      fontWeight: 600,
+                      fontWeight: 500,
                       fontFamily: fonts.poppins,
+                      fontSize: size.label,
                     }}
                   >
-                    {plot.category.join(", ")}
+                    {plot.category.map((category, i) => {
+                      return (
+                        <>
+                          {category}
+                          {i < plot.category.length - 1 && ", "}{" "}
+                        </>
+                      );
+                    })}
                   </Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                    }}
+                  >
+                    <SubdirectoryArrowRight />
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {plot.subCategory}
+                    </Typography>
+                  </Box>
                 </Box>
 
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    alignItems: "center",
+                    alignItems: "baseline",
+                    gap: 1,
                   }}
                 >
-                  <LocationOnIcon
-                    sx={{ width: 18, color: colors.primary_dark }}
-                  />
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontWeight: 600,
+                      fontSize: size.text,
+                    }}
+                  >
+                    Address:
+                  </Typography>
                   <Typography
                     sx={{
                       fontSize: size.formLabel,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
                     }}
                   >
-                    {plot.state}, {plot.taluka}, {plot.village}
+                    {plot.state || "Unknown State"},{" "}
+                    {plot.taluka || "Unknown Taluka"}
                   </Typography>
                 </Box>
 
@@ -170,57 +242,99 @@ const ViewedPlots = ({ userData }) => {
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    alignItems: "center",
+                    alignItems: "baseline",
                     justifyContent: "space-between",
                     marginTop: 2,
-                    marginBottom: 2,
+                    gap: 1,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      marginTop: 1,
+                      gap: 1,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontWeight: 600,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.text,
+                      }}
+                    >
+                      Area:
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: size.formLabel,
+                        fontFamily: fonts.poppins,
+                      }}
+                    >
+                      {plot.area || "N/A"} {plot.areaUnit}
+                    </Typography>
+                  </Box>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontWeight: 600,
+                      fontSize: size.title,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    ₹{plot.amount || "N/A"}
+                  </Typography>
+                </Box>
+              </CardContent>
+
+              <Box sx={{ padding: "14px" }}>
+                <Box
+                  sx={{
+                    textAlign: "center",
+                    backgroundColor: "green",
+                    borderRadius: 10,
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    padding: "6px 16px",
+                    width: "100%", // Ensures it takes full available width
+                    maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
                   }}
                 >
                   <Typography
                     sx={{
-                      fontWeight: 600,
                       fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
-                    }}
-                  >
-                    Price: ₹ {plot.amount}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
+                      fontSize: size.text,
                       fontWeight: 600,
+                      color: "white",
                     }}
                   >
                     {plot.contactNumber}
                   </Typography>
                 </Box>
-                <Typography
-                  sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontWeight: 600,
-                      color: colors.primary_dark,
-                    }}
-                  >
-                    Purchase Date:
-                  </Typography>
-                  {new Date(plot.purchaseDate).toLocaleString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "numeric",
-                    minute: "numeric",
-                    hour12: true,
-                  })}
-                </Typography>
-              </CardContent>
+              </Box>
             </Card>
           ))}
         </Box>
       )}
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center",
+          margin: 4,
+        }}
+      >
+        <Pagination
+          count={pageData?.pageCount}
+          variant="outlined"
+          shape="rounded"
+          onChange={handleChange}
+          page={page}
+        />
+      </Box>
     </Box>
   );
 };

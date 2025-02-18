@@ -299,7 +299,7 @@ const Profile = () => {
                     value={formData.firstName}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -310,7 +310,7 @@ const Profile = () => {
                     value={formData.phoneNumber}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -322,7 +322,7 @@ const Profile = () => {
                     value={formData.age}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -343,7 +343,7 @@ const Profile = () => {
                     value={formData.lastName}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -354,7 +354,7 @@ const Profile = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     disabled={!userDetails.phoneNumber}
                     InputProps={{ style: { borderRadius: "8px" } }}
@@ -366,7 +366,7 @@ const Profile = () => {
                     value={formData.role}
                     onChange={handleInputChange}
                     fullWidth
-                    size="small"
+                    // size="small"
                     margin="dense"
                     disabled
                     InputProps={{ style: { borderRadius: "8px" } }}
@@ -446,34 +446,6 @@ const Profile = () => {
                     disabled
                   />
 
-                  <StateSelect
-                    countryid={countryid}
-                    onChange={(e) => {
-                      setstateid(e.id);
-                      setFormData((prevData) => ({
-                        ...prevData,
-                        state: e.name,
-                      }));
-                    }}
-                    placeHolder={t("selectState")}
-                    style={{
-                      borderRadius: "4px",
-                      fontFamily: "Roboto, sans-serif",
-                    }}
-                    name="state"
-                    value={formData.state}
-                  />
-                </Box>
-
-                {/* Right Column */}
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 3,
-                  }}
-                >
                   <CitySelect
                     countryid={countryid}
                     stateid={stateid}
@@ -490,6 +462,34 @@ const Profile = () => {
                     }}
                     name="tahsil"
                     value={formData.tahsil}
+                  />
+                </Box>
+
+                {/* Right Column */}
+                <Box
+                  sx={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 3,
+                  }}
+                >
+                  <StateSelect
+                    countryid={countryid}
+                    onChange={(e) => {
+                      setstateid(e.id);
+                      setFormData((prevData) => ({
+                        ...prevData,
+                        state: e.name,
+                      }));
+                    }}
+                    placeHolder={t("selectState")}
+                    style={{
+                      borderRadius: "4px",
+                      fontFamily: "Roboto, sans-serif",
+                    }}
+                    name="state"
+                    value={formData.state}
                   />
                 </Box>
               </Box>

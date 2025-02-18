@@ -18,12 +18,7 @@ const PaymentPopupSeller = ({ plan, onClose, onPayNow, userData }) => {
           planId: plan._id,
         }),
       });
-      const data = await response.json();
-      console.log("Plan purchase response:", data);
-      alert("Plan purchased successfully!");
-
-      // Call handleChoosePlanSeller after payment is successful
-      onPayNow(plan);
+      
     } catch (error) {
       console.error("Error purchasing plan:", error);
       alert("Failed to purchase plan.");
