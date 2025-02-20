@@ -943,14 +943,14 @@ const [toastMessage, setToastMessage] = useState('');
                   variant="contained"
                   size="small"
                   sx={{
-                    backgroundImage: colors.button, // Make sure colors.button is defined correctly
-                    fontFamily: fonts.poppins, // Make sure fonts.poppins is defined
-                    whiteSpace: "nowrap", // Prevent text from wrapping
-                    padding: "6px 12px", // Adjust padding as needed
-                    backgroundColor: "#4CAF50", // Example green color - replace with your colors.button
-                    color: "white", // White text
+                    backgroundImage: colors.button,
+                    fontFamily: fonts.poppins,
+                    whiteSpace: "nowrap",
+                    padding: "6px 12px",
+                    backgroundColor: "#4CAF50",
+                    color: "white",
                     "&:hover": {
-                      backgroundColor: "#45a049", // Darker green on hover
+                      backgroundColor: "#45a049",
                     },
                   }}
                   startIcon={
@@ -971,6 +971,9 @@ const [toastMessage, setToastMessage] = useState('');
             setShowCard={setShowCard}
             setAddPlots={setAddPlots}
             userData={userData}
+            setIsRender={setIsRender}
+
+            // onClose={onClose}
           />
         )}
       </Box>

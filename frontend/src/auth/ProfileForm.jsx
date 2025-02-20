@@ -104,7 +104,7 @@ const Profile = () => {
   const handleSignOut = async () => {
     try {
       await signOut(auth);
-      navigate("/signup");
+      navigate("/");
     } catch (error) {
       console.error("Error signing out:", error.message);
     }

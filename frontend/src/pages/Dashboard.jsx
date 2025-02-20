@@ -136,7 +136,7 @@ function ToolbarActionsSearch({
   const [open, setOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [totalPlots, setTotalPlots] = useState(null);
-
+  const [role, setRole] = useState(null);
   const adminEmail = `${admin}`; //set up for admin email
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
@@ -162,6 +162,7 @@ function ToolbarActionsSearch({
             setUserDataMongoDb(data);
 
             const role = data?.role;
+            setRole(role);
             console.log("role:", role);
             if (role == "Buyer") {
               setShowFavBtn(true);
@@ -855,7 +856,6 @@ const demoTheme = extendTheme({
 
 const Dashboard = (props) => {
   const searchInputRef = React.useRef(null);
-
   const { window } = props;
   const { t } = useTranslation();
   const location = useLocation();
@@ -870,6 +870,8 @@ const Dashboard = (props) => {
   const [isBuyer, setIsBuyer] = useState(false);
   // Define a function to update the router's pathname to "/search"
   const [searchInputFocused, setSearchInputFocused] = useState(false);
+  const [role, setRole] = useState(null);
+  const [purchasedPlots, setPurchasedPlots] = useState(null);
   // useEffect(() => {
   //   if (
   //     location.state &&
@@ -880,6 +882,14 @@ const Dashboard = (props) => {
   //   }
   // }, [location.state, searchInputRef]);
   // *****************************************************
+  const FetchPurchasedPlots = async () => {
+    const response = await fetch(
+      `${url}/api/purchasedPlots/${userDataMongoDb?._id}`
+    );
+    const data = await response.json();
+    setPurchasedPlots(data.purchasedPlots);
+  };
+
   const focusSearchInput = React.useCallback(() => {
     if (searchInputRef.current) {
       searchInputRef.current.focus();
@@ -890,6 +900,7 @@ const Dashboard = (props) => {
     if (location.state && location.state.focusSearch) {
       focusSearchInput();
     }
+    FetchPurchasedPlots();
   }, [location.state, focusSearchInput]);
 
   // *****************************************************
@@ -949,6 +960,7 @@ const Dashboard = (props) => {
           setUserDataMongoDb(data);
 
           const role = data?.role;
+          setRole(role);
           console.log("role:", role);
           if (role == "Buyer") {
             setIsBuyer(true);
@@ -1090,6 +1102,8 @@ const Dashboard = (props) => {
       case "/dashboard":
         return (
           <Home
+            purchasedPlots={purchasedPlots}
+            role={role}
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
             searchInputRef={searchInputRef}
@@ -1106,13 +1120,14 @@ const Dashboard = (props) => {
             setIsAutoFocusSearchOn={setIsAutoFocusSearchOn}
           />
         );
-      case "/settings":
 
       case "/search":
         return (
           <Search
             keyword={keyword}
-            // userData={userDataMongoDb}
+            userData={userDataMongoDb}
+            role={role}
+
             // setUserData={setUserDataMongoDb}
           />
         );
@@ -1133,7 +1148,7 @@ const Dashboard = (props) => {
         return isAdmin ? <FreePlans /> : <Home />;
       case "/manage-dashboard":
         return isAdmin ? <ManageDashboard /> : <Home />;
-      case "/view-plot":
+      // case "/view-plot":
       case "/list-buyers":
         return isAdmin ? <ListBuyers userData={userDataMongoDb} /> : <Home />;
       case "/list-sellers":
@@ -1142,7 +1157,7 @@ const Dashboard = (props) => {
         // return isAdmin ? <ListAllPlots /> : <Home />;
         return isAdmin ? <ListPlots userData={userDataMongoDb} /> : <Home />;
 
-      case "/signup":
+      // case "/signup":
       case "/plans-pricing":
         return (
           <PlansPricing
@@ -1169,6 +1184,7 @@ const Dashboard = (props) => {
       default:
         return (
           <Home
+            role={role}
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
             searchInputRef={searchInputRef}

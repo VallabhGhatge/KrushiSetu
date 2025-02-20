@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -26,6 +26,38 @@
     -->
     <title>React App</title>
   </head>
+  <script>
+    const storedTheme = localStorage.getItem("theme");
+    if (storedTheme) {
+      const root = document.documentElement;
+      const theme = {
+        classic: {
+          primary: "#aedc81",
+          primary_dark: "#49a74c",
+          primary_light: "#ebffd7",
+        },
+        modern: {
+          primary: "#6495ed",
+          primary_dark: "#4682b4",
+          primary_light: "#87cefa",
+        },
+        retro: {
+          primary: "#ffa07a",
+          primary_dark: "#ff8c00",
+          primary_light: "#ffc080",
+        },
+      };
+      root.style.setProperty("--primary-color", theme[storedTheme].primary);
+      root.style.setProperty(
+        "--primary-dark-color",
+        theme[storedTheme].primary_dark
+      );
+      root.style.setProperty(
+        "--primary-light-color",
+        theme[storedTheme].primary_light
+      );
+    }
+  </script>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>

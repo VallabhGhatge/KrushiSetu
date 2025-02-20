@@ -62,7 +62,7 @@ const AddPlots = ({
   setAddPlots,
   userData,
   onFileCancel,
-  onClose,
+  setIsRender,
 }) => {
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
@@ -86,7 +86,8 @@ const AddPlots = ({
   const [subCategories, setSubCategories] = useState([]);
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
-
+  const [showCountry, setShowCountry] = useState(false);
+  const [showSubCat, setShowSubCat] = useState(false);
   useEffect(() => {
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
@@ -94,7 +95,7 @@ const AddPlots = ({
         setCategories(data);
       })
       .catch((error) => console.error(error));
-  }, []);
+  }, [showCountry, showSubCat]);
 
   useEffect(() => {
     if (selectedCategory) {
@@ -182,8 +183,6 @@ const AddPlots = ({
       });
 
       if (response.ok) {
-        console.log("Form submitted successfully!");
-        console.log("details entered ", formData);
         alert("Plot details submitted successfully!");
       } else {
         console.log("Form submission failed:", response.status);
@@ -200,7 +199,7 @@ const AddPlots = ({
     setAddPlots(false);
     setShowBtn(true);
     setShowCard(true);
-    onClose();
+    setIsRender(true);
   };
 
   const handleFileChange = (event) => {
@@ -296,6 +295,7 @@ const AddPlots = ({
                   defaultValue={{ id: 101, name: "India" }}
                   value={"India"}
                   required
+                  disabled
                 />
               </Box>
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
@@ -319,30 +319,35 @@ const AddPlots = ({
                   }}
                   placeHolder="Select State"
                   required
+                  onClick={() => {
+                    setShowCountry(true);
+                  }}
                 />
               </Box>
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    fontWeight: 500,
-                    marginBottom: "4px",
-                    color: colors.text,
-                  }}
-                >
-                  Tehsil
-                </Typography>
-                <CitySelect
-                  countryid={countryid}
-                  stateid={stateid}
-                  onChange={(e) => {
-                    setTaluka(e.name);
-                  }}
-                  placeHolder="Select City"
-                  required
-                />
-              </Box>
+              {showCountry && (
+                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      fontWeight: 500,
+                      marginBottom: "4px",
+                      color: colors.text,
+                    }}
+                  >
+                    Tehsil
+                  </Typography>
+                  <CitySelect
+                    countryid={countryid}
+                    stateid={stateid}
+                    onChange={(e) => {
+                      setTaluka(e.name);
+                    }}
+                    placeHolder="Select City"
+                    required
+                  />
+                </Box>
+              )}
             </Box>
             <Box
               sx={{
@@ -392,6 +397,9 @@ const AddPlots = ({
                     onChange={(event) =>
                       setSelectedCategory(event.target.value)
                     }
+                    onClick={() => {
+                      setShowSubCat(true);
+                    }}
                   >
                     {categories.map((category) => (
                       <MenuItem
@@ -404,36 +412,37 @@ const AddPlots = ({
                   </Select>
                 </FormControl>
               </Box>
-
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    fontWeight: 500,
-                    marginBottom: "4px",
-                    color: colors.primary_dark,
-                  }}
-                >
-                  Select Subcategory
-                </Typography>
-                <FormControl size="small">
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    value={selectedSubCategory}
-                    onChange={(event) =>
-                      setSelectedSubCategory(event.target.value)
-                    }
+              {showSubCat && (
+                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      fontWeight: 500,
+                      marginBottom: "4px",
+                      color: colors.primary_dark,
+                    }}
                   >
-                    {subCategories.map((subcategory) => (
-                      <MenuItem key={subcategory} value={subcategory}>
-                        {subcategory}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Box>
+                    Select Subcategory
+                  </Typography>
+                  <FormControl size="small">
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      value={selectedSubCategory}
+                      onChange={(event) =>
+                        setSelectedSubCategory(event.target.value)
+                      }
+                    >
+                      {subCategories.map((subcategory) => (
+                        <MenuItem key={subcategory} value={subcategory}>
+                          {subcategory}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Box>
+              )}
             </Box>
             <Box
               sx={{

@@ -37,6 +37,7 @@ import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
+  Close,
   Favorite,
   FavoriteBorder,
   RestartAlt,
@@ -97,6 +98,8 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [filterSubCategory, setFilterSubCategory] = useState([]);
   const [displayCity, setDisplayCity] = useState(false);
   const [displayCat, setDisplayCat] = useState(false);
+  const [purchasedPlots, setPurchasedPlots] = useState(null);
+  const [isContactPopClose, setIsContactPopClose] = useState(false);
 
   const handleSearch = async () => {
     // if (keyword.trim() === "") {
@@ -156,6 +159,12 @@ const Search = ({ userData, keyword, setUserData }) => {
       console.error("Error fetching search results:", error);
     }
   };
+  useEffect(() => {
+    fetch(`${url}/api/plots?disabled=false`)
+      .then((response) => response.json())
+      .then((data) => setPlots(data.paginatedPlots))
+      .catch((error) => console.error(error));
+  }, [userData]);
 
   useEffect(() => {
     console.log("User Role: ", role);
@@ -194,7 +203,22 @@ const Search = ({ userData, keyword, setUserData }) => {
     );
     setPage(1);
   };
-
+  useEffect(() => {
+    fetchViewedPlots();
+  }, [userId, isContactPopClose]);
+  const fetchViewedPlots = () => {
+    if (userId) {
+      fetch(`${url}/api/purchasedPlots/${userId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("purchasedPlots data:", data);
+          setPurchasedPlots(data.purchasedPlots);
+        })
+        .catch((error) =>
+          console.error("Error fetching purchasedPlots:", error)
+        );
+    }
+  };
   const handleClearFilter = (event) => {
     setShowResult(true);
     setDisplayCity(false);
@@ -332,13 +356,19 @@ const Search = ({ userData, keyword, setUserData }) => {
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
-
+    console.log("role", role);
+    const userrole = userData?.role;
+    console.log("user role", userrole);
     if (!userData) {
-      alert("Please login using buyers account to view plot details.");
+      alert("Please login to view plot details.");
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (!userData?.purchasedPlots?.includes(plotId)) {
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
         setOpenUpgradePopup(true);
         return;
       }
@@ -356,22 +386,77 @@ const Search = ({ userData, keyword, setUserData }) => {
     })
       .then((response) => response.json())
       .then((data) => {
-        console.log("userdaata", data);
         if (data.message === "Plot details already viewed") {
           setSelectedPlot(plot);
-
           setOpenPopup(true);
         } else {
           // Decrement noOfContacts and update userData
-
-          console.log("before update", data.user);
           setUserData(data.user);
           setSelectedPlot(plot);
-
           setOpenPopup(true);
         }
       })
       .catch((error) => console.error(error));
+  };
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
+          <Card sx={{ boxShadow: 4, p: 3 }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 2,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.title,
+                }}
+              >
+                Upgrade Your Plan
+              </Typography>
+              <Button onClick={onClose} sx={{ minWidth: "auto", p: 0 }}>
+                <Close sx={{ color: colors.primary_dark }} />
+              </Button>
+            </Box>
+            <Typography
+              sx={{ mb: 3, fontFamily: fonts.poppins, color: colors.text }}
+            >
+              You need to purchase a plan to view plot contact details.
+            </Typography>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}>
+              <Button
+                variant="contained"
+                color="primary"
+                sx={{ borderRadius: 2, backgroundImage: colors.button }}
+              >
+                Upgrade Plan
+              </Button>
+            </Box>
+          </Card>
+        </Box>
+      </Modal>
+    );
   };
 
   if (!pageData) {
@@ -602,6 +687,9 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   return (
     <div>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
       <Box
         sx={{
           display: "flex",
@@ -1022,7 +1110,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                 </Button>
               )}
 
-              {isSeller ? (
+              {/* {isSeller ? (
                 <FormControlLabel
                   control={
                     <Android12Switch
@@ -1047,7 +1135,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     fontFamily: fonts.poppins,
                   }}
                 />
-              )}
+              )} */}
             </Box>
 
             <Box>
@@ -1189,8 +1277,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                 }}
               >
                 {/* Conditional Rendering */}
-
-                {userData?.role == "Seller" ? (
+                {/* {userData?.role == "Seller" ? (
                   <>
                     <Typography>{plot.contactNumber}</Typography>
                     <Box>
@@ -1240,6 +1327,31 @@ const Search = ({ userData, keyword, setUserData }) => {
                   >
                     Get Contact
                   </Button>
+                )} */}
+                {userData?.purchasedPlots?.some(
+                  (purchasedPlot) => purchasedPlot.plotId === plot._id
+                ) ? (
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.title,
+                    }}
+                  >
+                    {plot.contactNumber || "no phone number"}
+                  </Typography>
+                ) : (
+                  <Button
+                    variant="contained"
+                    sx={{
+                      backgroundImage: colors.button,
+                      width: "100%",
+                      borderRadius: 5,
+                      fontFamily: fonts.poppins,
+                    }}
+                    onClick={() => handleGetContact(plot)}
+                  >
+                    Get Contact
+                  </Button>
                 )}
               </Box>
             </Box>
@@ -1251,6 +1363,7 @@ const Search = ({ userData, keyword, setUserData }) => {
             setIsChange(!isChange);
             setOpenPopup(false);
             setSelectedPlot(null);
+            setIsContactPopClose(true);
           }}
           contactNumber={selectedPlot?.contactNumber}
         />

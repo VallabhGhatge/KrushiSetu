@@ -19,8 +19,10 @@ import {
   Chip,
   Stack,
   Rating,
+  Modal,
 } from "@mui/material";
 import {
+  Close,
   Search,
   Star,
   StarBorder,
@@ -78,27 +80,29 @@ const labels = {
   5: "Excellent+",
 };
 
-const placeholders = [
-  "Search for new plots",
-  "Find what you need...",
-  "Looking for something?",
-];
+const placeholders = ["new plots", "what you need...", "something new ?"];
 
-const Home = (userData, props, setUserData) => {
+const Home = ({
+  userData,
+  props,
+  role,
+  setUserData,
+  // purchasedPlots
+}) => {
   // const searchInputRef = useRef(null);
   const navigate = useNavigate();
 
-  const role = userData?.role;
   const userId = userData?._id;
   const { t } = useTranslation();
+  const [purchasedPlots, setPurchasedPlots] = useState(null);
   const [images, setImages] = useState([]);
   const [plots, setPlots] = useState([]);
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [openPopup, setOpenPopup] = useState(false);
-  const [purchasedPlots, setPurchasedPlots] = useState([]);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const activePage = useActivePage();
-  const { onSearchInputClick } = props;
+  const [ViewedPlots, setViewedPlots] = useState(null);
+  const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
 
   const value = 5;
 
@@ -163,12 +167,67 @@ const Home = (userData, props, setUserData) => {
       },
     ],
   };
+  useEffect(() => {
+    fetchViewedPlots();
+  }, [userId]);
+  const fetchViewedPlots = () => {
+    if (userId) {
+      fetch(`${url}/api/purchasedPlots/${userId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("purchasedPlots data:", data);
+          setPurchasedPlots(data.purchasedPlots);
+        })
+        .catch((error) =>
+          console.error("Error fetching purchasedPlots:", error)
+        );
+    }
+  };
 
   const styleHover = {};
+  // const handleGetContact = (plot) => {
+  //   const userId = userData?._id;
+  //   const plotId = plot?._id;
+  //   fetchViewedPlots();
+  //   if (!userData) {
+  //     alert("Please login to view plot details.");
+  //     return;
+  //   } else if (userData.role === "Buyer") {
+  //     fetch(`${url}/api/view-plot-details`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         userId,
+  //         plotId,
+  //       }),
+  //     })
+  //       .then((response) => response.json())
+  //       .then((data) => {
+  //         if (data.message === "Plot details already viewed") {
+  //           setSelectedPlot(plot);
+  //           setOpenPopup(true);
+  //         } else {
+  //           // Decrement noOfContacts and update userData
+  //           setSelectedPlot(plot);
+  //           setOpenPopup(true);
+  //         }
+  //       })
+  //       .catch((error) => console.error(error));
+  //   } else {
+  //     alert("Only Buyer Can View Contact");
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   fetch(`${url}/api/images`).then((response) =>
+  //     response.json().then((data) => setImages(data))
+  //   );
+  // }, []);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
-    console.log("userData", userData);
 
     if (!userData) {
       alert("Please login to view plot details.");
@@ -180,209 +239,285 @@ const Home = (userData, props, setUserData) => {
           (purchasedPlot) => purchasedPlot.plotId === plotId
         )
       ) {
-        alert("buy plan");
+        setOpenUpgradePopup(true);
         return;
       }
-    } else if (userData.role === "Buyer") {
-      fetch(`${url}/api/view-plot-details`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          userId,
-          plotId,
-        }),
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.message === "Plot details already viewed") {
-            setSelectedPlot(plot);
-            setOpenPopup(true);
-          } else {
-            // Decrement noOfContacts and update userData
-            setSelectedPlot(plot);
-            setOpenPopup(true);
-          }
-        })
-        .catch((error) => console.error(error));
-    } else {
-      alert("Only Buyer Can View Contact");
     }
+
+    fetch(`${url}/api/view-plot-details`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        } else {
+          // Decrement noOfContacts and update userData
+          setUserData(data.user);
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        }
+      })
+      .catch((error) => console.error(error));
   };
-  // useEffect(() => {
-  //   fetch(`${url}/api/images`).then((response) =>
-  //     response.json().then((data) => setImages(data))
-  //   );
-  // }, []);
+
   useEffect(() => {
     fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
-  return (
-    <Box sx={{ background: colors.background3 }}>
-      {/* Banner section */}
-      <Box sx={{ paddingTop: "14px" }}>
-        <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
-          {images.map((image, index) => (
-            <Box key={index} sx={{ display: "flex", justifyContent: "center" }}>
-              <img
-                src={`http://localhost:5000/${image.url}`}
-                alt={image.name}
-                style={{
-                  width: "100%",
-                  height: "200px",
-                  objectFit: "cover",
-                  borderRadius: "30px",
-                  padding: "14px",
-                }}
-              />
-            </Box>
-          ))}
-        </Slider>
-      </Box>
 
-      <>
-        {/* Heading*/}
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 10,
-          }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <Typography
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
+          <Card sx={{ boxShadow: 4, p: 3 }}>
+            <Box
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 40,
-                color: colors.primary_dark,
-                fontWeight: 600,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 2,
               }}
             >
-              Bridge between Farmers & Global Market
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.title,
+                }}
+              >
+                Upgrade Your Plan
+              </Typography>
+              <Button onClick={onClose} sx={{ minWidth: "auto", p: 0 }}>
+                <Close sx={{ color: colors.primary_dark }} />
+              </Button>
+            </Box>
+            <Typography
+              sx={{ mb: 3, fontFamily: fonts.poppins, color: colors.text }}
+            >
+              You need to purchase a plan to view plot contact details.
             </Typography>
-          </motion.div>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}>
+              <Button
+                variant="contained"
+                color="primary"
+                sx={{ borderRadius: 2, backgroundImage: colors.button }}
+              >
+                Upgrade Plan
+              </Button>
+            </Box>
+          </Card>
+        </Box>
+      </Modal>
+    );
+  };
+  return (
+    <>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
+      <Box sx={{ background: colors.background3 }}>
+        {/* Banner section */}
+        <Box sx={{ paddingTop: "14px" }}>
+          <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
+            {images.map((image, index) => (
+              <Box
+                key={index}
+                sx={{ display: "flex", justifyContent: "center" }}
+              >
+                <img
+                  src={`http://localhost:5000/${image.url}`}
+                  alt={image.name}
+                  style={{
+                    width: "100%",
+                    height: "200px",
+                    objectFit: "cover",
+                    borderRadius: "30px",
+                    padding: "14px",
+                  }}
+                />
+              </Box>
+            ))}
+          </Slider>
         </Box>
 
-        {/* Searchbar */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: 10,
-            marginBottom: 10,
-          }}
-        >
-          <TextField
-            variant="outlined"
-            color="success"
-            placeholder={placeholders[placeholderIndex]} // Dynamic placeholder
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <IconButton type="button" aria-label="search" size="small">
-                    <Search sx={{ color: colors.primary_dark }} />
-                  </IconButton>
-                ),
-                sx: {
-                  pr: 0.5,
-                  width: "600px",
-                  borderRadius: "30px",
-                  transition: "all 0.3s ease-in-out",
-                  "&:focus": {
-                    borderColor: colors.primary_dark,
-                    boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)",
-                  },
-                  "&::placeholder": {
-                    color: colors.primary_dark,
-                    opacity: 1,
-                    transition: "opacity 0.5s ease-in-out",
-                  },
-                },
-              },
-            }}
-            sx={{
-              display: { xs: "none", md: "inline-block" },
-              mr: 1,
-              borderRadius: "30px",
-              "& .MuiOutlinedInput-root": {
-                "& fieldset": {
-                  borderColor: colors.primary_dark,
-                },
-                "&:hover fieldset": {
-                  borderColor: colors.primary_dark,
-                },
-              },
-            }}
-          />
-        </Box>
-
-        {/* Sponsored Card section */}
-        <Box sx={{ margin: "14px" }}>
+        <>
+          {/* Heading*/}
           <Box
             sx={{
               display: "flex",
-              flexWrap: "wrap",
-              gap: 5,
               justifyContent: "center",
-              margin: "14px",
+              alignItems: "center",
+              marginTop: 10,
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: 40,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                Bridge between Farmers & Global Market
+              </Typography>
+            </motion.div>
+          </Box>
+
+          {/* Searchbar */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: 10,
               marginBottom: 10,
             }}
           >
-            {sponsoredPlots.slice(0, 3).map((plot, index) => (
-              <Card
-                key={index}
-                sx={{
-                  width: "30%",
-                  borderRadius: "30px",
-                  background: colors.background,
-                  boxShadow: 10,
-                }}
-              >
-                <Box sx={{ position: "relative" }}>
-                  {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
-                    plot.photos.length > 1 ? (
-                      <Carousel
-                        autoPlay={false}
-                        indicators={false}
-                        navButtonsAlwaysVisible
-                        navButtonsProps={{
-                          style: {
-                            backgroundColor: colors.background,
-                            opacity: "30%",
-                            color: colors.primary_dark,
-                            padding: 3,
-                          },
-                        }}
-                      >
-                        {plot.photos.map((photo, idx) => (
-                          <img
-                            key={idx}
-                            src={`${url}/${photo}`}
-                            alt={`Plot ${index} - Image ${idx}`}
-                            style={{
-                              width: "100%",
-                              height: "200px",
-                              objectFit: "cover",
-                              borderRadius: "30px",
-                              padding: "14px",
-                            }}
-                          />
-                        ))}
-                      </Carousel>
+            <TextField
+              variant="outlined"
+              color="success"
+              placeholder={`Search for ${placeholders[placeholderIndex]}`} // Dynamic placeholder
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <IconButton type="button" aria-label="search" size="small">
+                      <Search sx={{ color: colors.primary_dark }} />
+                    </IconButton>
+                  ),
+                  sx: {
+                    pr: 0.5,
+                    width: "600px",
+                    borderRadius: "30px",
+                    transition: "all 0.3s ease-in-out",
+                    "&:focus": {
+                      borderColor: colors.primary_dark,
+                      boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)",
+                    },
+                    "&::placeholder": {
+                      color: colors.primary_dark,
+                      opacity: 1,
+                      transition: "opacity 0.5s ease-in-out",
+                    },
+                  },
+                },
+              }}
+              sx={{
+                display: { xs: "none", md: "inline-block" },
+                mr: 1,
+                borderRadius: "30px",
+                "& .MuiOutlinedInput-root": {
+                  "& fieldset": {
+                    borderColor: colors.primary_dark,
+                  },
+                  "&:hover fieldset": {
+                    borderColor: colors.primary_dark,
+                  },
+                },
+              }}
+            />
+          </Box>
+
+          {/* Sponsored Card section */}
+          <Box sx={{ margin: "14px" }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 5,
+                justifyContent: "center",
+                margin: "14px",
+                marginBottom: 10,
+              }}
+            >
+              {sponsoredPlots.slice(0, 3).map((plot, index) => (
+                <Card
+                  key={index}
+                  sx={{
+                    width: "30%",
+                    borderRadius: "30px",
+                    background: colors.background,
+                    boxShadow: 10,
+                  }}
+                >
+                  <Box sx={{ position: "relative" }}>
+                    {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                      plot.photos.length > 1 ? (
+                        <Carousel
+                          autoPlay={false}
+                          indicators={false}
+                          navButtonsAlwaysVisible
+                          navButtonsProps={{
+                            style: {
+                              backgroundColor: colors.background,
+                              opacity: "30%",
+                              color: colors.primary_dark,
+                              padding: 3,
+                            },
+                          }}
+                        >
+                          {plot.photos.map((photo, idx) => (
+                            <img
+                              key={idx}
+                              src={`${url}/${photo}`}
+                              alt={`Plot ${index} - Image ${idx}`}
+                              style={{
+                                width: "100%",
+                                height: "200px",
+                                objectFit: "cover",
+                                borderRadius: "30px",
+                                padding: "14px",
+                              }}
+                            />
+                          ))}
+                        </Carousel>
+                      ) : (
+                        <img
+                          src={`${url}/${plot.photos[0]}`}
+                          alt={`Plot ${index} - Image`}
+                          style={{
+                            width: "100%",
+                            height: "200px",
+                            objectFit: "cover",
+                            borderRadius: "30px",
+                            padding: "14px",
+                          }}
+                        />
+                      )
                     ) : (
                       <img
-                        src={`${url}/${plot.photos[0]}`}
-                        alt={`Plot ${index} - Image`}
+                        src="default/default.png"
+                        alt="Default Placeholder"
                         style={{
                           width: "100%",
                           height: "200px",
@@ -391,171 +526,121 @@ const Home = (userData, props, setUserData) => {
                           padding: "14px",
                         }}
                       />
-                    )
-                  ) : (
-                    <img
-                      src="default/default.png"
-                      alt="Default Placeholder"
-                      style={{
-                        width: "100%",
-                        height: "200px",
-                        objectFit: "cover",
-                        borderRadius: "30px",
-                        padding: "14px",
-                      }}
-                    />
-                  )}
+                    )}
 
-                  {plot.sponsoredHoursRemaining > 0 && (
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        zIndex: 10,
-                        top: 80,
-                        left: -25, // Adjust left position for the corner
-                        background: "linear-gradient(to left,#FFD700,#FFD700)",
-                        fontFamily: fonts.poppins,
-                        color: "black",
-                        padding: "5px 40px",
-                        transform: "rotate(-45deg)", // Rotate for ribbon effect
-                        transformOrigin: "0 0",
-                        fontWeight: "bold",
-                        fontSize: "12px", // Adjust font size to fit within the ribbon
-                      }}
-                    >
-                      SPONSORED
-                    </Box>
-                  )}
-
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      paddingInline: "14px",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: 10,
-                      }}
-                    >
-                      {new Date(plot.createdAt).toLocaleString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </Typography>
-                    <Chip
-                      size="small"
-                      label={plot.isAvailable ? "For Sale" : "Sold"}
-                      sx={{
-                        background: plot.isAvailable
-                          ? `${colors.primary}90`
-                          : `${colors.sold}90`,
-                        color: "black",
-                        fontFamily: fonts.poppins,
-                      }}
-                    />
-                  </Box>
-                </Box>
-
-                <Box>
-                  <CardContent>
-                    <Box sx={{ marginBottom: 2 }}>
-                      <Typography
+                    {plot.sponsoredHoursRemaining > 0 && (
+                      <Box
                         sx={{
-                          fontWeight: 500,
+                          position: "absolute",
+                          zIndex: 10,
+                          top: 80,
+                          left: -25, // Adjust left position for the corner
+                          background:
+                            "linear-gradient(to left,#FFD700,#FFD700)",
                           fontFamily: fonts.poppins,
-                          fontSize: size.label,
+                          color: "black",
+                          padding: "5px 40px",
+                          transform: "rotate(-45deg)", // Rotate for ribbon effect
+                          transformOrigin: "0 0",
+                          fontWeight: "bold",
+                          fontSize: "12px", // Adjust font size to fit within the ribbon
                         }}
                       >
-                        {plot.category.map((category, i) => {
-                          return (
-                            <>
-                              {category}
-                              {i < plot.category.length - 1 && ", "}{" "}
-                            </>
-                          );
+                        SPONSORED
+                      </Box>
+                    )}
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        paddingInline: "14px",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: 10,
+                        }}
+                      >
+                        {new Date(plot.createdAt).toLocaleString("en-US", {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
                         })}
                       </Typography>
-                      <Box
+                      <Chip
+                        size="small"
+                        label={plot.isAvailable ? "For Sale" : "Sold"}
                         sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
+                          background: plot.isAvailable
+                            ? `${colors.primary}90`
+                            : `${colors.sold}90`,
+                          color: "black",
+                          fontFamily: fonts.poppins,
                         }}
-                      >
-                        <SubdirectoryArrowRight />
+                      />
+                    </Box>
+                  </Box>
+
+                  <Box>
+                    <CardContent>
+                      <Box sx={{ marginBottom: 2 }}>
                         <Typography
                           sx={{
+                            fontWeight: 500,
                             fontFamily: fonts.poppins,
-                            fontSize: size.subtitle,
-                            fontWeight: 600,
-                            color: colors.primary_dark,
+                            fontSize: size.label,
                           }}
                         >
-                          {plot.subCategory}
+                          {plot.category.map((category, i) => {
+                            return (
+                              <>
+                                {category}
+                                {i < plot.category.length - 1 && ", "}{" "}
+                              </>
+                            );
+                          })}
                         </Typography>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            alignItems: "center",
+                          }}
+                        >
+                          <SubdirectoryArrowRight />
+                          <Typography
+                            sx={{
+                              fontFamily: fonts.poppins,
+                              fontSize: size.subtitle,
+                              fontWeight: 600,
+                              color: colors.primary_dark,
+                            }}
+                          >
+                            {plot.subCategory}
+                          </Typography>
+                        </Box>
                       </Box>
-                    </Box>
 
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "baseline",
-                        gap: 1,
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontWeight: 600,
-                          fontSize: size.text,
-                        }}
-                      >
-                        Address:
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontSize: size.formLabel,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        {plot.state || "Unknown State"},{" "}
-                        {plot.taluka || "Unknown Taluka"}
-                      </Typography>
-                    </Box>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        alignItems: "baseline",
-                        justifyContent: "space-between",
-                        marginTop: 2,
-                        gap: 1,
-                      }}
-                    >
                       <Box
                         sx={{
                           display: "flex",
                           flexDirection: "row",
-                          alignItems: "center",
-                          marginTop: 1,
+                          alignItems: "baseline",
                           gap: 1,
                         }}
                       >
                         <Typography
                           sx={{
-                            fontWeight: 600,
                             fontFamily: fonts.poppins,
+                            fontWeight: 600,
                             fontSize: size.text,
                           }}
                         >
-                          Area:
+                          Address:
                         </Typography>
                         <Typography
                           sx={{
@@ -563,75 +648,458 @@ const Home = (userData, props, setUserData) => {
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          {plot.area || "N/A"} {plot.areaUnit}
+                          {plot.state || "Unknown State"},{" "}
+                          {plot.taluka || "Unknown Taluka"}
                         </Typography>
                       </Box>
-                      <Typography
+                      <Box
                         sx={{
-                          fontFamily: fonts.poppins,
-                          fontWeight: 600,
-                          fontSize: size.title,
-                          color: colors.primary_dark,
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "baseline",
+                          justifyContent: "space-between",
+                          marginTop: 2,
+                          gap: 1,
                         }}
                       >
-                        ₹{plot.amount || "N/A"}
-                      </Typography>
-                    </Box>
-                  </CardContent>
-                  <CardActions
-                    disableSpacing
-                    sx={{
-                      fontWeight: 600,
-                      display: "flex",
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                      padding: "14px",
-                    }}
-                  >
-                    {userData?.purchasedPlots?.some(
-                      (purchasedPlot) => purchasedPlot.plotId === plot._id
-                    ) ? (
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.title,
-                        }}
-                      >
-                        {plot.contactNumber || "no phone number"}
-                      </Typography>
-                    ) : (
-                      <Button
-                        variant="contained"
-                        sx={{
-                          backgroundImage: colors.button,
-                          width: "100%",
-                          borderRadius: 5,
-                          fontFamily: fonts.poppins,
-                        }}
-                        onClick={() => handleGetContact(plot)}
-                        // onClick={() => {
-                        //   alert(
-                        //     "this page is under maintainance , kindly try from List Plot Page"
-                        //   );
-                        // }}
-                      >
-                        Get Contact
-                      </Button>
-                    )}
-                  </CardActions>
-                </Box>
-              </Card>
-            ))}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "row",
+                            alignItems: "center",
+                            marginTop: 1,
+                            gap: 1,
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              fontWeight: 600,
+                              fontFamily: fonts.poppins,
+                              fontSize: size.text,
+                            }}
+                          >
+                            Area:
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: size.formLabel,
+                              fontFamily: fonts.poppins,
+                            }}
+                          >
+                            {plot.area || "N/A"} {plot.areaUnit}
+                          </Typography>
+                        </Box>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontWeight: 600,
+                            fontSize: size.title,
+                            color: colors.primary_dark,
+                          }}
+                        >
+                          ₹{plot.amount || "N/A"}
+                        </Typography>
+                      </Box>
+                    </CardContent>
+                    <CardActions
+                      disableSpacing
+                      sx={{
+                        fontWeight: 600,
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        padding: "14px",
+                      }}
+                    >
+                      {userData?.purchasedPlots?.some(
+                        (purchasedPlot) => purchasedPlot.plotId === plot._id
+                      ) ? (
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.title,
+                          }}
+                        >
+                          {plot.contactNumber || "no phone number"}
+                        </Typography>
+                      ) : (
+                        <Button
+                          variant="contained"
+                          sx={{
+                            backgroundImage: colors.button,
+                            width: "100%",
+                            borderRadius: 5,
+                            fontFamily: fonts.poppins,
+                          }}
+                          onClick={() => handleGetContact(plot)}
+                        >
+                          Get Contact
+                        </Button>
+                      )}
+                    </CardActions>
+                  </Box>
+                </Card>
+              ))}
+            </Box>
+            <ContactPopup
+              open={openPopup}
+              onClose={() => setOpenPopup(false)}
+              contactNumber={selectedPlot?.contactNumber}
+            />
           </Box>
-          <ContactPopup
-            open={openPopup}
-            onClose={() => setOpenPopup(false)}
-            contactNumber={selectedPlot?.contactNumber}
-          />
-        </Box>
 
-        {/* Key suppot service section */}
-        <Box sx={{ background: colors.primary_light, padding: 1 }}>
+          {/* Key suppot service section */}
+          <Box sx={{ background: colors.primary_light, padding: 1 }}>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                }}
+              >
+                Key Support Services for Businesses
+              </Typography>
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              margin: 5,
+              justifyContent: "space-between",
+            }}
+          >
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="transport.png"
+                  alt=""
+                  style={{ width: 80, height: 80 }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Transport Services
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="pallet.png"
+                  alt=""
+                  style={{ width: 80, height: 80 }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Packaging and Storage
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="labourer.png"
+                  alt=""
+                  style={{ width: 80, height: 80 }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Skilled Labor Services
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="market.png"
+                  alt=""
+                  style={{ width: 80, height: 80 }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Market Insights
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="traning.png"
+                  alt=""
+                  style={{ width: 80, height: 80 }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Training & Education
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <img
+                  src="harrow.png"
+                  alt=""
+                  style={{ width: 80, height: 80, color: "black" }}
+                />
+              </Box>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              >
+                Equipment and Machinery
+              </Typography>
+            </Box>
+          </Box>
+
+          <Divider />
+
+          {/* why use krushisetu section */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              marginTop: 5,
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: 30,
+                color: colors.primary_dark,
+                fontWeight: 600,
+              }}
+            >
+              Why Use KrushiSetu
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              margin: 7,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <img
+                src="block.jpg"
+                alt=""
+                style={{
+                  color: colors.primary_dark,
+                  height: 100,
+                  width: 100,
+                  marginBottom: 10,
+                }}
+              />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                }}
+              >
+                Avoid Brokers
+              </Typography>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                We directly connect you to verified <br /> Farmers to save
+                brokerage
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <img
+                src="list.jpg"
+                alt=""
+                style={{
+                  color: colors.primary_dark,
+                  height: 100,
+                  width: 100,
+                  marginBottom: 10,
+                }}
+              />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                }}
+              >
+                Free Listing
+              </Typography>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                Easy & free crop listing <br /> process for Farmers
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <img
+                src="field.jpg"
+                alt=""
+                style={{
+                  color: colors.primary_dark,
+                  height: 100,
+                  width: 100,
+                  marginBottom: 10,
+                }}
+              />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                }}
+              >
+                Shortlist without Visit
+              </Typography>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                Smart filters makes <br /> it easy
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <img
+                src="agreement.jpg"
+                alt=""
+                style={{
+                  color: colors.primary_dark,
+                  height: 100,
+                  width: 100,
+                  marginBottom: 10,
+                }}
+              />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                }}
+              >
+                Trade Agreement
+              </Typography>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                }}
+              >
+                Assistance in creating trade <br /> agreement & paper work
+              </Typography>
+            </Box>
+          </Box>
+          <Divider />
+
+          {/* We make different section */}
           <Box
             sx={{
               display: "flex",
@@ -643,798 +1111,467 @@ const Home = (userData, props, setUserData) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                fontWeight: 600,
-                color: colors.primary_dark,
-              }}
-            >
-              Key Support Services for Businesses
-            </Typography>
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            margin: 5,
-            justifyContent: "space-between",
-          }}
-        >
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img
-                src="transport.png"
-                alt=""
-                style={{ width: 80, height: 80 }}
-              />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Transport Services
-            </Typography>
-          </Box>
-
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img src="pallet.png" alt="" style={{ width: 80, height: 80 }} />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Packaging and Storage
-            </Typography>
-          </Box>
-
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img
-                src="labourer.png"
-                alt=""
-                style={{ width: 80, height: 80 }}
-              />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Skilled Labor Services
-            </Typography>
-          </Box>
-
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img src="market.png" alt="" style={{ width: 80, height: 80 }} />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Market Insights
-            </Typography>
-          </Box>
-
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img src="traning.png" alt="" style={{ width: 80, height: 80 }} />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Training & Education
-            </Typography>
-          </Box>
-
-          <Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                marginBottom: 2,
-              }}
-            >
-              <img
-                src="harrow.png"
-                alt=""
-                style={{ width: 80, height: 80, color: "black" }}
-              />
-            </Box>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
-            >
-              Equipment and Machinery
-            </Typography>
-          </Box>
-        </Box>
-
-        <Divider />
-
-        {/* why use krushisetu section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: 5,
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: 30,
-              color: colors.primary_dark,
-              fontWeight: 600,
-            }}
-          >
-            Why Use KrushiSetu
-          </Typography>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            margin: 7,
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src="block.jpg"
-              alt=""
-              style={{
-                color: colors.primary_dark,
-                height: 100,
-                width: 100,
-                marginBottom: 10,
-              }}
-            />
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                color: colors.primary_dark,
-              }}
-            >
-              Avoid Brokers
-            </Typography>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-              }}
-            >
-              We directly connect you to verified <br /> Farmers to save
-              brokerage
-            </Typography>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src="list.jpg"
-              alt=""
-              style={{
-                color: colors.primary_dark,
-                height: 100,
-                width: 100,
-                marginBottom: 10,
-              }}
-            />
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                color: colors.primary_dark,
-              }}
-            >
-              Free Listing
-            </Typography>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-              }}
-            >
-              Easy & free crop listing <br /> process for Farmers
-            </Typography>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src="field.jpg"
-              alt=""
-              style={{
-                color: colors.primary_dark,
-                height: 100,
-                width: 100,
-                marginBottom: 10,
-              }}
-            />
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                color: colors.primary_dark,
-              }}
-            >
-              Shortlist without Visit
-            </Typography>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-              }}
-            >
-              Smart filters makes <br /> it easy
-            </Typography>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <img
-              src="agreement.jpg"
-              alt=""
-              style={{
-                color: colors.primary_dark,
-                height: 100,
-                width: 100,
-                marginBottom: 10,
-              }}
-            />
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                color: colors.primary_dark,
-              }}
-            >
-              Trade Agreement
-            </Typography>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-              }}
-            >
-              Assistance in creating trade <br /> agreement & paper work
-            </Typography>
-          </Box>
-        </Box>
-        <Divider />
-
-        {/* We make different section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: 30,
-              color: colors.primary_dark,
-              fontWeight: 600,
-              marginTop: 5,
-            }}
-          >
-            We Make a Different
-          </Typography>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            margin: 7,
-          }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: 40,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              <CountUp
-                start={0}
-                end={1000000}
-                duration={3}
-                separator=","
-                prefix="₹"
-              />{" "}
-              {/* 10 Lakhs */}
-            </Typography>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
-            >
-              Brokerage saved monthly
-            </Typography>
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: 40,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              <CountUp start={0} end={100} duration={3} suffix="+" />
-            </Typography>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
-            >
-              Customers Connected Monthly
-            </Typography>
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: 40,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              <CountUp start={0} end={50} duration={3} suffix="+" />
-            </Typography>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
-            >
-              New Listings Monthly
-            </Typography>
-          </Box>
-        </Box>
-
-        {/* our customers love us section */}
-        <Box sx={{ background: colors.primary_light, padding: 5 }}>
-          <Box sx={{ textAlign: "center", marginBottom: 3 }}>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
                 fontSize: 30,
                 color: colors.primary_dark,
+                fontWeight: 600,
+                marginTop: 5,
               }}
             >
-              Our Customers Love Us
+              We Make a Different
             </Typography>
           </Box>
-          <Slider {...Settings}>
-            {testimonials.map((testimonial, index) => (
-              <Box
-                key={index}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              margin: 7,
+            }}
+          >
+            <Box>
+              <Typography
                 sx={{
-                  padding: 2,
-                  gap: 6,
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: 40,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                <CountUp
+                  start={0}
+                  end={1000000}
+                  duration={3}
+                  separator=","
+                  prefix="₹"
+                />{" "}
+                {/* 10 Lakhs */}
+              </Typography>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+              >
+                Brokerage saved monthly
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: 40,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                <CountUp start={0} end={100} duration={3} suffix="+" />
+              </Typography>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+              >
+                Customers Connected Monthly
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: 40,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                <CountUp start={0} end={50} duration={3} suffix="+" />
+              </Typography>
+              <Typography
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+              >
+                New Listings Monthly
+              </Typography>
+            </Box>
+          </Box>
+
+          {/* our customers love us section */}
+          <Box sx={{ background: colors.primary_light, padding: 5 }}>
+            <Box sx={{ textAlign: "center", marginBottom: 3 }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  fontSize: 30,
+                  color: colors.primary_dark,
+                }}
+              >
+                Our Customers Love Us
+              </Typography>
+            </Box>
+            <Slider {...Settings}>
+              {testimonials.map((testimonial, index) => (
+                <Box
+                  key={index}
+                  sx={{
+                    padding: 2,
+                    gap: 6,
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    marginBottom: 2,
+                  }}
+                >
+                  <Paper
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      padding: 3,
+                      borderRadius: 5,
+                      boxShadow: "0px 13px 10px rgba(0, 0, 0,0.1)",
+                      textAlign: "center",
+                      height: "250px",
+                    }}
+                    className="card"
+                  >
+                    <Box sx={{ display: "flex", gap: 0.5, marginBottom: 1 }}>
+                      {[...Array(1)].map((_, i) => (
+                        <Box
+                          sx={{
+                            width: 200,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Rating
+                            name="text-feedback"
+                            value={value}
+                            readOnly
+                            precision={0.5}
+                            emptyIcon={
+                              <Star
+                                style={{ opacity: 0.55 }}
+                                fontSize="inherit"
+                              />
+                            }
+                          />
+                          {/* <Box sx={{ ml: 2 }}>{labels[value]}</Box> */}
+                        </Box>
+                      ))}
+                    </Box>
+                    <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
+                    <Typography
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: 18,
+                        color: colors.primary_dark,
+                        fontFamily: fonts.poppins,
+                        marginBottom: 2,
+                      }}
+                    >
+                      {testimonial.name}
+                    </Typography>
+                    <Typography
+                      sx={{ fontSize: 14, fontFamily: fonts.poppins }}
+                    >
+                      "{testimonial.review}"
+                    </Typography>
+                  </Paper>
+                </Box>
+              ))}
+            </Slider>
+          </Box>
+
+          {/*   download app section */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 10,
+              gap: 15,
+            }}
+          >
+            <Box>
+              <img
+                src="iphone.jpg"
+                alt=""
+                style={{ width: 400, height: 400 }}
+              />
+            </Box>
+
+            <Box>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.title,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  marginBottom: 5,
+                  paddingLeft: 3,
+                }}
+              >
+                Find A New Plot On The Go
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  paddingLeft: 3,
+                }}
+              >
+                Download our app
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  paddingLeft: 3,
+                  marginBottom: 4,
+                }}
+              >
+                Where convenience is at your fingertip
+              </Typography>
+
+              <Box>
+                {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
+                <img
+                  className="img2"
+                  src="googleplay.png"
+                  alt="logo"
+                  style={{ width: 200, height: 100, paddingLeft: 3 }}
+                />
+              </Box>
+            </Box>
+          </Box>
+
+          {/* find plots and post plots section */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              background: colors.primary_light,
+              padding: 5,
+              marginBottom: 4,
+              gap: 30,
+            }}
+          >
+            <Box>
+              <Typography
+                sx={{
+                  textAlign: "center",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.label,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                Find Plots
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.formLabel,
+                  marginBottom: 1,
+                }}
+              >
+                Select from thousands of option
+              </Typography>
+              <Box
+                sx={{
                   display: "flex",
                   flexDirection: "row",
                   justifyContent: "center",
                   alignItems: "center",
-                  marginBottom: 2,
                 }}
               >
-                <Paper
+                <Button
+                  variant="contained"
+                  size="small"
                   sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    padding: 3,
-                    borderRadius: 5,
-                    boxShadow: "0px 13px 10px rgba(0, 0, 0,0.1)",
-                    textAlign: "center",
-                    height: "250px",
+                    fontFamily: fonts.poppins,
+                    backgroundImage: colors.button,
                   }}
-                  className="card"
                 >
-                  <Box sx={{ display: "flex", gap: 0.5, marginBottom: 1 }}>
-                    {[...Array(1)].map((_, i) => (
-                      <Box
-                        sx={{
-                          width: 200,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Rating
-                          name="text-feedback"
-                          value={value}
-                          readOnly
-                          precision={0.5}
-                          emptyIcon={
-                            <Star
-                              style={{ opacity: 0.55 }}
-                              fontSize="inherit"
-                            />
-                          }
-                        />
-                        {/* <Box sx={{ ml: 2 }}>{labels[value]}</Box> */}
-                      </Box>
-                    ))}
-                  </Box>
-                  <Avatar sx={{ width: 60, height: 60, marginBottom: 2 }} />
-                  <Typography
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: 18,
-                      color: colors.primary_dark,
-                      fontFamily: fonts.poppins,
-                      marginBottom: 2,
-                    }}
-                  >
-                    {testimonial.name}
-                  </Typography>
-                  <Typography sx={{ fontSize: 14, fontFamily: fonts.poppins }}>
-                    "{testimonial.review}"
-                  </Typography>
-                </Paper>
+                  Find Now
+                </Button>
               </Box>
-            ))}
-          </Slider>
-        </Box>
-
-        {/*   download app section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 10,
-            gap: 15,
-          }}
-        >
-          <Box>
-            <img src="iphone.jpg" alt="" style={{ width: 400, height: 400 }} />
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.title,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                marginBottom: 5,
-                paddingLeft: 3,
-              }}
-            >
-              Find A New Plot On The Go
-            </Typography>
-
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                paddingLeft: 3,
-              }}
-            >
-              Download our app
-            </Typography>
-
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                paddingLeft: 3,
-                marginBottom: 4,
-              }}
-            >
-              Where convenience is at your fingertip
-            </Typography>
-
+            </Box>
+            <Divider orientation="vertical" flexItem />
             <Box>
-              {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
-              <img
-                className="img2"
-                src="googleplay.png"
-                alt="logo"
-                style={{ width: 200, height: 100, paddingLeft: 3 }}
-              />
-            </Box>
-          </Box>
-        </Box>
-
-        {/* find plots and post plots section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            background: colors.primary_light,
-            padding: 5,
-            marginBottom: 4,
-            gap: 30,
-          }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              Find Plots
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                marginBottom: 1,
-              }}
-            >
-              Select from thousands of option
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Button
-                variant="contained"
-                size="small"
+              <Typography
                 sx={{
+                  textAlign: "center",
                   fontFamily: fonts.poppins,
-                  backgroundImage: colors.button,
+                  fontSize: size.label,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
                 }}
               >
-                Find Now
-              </Button>
-            </Box>
-          </Box>
-          <Divider orientation="vertical" flexItem />
-          <Box>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              List Your Plot
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                marginBottom: 1,
-              }}
-            >
-              Get the best price for your land
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Button
-                variant="contained"
-                size="small"
+                List Your Plot
+              </Typography>
+              <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  backgroundImage: colors.button,
+                  fontSize: size.formLabel,
+                  marginBottom: 1,
                 }}
               >
-                Free Posting
-              </Button>
+                Get the best price for your land
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Button
+                  variant="contained"
+                  size="small"
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    backgroundImage: colors.button,
+                  }}
+                >
+                  Free Posting
+                </Button>
+              </Box>
             </Box>
           </Box>
-        </Box>
 
-        {/* aboutus t&c p&p faqs section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 6,
-          }}
-        >
-          <Typography
+          {/* aboutus t&c p&p faqs section */}
+          <Box
             sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: colors.text,
-              cursor: "pointer",
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 6,
             }}
           >
-            About Us
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: colors.text,
-            }}
-          >
-            Terms & Conditions
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: colors.text,
-            }}
-          >
-            Privacy & Policy
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: colors.text,
-            }}
-          >
-            FAQs
-          </Typography>
-        </Box>
-        <Divider sx={{ margin: 5 }} />
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.label,
+                color: colors.text,
+                cursor: "pointer",
+              }}
+            >
+              About Us
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.label,
+                color: colors.text,
+              }}
+            >
+              Terms & Conditions
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.label,
+                color: colors.text,
+              }}
+            >
+              Privacy & Policy
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.label,
+                color: colors.text,
+              }}
+            >
+              FAQs
+            </Typography>
+          </Box>
+          <Divider sx={{ margin: 5 }} />
 
-        {/* footer section */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 2,
-            marginBottom: 3,
-          }}
-        >
-          <img
-            className="img1"
-            src="facebook.jpg"
-            alt="logo"
-            style={{
-              width: 35,
-              height: 35,
-              borderRadius: 14,
-              cursor: "pointer",
+          {/* footer section */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 2,
+              marginBottom: 3,
             }}
-          />
-          <img
-            className="img1"
-            src="instagram.jpg"
-            alt="logo"
-            style={{
-              width: 35,
-              height: 35,
-              borderRadius: 14,
-              cursor: "pointer",
-            }}
-          />
-          <img
-            className="img1"
-            src="linkedin.jpg"
-            alt="logo"
-            style={{
-              width: 35,
-              height: 35,
-              borderRadius: 14,
-              cursor: "pointer",
-            }}
-          />
-          <img
-            className="img1"
-            src="twitter.jpg"
-            alt="logo"
-            style={{
-              width: 35,
-              height: 35,
-              borderRadius: 14,
-              cursor: "pointer",
-            }}
-          />
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: 4,
-          }}
-        >
-          <Typography
-            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
           >
-            All Rights Reserved & &#xA9; 2025 KrushiSetu
-          </Typography>
-        </Box>
-      </>
-    </Box>
+            <img
+              className="img1"
+              src="facebook.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
+            <img
+              className="img1"
+              src="instagram.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
+            <img
+              className="img1"
+              src="linkedin.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
+            <img
+              className="img1"
+              src="twitter.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: 4,
+            }}
+          >
+            <Typography
+              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+            >
+              All Rights Reserved & &#xA9; 2025 KrushiSetu
+            </Typography>
+          </Box>
+        </>
+      </Box>
+    </>
   );
 };
 

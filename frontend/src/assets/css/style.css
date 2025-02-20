@@ -29,9 +29,8 @@ element.style {
   /* color: var(--mui-palette-action-active); */
   color: black !important;
 }
-
+/* *************************************************************************************** */
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
-  /* background-color: rgba(var(--mui-palette-primary-mainChannel) / var(--mui-palette-action-selectedOpacity)); */
   background: #49a74c !important;
 }
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
@@ -41,8 +40,21 @@ element.style {
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
   .MuiTypography-root {
   color: white !important;
-  /* color: var(--mui-palette-text-primary); */
 }
+
+/* *************************************************************************************** */
+
+/* .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root {
+  color: var(--primary-color) !important;
+}
+
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root .MuiSvgIcon-root {
+  color: var(--primary-dark-color) !important;
+}
+
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+  background: var(--primary-color) !important;
+} */
 
 .css-rizt0-MuiTypography-root {
   font-family: "Poppins" !important;
@@ -81,5 +93,5 @@ element.style {
 }
 
 .css-nl63yj {
-   padding: calc(0 * var(--mui-spacing))!important;
+  padding: calc(0 * var(--mui-spacing)) !important;
 }
