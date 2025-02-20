@@ -1,149 +1,457 @@
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
+import * as React from "react";
+import {
+  Box,
+  Typography,
+  Card,
+  CardContent,
+  Grid,
+  Divider,
+  Paper,
+} from "@mui/material";
+import { fontGrid } from "@mui/material/styles/cssUtils";
+import { colors, fonts, size } from "../ColorFont/color";
+import { Flag, Visibility } from "@mui/icons-material";
 
-const card = (
-  <React.Fragment>
-    
-  </React.Fragment>
-);
+const data = [
+  {
+    text: "Farmers can list their crops with full details like quantity, location, and harvest time.",
+    image: "file.png", // Replace with actual image path
+  },
+  {
+    text: "Buyers can search for their required product based on location and quantity.",
+    image: "search.png",
+  },
+  {
+    text: "We offer verified contacts, ensuring trust and quality in every transaction.",
+    image: "trust.png",
+  },
+  {
+    text: "Additional services like transportation, packaging, and skilled labor make the trading process seamless.",
+    image: "fair-trade.png",
+  },
+];
 
-
+const info = [
+  {
+    title: "Direct Connections",
+    text: " No middlemen, ensuring better profits for farmers and better deals for buyers.",
+    image: "connection.png", // Replace with actual image path
+  },
+  {
+    title: "User-Friendly Platform",
+    text: " Easy-to-use website and mobile app for quick registrations and transactions.",
+    image: "friends.png",
+  },
+  {
+    title: "Affordable & Transparent Pricing",
+    text: "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
+    image: "rupees.png",
+  },
+  {
+    title: "Agricultural Growth & Innovation",
+    text: " We empower rural farmers with digital tools and market insights to help them grow their business.",
+    image: "grow.png",
+  },
+];
 
 const About = () => {
   return (
     <>
-
-      <h1 style={{ fontSize:40, display:'flex', justifyContent:'center', alignItems:'center'}}>About Us</h1>
-      <div style={{display:'flex', justifyContent:'center', alignItems:'center'}}>
-          <img src="fruitfarm.jpg" alt="image" style={{margin: 40, width:900, height: 400, borderRadius: 10} }/>
-      </div>
-
-      <div style={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:'60px', margin:50}}>
-          <img src="farmer.jpg" alt="image" style={{marginLeft: 50, width:450, height:300, borderRadius:10}} />
-          <h1>Straight from the Farm <p style={{fontSize:15, fontWeight:'100'}}>Get fresh produce delivered to your doorstep straight from the Farm. We're an integrated organization dealing in fresh agri produce that brings you the highest quality food at a fair-price.</p></h1>
-      </div>
-
-      <div style={{display:'flex', justifyContent:'center', alignItems:'center', marginTop:30, fontSize:20, fontWeight:500}}>
-        <h1>Why Krushi Setu?</h1>
-      </div>
-
-  <Box style={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center'}}>
-    <Box sx={{ minWidth: 275 }}>
-            <Card variant="outlined" style={{display:'flex', justifyContent:'center', alignItems:'center', marginLeft:50, marginBottom:50, width:200, height:200, borderTopRightRadius:50, borderBottomLeftRadius:50, boxShadow:'2px 2px 2px green'}}>
-              {card}
-              <CardContent >
-                <img src="plant.png" alt="logo" style={{height:60, width:60, marginLeft:50}}/>
-                  <Typography variant="body2" fontSize={15} fontFamily={'sans-serif'} fontWeight={600} color='#01AA4F' >
-                        Straight from the Farm
-                  </Typography>
-              </CardContent>
-             </Card>
+      <Box sx={{ margin: "14px" }}>
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: size.title,
+              color: colors.primary_dark,
+              marginBottom: 5,
+            }}
+          >
+            About Us
+          </Typography>
         </Box>
 
-        <Box sx={{ minWidth: 275 }}>
-            <Card variant="outlined" style={{display:'flex', justifyContent:'center', alignItems:'center', marginLeft:50, marginBottom:50, width:200, height:200, borderTopRightRadius:50, borderBottomLeftRadius:50 ,boxShadow:'2px 2px 2px green'}}>
-              {card} 
-              <CardContent style={{}} >
-              <img src="delivery-truck.png" alt="logo" style={{height:60, width:60, marginLeft:50}}/>
-                  <Typography variant="body2" fontSize={15} fontFamily={'sans-serif'} fontWeight={600} color='#01AA4F'>
-                  Trace your orders to their farm
-                  </Typography>
-              </CardContent>
-            </Card>
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginBottom: 2,
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                color: colors.primary_dark,
+                fontSize: 30,
+                textAlign: "center",
+              }}
+            >
+              Empowering Farmers, Connecting Buyers, <br /> The Future of
+              Agriculture Starts Here!
+            </Typography>
+          </Box>
+
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                textAlign: "center",
+                fontSize: size.label,
+              }}
+            >
+              Welcome to{" "}
+              <Typography
+                component="span"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.label,
+                }}
+              >
+                KrushiSetu
+              </Typography>
+              , a revolutionary agritech platform dedicated to bridging the gap
+              between farmers and buyers. We are on a mission to simplify
+              agricultural trade, ensuring that farmers get fair value for their
+              produce while buyers find authentic, high-quality crops directly
+              from the source.
+            </Typography>
+          </Box>
         </Box>
-        <Box sx={{ minWidth: 275 }}>
-            <Card variant="outlined" style={{display:'flex', justifyContent:'center', alignItems:'center', marginLeft:50, marginBottom:50, width:200, height:200, borderTopRightRadius:50, borderBottomLeftRadius:50, boxShadow:'2px 2px 2px green'}}>
-              {card} 
-              <CardContent >
-              <img src="documents.png" alt="logo" style={{height:60, width:60, marginLeft:50}}/>
-                  <Typography variant="body2" fontSize={15} fontFamily={'sans-serif'} fontWeight={600} color='#01AA4F'>
-                  Largest assortment of fruits and vegetables
-                  </Typography>
-              </CardContent>
-            </Card>
-        </Box>
-        <Box sx={{ minWidth: 275 }}>
-            <Card variant="outlined" style={{display:'flex', justifyContent:'center', alignItems:'center', marginLeft:50, marginBottom:50, width:200, height:200, borderTopRightRadius:50, borderBottomLeftRadius:50,boxShadow:'2px 2px 2px green'}}>
-              {card}
-              <CardContent >
-              <img src="sprout.png" alt="logo" style={{height:60, width:60, marginLeft:50}}/>
-                  <Typography variant="body2" fontSize={15} fontFamily={'sans-serif'} fontWeight={600} color='#01AA4F'>
-                  Soil testing to ensure good soil health
-                  </Typography>
-              </CardContent>
-             </Card>
-        </Box>
-  </Box>
-  <Box sx={{ minWidth: 275 }} style={{display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center'}}>
-            <Card variant="outlined" style={{display:'flex', justifyContent:'center', alignItems:'center', marginLeft:50, marginBottom:50, width:200, height:200, borderTopRightRadius:50, borderBottomLeftRadius:50,boxShadow:'2px 2px 2px green'}}>
-              {card}
-              <CardContent >
-              <img src="quality.png" alt="logo" style={{height:60, width:60, marginLeft:50}}/>
-                <img src="" alt="" />
-                  <Typography variant="body2" fontSize={15} fontFamily={'sans-serif'} fontWeight={600} color='#01AA4F'>
-                  Safe and hygienic with quality checks
-                  </Typography>
-              </CardContent>
-             </Card>
+        <Divider sx={{ marginTop: 5 }} />
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            marginTop: 5,
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: 30,
+              color: colors.primary_dark,
+              marginBottom: 2,
+            }}
+          >
+            Who we are?
+          </Typography>
         </Box>
 
-        <div style={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:'50px', margin:50}}>
-        <h1>Largest Assortment <p style={{fontSize:15, fontWeight:'100'}}>Kisankonnect has the largest assortment of fruits and vegetables you can find online. Along with various kitchen essentials like village staples, atta, flowers, cold pressed oils, Mom's Kitchen snacks, ready-to eat salads, pan-mixes and more. Available conveniently at a top, whenever you want.</p></h1>
-          <img src="fruits.jpg" alt="image" style={{marginLeft: 50, width:450, height:300, borderRadius:10}} />
-      </div>
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              textAlign: "center",
+            }}
+          >
+            We are a team of passionate individuals with deep roots in the
+            agricultural and technology sectors. Our founder, coming from a
+            farmer’s family, understands the challenges farmers face in selling
+            their crops at the right price. Leveraging technology and digital
+            innovation, we aim to eliminate middlemen and create a direct,
+            transparent, and profitable ecosystem for farmers and buyers.
+          </Typography>
+        </Box>
+        <Divider sx={{ marginTop: 5 }} />
 
-      <div style={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:'50px', margin:50}}>
-      <img src="farmerfarm.jpg" alt="image" style={{marginLeft: 50, width:450, height:300, borderRadius:10}} />
-        <h1>Highest Quality<p style={{fontSize:15, fontWeight:'100'}}>Stay assured of the highest quality on your orders. We combine soil testing, traditional farming methods, and modern technology to bring out the highest nutrition in our produce. Which then undergoes quality checks before reaching your doorstep.</p></h1>
-      </div>
+        <Box>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 30,
+                color: colors.primary_dark,
+              }}
+            >
+              What we do?
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: size.subtitle,
+                textAlign: "center",
+                marginTop: 2,
+                fontWeight: 600,
+              }}
+            >
+              At{" "}
+              <Typography
+                component="span"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  fontSize: size.subtitle,
+                  color: colors.primary_dark,
+                }}
+              >
+                KrushiSetu
+              </Typography>
+              , we provide a smart, digital marketplace where
+            </Typography>
+          </Box>
 
-      <div style={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', gap:'50px', margin:50}}>
-        <h1>Traceability<p style={{fontSize:15, fontWeight:'100'}}>Get familiar with the ones who grow your food with love and care. With the traceability feature, you'll know which farm your produce has arrived from.</p></h1>
-          <img src="tracker.jpg" alt="image" style={{marginLeft: 50, width:450, height:300, borderRadius:10}} />
-      </div>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 3,
+            }}
+          >
+            {data.map((item, index) => (
+              <Paper
+                elevation={5}
+                key={index}
+                sx={{
+                  borderRadius: 5,
+                  padding: 1,
+                  marginTop: 5,
+                  width: "90%", // Responsive width
+                  maxWidth: "400px", // Prevents content from stretching too wide
+                  height: "auto", // Adjust height dynamically
+                  minHeight: "35vh", // Ensures proper spacing
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  background: colors.primary_light,
+                  transition: "background 0.3s ease-in-out",
+                  textAlign: "center",
+                  "&:hover": {
+                    background: colors.primary,
+                  },
+                }}
+              >
+                <Box
+                  component="img"
+                  src={item.image}
+                  alt="Feature Image"
+                  sx={{
+                    width: "60px", // Fixed size for consistency
+                    height: "60px",
+                    marginBottom: 2,
+                  }}
+                />
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.text,
+                    textAlign: "center",
+                    fontWeight: 600,
+                    wordWrap: "break-word", // Prevents overflow of long words
+                    paddingX: 2, // Adds horizontal padding for better spacing
+                  }}
+                >
+                  {item.text}
+                </Typography>
+              </Paper>
+            ))}
+          </Box>
+        </Box>
+        <Divider sx={{ marginTop: 5 }} />
 
-      <h4 style={{color:'#01AA4F',display:'flex', justifyContent:'center', alignItems:'center'}}>Eat right, straight from the farm and upgrade your wellness journey by choosing quality, convenience, and freshness always!</h4>
-    
-          {/* footer section */}
+        <Box>
+          <Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 30,
+                color: colors.primary_dark,
+                marginTop: 5,
+                textAlign: "center",
+              }}
+            >
+              Why choose KrushiSetu?
+            </Typography>
+          </Box>
 
-          <div style={{display:'flex', flexDirection:'row', justifyContent:'center', gap:80, margin:50 }} >
-            <div>
-              <div style={{display:'flex', flexDirection:'row', gap:10, color:'#01AA4F', marginLeft:50}}>
-                <img src="pomegranate.png" alt="Logo" style={{width:80, height:80}}/>
-                <h1>KrushiSetu</h1>
-                
-            </div>
-            <div style={{display:'flex', marginLeft:100, gap:10}}>
-                  <img src="facebook.png" alt="" style={{height:40, width:40}}/>
-                  <img src="instagram.png" alt="" style={{height:40, width:40}} />
-                  <img src="linkedin.png" alt="" style={{height:40, width:40}} />
-                  <img src="twitter.png" alt="" style={{height:40, width:40}} />
-                </div>
-            
-            </div>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 5,
+            }}
+          >
+            {info.map((item, index) => (
+              <Paper
+                elevation={5}
+                key={index}
+                sx={{
+                  borderEndStartRadius: 50,
+                  borderTopRightRadius: 50,
+                  padding: 1,
+                  marginTop: 5,
+                  width: "90%", // Make it responsive
+                  maxWidth: "400px", // Prevent overflow on larger screens
+                  height: "auto", // Adjust height dynamically based on content
+                  minHeight: "40vh", // Ensures proper spacing
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  background: colors.primary_light,
+                  transition: "background 0.3s ease-in-out",
+                  "&:hover": {
+                    background: colors.primary,
+                  },
+                }}
+              >
+                <Box
+                  component="img"
+                  src={item.image}
+                  alt="Feature Image"
+                  sx={{
+                    width: "60px", // Keep the image size fixed
+                    height: "60px",
+                    marginBottom: 2,
+                  }}
+                />
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.text,
+                    fontWeight: 600,
+                    textAlign: "center",
+                    color: colors.primary_dark,
+                    marginBottom: 1,
+                    wordWrap: "break-word", // Ensures long words don't overflow
+                  }}
+                >
+                  {item.title}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    textAlign: "center",
+                    fontWeight: 600,
+                    paddingX: 2, // Adds padding to prevent text from touching edges
+                  }}
+                >
+                  {item.text}
+                </Typography>
+              </Paper>
+            ))}
+          </Box>
+        </Box>
 
-            <div>
-                <h3>Menu</h3>
-                <p>Home</p>
-                <p>About Us</p>
-                <p>Contact Us</p>
-                <p>Why Krushi Setu</p>
-            </div>
-
-            <div>
-                <h3>Contacts</h3>
-                <p>krushisetu@gmail.com</p>
-                <p>1800 267 0998</p>
-            </div>
-          </div>
-          <div style={{borderBottom:'2px solid black', marginBottom:50}}>
-
-          </div>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius:5,
+            marginTop:20,
+            gap: 4,
+            padding: 5,
+            minHeight: "50vh",
+            background: "linear-gradient(135deg, #1B5E20, #2E7D32, #388E3C)", // Fresh green gradient
+          }}
+        >
+          {[
+            {
+              icon: (
+                <Visibility
+                  sx={{
+                    fontSize: 60,
+                    color: "#76FF03",
+                    textShadow: "0px 0px 10px #76FF03",
+                  }}
+                />
+              ),
+              title: "Our Vision",
+              text: "To digitize and revolutionize Indian agriculture, making it profitable, efficient, and transparent for every farmer and buyer.",
+            },
+            {
+              icon: (
+                <Flag
+                  sx={{
+                    fontSize: 60,
+                    color: "#76FF03",
+                    textShadow: "0px 0px 10px #76FF03",
+                  }}
+                />
+              ),
+              title: "Our Mission",
+              text: "To become India’s leading agritech platform, connecting millions of farmers to a wide network of buyers, exporters, and businesses, ensuring fair trade and sustainable growth.",
+            },
+          ].map((item, index) => (
+            <Paper
+              key={index}
+              elevation={10}
+              sx={{
+                borderRadius: 5,
+                padding: 2,
+                width: { xs: "90%", md: "40%" },
+                height: "40vh", // Fixed height to keep all cards equal
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                textAlign: "center",
+                background: "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+                WebkitBackdropFilter: "blur(10px)",
+                boxShadow: "0px 8px 20px rgba(0, 100, 0, 0.3)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                transition: "transform 0.3s ease-in-out, box-shadow 0.3s",
+                overflow: "hidden", // Prevents content from overflowing
+                "&:hover": {
+                  transform: "translateY(-8px)",
+                  boxShadow: "0px 12px 25px rgba(0, 255, 0, 0.4)",
+                },
+              }}
+            >
+              {item.icon}
+              <Typography
+                sx={{ fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title,color:'wheat'}}
+              >
+                {item.title}
+              </Typography>
+              <Typography
+                fontSize="1rem"
+                sx={{
+                  color: "#EEE",
+                  lineHeight: 1.5,
+                  paddingX: 2,
+                  maxWidth: "90%", // Prevents text from stretching out of the card
+                  overflowWrap: "break-word", // Ensures text doesn't overflow
+                }}
+              >
+                {item.text}
+              </Typography>
+            </Paper>
+          ))}
+        </Box>
+      </Box>
     </>
-  )
-}
+  );
+};
 
-export default About
+export default About;

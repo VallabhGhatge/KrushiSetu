@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal, Button, TextField, Typography, Grid, Box } from "@mui/material";
+import { Modal, Button, TextField, Typography, Grid, Box, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
 import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
@@ -14,6 +14,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [startTime, setStartTime] = useState(new Date());
   const [error, setError] = useState(null);
   const [value, setValue] = React.useState(null);
+  const [date, setDate] = useState(null);
+  const [time, setTime] = useState(null);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -62,31 +64,11 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
-      <Box
-        sx={{
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: 500,
-          bgcolor: "background.paper",
-          // boxShadow: 24,
-          p: "14px",
-          borderRadius: 2,
-        }}
-      >
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            fontSize: size.title,
-            fontWeight: 600,
-            color: colors.primary_dark,
-            marginBottom: 2,
-          }}
-        >
-          Sponsor Hours
-        </Typography>
+    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+      <Typography sx={{ fontWeight: 600, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark, padding:'14px' }}>
+        Sponsor Hours
+      </Typography>
+      <DialogContent dividers sx={{ padding: "14px" }}>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             <Grid item xs={12}>
@@ -103,9 +85,10 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DatePicker
                   label="Select Date"
-                  value={value}
-                  onChange={(newValue) => setValue(newValue)}
-                  fullWidth
+                  value={date}
+                  onChange={(newDate) => setDate(newDate)}
+                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
+                  slotProps={{ textField: { fullWidth: true } }}
                 />
               </LocalizationProvider>
             </Grid>
@@ -113,9 +96,10 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <TimePicker
                   label="Select Time"
-                  value={value}
-                  onChange={(newValue) => setValue(newValue)}
-                  fullWidth
+                  value={time}
+                  onChange={(newTime) => setTime(newTime)}
+                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
+                  slotProps={{ textField: { fullWidth: true } }}
                 />
               </LocalizationProvider>
             </Grid>
@@ -124,22 +108,18 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
                 <Typography color="error">{error}</Typography>
               </Grid>
             )}
-            <Grid item xs={12} sx={{ textAlign: "right" }}>
-              <Button
-                variant="contained"
-                type="submit"
-                sx={{
-                  fontFamily: fonts.poppins,
-                  backgroundImage: colors.button,
-                }}
-              >
-                Submit
-              </Button>
-            </Grid>
           </Grid>
         </form>
-      </Box>
-    </Modal>
+      </DialogContent>
+      <DialogActions sx={{ padding: "16px" }}>
+        <Button onClick={onClose} color="secondary">
+          Cancel
+        </Button>
+        <Button variant="contained" onClick={handleSubmit} color="primary">
+          Submit
+        </Button>
+      </DialogActions>
+    </Dialog>
   );
 };
 

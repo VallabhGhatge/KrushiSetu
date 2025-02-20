@@ -88,14 +88,9 @@ const PlansPricing = ({ userData, setUserData }) => {
 
         if (response.ok) {
           const data = await response.json();
-          console.log("Plan purchase response:", data);
-          alert("Plan purchased successfully!");
-
-          setIsPopupOpen(false);
           setUserData(data.user);
 
-          // Update the userData with the new sponsored hours and purchased plans
-          // setUserData(data.user);
+          
         } else {
           const errorData = await response.json();
           console.error("Failed to purchase the plan:", errorData);
@@ -113,10 +108,9 @@ const PlansPricing = ({ userData, setUserData }) => {
           }),
         });
         const data = await response.json();
-        console.log("Plan purchase response:", data);
-        alert("Plan purchased successfully!");
 
-        setIsPopupOpen(false);
+
+
         setUserData(data.user);
       }
     } catch (error) {

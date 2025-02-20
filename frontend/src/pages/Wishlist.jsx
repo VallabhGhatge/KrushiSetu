@@ -7,6 +7,8 @@ import {
   CardActions,
   Button,
   Modal,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
@@ -31,6 +33,8 @@ const Wishlist = ({ userData, setUserData }) => {
   const [plotDetails, setPlotDetails] = useState();
   const [editPlot, setEditPlot] = useState(null);
   const [sortBy, setSortBy] = useState("");
+  const [openToast, setOpenToast] = useState(false);
+const [toastMessage, setToastMessage] = useState('');
 
   console.log("userId:", userId);
 
@@ -105,6 +109,11 @@ const Wishlist = ({ userData, setUserData }) => {
         }
       })
       .catch((error) => console.error(error));
+  };
+
+  const handleToast = (message) => {
+    setToastMessage(message);
+    setOpenToast(true);
   };
 
   const handleUpdatePlot = (updatedPlot) => {
@@ -270,10 +279,31 @@ const Wishlist = ({ userData, setUserData }) => {
                     }}
                   >
                     <Favorite
-                      onClick={() => handleRemoveFromWishlist(plot._id)}
+                      onClick={() => {
+                        handleRemoveFromWishlist(plot._id);
+                        handleToast("Removed from wishlist"); // Show toast when the button is clicked
+                      }}
                       sx={{ color: "#C91A1A" }}
                     />
                   </Button>
+
+                  <Snackbar
+                    open={openToast}
+                    autoHideDuration={3000} // Automatically hide after 3 seconds
+                    onClose={() => setOpenToast(false)}
+                    anchorOrigin={{ vertical: "bottom", horizontal: "right" }} // Position at top right
+                  >
+                    <Alert
+                      onClose={() => setOpenToast(false)}
+                      severity="success"
+                      sx={{
+                        backgroundColor: "black", // Green background for "success"
+                        color: "white",
+                      }}
+                    >
+                      {toastMessage}
+                    </Alert>
+                  </Snackbar>
                 </Box>
 
                 <Box
@@ -448,13 +478,15 @@ const Wishlist = ({ userData, setUserData }) => {
                 </Box>
               </CardContent>
 
-              <Box sx={{
+              <Box
+                sx={{
                   fontWeight: 600,
                   display: "flex",
                   flexDirection: "row",
                   justifyContent: "space-between",
-                  p: '14px',
-                }}>
+                  p: "14px",
+                }}
+              >
                 {userData?.role == "Seller" ? (
                   <>
                     <Typography>{plot.contactNumber}</Typography>

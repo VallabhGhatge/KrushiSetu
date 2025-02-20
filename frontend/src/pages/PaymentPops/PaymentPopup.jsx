@@ -1,142 +1,183 @@
-import React from "react";
-import { Box, Paper, Typography, Button } from "@mui/material";
+import React, { useState } from "react";
+import { Box, Paper, Typography, Button, Snackbar, Alert } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
-import { colors, fonts } from "../../ColorFont/color";
+import { colors, fonts, size } from "../../ColorFont/color";
 
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
+  const [openToast, setOpenToast] = useState(false);
+
   const handlePayNow = async () => {
     onPayNow(plan);
+    setOpenToast(true); // Show success toast
+  };
+
+  const handleCloseToast = () => {
+    setOpenToast(false);
   };
 
   return (
     <Box
       sx={{
         position: "fixed",
-        top: 30,
-        left: 50,
-        width: "100%",
-        height: "100%",
-        backgroundColor: "rgba(95, 90, 90, 0.42)",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
         display: "flex",
-        flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        zIndex: 1000,
+        zIndex: 3000,
+        backdropFilter: "blur(5px)",
       }}
     >
       <Paper
         sx={{
           padding: 4,
-          width: "30%",
-          borderRadius: 5,
-          background: colors.background3,
-          // marginLeft: 20,
-          border: "2px solid green",
+          width: "50%",
+          maxWidth: 500,
+          borderRadius: 12,
+          background: "#fff",
+          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.2)",
+          border: "2px solid rgba(0, 255, 0, 0.4)",
+          transition: "transform 0.3s ease",
+          "&:hover": { transform: "scale(1.02)" },
         }}
       >
+        {/* Plan Title */}
         <Typography
           sx={{
-            fontFamily: fonts.poppins,
             fontSize: 30,
-            fontWeight: 600,
-            marginBottom: 4,
+            fontWeight: 700,
+            marginBottom: 3,
+            fontFamily: fonts.poppins,
             color: colors.primary_dark,
           }}
         >
           {plan.name}
         </Typography>
+
+        {/* Plan Details */}
         {plan.contacts && (
           <Typography
-            sx={{
-              fontSize: 20,
-              fontWeight: 500,
-              fontFamily: fonts.poppins,
-            }}
+            sx={{ fontSize: 20, marginBottom: 2, fontFamily: fonts.poppins }}
           >
-            Number of Contacts up to{" "}
+            Number of Contacts{" "}
             <Typography
               component="span"
               sx={{
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                fontSize: 22,
                 color: colors.primary_dark,
+                fontSize: 22,
               }}
             >
               {plan.contacts}
             </Typography>
           </Typography>
         )}
+
         {plan.sponseredHrs && (
           <Typography
-            sx={{
-              fontSize: 20,
-              fontWeight: 500,
-              fontFamily: fonts.poppins,
-            }}
+            sx={{ fontSize: 20, marginBottom: 2, fontFamily: fonts.poppins }}
           >
-            Sponsored Hours:{" "}
+            Sponsored Hours{" "}
             <Typography
               component="span"
               sx={{
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                fontSize: 25,
                 color: colors.primary_dark,
+                fontSize: 22,
               }}
             >
               {plan.sponseredHrs}
             </Typography>
           </Typography>
         )}
+
+        {/* Price */}
         <Typography
           sx={{
-            fontSize: 30,
+            fontSize: 36,
             fontWeight: 600,
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
             marginTop: 3,
             fontFamily: fonts.poppins,
+            color: colors.primary_dark,
           }}
         >
           ₹{plan.discountedPrice}
         </Typography>
+
+        {/* Buttons */}
         <Box
           sx={{
             display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 5,
+            flexDirection: "column",
+            gap: 2,
+            marginTop: 4,
           }}
         >
           <Button
             variant="contained"
+            size="small"
             sx={{
               width: "100%",
               backgroundImage: colors.button,
-              borderRadius: 5,
+              color: "#fff",
+              borderRadius: 8,
+              paddingY: 1,
+              fontSize: 18,
+              "&:hover": {
+                transform: "scale(1.05)",
+                transition: "all 0.3s ease",
+              },
               fontFamily: fonts.poppins,
             }}
             onClick={handlePayNow}
           >
             Pay Now
           </Button>
+
+          <Button
+            variant="outlined"
+            size="small"
+            sx={{
+              width: "100%",
+              borderColor: colors.primary_dark,
+              color: colors.primary_dark,
+              borderRadius: 8,
+              paddingY: 1,
+              fontSize: 18,
+              "&:hover": {
+                backgroundColor: "rgba(0, 0, 0, 0.1)",
+                transform: "scale(1.05)",
+                transition: "all 0.3s ease",
+              },
+              fontFamily: fonts.poppins,
+            }}
+            onClick={onClose}
+          >
+            Close
+          </Button>
         </Box>
-        <Button
-          variant="contained"
-          sx={{
-            marginTop: 2,
-            width: "100%",
-            backgroundImage: colors.button,
-            borderRadius: 5,
-          }}
-          onClick={onClose}
-        >
-          Close
-        </Button>
       </Paper>
+
+      {/* Snackbar (Toast Notification) */}
+      <Snackbar
+        open={openToast}
+        autoHideDuration={3000}
+        onClose={handleCloseToast}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      >
+        <Alert
+          onClose={handleCloseToast}
+          severity="success"
+          sx={{ backgroundColor: 'black', color: 'white' }} // Change background color to green
+          >
+          Payment Successful! 🎉
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

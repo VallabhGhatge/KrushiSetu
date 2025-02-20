@@ -18,21 +18,6 @@ const PaymentPopupBuyer = ({ plan, onClose, onPayNow, userData }) => {
         },
         body: JSON.stringify({ userId, planId }),
       });
-
-      if (response.ok) {
-        const data = await response.json();
-        console.log("Plan purchase response:", data);
-        alert("Plan purchased successfully!");
-
-        onClose();
-
-        // Update the userData with the new sponsored hours and purchased plans
-        // setUserData(data.user);
-      } else {
-        const errorData = await response.json();
-        console.error("Failed to purchase the plan:", errorData);
-        alert("Failed to purchase the plan.");
-      }
     } catch (error) {
       console.error("Error purchasing plan:", error);
       alert("An error occurred while purchasing the plan.");

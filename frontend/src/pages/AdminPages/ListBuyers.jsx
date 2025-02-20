@@ -18,6 +18,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
   TableRow,
   TextField,
@@ -225,7 +226,7 @@ const ListBuyers = (userData) => {
 
   return (
     <Box>
-      <Box sx={{ margin: "20px" }}>
+      <Box sx={{ margin: "14px" }}>
         <Typography
           sx={{
             fontFamily: fonts.poppins,
@@ -249,7 +250,8 @@ const ListBuyers = (userData) => {
               gap: 2,
             }}
           >
-            <Table>
+            <TableContainer component={Paper} elevation={2} sx={{borderRadius:4}} >
+              <Table>
               <TableHead>
                 <TableRow>
                   <TableCell
@@ -358,6 +360,8 @@ const ListBuyers = (userData) => {
                 ))}
               </TableBody>
             </Table>
+            </TableContainer>
+            
             <Box>
               <Dialog open={isOpen} onClose={() => setIsOpen(false)}>
                 <DialogTitle

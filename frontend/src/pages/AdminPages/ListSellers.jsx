@@ -14,6 +14,7 @@ import {
   TableRow,
   TableCell,
   TableBody,
+  TableContainer,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
@@ -221,7 +222,7 @@ const ListSellers = () => {
   // Display the list of sellers
   return (
     <Box>
-      <Box sx={{ margin: "20px" }}>
+      <Box sx={{ margin: "14px" }}>
         <Typography
           sx={{
             fontFamily: fonts.poppins,
@@ -244,7 +245,8 @@ const ListSellers = () => {
               flexWrap: "wrap",
             }}
           >
-            <Table>
+            <TableContainer component={Paper} elevation={2} sx={{borderRadius:4}}>
+               <Table>
               <TableHead>
                 <TableRow>
                   <TableCell
@@ -353,104 +355,8 @@ const ListSellers = () => {
                 ))}
               </TableBody>
             </Table>
-
-            {/* {sellers.map((seller) => (
-              <Box key={seller._id} sx={{ width: "100%" }}>
-                <Paper
-                  sx={{
-                    padding: 2,
-
-                    // backgroundImage:colors.button1,
-                    borderRadius: 3,
-                  }}
-                >
-                  <Box
-                    sx={{ display: "flex", flexDirection: "column", gap: 3 }}
-                  >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <Avatar sx={{ width: 40, height: 40 }} />
-                        <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            fontSize: size.subtitle,
-                            color: colors.primary_dark,
-                            fontWeight: 600,
-                          }}
-                        >
-                          {seller.firstName} {seller.lastName}
-                        </Typography>
-                      </Box>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        {seller.email}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        {seller.phoneNumber}
-                      </Typography>
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        {seller.state}, {seller.country}
-                      </Typography>
-                      <Typography
-                        sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
-                      >
-                        Hrs left : {seller.sponseredHours}
-                      </Typography>
-                    </Box>
-
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "flex-end",
-                        gap: 1,
-                      }}
-                    >
-                      <Edit
-                        sx={{ color: colors.primary_dark }}
-                        onClick={() => handleEditHrsClick(seller._id)}
-                      />
-                      <Visibility
-                        sx={{ color: colors.primary_dark }}
-                        onClick={() => handleViewPlots(seller._id)}
-                      />
-                      <History
-                        sx={{ color: colors.primary_dark }}
-                        onClick={() => handleViewPlansHistory(seller._id)}
-                      />
-                    </Box>
-                  </Box>
-                </Paper>
-              </Box>
-            ))} */}
+            </TableContainer>
+           
           </Box>
         ) : (
           <Typography sx={{ fontFamily: fonts.poppins }}>

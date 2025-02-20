@@ -6,7 +6,7 @@ import {
   CircularProgress,
   Paper,
 } from "@mui/material";
-import { ArrowBack, Google } from "@mui/icons-material";
+import { ArrowBack, Google, PersonAdd } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
@@ -74,32 +74,36 @@ const SignUp = () => {
           <Button
             variant="contained"
             sx={{
-              width: "40%",
-              borderRadius: 2,
-              padding: 2,
+              width: "30%",
+              borderRadius: 5,
+              padding: 1,
               backgroundColor: "#49A74C",
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.label,
+              fontSize:size.text,
+                fontFamily:fonts.poppins
             }}
             onClick={() => setShowRoleSelection(true)} // Show role selection page
           >
-            New User
+            <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', gap:1}}>
+            <PersonAdd sx={{fontSize:30}}/> New User
+            </Box>
           </Button>
 
           <Button
             variant="contained"
             sx={{
-              width: "40%",
+              width: "30%",
               gap: 1,
-              borderRadius: 2,
-              padding: 2,
+              borderRadius: 5,
+              padding: 1,
               backgroundImage: "linear-gradient(45deg, #49A74C, #33A44C)",
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.label,
+              fontSize:size.text,
+                fontFamily:fonts.poppins
             }}
             onClick={signInWithGoogle}
             disabled={loadingGoogle}
@@ -107,9 +111,9 @@ const SignUp = () => {
             {loadingGoogle ? (
               <CircularProgress size={24} style={{ color: "white" }} />
             ) : (
-              <>
-                <Google /> Continue with Google
-              </>
+              <Box sx={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center', gap:1}}>
+                <Google sx={{fontSize:30}}/> Continue with Google
+              </Box>
             )}
           </Button>
         </>
@@ -120,7 +124,6 @@ const SignUp = () => {
               fontFamily:fonts.poppins,
               fontSize:size.label,
               fontWeight: 500,
-              marginBottom: 2,
               color: "#555",
             }}
           >
@@ -197,11 +200,13 @@ const SignUp = () => {
                 width: "100%",
                 gap: 1,
                 borderRadius: 5,
-                padding: 1.5,
+                padding: 1,
                 backgroundImage: "linear-gradient(45deg, #49A74C, #33A44C)",
                 boxShadow: 2,
                 transition: "all 0.3s ease",
                 "&:hover": { backgroundColor: "#33A44C" },
+                fontSize:size.text,
+                fontFamily:fonts.poppins
               }}
               onClick={signInWithGoogle}
               disabled={!selectedRole || loadingGoogle}
