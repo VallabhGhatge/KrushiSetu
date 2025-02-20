@@ -1,7 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
+import ColorTheme from "./ColorTheme";
 
 const Settings = () => {
-  return <div>setting</div>;
+  const [openThemePopup, setOpenThemePopup] = useState(false);
+
+  const handleThemePopup = () => {
+    setOpenThemePopup(!openThemePopup);
+  };
+
+  return (
+    <>
+      <button type="button" onClick={handleThemePopup}>
+        change theme
+      </button>
+      {openThemePopup && <ColorTheme />}
+    </>
+  );
 };
 
 export default Settings;

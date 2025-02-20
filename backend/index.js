@@ -382,7 +382,24 @@ const plotSchema = new mongoose.Schema(
 
 const Plot = mongoose.model("Plot", plotSchema);
 
-// enable disable***************************
+// enable disable************************************************
+// Api to get particluar plot
+
+app.get("/api/get-single-plot/:id", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const plot = await Plot.findById(id);
+    if (!plot) {
+      return res.status(404).json({ message: "Plot not found" });
+    }
+    res.status(200).json(plot);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Error fetching plot", error });
+  }
+});
+
 // Update plot status
 app.put("/api/plots/:id/disable", async (req, res) => {
   const { id } = req.params;
@@ -541,13 +558,23 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
     amount,
     contactNumber,
     category,
+    subCategory,
     sponsoredHoursRemaining,
   } = req.body;
 
   try {
-    const photos = req.files.map((file) => file.path);
+    let photos = [];
 
-    const plot = await Plot.findByIdAndUpdate(
+    // Check if new images are uploaded
+    if (req.files.length > 0) {
+      photos = req.files.map((file) => file.path);
+    } else {
+      // If no new images are uploaded, use the existing images from the database
+      const plot = await Plot.findById(id);
+      photos = plot.photos;
+    }
+
+    const updatedPlot = await Plot.findByIdAndUpdate(
       id,
       {
         country,
@@ -558,19 +585,20 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
         amount,
         contactNumber,
         category,
+        subCategory,
         photos,
         sponsoredHoursRemaining,
       },
       { new: true }
     );
 
-    if (!plot) {
+    if (!updatedPlot) {
       return res.status(404).json({ message: "Plot not found" });
     }
 
     res
       .status(200)
-      .json({ message: "Plot details updated successfully", plot });
+      .json({ message: "Plot details updated successfully", updatedPlot });
   } catch (error) {
     console.error("Error updating plot details:", error);
     res.status(500).json({ message: "Error updating plot details", error });
