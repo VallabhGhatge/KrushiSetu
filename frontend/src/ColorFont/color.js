@@ -1,20 +1,23 @@
-// colors.js
+import { themes } from "./themes";
+
+const storedTheme = localStorage.getItem("theme");
+const currentTheme = themes[storedTheme] || themes.classic;
 
 export const colors = {
-  background: "#FFFFFF",
-  background2: "#F4F5F9",
-  background3: "#fffafa",
-  text: "#868889",
-  link: "#1A0DAB",
-  border: "#EBEBEB",
-  primary: "#AEDC81",
-  primary_dark: "#49A74C",
-  primary_light: "#EBFFD7",
-  button: "linear-gradient(to right,#49A74C, #49A74C)",
-  button1: "linear-gradient(to top ,#49A74C,#357C51)",
-  button2: "linear-gradient(to top ,#357C51,#49A74C)",
-  red: "#ff0000",
-  sold: "gray",
+  background: currentTheme.background,
+  background2: currentTheme.background2,
+  background3: currentTheme.background3,
+  text: currentTheme.text,
+  link: currentTheme.link,
+  border: currentTheme.border,
+  primary: currentTheme.primary,
+  primary_dark: currentTheme.primary_dark,
+  primary_light: currentTheme.primary_light,
+  button: currentTheme.button,
+  button1: currentTheme.button1,
+  button2: currentTheme.button2,
+  red: currentTheme.red,
+  sold: currentTheme.sold,
 };
 
 // fonts family
@@ -30,5 +33,3 @@ export const size = {
   text: "16px",
   formLabel: "14px",
 };
-
-

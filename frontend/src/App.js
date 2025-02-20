@@ -7,7 +7,8 @@ import User from "./auth/ProfileForm.jsx";
 import LanguageSelector from "./language/LanguageSelector.jsx";
 import Wishlist from "./pages/Wishlist.jsx";
 import Search from "./pages/Search.jsx";
-
+import ThemeProvider from "./ThemeProvider";
+import ColorTheme from "./pages/ColorTheme.jsx";
 const App = () => {
   return (
     <div>

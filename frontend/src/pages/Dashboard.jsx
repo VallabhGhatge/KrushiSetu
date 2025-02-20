@@ -1120,7 +1120,6 @@ const Dashboard = (props) => {
             setIsAutoFocusSearchOn={setIsAutoFocusSearchOn}
           />
         );
-      case "/settings":
 
       case "/search":
         return (
@@ -1149,7 +1148,7 @@ const Dashboard = (props) => {
         return isAdmin ? <FreePlans /> : <Home />;
       case "/manage-dashboard":
         return isAdmin ? <ManageDashboard /> : <Home />;
-      case "/view-plot":
+      // case "/view-plot":
       case "/list-buyers":
         return isAdmin ? <ListBuyers userData={userDataMongoDb} /> : <Home />;
       case "/list-sellers":
@@ -1158,7 +1157,7 @@ const Dashboard = (props) => {
         // return isAdmin ? <ListAllPlots /> : <Home />;
         return isAdmin ? <ListPlots userData={userDataMongoDb} /> : <Home />;
 
-      case "/signup":
+      // case "/signup":
       case "/plans-pricing":
         return (
           <PlansPricing
