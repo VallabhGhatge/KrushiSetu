@@ -23,7 +23,8 @@ const ViewedPlots = ({ userData }) => {
 
   useEffect(() => {
     if (userId) {
-      fetch(`http://localhost:5000/api/purchasedPlots/${userId}`)
+      // fetch(`http://localhost:5000/api/purchasedPlots/${userId}`)
+      fetch(`${url}/api/purchasedPlots/${userId}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("purchasedPlots data:", data);

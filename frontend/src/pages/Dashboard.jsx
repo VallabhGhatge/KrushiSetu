@@ -189,7 +189,8 @@ function ToolbarActionsSearch({
   const fetchcount = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/wishlist/count/${userDetails.email}`
+        // `http://localhost:5000/api/wishlist/count/${userDetails.email}`
+        `${url}/api/wishlist/count/${userDetails.email}`
       );
       console.log(response);
       const data = await response.json();

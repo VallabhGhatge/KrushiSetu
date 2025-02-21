@@ -97,7 +97,9 @@ const EditPlot = ({ plot, onClose }) => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/plots/update/${plot._id}`,
+        // `http://localhost:5000/api/plots/update/${plot._id}`,
+        `${url}/api/plots/update/${plot._id}`,
+
         {
           method: "PUT",
           body: formData,

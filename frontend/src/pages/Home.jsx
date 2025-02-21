@@ -236,7 +236,8 @@ const Home = ({
   };
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
+    // fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
+    fetch(`${url}/api/get-banner-images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
@@ -316,7 +317,8 @@ const Home = ({
                 sx={{ display: "flex", justifyContent: "center" }}
               >
                 <img
-                  src={`http://localhost:5000/${image.url}`}
+                  // src={`http://localhost:5000/${image.url}`}
+                  src={`${url}/${image.url}`}
                   alt={image.name}
                   style={{
                     width: "100%",
