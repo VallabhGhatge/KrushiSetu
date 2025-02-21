@@ -7,10 +7,11 @@ import {
   Grid,
   Divider,
   Paper,
+  Button,
 } from "@mui/material";
 import { fontGrid } from "@mui/material/styles/cssUtils";
 import { colors, fonts, size } from "../ColorFont/color";
-import { Flag, Visibility } from "@mui/icons-material";
+import { Agriculture, Flag, Visibility } from "@mui/icons-material";
 
 const data = [
   {
@@ -366,12 +367,13 @@ const About = () => {
             flexDirection: { xs: "column", md: "row" },
             justifyContent: "center",
             alignItems: "center",
-            borderRadius:5,
-            marginTop:20,
+            borderRadius: 3,
+            marginTop: 20,
             gap: 4,
             padding: 5,
             minHeight: "50vh",
-            background: "linear-gradient(135deg, #1B5E20, #2E7D32, #388E3C)", // Fresh green gradient
+            background:
+              "linear-gradient(135deg,rgb(40, 128, 46), #2E7D32, #388E3C)", // Fresh green gradient
           }}
         >
           {[
@@ -380,8 +382,7 @@ const About = () => {
                 <Visibility
                   sx={{
                     fontSize: 60,
-                    color: "#76FF03",
-                    textShadow: "0px 0px 10px #76FF03",
+                    color: "white",
                   }}
                 />
               ),
@@ -393,8 +394,7 @@ const About = () => {
                 <Flag
                   sx={{
                     fontSize: 60,
-                    color: "#76FF03",
-                    textShadow: "0px 0px 10px #76FF03",
+                    color: "white",
                   }}
                 />
               ),
@@ -424,22 +424,24 @@ const About = () => {
                 overflow: "hidden", // Prevents content from overflowing
                 "&:hover": {
                   transform: "translateY(-8px)",
-                  boxShadow: "0px 12px 25px rgba(0, 255, 0, 0.4)",
+                  // boxShadow: "0px 12px 25px rgba(0, 255, 0, 0.4)",
                 },
               }}
             >
               {item.icon}
               <Typography
-                sx={{ fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title,color:'wheat'}}
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  fontSize: 25,
+                  color: "white",
+                }}
               >
                 {item.title}
               </Typography>
               <Typography
-                fontSize="1rem"
                 sx={{
-                  color: "#EEE",
-                  lineHeight: 1.5,
-                  paddingX: 2,
+                  fontFamily: fonts.poppins,
                   maxWidth: "90%", // Prevents text from stretching out of the card
                   overflowWrap: "break-word", // Ensures text doesn't overflow
                 }}
@@ -448,6 +450,86 @@ const About = () => {
               </Typography>
             </Paper>
           ))}
+        </Box>
+
+        <Box
+          sx={{
+            marginTop: 10,
+            width: "100%",
+            minHeight: "50vh",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            textAlign: "center",
+            padding: 5,
+            background:
+              "linear-gradient(135deg,rgb(40, 128, 46), #2E7D32, #388E3C)", // Green gradient
+            color: "#fff",
+            borderRadius: 3,
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          {/* Icon */}
+          <Agriculture
+            sx={{ fontSize: 60, color: "#FFEB3B", marginBottom: 2 }}
+          />
+
+          {/* Headline */}
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: 25,
+              fontWeight: 600,
+              marginBottom: 2,
+            }}
+          >
+            Join Us in This Revolution!
+          </Typography>
+
+          {/* Description */}
+          <Typography
+            sx={{
+              maxWidth: "90%",
+              lineHeight: 1.6,
+              marginBottom: 3,
+              fontFamily: fonts.poppins,
+            }}
+          >
+            Be part of a movement that transforms agriculture and empowers
+            farmers with the power of technology. Whether you’re a farmer
+            looking for the best buyers or a business seeking quality produce
+            directly from farms,
+            <strong> KrushiSetu </strong> is your trusted partner.
+          </Typography>
+
+          {/* Call to Action Button */}
+          <Button
+            variant="contained"
+            sx={{
+              backgroundColor: "#FFEB3B", // Yellow button for contrast
+              color: "#2E7D32",
+              fontWeight: 700,
+              padding: "10px 25px",
+              borderRadius: "30px",
+              fontSize: "1rem",
+              transition: "0.3s",
+              "&:hover": {
+                backgroundColor: "#FBC02D",
+                transform: "scale(1.05)",
+              },
+              fontFamily: fonts.poppins,
+            }}
+          >
+            Join Now
+          </Button>
+        </Box>
+
+        <Box sx={{marginBottom:5}} >
+          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:30, marginBottom:2, color:colors.primary_dark, textAlign:'center', marginTop:10}}>
+            "Let’s build a better future for agriculture together!"
+          </Typography>
         </Box>
       </Box>
     </>

@@ -445,110 +445,106 @@ const AddPlots = ({
               )}
             </Box>
             <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                gap: 2,
-                marginBottom: 2,
-              }}
+  sx={{
+    display: "flex",
+    flexDirection: "row",
+    gap: 2,
+    marginBottom: 2,
+  }}
+>
+  {/* Plot Area Box */}
+  <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontSize: size.formLabel,
+        fontWeight: 500,
+        marginBottom: "4px",
+        color: colors.text,
+      }}
+    >
+      Plot Area*
+    </Typography>
+    <FormControl variant="outlined" size="small" fullWidth>
+      <OutlinedInput
+        id="outlined-adornment-weight"
+        endAdornment={
+          <FormControl fullWidth size="small">
+            <InputLabel>Unit</InputLabel>
+            <Select
+              value={selectedAreaUnit}
+              onChange={handleChange}
+              name="areaUnit"
             >
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    fontWeight: 500,
-                    marginBottom: "4px",
-                    color: colors.text,
-                  }}
-                >
-                  Plot Area*
-                </Typography>
-                <FormControl variant="outlined" size="small">
-                  <OutlinedInput
-                    id="outlined-adornment-weight"
-                    endAdornment={
-                      <FormControl fullWidth size="small">
-                        <InputLabel>Unit</InputLabel>
-                        <Select
-                          labelId="demo-simple-select-label"
-                          id="demo-simple-select"
-                          value={selectedAreaUnit}
-                          // label="Unit"
-                          onChange={handleChange}
-                          name="areaUnit"
-                          placeholder="Unit"
-                        >
-                          <MenuItem value="Acre">Acre</MenuItem>
-                          <MenuItem value="Hector">Hector</MenuItem>
-                          <MenuItem value="Ghuntas">Ghuntas</MenuItem>
-                        </Select>
-                      </FormControl>
-                    }
-                    aria-describedby="outlined-weight-helper-text"
-                    inputProps={{
-                      "aria-label": "area",
-                    }}
-                    placeholder="Area in Gunthas"
-                    onChange={handleChange}
-                    name="area"
-                  />
-                </FormControl>
-              </Box>
+              <MenuItem value="Acre">Acre</MenuItem>
+              <MenuItem value="Hector">Hector</MenuItem>
+              <MenuItem value="Ghuntas">Ghuntas</MenuItem>
+            </Select>
+          </FormControl>
+        }
+        aria-describedby="outlined-weight-helper-text"
+        inputProps={{ "aria-label": "area" }}
+        placeholder="Area in Gunthas"
+        onChange={handleChange}
+        name="area"
+      />
+    </FormControl>
+  </Box>
 
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    fontWeight: 500,
-                    marginBottom: "4px",
-                    color: colors.text,
-                  }}
-                >
-                  Amount
-                </Typography>
-                <FormControl size="small">
-                  <OutlinedInput
-                    id="outlined-adornment-amount"
-                    startAdornment={
-                      <InputAdornment
-                        position="start"
-                        sx={{ fontFamily: fonts.poppins }}
-                      >
-                        ₹
-                      </InputAdornment>
-                    }
-                    onChange={handleChange}
-                    name="amount"
-                  />
-                </FormControl>
-              </Box>
+  {/* Amount Box */}
+  <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontSize: size.formLabel,
+        fontWeight: 500,
+        marginBottom: "4px",
+        color: colors.text,
+      }}
+    >
+      Amount
+    </Typography>
+    <FormControl size="small" fullWidth>
+      <OutlinedInput
+        id="outlined-adornment-amount"
+        startAdornment={
+          <InputAdornment
+            position="start"
+            sx={{ fontFamily: fonts.poppins }}
+          >
+            ₹
+          </InputAdornment>
+        }
+        onChange={handleChange}
+        name="amount"
+      />
+    </FormControl>
+  </Box>
 
-              <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    fontWeight: 500,
-                    marginBottom: "4px",
-                    color: colors.text,
-                  }}
-                >
-                  Contact No
-                </Typography>
-                <TextField
-                  id="outlined-basic"
-                  size="small"
-                  value={userData.phoneNumber}
-                  onChange={handleChange}
-                  name="contactNumber"
-                />
-              </Box>
-              <Box
-                sx={{ display: "flex", flexDirection: "column", flex: 1 }}
-              ></Box>
-            </Box>
+  {/* Contact Number Box */}
+  <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontSize: size.formLabel,
+        fontWeight: 500,
+        marginBottom: "4px",
+        color: colors.text,
+      }}
+    >
+      Contact No
+    </Typography>
+    <TextField
+      id="outlined-basic"
+      size="small"
+      value={userData.phoneNumber}
+      onChange={handleChange}
+      name="contactNumber"
+      fullWidth
+    />
+  </Box>
+</Box>
+
           </Box>
 
           <Box
