@@ -9,17 +9,14 @@ const ColorTheme = () => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty(
-      "--primary-color",
-      themes[selectedTheme].sidebar_primary
-    );
+    root.style.setProperty("--primary-color", themes[selectedTheme].primary);
     root.style.setProperty(
       "--primary-dark-color",
-      themes[selectedTheme].sidebar_primary_dark
+      themes[selectedTheme].primary_dark
     );
     root.style.setProperty(
       "--primary-light-color",
-      themes[selectedTheme].sidebar_primary_light
+      themes[selectedTheme].primary_light
     );
   }, [selectedTheme]);
 

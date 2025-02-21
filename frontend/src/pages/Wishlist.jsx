@@ -14,13 +14,13 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
-import { Favorite, SubdirectoryArrowRight } from "@mui/icons-material";
+import { Close, Favorite, SubdirectoryArrowRight } from "@mui/icons-material";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 import EditPlot from "./EditPlot";
 import Backdrop from "@mui/material/Backdrop";
 
-const Wishlist = ({ userData, setUserData }) => {
+const Wishlist = ({ userData, setUserData, role }) => {
   console.log("user data for wishlist", userData);
   const userId = userData?._id;
   const [wishlistPlots, setWishlistPlots] = useState([]);
@@ -34,7 +34,9 @@ const Wishlist = ({ userData, setUserData }) => {
   const [editPlot, setEditPlot] = useState(null);
   const [sortBy, setSortBy] = useState("");
   const [openToast, setOpenToast] = useState(false);
-const [toastMessage, setToastMessage] = useState('');
+  const [toastMessage, setToastMessage] = useState("");
+  const [isContactPopClose, setIsContactPopClose] = useState(false);
+  const [purchasedPlots, setPurchasedPlots] = useState(null);
 
   console.log("userId:", userId);
 
@@ -48,7 +50,7 @@ const [toastMessage, setToastMessage] = useState('');
         })
         .catch((error) => console.error("Error fetching wishlist:", error));
     }
-  }, [userId]);
+  }, [userId, isModalClosed, openPopup]);
   const handleRemoveFromWishlist = (plotId) => {
     fetch(`${url}/api/wishlist/${userId}/${plotId}`, {
       // fetch(`${url}/api/wishlist/${userId}/${plotId}&sortby=${sortBy}`, {
@@ -66,50 +68,50 @@ const [toastMessage, setToastMessage] = useState('');
       .catch((error) => console.error("Error removing from wishlist:", error));
   };
 
-  const handleGetContact = (plot) => {
-    const userId = userData?._id;
-    const plotId = plot?._id;
+  // const handleGetContact = (plot) => {
+  //   const userId = userData?._id;
+  //   const plotId = plot?._id;
 
-    if (!userData) {
-      alert("Please login using buyers account to view plot details.");
-      return;
-    } else if (userData.noOfContacts <= 0) {
-      // If no contacts and plot details are not already viewed, show upgrade popup
-      if (!userData?.purchasedPlots?.includes(plotId)) {
-        setOpenUpgradePopup(true);
-        return;
-      }
-    }
+  //   if (!userData) {
+  //     alert("Please login using buyers account to view plot details.");
+  //     return;
+  //   } else if (userData.noOfContacts <= 0) {
+  //     // If no contacts and plot details are not already viewed, show upgrade popup
+  //     if (!userData?.purchasedPlots?.includes(plotId)) {
+  //       setOpenUpgradePopup(true);
+  //       return;
+  //     }
+  //   }
 
-    fetch(`${url}/api/view-plot-details`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId,
-        plotId,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log("userdaata", data);
-        if (data.message === "Plot details already viewed") {
-          setSelectedPlot(plot);
+  //   fetch(`${url}/api/view-plot-details`, {
+  //     method: "POST",
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //     body: JSON.stringify({
+  //       userId,
+  //       plotId,
+  //     }),
+  //   })
+  //     .then((response) => response.json())
+  //     .then((data) => {
+  //       console.log("userdaata", data);
+  //       if (data.message === "Plot details already viewed") {
+  //         setSelectedPlot(plot);
 
-          setOpenPopup(true);
-        } else {
-          // Decrement noOfContacts and update userData
+  //         setOpenPopup(true);
+  //       } else {
+  //         // Decrement noOfContacts and update userData
 
-          console.log("before update", data.user);
-          setUserData(data.user);
-          setSelectedPlot(plot);
+  //         console.log("before update", data.user);
+  //         setUserData(data.user);
+  //         setSelectedPlot(plot);
 
-          setOpenPopup(true);
-        }
-      })
-      .catch((error) => console.error(error));
-  };
+  //         setOpenPopup(true);
+  //       }
+  //     })
+  //     .catch((error) => console.error(error));
+  // };
 
   const handleToast = (message) => {
     setToastMessage(message);
@@ -135,6 +137,134 @@ const [toastMessage, setToastMessage] = useState('');
     setPlotDetails(plot);
 
     setOpenEditModal(true);
+  };
+  useEffect(() => {
+    fetch(`${url}/api/plots?disabled=false`)
+      .then((response) => response.json())
+      .then((data) => setPlots(data.paginatedPlots))
+      .catch((error) => console.error(error));
+  }, [userData]);
+  useEffect(() => {
+    fetchViewedPlots();
+  }, [userId, isContactPopClose]);
+  const fetchViewedPlots = () => {
+    if (userId) {
+      fetch(`${url}/api/purchasedPlots/${userId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("purchasedPlots data:", data);
+          setPurchasedPlots(data.purchasedPlots);
+        })
+        .catch((error) =>
+          console.error("Error fetching purchasedPlots:", error)
+        );
+    }
+  };
+
+  const handleGetContact = (plot) => {
+    const userId = userData?._id;
+    const plotId = plot?._id;
+    console.log("role", role);
+    const userrole = userData?.role;
+    console.log("user role", userrole);
+    if (!userData) {
+      alert("Please login to view plot details.");
+      return;
+    } else if (userData.noOfContacts <= 0) {
+      // If no contacts and plot details are not already viewed, show upgrade popup
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
+        setOpenUpgradePopup(true);
+        return;
+      }
+    }
+
+    fetch(`${url}/api/view-plot-details`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        plotId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.message === "Plot details already viewed") {
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        } else {
+          // Decrement noOfContacts and update userData
+          setUserData(data.user);
+          setSelectedPlot(plot);
+          setOpenPopup(true);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  const UpgradePlanPopup = ({ onClose }) => {
+    const [open, setOpen] = useState(true);
+
+    const style = {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      transform: "translate(-50%, -50%)",
+      width: 400,
+      bgcolor: "background.paper",
+      border: "2px solid #000",
+      boxShadow: 24,
+      p: 4,
+    };
+
+    return (
+      <Modal open={open} onClose={onClose}>
+        <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
+          <Card sx={{ boxShadow: 4, p: 3 }}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 2,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.title,
+                }}
+              >
+                Upgrade Your Plan
+              </Typography>
+              <Button onClick={onClose} sx={{ minWidth: "auto", p: 0 }}>
+                <Close sx={{ color: colors.primary_dark }} />
+              </Button>
+            </Box>
+            <Typography
+              sx={{ mb: 3, fontFamily: fonts.poppins, color: colors.text }}
+            >
+              You need to purchase a plan to view plot contact details.
+            </Typography>
+            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}>
+              <Button
+                variant="contained"
+                color="primary"
+                sx={{ borderRadius: 2, backgroundImage: colors.button }}
+              >
+                Upgrade Plan
+              </Button>
+            </Box>
+          </Card>
+        </Box>
+      </Modal>
+    );
   };
 
   return (
@@ -328,24 +458,6 @@ const [toastMessage, setToastMessage] = useState('');
                     })}
                   </Typography>
 
-                  {/* {isSeller ? (
-                      <FormControlLabel
-                        control={
-                          <Android12Switch
-                            onChange={() =>
-                              handleActivePlot(plot._id, plot?.isAvailable)
-                            }
-                            checked={plot?.isAvailable}
-                          />
-                        }
-                        label={plot?.isAvailable ? "For Sale" : "Sold"}
-                        sx={{
-                          color: "black",
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      />
-                    ) : ( */}
                   <Chip
                     size="small"
                     label={plot?.isAvailable ? "For Sale" : "Sold"}
@@ -487,42 +599,15 @@ const [toastMessage, setToastMessage] = useState('');
                   p: "14px",
                 }}
               >
-                {userData?.role == "Seller" ? (
-                  <>
-                    <Typography>{plot.contactNumber}</Typography>
-                    <Box>
-                      <Button onClick={() => handleEditPlot(plot)}>Edit</Button>
-                      <Modal
-                        open={openEditModal}
-                        onClose={handleCloseEditModal}
-                        aria-labelledby="modal-modal-title"
-                        aria-describedby="modal-modal-description"
-                        slots={{ backdrop: Backdrop }}
-                      >
-                        <Box
-                          sx={{
-                            position: "absolute",
-                            top: "50%",
-                            left: "50%",
-                            transform: "translate(-50%, -50%)",
-                            width: 400,
-                            bgcolor: "background.paper",
-                            border: "2px solid #000",
-                            boxShadow: 24,
-                            p: 4,
-                          }}
-                        >
-                          <EditPlot
-                            plot={editPlot}
-                            onClose={handleCloseEditModal}
-                            onUpdate={handleUpdatePlot}
-                          />
-                        </Box>
-                      </Modal>
-                    </Box>
-                  </>
-                ) : userData?.purchasedPlots?.includes(plot._id) ? (
-                  <Typography>
+                {userData?.purchasedPlots?.some(
+                  (purchasedPlot) => purchasedPlot.plotId === plot._id
+                ) ? (
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.title,
+                    }}
+                  >
                     {plot.contactNumber || "no phone number"}
                   </Typography>
                 ) : (
@@ -532,6 +617,7 @@ const [toastMessage, setToastMessage] = useState('');
                       backgroundImage: colors.button,
                       width: "100%",
                       borderRadius: 5,
+                      fontFamily: fonts.poppins,
                     }}
                     onClick={() => handleGetContact(plot)}
                   >

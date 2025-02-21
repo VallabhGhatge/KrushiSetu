@@ -100,7 +100,45 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [displayCat, setDisplayCat] = useState(false);
   const [purchasedPlots, setPurchasedPlots] = useState(null);
   const [isContactPopClose, setIsContactPopClose] = useState(false);
+  const [renderPage, setRenderPage] = useState(false);
+  const [contactPopupClosed, setContactPopupClosed] = useState(false);
+  const [openContactModal, setOpenContactModal] = useState(false);
+  const [contactNumber, setContactNumber] = useState("");
 
+  const ContactModal = ({ open, onClose, contactNumber }) => {
+    return (
+      <Modal
+        open={open}
+        onClose={onClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: 400,
+            bgcolor: "background.paper",
+            border: "2px solid #000",
+            boxShadow: 24,
+            p: 4,
+          }}
+        >
+          <Typography id="modal-modal-title" variant="h6" component="h2">
+            Contact Details
+          </Typography>
+          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+            Contact Number: {contactNumber || "N/A"}
+          </Typography>
+          <Button onClick={onClose} sx={{ mt: 2 }}>
+            Close
+          </Button>
+        </Box>
+      </Modal>
+    );
+  };
   const handleSearch = async () => {
     // if (keyword.trim() === "") {
     //   setPlots([]);
@@ -183,6 +221,10 @@ const Search = ({ userData, keyword, setUserData }) => {
     // tehsil,
     page,
     // sortBy
+    showResult,
+    isModalClosed,
+    openPopup,
+    isContactPopClose,
   ]);
 
   const handleSort = (event) => {
@@ -205,19 +247,16 @@ const Search = ({ userData, keyword, setUserData }) => {
   };
   useEffect(() => {
     fetchViewedPlots();
-  }, [userId, isContactPopClose]);
-  const fetchViewedPlots = () => {
-    if (userId) {
-      fetch(`${url}/api/purchasedPlots/${userId}`)
-        .then((response) => response.json())
-        .then((data) => {
-          console.log("purchasedPlots data:", data);
-          setPurchasedPlots(data.purchasedPlots);
-        })
-        .catch((error) =>
-          console.error("Error fetching purchasedPlots:", error)
-        );
-    }
+    setContactPopupClosed(false);
+  }, [userId, contactPopupClosed, renderPage]);
+
+  useEffect(() => {
+    fetchViewedPlots();
+  }, [userId, contactPopupClosed, renderPage]);
+
+  const handleCloseContact = () => {
+    setOpenPopup(false);
+    setContactPopupClosed(true);
   };
   const handleClearFilter = (event) => {
     setShowResult(true);
@@ -272,7 +311,9 @@ const Search = ({ userData, keyword, setUserData }) => {
 
     setOpenEditModal(true);
   };
-
+  const handleClose = () => {
+    setRenderPage(true);
+  };
   const handleCloseEditModal = () => {
     setOpenEditModal(false);
     setIsModalClosed((prev) => !prev);
@@ -356,21 +397,24 @@ const Search = ({ userData, keyword, setUserData }) => {
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
-    console.log("role", role);
-    const userrole = userData?.role;
-    console.log("user role", userrole);
+
     if (!userData) {
       alert("Please login to view plot details.");
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (
-        !userData?.purchasedPlots?.some(
-          (purchasedPlot) => purchasedPlot.plotId === plotId
-        )
-      ) {
-        setOpenUpgradePopup(true);
+      if (userData?.role === "Seller") {
+        alert("Switch to a buyer role to view plot details, contact a seller.");
         return;
+      } else {
+        if (
+          !userData?.purchasedPlots?.some(
+            (purchasedPlot) => purchasedPlot.plotId === plotId
+          )
+        ) {
+          setOpenUpgradePopup(true);
+          return;
+        }
       }
     }
 
@@ -398,6 +442,34 @@ const Search = ({ userData, keyword, setUserData }) => {
       })
       .catch((error) => console.error(error));
   };
+  useEffect(() => {
+    fetchViewedPlots();
+  }, [userId]);
+  const fetchViewedPlots = () => {
+    if (userId) {
+      fetch(`${url}/api/purchasedPlots/${userId}`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("purchasedPlots data:", data);
+          setPurchasedPlots(data.purchasedPlots);
+        })
+        .catch((error) =>
+          console.error("Error fetching purchasedPlots:", error)
+        );
+    }
+  };
+  const handleCloseContactModal = () => {
+    setOpenContactModal(false);
+    setRenderPage(true);
+  };
+  useEffect(() => {
+    if (renderPage) {
+      // Render the page again
+      fetchViewedPlots();
+      setRenderPage(false);
+    }
+  }, [renderPage]);
+
   const UpgradePlanPopup = ({ onClose }) => {
     const [open, setOpen] = useState(true);
 
@@ -687,6 +759,11 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   return (
     <div>
+      <ContactModal
+        open={openContactModal}
+        onClose={handleCloseContactModal}
+        contactNumber={contactNumber}
+      />
       {isUpgradePopupOpen && (
         <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
       )}
@@ -1359,12 +1436,7 @@ const Search = ({ userData, keyword, setUserData }) => {
         ))}
         <ContactPopup
           open={openPopup}
-          onClose={() => {
-            setIsChange(!isChange);
-            setOpenPopup(false);
-            setSelectedPlot(null);
-            setIsContactPopClose(true);
-          }}
+          onClose={handleCloseContact}
           contactNumber={selectedPlot?.contactNumber}
         />
       </Box>

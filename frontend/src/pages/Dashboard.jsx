@@ -138,6 +138,14 @@ function ToolbarActionsSearch({
   const [totalPlots, setTotalPlots] = useState(null);
   const [role, setRole] = useState(null);
   const adminEmail = `${admin}`; //set up for admin email
+  const [wishlistCount, setWishlistCount] = useState(0);
+
+  useEffect(() => {
+    if (userDataMongoDb) {
+      setWishlistCount(userDataMongoDb.wishlist.length);
+    }
+  }, [userDataMongoDb]);
+
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user) {
@@ -179,16 +187,30 @@ function ToolbarActionsSearch({
 
     return () => unsubscribe();
   }, []);
-
-  const fetchcount = () => {
-    fetch("http://localhost:5000/api/wishlist/:userId")
-      .then((response) => response.json())
-      .then((data) => {
-        const totalPlots = data.totalPlot;
-        setTotalPlots(totalPlots);
-        // Use the totalPlots variable as needed
-      });
+  const fetchcount = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/wishlist/count/${userDetails.email}`
+      );
+      console.log(response);
+      const data = await response.json();
+      console.log(data);
+      setTotalPlots(data.wishlistCount);
+      console.log(totalPlots);
+    } catch (error) {
+      console.error("Error fetching wishlist count:", error);
+    }
   };
+
+  // const fetchcount = () => {
+  //   fetch("http://localhost:5000/api/wishlist/:userId")
+  //     .then((response) => response.json())
+  //     .then((data) => {
+  //       const totalPlots = data.totalPlot;
+  //       setTotalPlots(totalPlots);
+  //       // Use the totalPlots variable as needed
+  //     });
+  // };
 
   const handleOpen = () => {
     setOpen(true);
@@ -323,39 +345,42 @@ function ToolbarActionsSearch({
               </DialogContent>
             </Dialog>
           </Box>
-          <Divider orientation="vertical" flexItem />
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Tooltip title="Wishlist">
-              <Badge
-                // badgeContent={totalPlots}
-                badgeContent={4}
+          {userData?.role == "Buyer" && (
+            <>
+              <Divider orientation="vertical" flexItem />
+              <Box
                 sx={{
-                  "& .MuiBadge-badge": {
-                    fontSize: "10px", // Adjust font size
-                    height: "16px", // Reduce height
-                    minWidth: "16px", // Reduce width
-                    padding: "0 4px", // Adjust padding for a better fit
-                    background: "#C91A1A",
-                    color: "white",
-                  },
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
-                <FavoriteIcon
-                  sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                  onClick={() => {
-                    onWishlistClick();
-                  }}
-                />
-              </Badge>
-            </Tooltip>
-          </Box>
+                <Tooltip title="Wishlist">
+                  <Badge
+                    badgeContent={userDataMongoDb.wishlist.length}
+                    sx={{
+                      "& .MuiBadge-badge": {
+                        fontSize: "10px", // Adjust font size
+                        height: "16px", // Reduce height
+                        minWidth: "16px", // Reduce width
+                        padding: "0 4px", // Adjust padding for a better fit
+                        background: "#C91A1A",
+                        color: "white",
+                      },
+                    }}
+                  >
+                    <FavoriteIcon
+                      sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                      onClick={() => {
+                        onWishlistClick();
+                      }}
+                    />
+                  </Badge>
+                </Tooltip>
+              </Box>
+            </>
+          )}
           <Divider orientation="vertical" flexItem />
 
           <Box>
@@ -556,8 +581,7 @@ function ToolbarActionsSearch({
               <Box>
                 <Tooltip title="Wishlist">
                   <Badge
-                    badgeContent={4}
-                    // badgeContent={totalPlots}
+                    badgeContent={userDataMongoDb.wishlist.length}
                     sx={{
                       "& .MuiBadge-badge": {
                         fontSize: "10px", // Adjust font size
@@ -1170,7 +1194,13 @@ const Dashboard = (props) => {
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
-        return <Wishlist userData={userDataMongoDb} />;
+        return (
+          <Wishlist
+            userData={userDataMongoDb}
+            role={role}
+            setUserData={setUserDataMongoDb}
+          />
+        );
       case "/viewed-plots/:userId":
         return <ViewedPlots userData={userDataMongoDb} />;
       case "/settings":

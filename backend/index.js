@@ -193,6 +193,22 @@ app.post("/api/wishlist", async (req, res) => {
   }
 });
 
+app.get("/api/wishlist/count/:userId", async (req, res) => {
+  const { userId } = req.params;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const wishlistCount = user.wishlist.length;
+    res.status(200).json({ wishlistCount });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching wishlist count", error });
+  }
+});
+
 // API to fetch user's wishlist
 // app.get("/api/wishlist/:userId", async (req, res) => {
 //   const { userId } = req.params;

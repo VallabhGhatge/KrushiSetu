@@ -156,7 +156,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const [displayCity, setDisplayCity] = useState(false);
   const [isRender, setIsRender] = useState(false);
   const [openToast, setOpenToast] = useState(false);
-const [toastMessage, setToastMessage] = useState('');
+  const [toastMessage, setToastMessage] = useState("");
 
   useEffect(() => {
     // ***********************Local Server***********************
@@ -1386,7 +1386,7 @@ const [toastMessage, setToastMessage] = useState('');
                       padding: 1,
                     }}
                   >
-                    {isBuyer && (
+                    {isBuyer && plot?.isAvailable && (
                       <Button
                         onClick={() => {
                           handleWishlist(plot._id);
@@ -1420,7 +1420,7 @@ const [toastMessage, setToastMessage] = useState('');
                       <Alert
                         onClose={() => setOpenToast(false)}
                         severity="success"
-                        sx={{ backgroundColor: 'black', color: 'white' }} // Change background color to green
+                        sx={{ backgroundColor: "black", color: "white" }} // Change background color to green
                       >
                         {toastMessage}
                       </Alert>
