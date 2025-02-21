@@ -1,11 +1,129 @@
-import React from 'react'
+import React from "react";
+import { Box, Typography, Paper, TextField, Button } from "@mui/material";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
 
 const Support = () => {
   return (
-    <div>
-      Support
-    </div>
-  )
-}
+    <Box sx={{ padding: 4, backgroundColor: "#f5f5f5", minHeight: "100vh" }}>
+      <Typography
+        variant="h3"
+        sx={{ fontWeight: 700, marginBottom: 4, textAlign: "center" }}
+      >
+        Support Center
+      </Typography>
 
-export default Support
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: 4,
+        }}
+      >
+        <Paper
+          elevation={4}
+          sx={{
+            padding: 3,
+            borderRadius: 3,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            backgroundColor: "white",
+          }}
+        >
+          <HelpOutlineIcon fontSize="large" color="primary" />
+          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+            FAQs
+          </Typography>
+          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+            Check out our Frequently Asked Questions for quick answers.
+          </Typography>
+        </Paper>
+
+        <Paper
+          elevation={4}
+          sx={{
+            padding: 3,
+            borderRadius: 3,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            backgroundColor: "white",
+          }}
+        >
+          <EmailIcon fontSize="large" color="primary" />
+          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+            Email Support
+          </Typography>
+          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+            Reach out to us at support@krushisetu.com for assistance.
+          </Typography>
+        </Paper>
+
+        <Paper
+          elevation={4}
+          sx={{
+            padding: 3,
+            borderRadius: 3,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            backgroundColor: "white",
+          }}
+        >
+          <PhoneIcon fontSize="large" color="primary" />
+          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+            Call Us
+          </Typography>
+          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+            Call our support team at +91 12345 67890 during business hours.
+          </Typography>
+        </Paper>
+      </Box>
+
+      {/* Contact Form */}
+      <Paper
+        elevation={4}
+        sx={{
+          marginTop: 6,
+          padding: 4,
+          borderRadius: 3,
+          backgroundColor: "white",
+          maxWidth: 600,
+          marginLeft: "auto",
+          marginRight: "auto",
+        }}
+      >
+        <Typography variant="h5" sx={{ fontWeight: 600, marginBottom: 2 }}>
+          Contact Us
+        </Typography>
+        <TextField
+          fullWidth
+          label="Your Name"
+          variant="outlined"
+          sx={{ marginBottom: 2 }}
+        />
+        <TextField
+          fullWidth
+          label="Your Email"
+          variant="outlined"
+          sx={{ marginBottom: 2 }}
+        />
+        <TextField
+          fullWidth
+          label="Message"
+          multiline
+          rows={4}
+          variant="outlined"
+          sx={{ marginBottom: 2 }}
+        />
+        <Button variant="contained" color="primary" fullWidth>
+          Send Message
+        </Button>
+      </Paper>
+    </Box>
+  );
+};
+
+export default Support;

@@ -1520,17 +1520,23 @@ const Home = ({
                 cursor: "pointer",
               }}
             />
-            <img
-              className="img1"
-              src="instagram.jpg"
-              alt="logo"
-              style={{
-                width: 35,
-                height: 35,
-                borderRadius: 14,
-                cursor: "pointer",
-              }}
-            />
+            <a
+              href="https://www.instagram.com/krushi.setu/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                className="img1"
+                src="instagram.jpg"
+                alt="Instagram Logo"
+                style={{
+                  width: 35,
+                  height: 35,
+                  borderRadius: 14,
+                  cursor: "pointer",
+                }}
+              />
+            </a>
             <img
               className="img1"
               src="linkedin.jpg"

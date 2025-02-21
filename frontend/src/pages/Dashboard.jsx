@@ -3,14 +3,8 @@ import { useState, useEffect } from "react";
 import { extendTheme, styled } from "@mui/material/styles";
 import { auth } from "../auth/firebase-config/firebase";
 
-import DashboardIcon from "@mui/icons-material/Dashboard";
-import FeaturedPlayListIcon from "@mui/icons-material/FeaturedPlayList";
-import CardMembershipIcon from "@mui/icons-material/CardMembership";
 import PersonIcon from "@mui/icons-material/Person";
 import FavoriteIcon from "@mui/icons-material/Favorite";
-import SettingsIcon from "@mui/icons-material/Settings";
-import InfoIcon from "@mui/icons-material/Info";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import { AppProvider } from "@toolpad/core/AppProvider";
 import { DashboardLayout } from "@toolpad/core/DashboardLayout";
 import Stack from "@mui/material/Stack";
@@ -40,35 +34,37 @@ import Support from "./Support";
 import Home from "./Home";
 import Search from "./Search";
 import {
-  FeaturedPlayListOutlined,
   FeaturedPlayListRounded,
-  Language,
-  StyleTwoTone,
-  WindowSharp,
   Logout,
   Moving,
   AccountCircle,
   SupportAgent,
-  HistoryEduOutlined,
-  ShoppingBag,
-  Pageview,
-  Crop,
   GTranslate,
-  Flag,
+  GavelRounded,
+  ShieldRounded,
+  QuizRounded,
+  SupportAgentRounded,
+  InfoRounded,
+  SettingsRounded,
+  ShoppingBagRounded,
+  PageviewRounded,
+  FavoriteRounded,
+  CardMembershipRounded,
+  DashboardRounded,
+  CropRounded,
+  StorefrontRounded,
+  LocalMallRounded,
+  PersonRounded,
+  SearchRounded,
 } from "@mui/icons-material";
-import LocalMallIcon from "@mui/icons-material/LocalMall";
-import StorefrontIcon from "@mui/icons-material/Storefront";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ManagePlans from "./AdminPages/ManagePlans";
 import ListBuyers from "./AdminPages/ListBuyers";
 import ListSellers from "./AdminPages/ListSellers";
-import ListAllPlots from "./AdminPages/ListAllPlots";
-import ViewDetails from "./ViewDetails";
 import Popover from "@mui/material/Popover";
 import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
 import { fonts, colors, size } from "../ColorFont/color";
-import LogoutIcon from "@mui/icons-material/Logout";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
 import { dark } from "@mui/material/styles/createPalette";
@@ -83,6 +79,9 @@ import LanguageSelector from "../language/LanguageSelector";
 import FreePlans from "./AdminPages/FreePlans";
 import ManageDashboard from "./AdminPages/ManageDashboard";
 import SearchBar from "./SearchBar";
+import TermsAndCondition from "./TermsAndCondition";
+import PrivacyPolicy from "./PrivacyPolicy";
+import FAQs from "./FAQs";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -977,29 +976,29 @@ const Dashboard = (props) => {
     {
       segment: "dashboard",
       title: t("dashboard"),
-      icon: <DashboardIcon />,
+      icon: <DashboardRounded />,
     },
     {
       segment: "search",
       title: t("search"),
-      icon: <SearchIcon />,
+      icon: <SearchRounded />,
     },
     {
       segment: "profile",
       title: t("profile"),
-      icon: <PersonIcon />,
+      icon: <PersonRounded />,
     },
     ...(isAdmin
       ? [
           {
             segment: "list-buyers",
             title: t("listBuyers"),
-            icon: <LocalMallIcon />,
+            icon: <LocalMallRounded />,
           },
           {
             segment: "list-sellers",
             title: t("listSellers"),
-            icon: <StorefrontIcon />,
+            icon: <StorefrontRounded />,
           },
 
           {
@@ -1010,13 +1009,13 @@ const Dashboard = (props) => {
           {
             segment: "manage-crops",
             title: t("manageCrops"),
-            icon: <Crop />,
+            icon: <CropRounded />,
           },
 
           {
             segment: "manage-plans",
             title: t("managePlans"),
-            icon: <CardMembershipIcon />,
+            icon: <CardMembershipRounded />,
           },
           // {
           //   segment: "free-plans",
@@ -1026,7 +1025,7 @@ const Dashboard = (props) => {
           {
             segment: "manage-dashboard",
             title: "Manage Dashboard",
-            icon: <DashboardIcon />,
+            icon: <DashboardRounded />,
           },
         ]
       : [
@@ -1035,61 +1034,76 @@ const Dashboard = (props) => {
                 {
                   segment: "list-property",
                   title: t("view-plot"),
-                  icon: <FeaturedPlayListIcon />,
+                  icon: <FeaturedPlayListRounded />,
                 },
                 {
                   segment: "buyed-plans-seller",
                   title: "Buyed Plans",
-                  icon: <ShoppingBag />,
+                  icon: <ShoppingBagRounded />,
                 },
               ]
             : [
                 {
                   segment: "list-property",
                   title: t("list-plot"),
-                  icon: <FeaturedPlayListIcon />,
+                  icon: <FeaturedPlayListRounded />,
                 },
               ]),
 
           {
             segment: "plans-pricing",
             title: t("plans-pricing"),
-            icon: <CardMembershipIcon />,
+            icon: <CardMembershipRounded />,
           },
           ...(isBuyer
             ? [
                 {
                   segment: "wishlist/:userId",
                   title: t("wishlist"),
-                  icon: <FavoriteIcon />,
+                  icon: <FavoriteRounded />,
                 },
                 {
                   segment: "viewed-plots/:userId",
                   title: "Viewed Plots",
-                  icon: <Pageview />,
+                  icon: <PageviewRounded />,
                 },
                 {
                   segment: "buyed-plans",
                   title: "Buyed Plans",
-                  icon: <ShoppingBag />,
+                  icon: <ShoppingBagRounded />,
                 },
               ]
             : []),
 
           {
+            segment: "terms-conditions",
+            title: "Terms & Condiions",
+            icon: <GavelRounded />,
+          },
+          {
+            segment: "privacy-policy",
+            title: "Privacy Policy",
+            icon: <ShieldRounded />,
+          },
+          {
+            segment: "faqs",
+            title: "FAQs",
+            icon: <QuizRounded />,
+          },
+          {
             segment: "settings",
             title: t("settings"),
-            icon: <SettingsIcon />,
+            icon: <SettingsRounded />,
           },
           {
             segment: "about",
             title: t("about"),
-            icon: <InfoIcon />,
+            icon: <InfoRounded />,
           },
           {
             segment: "support",
             title: t("support"),
-            icon: <SupportAgentIcon />,
+            icon: <SupportAgentRounded />,
           },
         ]),
   ];
@@ -1179,8 +1193,12 @@ const Dashboard = (props) => {
         return <About />;
       case "/support":
         return <Support />;
-      case "/viewDetails":
-        return <ViewDetails />;
+      case "/terms-conditions":
+        return <TermsAndCondition />;
+      case "/privacy-policy":
+        return <PrivacyPolicy />;
+      case "/faqs":
+        return <FAQs />;
       default:
         return (
           <Home

@@ -1004,7 +1004,7 @@ const [toastMessage, setToastMessage] = useState('');
                     sx={{
                       borderRadius: "16px",
                       backgroundColor: "#ffffff",
-                      boxShadow: "0px 8px 24px rgba(0, 0, 0, 0.1)",
+                      boxShadow: "0px 40px 80px rgba(0, 0, 0, 0.1)",
                       p: 3,
                       width: "100%",
                     }}
