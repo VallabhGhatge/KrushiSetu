@@ -7,17 +7,13 @@ export const themes = {
     link: "#1A0DAB",
     border: "#EBEBEB",
     primary: "#AEDC81",
-    primary_dark: "#49A74C",
+    primary_dark: "#49a74c",
     primary_light: "#EBFFD7",
     button: "linear-gradient(to right,#49A74C, #49A74C)",
     button1: "linear-gradient(to top ,#49A74C,#357C51)",
     button2: "linear-gradient(to top ,#357C51,#49A74C)",
     red: "#ff0000",
     sold: "gray",
-
-    sidebar_primary: "#49a74c",
-    sidebar_primary_dark: "#ffffff",
-    sidebar_primary_light: "white",
   },
   modern: {
     background: "#2F4F7F",

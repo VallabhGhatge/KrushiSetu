@@ -185,46 +185,7 @@ const Home = ({
   };
 
   const styleHover = {};
-  // const handleGetContact = (plot) => {
-  //   const userId = userData?._id;
-  //   const plotId = plot?._id;
-  //   fetchViewedPlots();
-  //   if (!userData) {
-  //     alert("Please login to view plot details.");
-  //     return;
-  //   } else if (userData.role === "Buyer") {
-  //     fetch(`${url}/api/view-plot-details`, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         userId,
-  //         plotId,
-  //       }),
-  //     })
-  //       .then((response) => response.json())
-  //       .then((data) => {
-  //         if (data.message === "Plot details already viewed") {
-  //           setSelectedPlot(plot);
-  //           setOpenPopup(true);
-  //         } else {
-  //           // Decrement noOfContacts and update userData
-  //           setSelectedPlot(plot);
-  //           setOpenPopup(true);
-  //         }
-  //       })
-  //       .catch((error) => console.error(error));
-  //   } else {
-  //     alert("Only Buyer Can View Contact");
-  //   }
-  // };
 
-  // useEffect(() => {
-  //   fetch(`${url}/api/images`).then((response) =>
-  //     response.json().then((data) => setImages(data))
-  //   );
-  // }, []);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
@@ -234,13 +195,18 @@ const Home = ({
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (
-        !userData?.purchasedPlots?.some(
-          (purchasedPlot) => purchasedPlot.plotId === plotId
-        )
-      ) {
-        setOpenUpgradePopup(true);
+      if (userData?.role === "Seller") {
+        alert("Switch to a buyer role to view plot details, contact a seller.");
         return;
+      } else {
+        if (
+          !userData?.purchasedPlots?.some(
+            (purchasedPlot) => purchasedPlot.plotId === plotId
+          )
+        ) {
+          setOpenUpgradePopup(true);
+          return;
+        }
       }
     }
 
