@@ -42,7 +42,8 @@ const ManageDashboard = () => {
   const [updatedImage, setUpdatedImage] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/get-banner-images")
+    // fetch("http://localhost:5000/api/get-banner-images")
+    fetch(`${url}/api/get-banner-images`)
       .then((response) => response.json())
       .then((data) => {
         console.log("Received banner images:", data);
@@ -65,7 +66,7 @@ const ManageDashboard = () => {
     });
     formData.append("name", fileName);
 
-    fetch("http://localhost:5000/api/upload-banner-images", {
+    fetch(`${url}/api/upload-banner-images`, {
       method: "POST",
       body: formData,
     })
@@ -76,7 +77,7 @@ const ManageDashboard = () => {
   };
 
   const handleDeleteImage = (id) => {
-    fetch(`http://localhost:5000/api/delete-banner-images/${id}`, {
+    fetch(`${url}/api/delete-banner-images/${id}`, {
       method: "DELETE",
     })
       .then((response) => response.json())
@@ -94,7 +95,7 @@ const ManageDashboard = () => {
 
   const handleSaveEditImage = (id) => {
     // Update the image in the backend
-    fetch(`http://localhost:5000/api/update-banner-image/${id}`, {
+    fetch(`${url}/api/update-banner-image/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ image: updatedImage }),
@@ -119,191 +120,210 @@ const ManageDashboard = () => {
 
   return (
     <Box sx={{ margin: "14px" }}>
-    <Box sx={{ marginBottom: 4 }}>
-      <Typography
-        sx={{
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          fontWeight: 600,
-          color: colors.primary_dark,
-        }}
-      >
-        Manage Dashboard
-      </Typography>
-    </Box>
-  
-    <Box
-      sx={{
-        display: "flex",
-        justifyContent: "flex-end",
-        alignItems: "center",
-        marginBottom: 4,
-      }}
-    >
-      <Button
-        variant="contained"
-        onClick={() => setUploadImage(true)}
-        sx={{
-          fontFamily: fonts.poppins,
-          background: colors.button,
-          padding: "8px 20px",
-          borderRadius: "10px",
-          "&:hover": {
-            backgroundColor: colors.button_hover,
-          },
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        <Upload sx={{ marginRight: 1 }} />
-        Upload New Image
-      </Button>
-    </Box>
-  
-    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-      {bannerImages.map((image) => (
-        <Box
-          key={image._id}
+      <Box sx={{ marginBottom: 4 }}>
+        <Typography
           sx={{
-            flex: "1 1 calc(33% - 24px)", // Ensure the cards take up 1/3 of the width
-            boxSizing: "border-box",
-            padding: 2,
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            color: colors.primary_dark,
           }}
         >
+          Manage Dashboard
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "flex-end",
+          alignItems: "center",
+          marginBottom: 4,
+        }}
+      >
+        <Button
+          variant="contained"
+          onClick={() => setUploadImage(true)}
+          sx={{
+            fontFamily: fonts.poppins,
+            background: colors.button,
+            padding: "8px 20px",
+            borderRadius: "10px",
+            "&:hover": {
+              backgroundColor: colors.button_hover,
+            },
+            display: "flex",
+            alignItems: "center",
+          }}
+        >
+          <Upload sx={{ marginRight: 1 }} />
+          Upload New Image
+        </Button>
+      </Box>
+
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+        {bannerImages.map((image) => (
           <Box
+            key={image._id}
             sx={{
-              padding: 3,
-              borderRadius: 5,
-              background: "rgba(255, 255, 255, 0.85)",
-              backdropFilter: "blur(12px)",
-              // boxShadow: "0 4px 16px rgba(0, 0, 0, 0.1)",
-              height: "350px", // Fixed height for consistent card size
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              transition: "transform 0.3s ease, box-shadow 0.3s ease",
-              "&:hover": {
-                transform: "translateY(-5px)",
-                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.15)",
-              },
+              flex: "1 1 calc(33% - 24px)", // Ensure the cards take up 1/3 of the width
+              boxSizing: "border-box",
+              padding: 2,
             }}
           >
-            <Box sx={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
-              <Typography sx={{ fontFamily: fonts.poppins, fontSize: size.title, fontWeight: 700, color: colors.primary_dark }}>
-                {image.name}
-              </Typography>
-              <Box sx={{ display: "flex", gap: 1.5 }}>
-                <Delete
-                  onClick={() => handleDeleteImage(image._id)}
+            <Box
+              sx={{
+                padding: 3,
+                borderRadius: 5,
+                background: "rgba(255, 255, 255, 0.85)",
+                backdropFilter: "blur(12px)",
+                // boxShadow: "0 4px 16px rgba(0, 0, 0, 0.1)",
+                height: "350px", // Fixed height for consistent card size
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-5px)",
+                  boxShadow: "0 12px 32px rgba(0, 0, 0, 0.15)",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: 3,
+                }}
+              >
+                <Typography
                   sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.title,
+                    fontWeight: 700,
                     color: colors.primary_dark,
-                    fontSize: "1.5rem",
-                    cursor: "pointer",
-                    transition: "color 0.2s ease",
-                    "&:hover": { color: "red" },
+                  }}
+                >
+                  {image.name}
+                </Typography>
+                <Box sx={{ display: "flex", gap: 1.5 }}>
+                  <Delete
+                    onClick={() => handleDeleteImage(image._id)}
+                    sx={{
+                      color: colors.primary_dark,
+                      fontSize: "1.5rem",
+                      cursor: "pointer",
+                      transition: "color 0.2s ease",
+                      "&:hover": { color: "red" },
+                    }}
+                  />
+                </Box>
+              </Box>
+
+              <Box sx={{ marginBottom: 3 }}>
+                <img
+                  src={`${url}/${image.url}`}
+                  alt={image.name}
+                  style={{
+                    width: "100%",
+                    height: "200px",
+                    objectFit: "cover",
+                    borderRadius: "10px",
                   }}
                 />
               </Box>
             </Box>
-  
-            <Box sx={{ marginBottom: 3 }}>
-              <img
-                src={`http://localhost:5000/${image.url}`}
-                alt={image.name}
-                style={{
-                  width: "100%",
-                  height: "200px",
-                  objectFit: "cover",
-                  borderRadius: "10px",
+          </Box>
+        ))}
+      </Box>
+
+      <Dialog open={uploadImage} onClose={() => setUploadImage(false)}>
+        <DialogTitle
+          sx={{
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            color: colors.primary_dark,
+            fontSize: size.title,
+          }}
+        >
+          Upload New Image
+        </DialogTitle>
+        <DialogContent>
+          <Box
+            component="form"
+            onSubmit={handleUpload}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 3,
+              padding: 4,
+              borderRadius: 2,
+              maxWidth: "500px", // Responsive form width
+              margin: "auto",
+            }}
+          >
+            <Box sx={{ width: "100%" }}>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  marginBottom: 1,
+                }}
+              >
+                Image
+              </Typography>
+              <input
+                type="file"
+                multiple
+                onChange={handleFileChange}
+                size="small"
+                fullWidth
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    "& fieldset": { borderColor: colors.border },
+                    "&:hover fieldset": {
+                      borderColor: colors.primary_dark,
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: colors.primary_light,
+                    },
+                  },
                 }}
               />
             </Box>
           </Box>
-        </Box>
-      ))}
+        </DialogContent>
+        <DialogActions>
+          <Button
+            variant="contained"
+            sx={{
+              fontFamily: fonts.poppins,
+              backgroundImage: colors.button,
+              color: "white",
+            }}
+            onClick={() => setUploadImage(false)}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={handleUpload}
+            type="submit"
+            form="upload-image-form"
+            variant="contained"
+            sx={{
+              fontFamily: fonts.poppins,
+              backgroundImage: colors.button,
+              color: "white",
+            }}
+          >
+            Upload
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
-  
-    <Dialog open={uploadImage} onClose={() => setUploadImage(false)}>
-      <DialogTitle sx={{ fontFamily: fonts.poppins, fontWeight: 600, color: colors.primary_dark, fontSize: size.title }}>
-        Upload New Image
-      </DialogTitle>
-      <DialogContent>
-        <Box
-          component="form"
-          onSubmit={handleUpload}
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 3,
-            padding: 4,
-            borderRadius: 2,
-            maxWidth: "500px", // Responsive form width
-            margin: "auto",
-          }}
-        >
-          <Box sx={{ width: "100%" }}>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                marginBottom: 1,
-              }}
-            >
-              Image
-            </Typography>
-            <input
-              type="file"
-              multiple
-              onChange={handleFileChange}
-              size="small"
-              fullWidth
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  "& fieldset": { borderColor: colors.border },
-                  "&:hover fieldset": {
-                    borderColor: colors.primary_dark,
-                  },
-                  "&.Mui-focused fieldset": {
-                    borderColor: colors.primary_light,
-                  },
-                },
-              }}
-            />
-          </Box>
-        </Box>
-      </DialogContent>
-      <DialogActions>
-        <Button
-          variant="contained"
-          sx={{
-            fontFamily: fonts.poppins,
-            backgroundImage: colors.button,
-            color: "white",
-          }}
-          onClick={() => setUploadImage(false)}
-        >
-          Cancel
-        </Button>
-        <Button
-          onClick={handleUpload}
-          type="submit"
-          form="upload-image-form"
-          variant="contained"
-          sx={{
-            fontFamily: fonts.poppins,
-            backgroundImage: colors.button,
-            color: "white",
-          }}
-        >
-          Upload
-        </Button>
-      </DialogActions>
-    </Dialog>
-  </Box>
-  
   );
 };
 

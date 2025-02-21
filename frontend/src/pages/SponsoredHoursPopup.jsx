@@ -1,5 +1,16 @@
 import React, { useState } from "react";
-import { Modal, Button, TextField, Typography, Grid, Box, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
+import {
+  Modal,
+  Button,
+  TextField,
+  Typography,
+  Grid,
+  Box,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from "@mui/material";
 import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
@@ -25,7 +36,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
     }
 
     // Update user database with new sponsored hours
-    fetch(`http://localhost:5000/api/users/edit-hrs/` + user._id, {
+    // fetch(`http://localhost:5000/api/users/edit-hrs/` + user._id, {
+    fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sponseredHours: user.sponseredHours - hours }),
@@ -37,7 +49,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         onUpdateUser(newUserData);
 
         // Update plot database with sponsored hours
-        fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
+        // fetch(`http://localhost:5000/api/assign-sponsor-hours`, {
+        fetch(`${url}/api/assign-sponsor-hours`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -65,7 +78,15 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <Typography sx={{ fontWeight: 600, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark, padding:'14px' }}>
+      <Typography
+        sx={{
+          fontWeight: 600,
+          fontFamily: fonts.poppins,
+          fontSize: size.title,
+          color: colors.primary_dark,
+          padding: "14px",
+        }}
+      >
         Sponsor Hours
       </Typography>
       <DialogContent dividers sx={{ padding: "14px" }}>
