@@ -187,18 +187,23 @@ function ToolbarActionsSearch({
     return () => unsubscribe();
   }, []);
   const fetchcount = async () => {
-    try {
-      const response = await fetch(
-        // `http://localhost:5000/api/wishlist/count/${userDetails.email}`
-        `${url}/api/wishlist/count/${userDetails.email}`
-      );
-      console.log(response);
-      const data = await response.json();
-      console.log(data);
-      setTotalPlots(data.wishlistCount);
-      console.log(totalPlots);
-    } catch (error) {
-      console.error("Error fetching wishlist count:", error);
+    if (!userDetails) {
+      console.log("login");
+    } else {
+      try {
+        const response = await fetch(
+          `${url}/api/wishlist/count/${userDetails?.email}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        setTotalPlots(data?.wishlistCount);
+      } catch (error) {
+        console.error("Error fetching wishlist count:", error);
+      }
     }
   };
 
@@ -358,7 +363,7 @@ function ToolbarActionsSearch({
               >
                 <Tooltip title="Wishlist">
                   <Badge
-                    badgeContent={userDataMongoDb.wishlist.length}
+                    badgeContent={userDataMongoDb?.wishlist?.length}
                     sx={{
                       "& .MuiBadge-badge": {
                         fontSize: "10px", // Adjust font size
@@ -581,7 +586,7 @@ function ToolbarActionsSearch({
               <Box>
                 <Tooltip title="Wishlist">
                   <Badge
-                    badgeContent={userDataMongoDb.wishlist.length}
+                    badgeContent={userDataMongoDb?.wishlist?.length}
                     sx={{
                       "& .MuiBadge-badge": {
                         fontSize: "10px", // Adjust font size
