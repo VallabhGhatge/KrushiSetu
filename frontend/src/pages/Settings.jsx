@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import ColorTheme from "./ColorTheme";
+import { Button } from "@mui/material";
+import { colors } from "../ColorFont/color";
 
 const Settings = () => {
   const [openThemePopup, setOpenThemePopup] = useState(false);
@@ -10,9 +12,9 @@ const Settings = () => {
 
   return (
     <>
-      <button type="button" onClick={handleThemePopup}>
-        change theme
-      </button>
+      <Button sx={{backgroundImage:colors.button, marginBottom:5, width:'30%'}} variant="contained" onClick={handleThemePopup}>
+         Theme
+      </Button>
       {openThemePopup && <ColorTheme />}
     </>
   );

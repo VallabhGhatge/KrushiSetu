@@ -185,7 +185,46 @@ const Home = ({
   };
 
   const styleHover = {};
+  // const handleGetContact = (plot) => {
+  //   const userId = userData?._id;
+  //   const plotId = plot?._id;
+  //   fetchViewedPlots();
+  //   if (!userData) {
+  //     alert("Please login to view plot details.");
+  //     return;
+  //   } else if (userData.role === "Buyer") {
+  //     fetch(`${url}/api/view-plot-details`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         userId,
+  //         plotId,
+  //       }),
+  //     })
+  //       .then((response) => response.json())
+  //       .then((data) => {
+  //         if (data.message === "Plot details already viewed") {
+  //           setSelectedPlot(plot);
+  //           setOpenPopup(true);
+  //         } else {
+  //           // Decrement noOfContacts and update userData
+  //           setSelectedPlot(plot);
+  //           setOpenPopup(true);
+  //         }
+  //       })
+  //       .catch((error) => console.error(error));
+  //   } else {
+  //     alert("Only Buyer Can View Contact");
+  //   }
+  // };
 
+  // useEffect(() => {
+  //   fetch(`${url}/api/images`).then((response) =>
+  //     response.json().then((data) => setImages(data))
+  //   );
+  // }, []);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
@@ -195,18 +234,13 @@ const Home = ({
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (userData?.role === "Seller") {
-        alert("Switch to a buyer role to view plot details, contact a seller.");
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
+        setOpenUpgradePopup(true);
         return;
-      } else {
-        if (
-          !userData?.purchasedPlots?.some(
-            (purchasedPlot) => purchasedPlot.plotId === plotId
-          )
-        ) {
-          setOpenUpgradePopup(true);
-          return;
-        }
       }
     }
 
@@ -236,8 +270,7 @@ const Home = ({
   };
 
   useEffect(() => {
-    // fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
-    fetch(`${url}/api/get-banner-images`).then((response) =>
+    fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
@@ -309,16 +342,27 @@ const Home = ({
       )}
       <Box sx={{ background: colors.background3 }}>
         {/* Banner section */}
-        <Box sx={{ paddingTop: "14px" }}>
-          <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
+        <Box sx={{ padding: "14px", position: "relative" }}>
+          <Slider
+            {...settings}
+            autoplay={true}
+            autoplaySpeed={2000}
+            style={{
+              position: "relative",
+              zIndex: 3,
+            }}
+          >
             {images.map((image, index) => (
               <Box
                 key={index}
-                sx={{ display: "flex", justifyContent: "center" }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  position: "relative",
+                }}
               >
                 <img
-                  // src={`http://localhost:5000/${image.url}`}
-                  src={`${url}/${image.url}`}
+                  src={`http://localhost:5000/${image.url}`}
                   alt={image.name}
                   style={{
                     width: "100%",
@@ -331,6 +375,51 @@ const Home = ({
               </Box>
             ))}
           </Slider>
+
+          {/* CSS for better alignment */}
+          <style>
+            {`
+      .slick-prev, .slick-next {
+        z-index: 5 !important;
+        top: 50%;
+        transform: translateY(-50%);
+        position: absolute;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 50%;
+        width: 30px; 
+        height: 30px;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 5px;
+      }
+
+      .slick-prev {
+        left: 20px; /* Prevent going outside */
+      }
+
+      .slick-next {
+        right: 20px; /* Prevent going outside */
+      }
+
+      .slick-dots {
+        position: absolute;
+        bottom: 15px; /* Slightly above the edge */
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5 !important;
+      }
+
+      .slick-dots li button:before {
+        font-size: 10px;
+        color: white;
+      }
+
+      .slick-dots li.slick-active button:before {
+        color: #1976d2;
+      }
+    `}
+          </style>
         </Box>
 
         <>
@@ -682,14 +771,39 @@ const Home = ({
                       {userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                        <Typography
+                        <Box
                           sx={{
-                            fontFamily: fonts.poppins,
-                            fontSize: size.title,
+                            width: "100%", // Makes it full width
+                            display: "flex",
+                            justifyContent: "center", // Centers horizontally
                           }}
                         >
-                          {plot.contactNumber || "no phone number"}
-                        </Typography>
+                          <Box
+                            sx={{
+                              textAlign: "center",
+                              backgroundColor: "green",
+                              borderRadius: 10,
+                              display: "flex",
+                              justifyContent: "center",
+                              alignItems: "center",
+                              padding: "6px 16px",
+                              width: "100%", // Ensures it takes full available width
+                              maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                            }}
+                          >
+                            <Typography
+                              sx={{
+                                fontFamily: fonts.poppins,
+                                fontWeight: 600,
+                                fontSize: size.text,
+                                color: "white",
+                              }}
+                            >
+                              {plot.contactNumber || "no phone number"}
+                            </Typography>
+                          </Box>
+                        </Box>
                       ) : (
                         <Button
                           variant="contained"
@@ -1488,23 +1602,17 @@ const Home = ({
                 cursor: "pointer",
               }}
             />
-            <a
-              href="https://www.instagram.com/krushi.setu/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="img1"
-                src="instagram.jpg"
-                alt="Instagram Logo"
-                style={{
-                  width: 35,
-                  height: 35,
-                  borderRadius: 14,
-                  cursor: "pointer",
-                }}
-              />
-            </a>
+            <img
+              className="img1"
+              src="instagram.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
             <img
               className="img1"
               src="linkedin.jpg"

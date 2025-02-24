@@ -81,9 +81,9 @@ const SellerPlan = () => {
   const handleEdit = (plan) => {
     setIsOpen(true);
     setEditingPlan({ ...plan });
-    setTimeout(() => {
-      updateFormRef.current.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    // setTimeout(() => {
+    //   updateFormRef.current.scrollIntoView({ behavior: "smooth" });
+    // }, 100);
   };
 
   const handleEditChange = (e) => {
@@ -335,34 +335,42 @@ const SellerPlan = () => {
       </Box>
 
       <Box>
-        <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
-          {" "}
-          {/* Added maxWidth */}
+        <Dialog
+          open={isOpen}
+          onClose={() => setIsOpen(false)}
+          maxWidth="sm" // Adjusted size similar to buyer plans
+          fullWidth
+          PaperProps={{
+            sx: {
+              borderRadius: 3,
+              padding: 3,
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
+            },
+          }}
+        >
           <DialogTitle
-            sx={{ fontFamily: fonts.poppins, color: colors.primary_dark }}
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.subtitle,
+              color: colors.primary_dark,
+              textAlign: "center",
+              marginBottom: 2,
+            }}
           >
-            Add New Plan
+            Edit Plan
           </DialogTitle>
-          <DialogContent>
-            <Paper sx={{ padding: "14px" }}>
-              {" "}
-              {/* Keep the Paper for styling */}
+
+          {editingPlan && (
+            <DialogContent>
               <Grid container spacing={2}>
-                {/* ... (Your form fields remain the same) */}
                 <Grid item xs={12} sm={6}>
                   <TextField
                     size="small"
                     label="Plan Name"
                     name="name"
-                    value={newPlan.name}
-                    onChange={handleChange}
+                    value={editingPlan.name}
+                    onChange={handleEditChange}
                     fullWidth
-                    required
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "8px", // Adjust this value for the desired border radius
-                      },
-                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -370,15 +378,9 @@ const SellerPlan = () => {
                     size="small"
                     label="Original Price"
                     name="originalPrice"
-                    value={newPlan.originalPrice}
-                    onChange={handleChange}
+                    value={editingPlan.originalPrice}
+                    onChange={handleEditChange}
                     fullWidth
-                    required
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "8px", // Adjust this value for the desired border radius
-                      },
-                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -386,15 +388,9 @@ const SellerPlan = () => {
                     size="small"
                     label="Discounted Price"
                     name="discountedPrice"
-                    value={newPlan.discountedPrice}
-                    onChange={handleChange}
+                    value={editingPlan.discountedPrice}
+                    onChange={handleEditChange}
                     fullWidth
-                    required
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "8px", // Adjust this value for the desired border radius
-                      },
-                    }}
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -402,40 +398,38 @@ const SellerPlan = () => {
                     size="small"
                     label="No of Hours"
                     name="sponseredHrs"
-                    value={newPlan.sponseredHrs}
-                    onChange={handleChange}
+                    value={editingPlan.sponseredHrs}
+                    onChange={handleEditChange}
                     fullWidth
-                    required
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        borderRadius: "8px", // Adjust this value for the desired border radius
-                      },
-                    }}
                   />
                 </Grid>
               </Grid>
-            </Paper>
-          </DialogContent>
-          <DialogActions sx={{ padding: "14px" }}>
-            {" "}
-            {/* Added padding to DialogActions */}
+            </DialogContent>
+          )}
+
+          <DialogActions sx={{ justifyContent: "flex-end" }}>
             <Button
               variant="contained"
-              size="small"
-              onClick={handleClose}
-              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+              onClick={() => {
+                handleSave(); // Save action
+                setIsOpen(false); // Close the dialog
+              }}
+              endIcon={<CachedIcon />}
+              sx={{
+                fontFamily: fonts.poppins,
+                backgroundImage: colors.button,
+              }}
             >
-              Cancel
+              Update
             </Button>
             <Button
-              variant="contained"
-              size="small"
-              color="primary"
-              onClick={handleAdd}
-              startIcon={<AddIcon />}
-              sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+              onClick={() => setIsOpen(false)}
+              sx={{
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+              }}
             >
-              Add Plan
+              Cancel
             </Button>
           </DialogActions>
         </Dialog>
@@ -481,33 +475,23 @@ const SellerPlan = () => {
                   {plan.name}
                 </Typography>
                 <Box>
-                  <Popup
+                  <Dialog
                     open={isOpen}
                     onClose={() => setIsOpen(false)}
-                    modal
-                    nested
+                    maxWidth="md"
+                    fullWidth
                   >
+                    <DialogTitle
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.subtitle,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      Edit Plan
+                    </DialogTitle>
                     {editingPlan && (
-                      <Paper
-                        ref={updateFormRef}
-                        sx={{
-                          padding: "14px",
-                          marginTop: 2,
-                          border: "1px solid gray",
-                          width: "65%",
-                          marginLeft: 50,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            fontSize: size.subtitle,
-                            color: colors.primary_dark,
-                            marginBottom: 2,
-                          }}
-                        >
-                          Edit Plan
-                        </Typography>
+                      <DialogContent>
                         <Grid container spacing={2}>
                           <Grid item xs={12} sm={6}>
                             <TextField
@@ -549,32 +533,32 @@ const SellerPlan = () => {
                               fullWidth
                             />
                           </Grid>
-                          <Grid
-                            item
-                            xs={12}
-                            sx={{
-                              display: "flex",
-                              flexDirection: "row",
-                              justifyContent: "flex-end",
-                              alignItems: "center",
-                            }}
-                          >
-                            <Button
-                              variant="contained"
-                              onClick={handleSave}
-                              endIcon={<CachedIcon />}
-                              sx={{
-                                fontFamily: fonts.poppins,
-                                backgroundImage: colors.button,
-                              }}
-                            >
-                              Update
-                            </Button>
-                          </Grid>
                         </Grid>
-                      </Paper>
+                      </DialogContent>
                     )}
-                  </Popup>
+                    <DialogActions>
+                      <Button
+                        variant="contained"
+                        onClick={() => {
+                          handleSave(); // Save action
+                          setIsOpen(false); // Close the dialog
+                        }}
+                        endIcon={<CachedIcon />}
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          backgroundImage: colors.button,
+                        }}
+                      >
+                        Update
+                      </Button>
+                      <Button
+                        onClick={() => setIsOpen(false)}
+                        sx={{ fontFamily: fonts.poppins }}
+                      >
+                        Cancel
+                      </Button>
+                    </DialogActions>
+                  </Dialog>
                 </Box>
               </Box>
               <Box

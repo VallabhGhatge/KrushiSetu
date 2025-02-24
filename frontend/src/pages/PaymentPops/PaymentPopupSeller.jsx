@@ -6,6 +6,7 @@ import { CurrencyRupee } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 
 const PaymentPopupSeller = ({ plan, onClose, onPayNow, userData }) => {
+  
   const handlePayNow = async () => {
     try {
       const response = await fetch(`${url}/api/buy-seller-plan`, {

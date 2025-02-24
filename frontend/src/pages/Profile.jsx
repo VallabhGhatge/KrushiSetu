@@ -11,6 +11,7 @@ import {
   Modal,
   Backdrop,
   Fade,
+  Tooltip,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -288,10 +289,13 @@ const Profile = ({ userData }) => {
               alignItems: "center",
             }}
           >
-            <Edit
+            <Tooltip title="Edit">
+              <Edit
               onClick={handleEditClick}
               sx={{ color: colors.primary_dark }}
             />
+            </Tooltip>
+            
           </Box>
 
           <Box

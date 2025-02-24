@@ -22,6 +22,7 @@ import {
   TableHead,
   TableRow,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
@@ -342,18 +343,24 @@ const ListBuyers = (userData) => {
                     </TableCell>
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
+                        <Tooltip title="Edit">
                         <Edit
                           onClick={() => handleEditBuyer(buyer)}
                           sx={{ color: colors.primary_dark }}
                         />
+                        </Tooltip>
+                        <Tooltip title="Purchased Plots">
                         <Visibility
                           onClick={() => handleViewPurchasedPlots(buyer._id)}
                           sx={{ color: colors.primary_dark }}
                         />
+                        </Tooltip>
+                        <Tooltip title="Purchased Plans">
                         <CardMembership
                           onClick={() => handleViewPurchasedPlans(buyer._id)}
                           sx={{ color: colors.primary_dark }}
                         />
+                        </Tooltip>
                       </Box>
                     </TableCell>
                   </TableRow>

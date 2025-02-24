@@ -99,6 +99,8 @@ const BuyersPlan = () => {
   };
 
   const handleSave = async () => {
+
+    setIsOpen(false);
     try {
       const response = await fetch(`${url}/api/plans/${editingPlan._id}`, {
         method: "PUT",
@@ -485,101 +487,98 @@ const BuyersPlan = () => {
                   {plan.name}
                 </Typography>
                 <Box>
-                  <Popup
-                    open={isOpen}
-                    onClose={() => setIsOpen(false)}
-                    modal
-                    nested
-                  >
-                    {editingPlan && (
-                      <Paper
-                        ref={updateFormRef}
-                        sx={{
-                          padding: "14px",
-                          marginTop: 2,
-                          border: "1px solid gray",
-                          width: "65%",
-                          marginLeft: 50,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            fontSize: size.subtitle,
-                            color: colors.primary_dark,
-                            marginBottom: 2,
-                          }}
-                        >
-                          Edit Plan
-                        </Typography>
-                        <Grid container spacing={2}>
-                          <Grid item xs={12} sm={6}>
-                            <TextField
-                              size="small"
-                              label="Plan Name"
-                              name="name"
-                              value={editingPlan.name}
-                              onChange={handleEditChange}
-                              fullWidth
-                            />
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <TextField
-                              size="small"
-                              label="Original Price"
-                              name="originalPrice"
-                              value={editingPlan.originalPrice}
-                              onChange={handleEditChange}
-                              fullWidth
-                            />
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <TextField
-                              size="small"
-                              label="Discounted Price"
-                              name="discountedPrice"
-                              value={editingPlan.discountedPrice}
-                              onChange={handleEditChange}
-                              fullWidth
-                            />
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <TextField
-                              size="small"
-                              label="No of Contacts"
-                              name="contacts"
-                              value={editingPlan.contacts}
-                              onChange={handleEditChange}
-                              fullWidth
-                            />
-                          </Grid>
-                          <Grid
-                            item
-                            xs={12}
-                            sx={{
-                              display: "flex",
-                              flexDirection: "row",
-                              justifyContent: "flex-end",
-                              alignItems: "center",
-                            }}
-                          >
-                            <Button
-                              variant="contained"
-                              onClick={handleSave}
-                              endIcon={<CachedIcon />}
-                              sx={{
-                                fontFamily: fonts.poppins,
-                                backgroundImage: colors.button,
-                              }}
-                            >
-                              Update
-                            </Button>
-                          </Grid>
-                        </Grid>
-                      </Paper>
-                    )}
-                  </Popup>
-                </Box>
+  <Dialog
+    open={isOpen}
+    onClose={() => setIsOpen(false)}
+    maxWidth="md"
+    fullWidth
+  >
+    <DialogTitle
+      sx={{
+        fontFamily: fonts.poppins,
+        fontSize: size.subtitle,
+        color: colors.primary_dark,
+        textAlign: "center",
+      }}
+    >
+      Edit Plan
+    </DialogTitle>
+
+    <DialogContent>
+      {editingPlan && (
+        <Paper
+          ref={updateFormRef}
+          sx={{
+            padding: "14px",
+            border: "1px solid gray",
+            boxShadow: "0 4px 16px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+          }}
+        >
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                size="small"
+                label="Plan Name"
+                name="name"
+                value={editingPlan.name}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                size="small"
+                label="Original Price"
+                name="originalPrice"
+                value={editingPlan.originalPrice}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                size="small"
+                label="Discounted Price"
+                name="discountedPrice"
+                value={editingPlan.discountedPrice}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                size="small"
+                label="No of Contacts"
+                name="contacts"
+                value={editingPlan.contacts}
+                onChange={handleEditChange}
+                fullWidth
+              />
+            </Grid>
+          </Grid>
+        </Paper>
+      )}
+    </DialogContent>
+
+    <DialogActions sx={{ justifyContent: "flex-end", padding: 2 }}>
+      <Button
+        variant="contained"
+        onClick={() => {
+          handleSave(); // Perform save action
+          setIsOpen(false); // Close the dialog
+        }}
+        endIcon={<CachedIcon />}
+        sx={{
+          fontFamily: fonts.poppins,
+          backgroundImage: colors.button,
+        }}
+      >
+        Update
+      </Button>
+    </DialogActions>
+  </Dialog>
+</Box>
               </Box>
               <Box
                 sx={{

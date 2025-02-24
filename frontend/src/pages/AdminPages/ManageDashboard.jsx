@@ -14,6 +14,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Tooltip,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
@@ -118,6 +119,18 @@ const ManageDashboard = () => {
       .catch((error) => console.error(error));
   };
 
+  const VisuallyHiddenInput = styled("input")({
+    clip: "rect(0 0 0 0)",
+    clipPath: "inset(50%)",
+    height: 1,
+    overflow: "hidden",
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    whiteSpace: "nowrap",
+    width: 1,
+  });
+
   return (
     <Box sx={{ margin: "14px" }}>
       <Box sx={{ marginBottom: 4 }}>
@@ -207,16 +220,18 @@ const ManageDashboard = () => {
                   {image.name}
                 </Typography>
                 <Box sx={{ display: "flex", gap: 1.5 }}>
-                  <Delete
-                    onClick={() => handleDeleteImage(image._id)}
-                    sx={{
-                      color: colors.primary_dark,
-                      fontSize: "1.5rem",
-                      cursor: "pointer",
-                      transition: "color 0.2s ease",
-                      "&:hover": { color: "red" },
-                    }}
-                  />
+                  <Tooltip title="Delete">
+                    <Delete
+                      onClick={() => handleDeleteImage(image._id)}
+                      sx={{
+                        color: colors.primary_dark,
+                        fontSize: "1.5rem",
+                        cursor: "pointer",
+                        transition: "color 0.2s ease",
+                        "&:hover": { color: "red" },
+                      }}
+                    />
+                  </Tooltip>
                 </Box>
               </Box>
 
@@ -275,24 +290,22 @@ const ManageDashboard = () => {
               >
                 Image
               </Typography>
-              <input
-                type="file"
-                multiple
+
+              <Button
+                component="label"
+                role={undefined}
+                variant="contained"
+                tabIndex={-1}
+                startIcon={<CloudUploadIcon />}
                 onChange={handleFileChange}
-                size="small"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    "& fieldset": { borderColor: colors.border },
-                    "&:hover fieldset": {
-                      borderColor: colors.primary_dark,
-                    },
-                    "&.Mui-focused fieldset": {
-                      borderColor: colors.primary_light,
-                    },
-                  },
-                }}
-              />
+              >
+                Upload files
+                <VisuallyHiddenInput
+                  type="file"
+                  onChange={(event) => console.log(event.target.files)}
+                  multiple
+                />
+              </Button>
             </Box>
           </Box>
         </DialogContent>
