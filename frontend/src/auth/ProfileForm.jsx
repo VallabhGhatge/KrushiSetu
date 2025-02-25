@@ -13,6 +13,8 @@ import {
   InputLabel,
   Select,
   MenuItem,
+  Card,
+  CardContent,
 } from "@mui/material";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -172,105 +174,132 @@ const Profile = () => {
   }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "start",
-        justifyContent: "space-between",
-        margin: 10,
-        // backgroundImage: "url(background.jpg)"
-      }}
-    >
-      <Box sx={{ margin: 10 }}>
-        <Box
-          sx={{
-            position: "fixed",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            marginTop: 5,
-            // justifyContent: "center",
-          }}
-        >
+    <Box sx={{ display: "flex", flexDirection:'row', alignItems:'center', justifyContent:'center', marginTop:5, gap:20, marginBottom:5 }}>
+      {/* Left content */}
+      <Card
+        sx={{
+          maxWidth: 350,
+          borderRadius: "20px",
+          boxShadow: "0 10px 30px rgba(0, 0, 0, 0.1)",
+          padding: "20px",
+          backgroundColor: colors.background,
+          textAlign: "center",
+          transition: "transform 0.3s ease, box-shadow 0.3s ease",
+          "&:hover": {
+            transform: "translateY(-10px)",
+            boxShadow: "0 12px 40px rgba(0, 0, 0, 0.2)",
+          },
+        }}
+      >
+        {/* Logo Section */}
+        <Box sx={{ mb: 3 }}>
           <img
             src="KrushiSetu.png"
-            alt=""
-            style={{ width: 200, marginBottom: 10 }}
-          />
-          <Avatar
-            src={userDetails.photoURL}
-            sx={{
-              width: 90,
-              height: 90,
-              backgroundImage: colors.button,
-              marginBottom: 2,
-              fontSize: 40,
-              fontFamily: fonts.poppins,
+            alt="logo"
+            style={{
+              width: 150,
             }}
-          >
-            {userDetails.username.charAt(0).toUpperCase()}
-          </Avatar>
+          />
+        </Box>
+
+        {/* Avatar */}
+        <Avatar
+          src={userDetails.photoURL}
+          sx={{
+            width: 100,
+            height: 100,
+            margin: "0 auto",
+            mb: 2,
+            backgroundColor: colors.button,
+            fontSize: 40,
+            fontFamily: fonts.poppins,
+            boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
+          }}
+        >
+          {userDetails.username.charAt(0).toUpperCase()}
+        </Avatar>
+
+        {/* User Information */}
+        <CardContent>
           <Typography
+            variant="h5"
             sx={{
-              fontSize: 30,
               fontFamily: fonts.poppins,
+              fontWeight: "bold",
               color: colors.primary_dark,
             }}
           >
             {t("welcome")} {userDetails.username}
           </Typography>
+
           <Typography
-            sx={{ fontFamily: fonts.poppins, color: colors.primary_dark }}
+            variant="body2"
+            sx={{
+              fontFamily: fonts.poppins,
+              color: colors.text,
+              mt: 1,
+            }}
           >
             {userDetails.phoneNumber
               ? `${t("phone")}: ${userDetails.phoneNumber}`
               : `${t("Email")}: ${userDetails.email}`}
           </Typography>
-          <Button
-            variant="contained"
-            color="error"
-            style={profileStyles.button}
-            onClick={handleSignOut}
-            sx={{ gap: 1, fontFamily: fonts.poppins }}
-          >
-            {t("signout")}
-            <Logout />
-          </Button>
-        </Box>
-      </Box>
+        </CardContent>
 
-      <Box>
-        <Paper
-          elevation={3}
+        {/* Sign Out Button */}
+        <Button
+          variant="contained"
+          color="error"
           sx={{
-            padding: "24px",
+            mt: 3,
+            width: "100%",
+            fontFamily: fonts.poppins,
             borderRadius: "12px",
-            width: "600px",
+            padding: "10px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 1,
+            backgroundImage: colors.button,
+            boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+            transition: "background 0.3s ease",
+            "&:hover": {
+              backgroundColor: colors.primary_dark,
+            },
           }}
+          onClick={handleSignOut}
         >
-          <Typography
-            gutterBottom
-            sx={{
-              color: colors.primary_dark,
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              fontSize: 30,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: 4,
-            }}
-          >
-            {t("updateDetails")}
-          </Typography>
+          {t("signout")}
+          <Logout />
+        </Button>
+      </Card>
+
+      {/* right content */}
+      <Box>
+        <Paper elevation={5} sx={{padding:'14px', borderRadius:5, width:700}}>
+          <Box>
+            <Typography
+              gutterBottom
+              sx={{
+                color: colors.primary_dark,
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 30,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 4,
+              }}
+            >
+              {t("updateDetails")}
+            </Typography>
+          </Box>
 
           <Box
             component="form"
             onSubmit={handleFormSubmit}
             sx={{ display: "flex", flexDirection: "column", gap: 4 }}
           >
-            {/* Section 1: Personal Details */}
             <Paper sx={{ padding: "14px", borderRadius: 5 }}>
               <Typography
                 sx={{
@@ -282,7 +311,6 @@ const Profile = () => {
               >
                 Personal Details
               </Typography>
-
               <Box sx={{ display: "flex", gap: 4 }}>
                 {/* Left Column */}
                 <Box
@@ -373,7 +401,6 @@ const Profile = () => {
                   />
                 </Box>
               </Box>
-
               <Box sx={{ mt: 2 }}>
                 <Typography
                   component="legend"
@@ -403,7 +430,6 @@ const Profile = () => {
               </Box>
             </Paper>
 
-            {/* Section 2: Address Details */}
             <Paper sx={{ padding: "14px", borderRadius: 5 }}>
               <Typography
                 sx={{
@@ -415,7 +441,6 @@ const Profile = () => {
               >
                 Address Details
               </Typography>
-
               <Box sx={{ display: "flex", gap: 4 }}>
                 {/* Left Column */}
                 <Box
@@ -495,7 +520,6 @@ const Profile = () => {
               </Box>
             </Paper>
 
-            {/* Submit Button */}
             <Box sx={{ display: "flex", justifyContent: "center" }}>
               <Button
                 variant="contained"
@@ -518,6 +542,306 @@ const Profile = () => {
         </Paper>
       </Box>
     </Box>
+
+    // <Box
+    //   sx={{
+    //     display: "flex",
+    //     flexDirection: "row",
+    //     alignItems: "start",
+    //     justifyContent: "space-between",
+    //     margin: 10,
+    //     // backgroundImage: "url(background.jpg)"
+    //   }}
+    // >
+    //   <Box sx={{ margin: 10 }}>
+    //     <Box
+    //       sx={{
+    //         position: "fixed",
+    //         display: "flex",
+    //         flexDirection: "column",
+    //         alignItems: "center",
+    //         // marginTop: 5,
+    //         // justifyContent: "center",
+    //       }}
+    //     >
+    //   <Box>
+    //     <Paper
+    //       elevation={3}
+    //       sx={{
+    //         padding: "24px",
+    //         borderRadius: "12px",
+    //         width: "600px",
+    //       }}
+    //     >
+    //       <Typography
+    //         gutterBottom
+    //         sx={{
+    //           color: colors.primary_dark,
+    //           fontFamily: fonts.poppins,
+    //           fontWeight: 600,
+    //           fontSize: 30,
+    //           display: "flex",
+    //           alignItems: "center",
+    //           justifyContent: "center",
+    //           marginBottom: 4,
+    //         }}
+    //       >
+    //         {t("updateDetails")}
+    //       </Typography>
+
+    //       <Box
+    //         component="form"
+    //         onSubmit={handleFormSubmit}
+    //         sx={{ display: "flex", flexDirection: "column", gap: 4 }}
+    //       >
+    //         {/* Section 1: Personal Details */}
+    //         <Paper sx={{ padding: "14px", borderRadius: 5 }}>
+    //           <Typography
+    //             sx={{
+    //               fontWeight: 600,
+    //               mb: 2,
+    //               fontFamily: fonts.poppins,
+    //               fontSize: size.subtitle,
+    //             }}
+    //           >
+    //             Personal Details
+    //           </Typography>
+
+    //           <Box sx={{ display: "flex", gap: 4 }}>
+    //             {/* Left Column */}
+    //             <Box
+    //               sx={{
+    //                 flex: 1,
+    //                 display: "flex",
+    //                 flexDirection: "column",
+    //                 gap: 3,
+    //               }}
+    //             >
+    //               <TextField
+    //                 label={t("firstname")}
+    //                 name="firstName"
+    //                 value={formData.firstName}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+
+    //               <TextField
+    //                 label={t("phone")}
+    //                 name="phoneNumber"
+    //                 value={formData.phoneNumber}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+
+    //               <TextField
+    //                 label={t("age")}
+    //                 name="age"
+    //                 type="number"
+    //                 value={formData.age}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+    //             </Box>
+
+    //             {/* Right Column */}
+    //             <Box
+    //               sx={{
+    //                 flex: 1,
+    //                 display: "flex",
+    //                 flexDirection: "column",
+    //                 gap: 3,
+    //               }}
+    //             >
+    //               <TextField
+    //                 label={t("lastname")}
+    //                 name="lastName"
+    //                 value={formData.lastName}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+
+    //               <TextField
+    //                 label={t("email")}
+    //                 name="email"
+    //                 value={formData.email}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 disabled={!userDetails.phoneNumber}
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+
+    //               <TextField
+    //                 label={t("role")}
+    //                 name="role"
+    //                 value={formData.role}
+    //                 onChange={handleInputChange}
+    //                 fullWidth
+    //                 // size="small"
+    //                 margin="dense"
+    //                 disabled
+    //                 InputProps={{ style: { borderRadius: "8px" } }}
+    //               />
+    //             </Box>
+    //           </Box>
+
+    //           <Box sx={{ mt: 2 }}>
+    //             <Typography
+    //               component="legend"
+    //               sx={{ fontFamily: fonts.poppins, color: colors.text }}
+    //             >
+    //               {t("gender")}
+    //             </Typography>
+    //             <RadioGroup
+    //               row
+    //               name="gender"
+    //               value={formData.gender}
+    //               onChange={handleInputChange}
+    //             >
+    //               <FormControlLabel
+    //                 value="female"
+    //                 control={<Radio />}
+    //                 label={t("female")}
+    //                 sx={{ color: "gray" }}
+    //               />
+    //               <FormControlLabel
+    //                 value="male"
+    //                 control={<Radio />}
+    //                 label={t("male")}
+    //                 sx={{ color: "gray" }}
+    //               />
+    //             </RadioGroup>
+    //           </Box>
+    //         </Paper>
+
+    //         {/* Section 2: Address Details */}
+    //         <Paper sx={{ padding: "14px", borderRadius: 5 }}>
+    //           <Typography
+    //             sx={{
+    //               fontWeight: 600,
+    //               mb: 2,
+    //               fontFamily: fonts.poppins,
+    //               fontSize: size.subtitle,
+    //             }}
+    //           >
+    //             Address Details
+    //           </Typography>
+
+    //           <Box sx={{ display: "flex", gap: 4 }}>
+    //             {/* Left Column */}
+    //             <Box
+    //               sx={{
+    //                 flex: 1,
+    //                 display: "flex",
+    //                 flexDirection: "column",
+    //                 gap: 3,
+    //               }}
+    //             >
+    //               <CountrySelect
+    //                 onChange={(e) => {
+    //                   setCountryid(e.id);
+    //                   setFormData((prevData) => ({
+    //                     ...prevData,
+    //                     country: e.name,
+    //                   }));
+    //                 }}
+    //                 placeHolder={t("selectCountry")}
+    //                 region={region}
+    //                 defaultValue={{ id: 101, name: "India" }}
+    //                 style={{
+    //                   borderRadius: "4px",
+    //                   fontFamily: "Roboto, sans-serif",
+    //                 }}
+    //                 name="country"
+    //                 value={formData.country}
+    //                 disabled
+    //               />
+
+    //               <CitySelect
+    //                 countryid={countryid}
+    //                 stateid={stateid}
+    //                 onChange={(e) => {
+    //                   setFormData((prevData) => ({
+    //                     ...prevData,
+    //                     tahsil: e.name,
+    //                   }));
+    //                 }}
+    //                 placeHolder={t("selectTahsil")}
+    //                 style={{
+    //                   borderRadius: "4px",
+    //                   fontFamily: "Roboto, sans-serif",
+    //                 }}
+    //                 name="tahsil"
+    //                 value={formData.tahsil}
+    //               />
+    //             </Box>
+
+    //             {/* Right Column */}
+    //             <Box
+    //               sx={{
+    //                 flex: 1,
+    //                 display: "flex",
+    //                 flexDirection: "column",
+    //                 gap: 3,
+    //               }}
+    //             >
+    //               <StateSelect
+    //                 countryid={countryid}
+    //                 onChange={(e) => {
+    //                   setstateid(e.id);
+    //                   setFormData((prevData) => ({
+    //                     ...prevData,
+    //                     state: e.name,
+    //                   }));
+    //                 }}
+    //                 placeHolder={t("selectState")}
+    //                 style={{
+    //                   borderRadius: "4px",
+    //                   fontFamily: "Roboto, sans-serif",
+    //                 }}
+    //                 name="state"
+    //                 value={formData.state}
+    //               />
+    //             </Box>
+    //           </Box>
+    //         </Paper>
+
+    //         {/* Submit Button */}
+    //         <Box sx={{ display: "flex", justifyContent: "center" }}>
+    //           <Button
+    //             variant="contained"
+    //             type="submit"
+    //             sx={{
+    //               backgroundImage: colors.button,
+    //               marginTop: 4,
+    //               color: "white",
+    //               width: "80%",
+    //               maxWidth: "300px",
+    //               fontFamily: fonts.poppins,
+    //               borderRadius: 5,
+    //             }}
+    //             onClick={handleFormSubmit}
+    //           >
+    //             {t("submit")}
+    //           </Button>
+    //         </Box>
+    //       </Box>
+    //     </Paper>
+    //   </Box>
+    // </Box>
   );
 };
 

@@ -343,13 +343,23 @@ const Home = ({
       <Box sx={{ background: colors.background3 }}>
         {/* Banner section */}
         <Box sx={{ padding: "14px", position: "relative" }}>
-          <Slider
-            {...settings}
-            autoplay={true}
-            autoplaySpeed={2000}
-            style={{
-              position: "relative",
-              zIndex: 3,
+          <Carousel
+            autoPlay={true} // Enable auto-slide
+            interval={3000} // Slide every 3 seconds
+            timeout={1000} // Smooth transition duration
+            animation="slide" // Use slide animation
+            indicators={false}
+            navButtonsAlwaysVisible
+            swipe={true} // Allow swipe gesture
+            cycleNavigation={true} // Loop the images
+            navButtonsProps={{
+              style: {
+                backgroundColor: colors.background,
+                opacity: "70%",
+                color: colors.primary_dark,
+                padding: 5,
+                marginInline: 10,
+              },
             }}
           >
             {images.map((image, index) => (
@@ -368,58 +378,12 @@ const Home = ({
                     width: "100%",
                     height: "200px",
                     objectFit: "cover",
-                    borderRadius: "30px",
-                    padding: "14px",
+                    borderRadius: "10px",
                   }}
                 />
               </Box>
             ))}
-          </Slider>
-
-          {/* CSS for better alignment */}
-          <style>
-            {`
-      .slick-prev, .slick-next {
-        z-index: 5 !important;
-        top: 50%;
-        transform: translateY(-50%);
-        position: absolute;
-        background: rgba(0, 0, 0, 0.5);
-        border-radius: 50%;
-        width: 30px; 
-        height: 30px;
-        display: flex !important;
-        justify-content: center;
-        align-items: center;
-        padding: 5px;
-      }
-
-      .slick-prev {
-        left: 20px; /* Prevent going outside */
-      }
-
-      .slick-next {
-        right: 20px; /* Prevent going outside */
-      }
-
-      .slick-dots {
-        position: absolute;
-        bottom: 15px; /* Slightly above the edge */
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 5 !important;
-      }
-
-      .slick-dots li button:before {
-        font-size: 10px;
-        color: white;
-      }
-
-      .slick-dots li.slick-active button:before {
-        color: #1976d2;
-      }
-    `}
-          </style>
+          </Carousel>
         </Box>
 
         <>
