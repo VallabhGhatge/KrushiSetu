@@ -1,0 +1,52 @@
+{
+  "krushiSetu": "कृषीसेतु",
+  "signup": "साइन अप करें",
+  "login": "लॉग इन करें",
+  "phone": "फोन नंबर",
+  "google": "गूगल",
+  "otp": "ओटीपी दर्ज करें",
+  "enterotp": "ओटीपी..",
+  "verify": "ओटीपी जांचें",
+  "or": "या",
+
+  "welcome": "आपका स्वागत है ",
+  "email": "ईमेल",
+  "signout": "साइन आउट",
+
+  "changeLanguage": "भाषा बदलें",
+
+  "updateDetails": "अपना विवरण जोड़ें",
+  "firstname": "पहला नाम",
+  "middlename": "मध्य नाम",
+  "lastname": "उपनाम",
+
+  "country": "देश",
+  "selectCountry": "देश चुनें",
+  "state": "राज्य",
+  "selectState": "राज्य चुनें",
+  "tahsil": "तहसील",
+  "selectTahsil": "तहसील चुनें",
+
+  "gender": "लिंग",
+  "male": "पुरुष",
+  "female": "महिला",
+  "others": "अन्य",
+  "role": "भूमिका",
+  "seller": "विक्रेता",
+  "buyer": "खरीददार",
+  "age": "आयु",
+  "submit": "फार्म जमा करें",
+
+  "upgrade": "अपग्रेड करें",
+
+  "dashboard": "डैशबोर्ड",
+  "search": "खोजें",
+  "list-plot": "भूखंडों की सूची",
+  "plans-pricing": "योजनाएँ और मूल्य निर्धारण",
+  "profile": "प्रोफाइल",
+  "wishlist": "इच्छा सूची",
+  "settings": "सेटिंग्स",
+  "about": "के बारे में",
+  "support": "सहायता",
+  "madeWithLove": "© कृषीसेतु द्वारा प्रेम से बनाया गया "
+}

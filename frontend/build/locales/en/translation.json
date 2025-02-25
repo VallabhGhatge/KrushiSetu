@@ -1,0 +1,60 @@
+{
+  "krushiSetu": "Krushi Setu",
+
+  "welcome": "Welcome",
+  "signup": "Sign Up With krushiSetu",
+  "login": "LogIn",
+  "phone": "Phone Number",
+  "otp": "Send OTP",
+  "enterotp": "Enter OTP",
+  "verify": "Verify",
+  "or": "Or",
+
+  "changeLanguage": "",
+
+  "welcome": "Welcome",
+  "email": "email",
+  "signout": "Sign Out",
+
+  "updateDetails": "Update your details",
+  "firstname": "First name",
+  "middlename": "Middle name",
+  "lastname": "Last name",
+
+  "country": "Country",
+  "selectCountry": "Select Country",
+  "state": "State",
+  "selectState": "Select State",
+  "tahsil": "Tehsil",
+  "selectTahsil": "Select Tehsil",
+
+  "gender": "Gender",
+  "male": "Male",
+  "female": "Female",
+  "others": "Others",
+  "role": "Role",
+  "seller": "Seller",
+  "buyer": "Buyer",
+  "age": "Age",
+  "submit": "Submit Form",
+
+  "upgrade": "Upgrade",
+
+  "dashboard": "Dashboard",
+  "search": "Search",
+  "list-plot": "List Plots",
+  "view-plot": "Manage Your Plot",
+  "list-all-plots": "Manage Plots",
+  "plans-pricing": "Plans & Pricing",
+  "profile": "Profile",
+  "wishlist": "Wishlist",
+  "settings": "Settings",
+  "about": "About",
+  "support": "Support",
+  "madeWithLove": "© Made with love by Krushi Setu",
+  "changeLanguage": "Change Language",
+
+  "listBuyers": "Buyers List",
+  "listSellers": "Sellers List",
+  "managePlans": "Manage Plans"
+}

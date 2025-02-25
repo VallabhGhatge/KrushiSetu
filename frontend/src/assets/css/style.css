@@ -1,4 +1,4 @@
-.MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation0.MuiDrawer-paper.MuiDrawer-paperAnchorLeft.MuiDrawer-paperAnchorDockedLeft.css-oc2eyy-MuiPaper-root-MuiDrawer-paper {
+/* .MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation0.MuiDrawer-paper.MuiDrawer-paperAnchorLeft.MuiDrawer-paperAnchorDockedLeft.css-oc2eyy-MuiPaper-root-MuiDrawer-paper {
   max-width: 20% !important;
 }
 
@@ -12,6 +12,10 @@ div#demo-multiple-name {
 element.style {
   padding: 0px;
 }
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root .MuiSvgIcon-root {
+  color: black !important;
+} */
+/* **********************************OLD COMMENTED STYLES ***************************************************** */
 
 /* /sidebar icons */
 /* .MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg {
@@ -25,10 +29,6 @@ element.style {
   background: "linear-gradient(to right,#49A74C, #49A74C)"!important; 
 } */
 
-.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root .MuiSvgIcon-root {
-  /* color: var(--mui-palette-action-active); */
-  color: black !important;
-}
 /* *************************************************************************************** */
 /* .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
   background: #49a74c !important;
@@ -52,7 +52,9 @@ element.style {
   color: var(--primary-color) !important;
 } */
 
-.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+/* **********************************TILL HERE***************************************************** */
+
+/* .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
   background: var(--primary-dark-color) !important;
 }
 .css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
@@ -71,7 +73,6 @@ element.style {
 
 .css-oc2eyy-MuiPaper-root-MuiDrawer-paper {
   background: linear-gradient(to right, #fffdd065, #fffdd065) !important;
-  /* background-color: var(--mui-palette-background-paper); */
 }
 
 .css-gr4hu4-MuiPaper-root-MuiAppBar-root {
@@ -102,4 +103,4 @@ element.style {
 
 .css-nl63yj {
   padding: calc(0 * var(--mui-spacing)) !important;
-}
+} */
