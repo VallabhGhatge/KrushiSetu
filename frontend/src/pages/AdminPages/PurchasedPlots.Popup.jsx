@@ -2,7 +2,12 @@ import React, { useState, useEffect } from "react";
 import { Box, Typography, Card, CardContent, Button } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
-import { Close, LocationCity, Toys } from "@mui/icons-material";
+import {
+  Close,
+  LocationCity,
+  SubdirectoryArrowRight,
+  Toys,
+} from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 
 const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
@@ -151,53 +156,69 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                 </Box>
 
                 <CardContent>
+                  <Box sx={{ marginBottom: 2 }}>
+                    <Typography
+                      sx={{
+                        fontWeight: 500,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                      }}
+                    >
+                      {plot.category.map((category, i) => {
+                        return (
+                          <>
+                            {category}
+                            {i < plot.category.length - 1 && ", "}{" "}
+                          </>
+                        );
+                      })}
+                    </Typography>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <SubdirectoryArrowRight />
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.subtitle,
+                          fontWeight: 600,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        {plot.subCategory}
+                      </Typography>
+                    </Box>
+                  </Box>
                   <Box
                     sx={{
                       display: "flex",
                       flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
+                      alignItems: "baseline",
+                      gap: 1,
                     }}
                   >
                     <Typography
                       sx={{
-                        color: colors.primary_dark,
-                        fontWeight: 600,
                         fontFamily: fonts.poppins,
-                        fontSize: size.title,
-                      }}
-                    >
-                      {plot.category.join(", ")}
-                    </Typography>
-                  </Box>
-
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: size.text,
                         fontWeight: 600,
                       }}
                     >
                       Address:
                     </Typography>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
+
                     <Typography
                       sx={{
-                        fontSize: 12,
                         fontFamily: fonts.poppins,
-                        marginLeft: 1,
+                        fontSize: size.formLabel,
                       }}
                     >
-                      {plot.state}, {plot.taluka}, {plot.village}
+                      {plot.state || "Unknown State"},{" "}
+                      {plot.taluka || "Unknown Taluka"}
                     </Typography>
                   </Box>
 
@@ -205,8 +226,10 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                     sx={{
                       display: "flex",
                       flexDirection: "row",
-                      justifyContent: "space-between",
                       alignItems: "center",
+                      justifyContent: "space-between",
+                      marginTop: 1,
+                      gap: 1,
                     }}
                   >
                     <Box
@@ -214,7 +237,6 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
-                        marginTop: 1,
                         gap: 1,
                       }}
                     >
@@ -222,54 +244,70 @@ const PurchasedPlotsPopup = ({ buyerId, isOpen, onClose }) => {
                         sx={{
                           fontWeight: 600,
                           fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
+                          fontSize: size.text,
                         }}
                       >
                         Area:
                       </Typography>
                       <Typography
                         sx={{
-                          fontSize: 12,
                           fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
                         }}
                       >
                         {plot.area || "N/A"} Ghuntas
                       </Typography>
                     </Box>
-                    <Box sx={{ marginTop: 1 }}>
+
+                    <Box>
                       <Typography
                         sx={{
-                          fontWeight: 600,
                           fontFamily: fonts.poppins,
                           color: colors.primary_dark,
-                          fontSize: 30,
+                          fontWeight: 600,
+                          fontSize: size.title,
                         }}
                       >
-                        ₹{plot.amount}
+                        ₹{plot.amount || "N/A"}
                       </Typography>
                     </Box>
                   </Box>
+                </CardContent>
 
+                <Box
+                  sx={{
+                    width: "100%", // Makes it full width
+                    display: "flex",
+                    justifyContent: "center", // Centers horizontally
+                    padding:'14px'
+                  }}
+                >
                   <Box
                     sx={{
+                      textAlign: "center",
+                      backgroundColor: "green",
+                      borderRadius: 10,
                       display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
                       justifyContent: "center",
-                      marginTop: 1,
+                      alignItems: "center",
+                      padding: "6px 16px",
+                      width: "100%", // Ensures it takes full available width
+                      maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                      boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                     }}
                   >
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.title,
                         fontWeight: 600,
+                        fontSize: size.text,
+                        color: "white",
                       }}
                     >
-                      {plot.contactNumber}
+                      {plot.contactNumber || "no phone number"}
                     </Typography>
                   </Box>
-                </CardContent>
+                </Box>
               </Card>
             ))}
           </Box>

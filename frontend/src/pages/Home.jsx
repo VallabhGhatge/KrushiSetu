@@ -195,6 +195,11 @@ const Home = ({
     setOpen(true);
   };
 
+  // useEffect(() => {
+  //   fetch(`${url}/api/images`).then((response) =>
+  //     response.json().then((data) => setImages(data))
+  //   );
+  // }, []);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
@@ -206,18 +211,13 @@ const Home = ({
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
-      if (userData?.role === "Seller") {
-        alert("Switch to a buyer role to view plot details, contact a seller.");
+      if (
+        !userData?.purchasedPlots?.some(
+          (purchasedPlot) => purchasedPlot.plotId === plotId
+        )
+      ) {
+        setOpenUpgradePopup(true);
         return;
-      } else {
-        if (
-          !userData?.purchasedPlots?.some(
-            (purchasedPlot) => purchasedPlot.plotId === plotId
-          )
-        ) {
-          setOpenUpgradePopup(true);
-          return;
-        }
       }
     }
 
@@ -249,8 +249,7 @@ const Home = ({
     setOpen(false);
   };
   useEffect(() => {
-    // fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
-    fetch(`${url}/api/get-banner-images`).then((response) =>
+    fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
       response.json().then((data) => setImages(data))
     );
   }, []);
@@ -322,28 +321,48 @@ const Home = ({
       )}
       <Box sx={{ background: colors.background3 }}>
         {/* Banner section */}
-        <Box sx={{ paddingTop: "14px" }}>
-          <Slider {...settings} autoplay={true} autoplaySpeed={2000}>
+        <Box sx={{ padding: "14px", position: "relative" }}>
+          <Carousel
+            autoPlay={true} // Enable auto-slide
+            interval={3000} // Slide every 3 seconds
+            timeout={1000} // Smooth transition duration
+            animation="slide" // Use slide animation
+            indicators={false}
+            navButtonsAlwaysVisible
+            swipe={true} // Allow swipe gesture
+            cycleNavigation={true} // Loop the images
+            navButtonsProps={{
+              style: {
+                backgroundColor: colors.background,
+                opacity: "70%",
+                color: colors.primary_dark,
+                padding: 5,
+                marginInline: 10,
+              },
+            }}
+          >
             {images.map((image, index) => (
               <Box
                 key={index}
-                sx={{ display: "flex", justifyContent: "center" }}
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  position: "relative",
+                }}
               >
                 <img
-                  // src={`http://localhost:5000/${image.url}`}
-                  src={`${url}/${image.url}`}
+                  src={`http://localhost:5000/${image.url}`}
                   alt={image.name}
                   style={{
                     width: "100%",
                     height: "200px",
                     objectFit: "cover",
-                    borderRadius: "30px",
-                    padding: "14px",
+                    borderRadius: "10px",
                   }}
                 />
               </Box>
             ))}
-          </Slider>
+          </Carousel>
         </Box>
 
         <>
@@ -695,14 +714,39 @@ const Home = ({
                       {userData?.purchasedPlots?.some(
                         (purchasedPlot) => purchasedPlot.plotId === plot._id
                       ) ? (
-                        <Typography
+                        <Box
                           sx={{
-                            fontFamily: fonts.poppins,
-                            fontSize: size.title,
+                            width: "100%", // Makes it full width
+                            display: "flex",
+                            justifyContent: "center", // Centers horizontally
                           }}
                         >
-                          {plot.contactNumber || "no phone number"}
-                        </Typography>
+                          <Box
+                            sx={{
+                              textAlign: "center",
+                              backgroundColor: "green",
+                              borderRadius: 10,
+                              display: "flex",
+                              justifyContent: "center",
+                              alignItems: "center",
+                              padding: "6px 16px",
+                              width: "100%", // Ensures it takes full available width
+                              maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                            }}
+                          >
+                            <Typography
+                              sx={{
+                                fontFamily: fonts.poppins,
+                                fontWeight: 600,
+                                fontSize: size.text,
+                                color: "white",
+                              }}
+                            >
+                              {plot.contactNumber || "no phone number"}
+                            </Typography>
+                          </Box>
+                        </Box>
                       ) : (
                         <Button
                           variant="contained"
@@ -1542,23 +1586,17 @@ const Home = ({
                 cursor: "pointer",
               }}
             />
-            <a
-              href="https://www.instagram.com/krushi.setu/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="img1"
-                src="instagram.jpg"
-                alt="Instagram Logo"
-                style={{
-                  width: 35,
-                  height: 35,
-                  borderRadius: 14,
-                  cursor: "pointer",
-                }}
-              />
-            </a>
+            <img
+              className="img1"
+              src="instagram.jpg"
+              alt="logo"
+              style={{
+                width: 35,
+                height: 35,
+                borderRadius: 14,
+                cursor: "pointer",
+              }}
+            />
             <img
               className="img1"
               src="linkedin.jpg"

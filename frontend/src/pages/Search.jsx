@@ -332,6 +332,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   const handleCancel = () => {
     setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
+    handleClearFilter();
   };
   useEffect(() => {
     // ***********************Local Server***********************
@@ -796,87 +797,99 @@ const Search = ({ userData, keyword, setUserData }) => {
             gap: 2,
           }}
         >
-          <Popper
+          <Box
             sx={{
-              zIndex: 1300,
-              width: "600px",
+              position: "relative",
             }}
-            open={open}
-            anchorEl={anchorEl}
-            placement={placement}
-            transition
           >
-            {({ TransitionProps }) => (
-              <Fade {...TransitionProps} timeout={300}>
-                <Paper
-                  elevation={10}
-                  sx={{
-                    borderRadius: "16px",
-                    backgroundColor: "#ffffff",
-                    boxShadow: "0px 8px 24px rgba(0, 0, 0, 0.1)",
-                    p: 3,
-                    width: "100%",
-                  }}
-                >
-                  {/* Header: Cancel & Reset */}
-                  <Box
+            {open && (
+              <Box
+                sx={{
+                  position: "fixed",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  backgroundColor: "rgba(0, 0, 0, 0.4)", // Gray backdrop
+                  zIndex: 1299,
+                }}
+              />
+            )}
+            <Popper
+              sx={{
+                zIndex: 1300,
+                width: "700px",
+              }}
+              open={open}
+              anchorEl={anchorEl}
+              placement={placement}
+              transition
+            >
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={300}>
+                  <Paper
+                    elevation={10}
                     sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      mb: 3,
+                      borderRadius: "20px",
+                      backgroundColor: "#ffffff",
+                      boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
+                      p: 4,
+                      width: "100%",
                     }}
                   >
-                    <Typography
-                      onClick={handleCancel}
-                      sx={{
-                        cursor: "pointer",
-                        fontWeight: 600,
-                        color: "#FF4D4D",
-                        transition: "all 0.3s",
-                        "&:hover": {
-                          color: "#D32F2F",
-                          transform: "scale(1.05)",
-                        },
-                      }}
-                    >
-                      ✖ Cancel
-                    </Typography>
-                    <Typography
-                      onClick={handleClearFilter}
-                      sx={{
-                        cursor: "pointer",
-                        fontWeight: 600,
-                        color: "#1976D2",
-                        transition: "all 0.3s",
-                        "&:hover": {
-                          color: "#1565C0",
-                          transform: "scale(1.05)",
-                        },
-                      }}
-                    >
-                      🔄 Reset
-                    </Typography>
-                  </Box>
-
-                  <Divider sx={{ mb: 3 }} />
-
-                  {/* Filter Section with Grid Layout */}
-                  <Box sx={{ display: "flex", gap: 3 }}>
-                    {/* Left Column */}
+                    {/* Header: Cancel & Reset */}
                     <Box
                       sx={{
                         display: "flex",
-                        flexDirection: "column",
-                        flex: 1,
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        mb: 3,
                       }}
                     >
-                      {/* Select State */}
-                      <FormControl
-                        size="small"
-                        fullWidth
-                        sx={{ marginBottom: 2 }}
+                      <Typography
+                        onClick={handleCancel}
+                        sx={{
+                          cursor: "pointer",
+                          fontWeight: 600,
+                          color: "#FF4D4D",
+                          transition: "all 0.3s",
+                          "&:hover": {
+                            color: "#D32F2F",
+                            transform: "scale(1.05)",
+                          },
+                        }}
                       >
+                        ✖ Cancel
+                      </Typography>
+                      <Typography
+                        onClick={handleClearFilter}
+                        sx={{
+                          cursor: "pointer",
+                          fontWeight: 600,
+                          color: "#1976D2",
+                          transition: "all 0.3s",
+                          "&:hover": {
+                            color: "#1565C0",
+                            transform: "scale(1.05)",
+                          },
+                        }}
+                      >
+                        🔄 Reset
+                      </Typography>
+                    </Box>
+
+                    <Divider sx={{ mb: 3 }} />
+
+                    {/* Filter Section Grid Layout */}
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: "1fr 1fr",
+                        gap: 3,
+                      }}
+                    >
+                      {/* State */}
+                      <FormControl size="small" fullWidth>
                         <Typography
                           sx={{
                             fontWeight: 500,
@@ -900,13 +913,9 @@ const Search = ({ userData, keyword, setUserData }) => {
                         />
                       </FormControl>
 
-                      {/* Select Taluka */}
+                      {/* Taluka */}
                       {displayCity && (
-                        <FormControl
-                          size="small"
-                          fullWidth
-                          sx={{ marginBottom: 2 }}
-                        >
+                        <FormControl size="small" fullWidth>
                           <Typography
                             sx={{
                               fontWeight: 500,
@@ -929,22 +938,9 @@ const Search = ({ userData, keyword, setUserData }) => {
                           />
                         </FormControl>
                       )}
-                    </Box>
 
-                    {/* Right Column */}
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        flex: 1,
-                      }}
-                    >
                       {/* Category */}
-                      <FormControl
-                        size="small"
-                        fullWidth
-                        sx={{ marginBottom: 2 }}
-                      >
+                      <FormControl size="small" fullWidth>
                         <Typography
                           sx={{
                             fontWeight: 500,
@@ -975,11 +971,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
                       {/* Sub Category */}
                       {displayCat && (
-                        <FormControl
-                          size="small"
-                          fullWidth
-                          sx={{ marginBottom: 2 }}
-                        >
+                        <FormControl size="small" fullWidth>
                           <Typography
                             sx={{
                               fontWeight: 500,
@@ -1005,61 +997,65 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </FormControl>
                       )}
                     </Box>
-                  </Box>
 
-                  {/* Sort By */}
-                  <Box sx={{ gridColumn: "span 2" }}>
-                    <Typography
-                      sx={{
-                        fontWeight: 500,
-                        color: colors.text,
-                        mb: 1,
-                        fontFamily: fonts.poppins,
-                      }}
+                    {/* Sort By Section */}
+                    <Box sx={{ mt: 3 }}>
+                      <Typography
+                        sx={{
+                          fontWeight: 500,
+                          color: colors.text,
+                          mb: 1,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        Sort By
+                      </Typography>
+                      <FormControl size="small" fullWidth>
+                        <Select value={sortBy} onChange={handleSort}>
+                          <MenuItem value={""}>Default</MenuItem>
+                          <MenuItem value={"area"}>
+                            📏 Area: Low To High
+                          </MenuItem>
+                          <MenuItem value={"-area"}>
+                            📏 Area: High To Low
+                          </MenuItem>
+                          <MenuItem value={"amount"}>
+                            💰 Amount: Low To High
+                          </MenuItem>
+                          <MenuItem value={"-amount"}>
+                            💰 Amount: High To Low
+                          </MenuItem>
+                        </Select>
+                      </FormControl>
+                    </Box>
+
+                    {/* Show Results Button */}
+                    <Box
+                      sx={{ display: "flex", justifyContent: "center", mt: 4 }}
                     >
-                      Sort By
-                    </Typography>
-                    <FormControl size="small" fullWidth>
-                      <Select value={sortBy} onChange={handleSort}>
-                        <MenuItem value={""}>Default</MenuItem>
-                        <MenuItem value={"area"}>📏 Area: Low To High</MenuItem>
-                        <MenuItem value={"-area"}>
-                          📏 Area: High To Low
-                        </MenuItem>
-                        <MenuItem value={"amount"}>
-                          💰 Amount: Low To High
-                        </MenuItem>
-                        <MenuItem value={"-amount"}>
-                          💰 Amount: High To Low
-                        </MenuItem>
-                      </Select>
-                    </FormControl>
-                  </Box>
-
-                  {/* Show Results Button */}
-                  <Box
-                    sx={{ display: "flex", justifyContent: "center", mt: 4 }}
-                  >
-                    <Button
-                      variant="contained"
-                      size="large"
-                      sx={{
-                        fontWeight: 600,
-                        backgroundImage: colors.button,
-                        width: "100%",
-                        borderRadius: "30px",
-                        fontFamily: fonts.poppins,
-                      }}
-                      onClick={handleShowResult}
-                    >
-                      Show Results
-                    </Button>
-                  </Box>
-                </Paper>
-              </Fade>
-            )}
-          </Popper>
-
+                      <Button
+                        variant="contained"
+                        size="large"
+                        sx={{
+                          fontWeight: 600,
+                          backgroundImage: colors.button,
+                          width: "100%",
+                          borderRadius: "30px",
+                          fontFamily: fonts.poppins,
+                        }}
+                        onClick={() => {
+                          handleShowResult();
+                          setOpen(false);
+                        }}
+                      >
+                        Show Results
+                      </Button>
+                    </Box>
+                  </Paper>
+                </Fade>
+              )}
+            </Popper>
+          </Box>
           <Grid container sx={{ justifyContent: "center" }}>
             <Grid item>
               <Box
@@ -1101,6 +1097,9 @@ const Search = ({ userData, keyword, setUserData }) => {
               borderRadius: "30px",
               background: colors.background,
               boxShadow: 10,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
             }}
           >
             <Box sx={{ position: "relative" }}>
@@ -1159,6 +1158,38 @@ const Search = ({ userData, keyword, setUserData }) => {
                   }}
                 />
               )}
+
+              <Box
+                sx={{
+                  position: "absolute",
+                  zIndex: 10,
+                  top: 15,
+                  right: 15,
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  padding: 1,
+                }}
+              >
+                {isBuyer && (
+                  <Button
+                    onClick={() => handleWishlist(plot._id)}
+                    sx={{
+                      minWidth: 0,
+                      padding: 0.4,
+                      background: colors.primary_light,
+                      borderRadius: 5,
+                      opacity: "90%",
+                    }}
+                  >
+                    {wishlist?.includes(plot._id) ? (
+                      <Favorite sx={{ color: "#C91A1A", fontSize: 25 }} /> // Red if plot is in wishlist
+                    ) : (
+                      <FavoriteBorder sx={{ color: "black", fontSize: 25 }} /> // Green if plot is not in wishlist
+                    )}
+                  </Button>
+                )}
+              </Box>
             </Box>
 
             <Box
@@ -1186,19 +1217,6 @@ const Search = ({ userData, keyword, setUserData }) => {
                   // hour12: true,
                 })}
               </Typography>
-
-              {isBuyer && (
-                <Button
-                  onClick={() => handleWishlist(plot._id)}
-                  sx={{ minWidth: 0, padding: 0.5 }}
-                >
-                  {wishlist?.includes(plot._id) ? (
-                    <Favorite sx={{ color: "red" }} /> // Red if plot is in wishlist
-                  ) : (
-                    <FavoriteBorder sx={{ color: "green" }} /> // Green if plot is not in wishlist
-                  )}
-                </Button>
-              )}
 
               {/* {isSeller ? (
                 <FormControlLabel
@@ -1230,21 +1248,12 @@ const Search = ({ userData, keyword, setUserData }) => {
 
             <Box>
               <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column ",
-                    // alignItems: "center",
-                    justifyContent: "flex-start",
-                    marginBottom: 2,
-                  }}
-                >
+                <Box sx={{ marginBottom: 2 }}>
                   <Typography
                     sx={{
-                      color: colors.primary_dark,
-                      fontWeight: 600,
+                      fontWeight: 500,
                       fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
+                      fontSize: size.label,
                     }}
                   >
                     {plot.category.map((category, i) => {
@@ -1256,7 +1265,6 @@ const Search = ({ userData, keyword, setUserData }) => {
                       );
                     })}
                   </Typography>
-
                   <Box
                     sx={{
                       display: "flex",
@@ -1268,19 +1276,20 @@ const Search = ({ userData, keyword, setUserData }) => {
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: size.subtitle,
+                        fontWeight: 600,
+                        color: colors.primary_dark,
                       }}
                     >
                       {plot.subCategory}
                     </Typography>
                   </Box>
                 </Box>
-
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    alignItems: "center",
+                    alignItems: "baseline",
                     gap: 1,
                   }}
                 >
@@ -1421,14 +1430,39 @@ const Search = ({ userData, keyword, setUserData }) => {
                 {userData?.purchasedPlots?.some(
                   (purchasedPlot) => purchasedPlot.plotId === plot._id
                 ) ? (
-                  <Typography
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.title,
+                      width: "100%", // Makes it full width
+                      display: "flex",
+                      justifyContent: "center", // Centers horizontally
                     }}
                   >
-                    {plot.contactNumber || "no phone number"}
-                  </Typography>
+                    <Box
+                      sx={{
+                        textAlign: "center",
+                        backgroundColor: "green",
+                        borderRadius: 10,
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        padding: "6px 16px",
+                        width: "100%", // Ensures it takes full available width
+                        maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.text,
+                          color: "white",
+                        }}
+                      >
+                        {plot.contactNumber || "no phone number"}
+                      </Typography>
+                    </Box>
+                  </Box>
                 ) : (
                   <Button
                     variant="contained"

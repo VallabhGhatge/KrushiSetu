@@ -15,6 +15,7 @@ import {
   TableCell,
   TableBody,
   TableContainer,
+  Tooltip,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { colors, fonts, size } from "../../ColorFont/color";
@@ -337,18 +338,24 @@ const ListSellers = () => {
                     </TableCell>
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
+                        <Tooltip title='Edit'>
                         <Edit
                           sx={{ color: colors.primary_dark }}
                           onClick={() => handleEditHrsClick(seller._id)}
                         />
+                        </Tooltip>
+                        <Tooltip title='Added Plots'>
                         <Visibility
                           sx={{ color: colors.primary_dark }}
                           onClick={() => handleViewPlots(seller._id)}
                         />
+                        </Tooltip>
+                        <Tooltip title='Plan History'>
                         <History
                           sx={{ color: colors.primary_dark }}
                           onClick={() => handleViewPlansHistory(seller._id)}
                         />
+                        </Tooltip>
                       </Box>
                     </TableCell>
                   </TableRow>
