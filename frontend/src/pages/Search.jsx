@@ -25,6 +25,8 @@ import {
   Divider,
   Popper,
   Fade,
+  DialogContent,
+  Dialog,
 } from "@mui/material";
 import ContactPopup from "../components/ViewDetails";
 import SearchIcon from "@mui/icons-material/Search";
@@ -48,6 +50,7 @@ import {
 import EditPlot from "./EditPlot";
 import Backdrop from "@mui/material/Backdrop";
 import { url } from "../ConstUrl/Url";
+import SignUp from "../auth/SignUp";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 const ITEM_HEIGHT = 48;
@@ -104,7 +107,7 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [contactPopupClosed, setContactPopupClosed] = useState(false);
   const [openContactModal, setOpenContactModal] = useState(false);
   const [contactNumber, setContactNumber] = useState("");
-
+  const [openLogin, setOpenLogin] = useState(false);
   const ContactModal = ({ open, onClose, contactNumber }) => {
     return (
       <Modal
@@ -393,13 +396,23 @@ const Search = ({ userData, keyword, setUserData }) => {
       })
       .catch((error) => console.error(error));
   };
-
+  const handleCloseLogin = () => {
+    setOpenLogin(false);
+  };
+  const handleOpen = () => {
+    setOpenLogin(true);
+  };
+  useEffect(() => {
+    if (userData) {
+      handleCloseLogin();
+    }
+  }, [userId]);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
 
     if (!userData) {
-      alert("Please login to view plot details.");
+      handleOpen();
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
@@ -1434,6 +1447,47 @@ const Search = ({ userData, keyword, setUserData }) => {
             </Box>
           </Card>
         ))}
+        <Dialog
+          open={openLogin}
+          onClose={handleCloseLogin}
+          fullWidth
+          maxWidth={false}
+          PaperProps={{
+            sx: {
+              width: "65%",
+              maxWidth: "none",
+              margin: "auto",
+              overflow: "hidden",
+              borderRadius: 5,
+            },
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+              marginBottom: 5,
+            }}
+          >
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 30,
+                color: colors.primary_dark,
+              }}
+            >
+              SignUp into KrushiSetu
+            </Typography>
+          </Box>
+          <DialogContent sx={{ overflow: "hidden" }}>
+            <SignUp onClose={handleCloseLogin} />{" "}
+            {/* Render Signup inside popup */}
+          </DialogContent>
+        </Dialog>
         <ContactPopup
           open={openPopup}
           onClose={handleCloseContact}

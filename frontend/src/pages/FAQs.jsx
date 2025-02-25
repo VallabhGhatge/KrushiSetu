@@ -128,16 +128,36 @@ const FAQs = () => {
             textAlign: "center",
           }}
         >
-          <Box sx={{display:'flex', flexDirection:'row', justifyContent:'center', alignItems:'center', marginBottom:1 }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginBottom: 1,
+            }}
+          >
             <ContactSupportIcon sx={{ marginRight: 1 }} />
-            <Typography sx={{ fontWeight: 600, fontFamily:fonts.poppins, fontSize:size.label}}>
+            <Typography
+              sx={{
+                fontWeight: 600,
+                fontFamily: fonts.poppins,
+                fontSize: size.label,
+              }}
+            >
               Need More Help?
             </Typography>
           </Box>
 
-          <Typography sx={{fontFamily:fonts.poppins,fontSize:size.formLabel}}>
-            Contact us at <strong style={{color:colors.primary_dark}}>krushisetu@gmail.com</strong> or call us at{" "}
-            <strong style={{color:colors.primary_dark}}>7040180680</strong>.
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+          >
+            Contact us at{" "}
+            <strong style={{ color: colors.primary_dark }}>
+              krushisetu@gmail.com
+            </strong>{" "}
+            or call us at{" "}
+            <strong style={{ color: colors.primary_dark }}>7040180680</strong>.
           </Typography>
         </Box>
       </Paper>

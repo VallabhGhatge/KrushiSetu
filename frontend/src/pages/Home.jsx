@@ -20,6 +20,8 @@ import {
   Stack,
   Rating,
   Modal,
+  Dialog,
+  DialogContent,
 } from "@mui/material";
 import {
   Close,
@@ -43,6 +45,7 @@ import { Navigate, Router, useNavigate } from "react-router-dom";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import { router } from "react-router-dom";
 import SearchBar from "./SearchBar";
+import SignUp from "../auth/SignUp";
 const testimonials = [
   {
     name: "Vallabh Ghatge",
@@ -103,7 +106,7 @@ const Home = ({
   const activePage = useActivePage();
   const [ViewedPlots, setViewedPlots] = useState(null);
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
-
+  const [open, setOpen] = useState(false);
   const value = 5;
 
   useEffect(() => {
@@ -168,6 +171,9 @@ const Home = ({
     ],
   };
   useEffect(() => {
+    if (userData) {
+      handleClose();
+    }
     fetchViewedPlots();
   }, [userId]);
   const fetchViewedPlots = () => {
@@ -185,13 +191,18 @@ const Home = ({
   };
 
   const styleHover = {};
+  const handleOpen = () => {
+    setOpen(true);
+  };
 
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     const plotId = plot?._id;
 
     if (!userData) {
-      alert("Please login to view plot details.");
+      // alert("Please login to view plot details.");
+      handleOpen();
+
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
@@ -234,7 +245,9 @@ const Home = ({
       })
       .catch((error) => console.error(error));
   };
-
+  const handleClose = () => {
+    setOpen(false);
+  };
   useEffect(() => {
     // fetch(`http://localhost:5000/api/get-banner-images`).then((response) =>
     fetch(`${url}/api/get-banner-images`).then((response) =>
@@ -709,6 +722,47 @@ const Home = ({
                 </Card>
               ))}
             </Box>
+            <Dialog
+              open={open}
+              onClose={handleClose}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: {
+                  width: "65%",
+                  maxWidth: "none",
+                  margin: "auto",
+                  overflow: "hidden",
+                  borderRadius: 5,
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: 5,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    fontSize: 30,
+                    color: colors.primary_dark,
+                  }}
+                >
+                  SignUp into KrushiSetu
+                </Typography>
+              </Box>
+              <DialogContent sx={{ overflow: "hidden" }}>
+                <SignUp onClose={handleClose} />{" "}
+                {/* Render Signup inside popup */}
+              </DialogContent>
+            </Dialog>
             <ContactPopup
               open={openPopup}
               onClose={() => setOpenPopup(false)}

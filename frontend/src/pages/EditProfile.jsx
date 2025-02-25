@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from "react";
-import { TextField, Button, Box, Typography, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
+import {
+  TextField,
+  Button,
+  Box,
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
 const EditProfile = ({ userData, closeModal, open, handleClose }) => {
   const navigate = useNavigate();
+  const [edited, setEdited] = useState(false);
 
   const [formData, setFormData] = useState({
     firstName: userData.firstName || "",
@@ -51,6 +61,8 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
 
       if (response.ok) {
         alert(data.message);
+        setEdited(true); // Set edited to true after successful update
+
         closeModal();
       } else {
         alert("Error updating profile: " + data.message);
@@ -62,43 +74,162 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
       setLoading(false);
     }
   };
+  useEffect(() => {
+    if (edited) {
+      // Re-render the page or perform any other action you want
+      navigate(0); // This will re-render the current page
+      setEdited(false);
+    }
+  }, [edited, navigate]);
 
   return (
     <Dialog open={true} onClose={handleClose} maxWidth="sm" fullWidth>
-    <DialogTitle sx={{ fontFamily: fonts.poppins, fontWeight: 600, color: colors.primary_dark, textAlign: "center" }}>
-      Edit Your Profile
-    </DialogTitle>
+      <DialogTitle
+        sx={{
+          fontFamily: fonts.poppins,
+          fontWeight: 600,
+          color: colors.primary_dark,
+          textAlign: "center",
+        }}
+      >
+        Edit Your Profile
+      </DialogTitle>
 
-    <DialogContent>
-      <Box component="form" onSubmit={handleSubmit} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 2 }}>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}>
-            <TextField label="First Name" name="firstName" value={formData.firstName} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Last Name" name="lastName" value={formData.lastName} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Gender" name="gender" value={formData.gender} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Age" name="age" type="number" value={formData.age} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Email" name="email" type="email" value={formData.email} onChange={handleChange} fullWidth required size="small" />
-          </Box>
+      <DialogContent>
+        <Box
+          component="form"
+          onSubmit={handleSubmit}
+          sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              gap: 2,
+            }}
+          >
+            <Box
+              sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}
+            >
+              <TextField
+                label="First Name"
+                name="firstName"
+                value={formData.firstName}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Last Name"
+                name="lastName"
+                value={formData.lastName}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Gender"
+                name="gender"
+                value={formData.gender}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Age"
+                name="age"
+                type="number"
+                value={formData.age}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Email"
+                name="email"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+            </Box>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}>
-            <TextField label="Phone Number" name="phoneNumber" type="tel" value={formData.phoneNumber} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Country" name="country" value={formData.country} onChange={handleChange} fullWidth required size="small" disabled />
-            <TextField label="State" name="state" value={formData.state} onChange={handleChange} fullWidth required size="small" />
-            <TextField label="Tahsil" name="tahsil" value={formData.tahsil} onChange={handleChange} fullWidth required size="small" />
+            <Box
+              sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}
+            >
+              <TextField
+                label="Phone Number"
+                name="phoneNumber"
+                type="tel"
+                value={formData.phoneNumber}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Country"
+                name="country"
+                value={formData.country}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+                disabled
+              />
+              <TextField
+                label="State"
+                name="state"
+                value={formData.state}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+              <TextField
+                label="Tahsil"
+                name="tahsil"
+                value={formData.tahsil}
+                onChange={handleChange}
+                fullWidth
+                required
+                size="small"
+              />
+            </Box>
           </Box>
         </Box>
-      </Box>
-    </DialogContent>
+      </DialogContent>
 
-    <DialogActions sx={{ padding: "16px", justifyContent: "space-between" }}>
-      <Button variant="contained" onClick={handleClose} size="small" sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}>
-        Cancel
-      </Button>
-      <Button variant="contained" size="small" disabled={loading} sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button, textTransform: "none" }} onClick={handleSubmit}>
-        {loading ? "Updating..." : "Save Changes"}
-      </Button>
-    </DialogActions>
-  </Dialog>
+      <DialogActions sx={{ padding: "16px", justifyContent: "space-between" }}>
+        <Button
+          variant="contained"
+          onClick={handleClose}
+          size="small"
+          sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+        >
+          Cancel
+        </Button>
+        <Button
+          variant="contained"
+          size="small"
+          disabled={loading}
+          sx={{
+            fontFamily: fonts.poppins,
+            backgroundImage: colors.button,
+            textTransform: "none",
+          }}
+          onClick={handleSubmit}
+        >
+          {loading ? "Updating..." : "Save Changes"}
+        </Button>
+      </DialogActions>
+    </Dialog>
   );
 };
 

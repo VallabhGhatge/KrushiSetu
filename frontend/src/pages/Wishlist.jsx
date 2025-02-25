@@ -37,11 +37,13 @@ const Wishlist = ({ userData, setUserData, role }) => {
   const [toastMessage, setToastMessage] = useState("");
   const [isContactPopClose, setIsContactPopClose] = useState(false);
   const [purchasedPlots, setPurchasedPlots] = useState(null);
-
+  const [page, setPage] = useState("");
+  const [sortby, setSortby] = useState("");
   console.log("userId:", userId);
 
   useEffect(() => {
     if (userId) {
+      // fetch(`${url}/api/wishlist/${userId}?page=${page}&sortby=${sortby}`)
       fetch(`${url}/api/wishlist/${userId}`)
         .then((response) => response.json())
         .then((data) => {

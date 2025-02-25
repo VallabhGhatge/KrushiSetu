@@ -62,10 +62,19 @@ body {
   }
 }
 
-
 /*CSS Manual*/
 .stsearch-box input {
-  border: 0px!important;
+  border: 0px !important;
 }
 
-
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+  background: var(--primary-dark-color) !important;
+}
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
+  .MuiTypography-root {
+  color: white !important;
+}
+.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
+  .MuiSvgIcon-root {
+  color: #ffffff !important;
+}
