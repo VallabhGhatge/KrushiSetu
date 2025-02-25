@@ -251,95 +251,67 @@ const ListBuyers = (userData) => {
               gap: 2,
             }}
           >
-            <TableContainer component={Paper} elevation={2} sx={{borderRadius:4}} >
+            <TableContainer
+              component={Paper}
+              elevation={2}
+              sx={{ borderRadius: 4 }}
+            >
               <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Profile
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Name
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Email
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Contact
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Address
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    No Of Contacts
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Actions
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {buyers.map((buyer, index) => (
-                  <TableRow key={index}>
-                    <TableCell>
-                      <Avatar>{buyer.firstName[0]}</Avatar>
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Profile
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {buyer.firstName} {buyer.lastName}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Name
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {buyer.email}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Email
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {buyer.phoneNumber}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Contact
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {buyer.state}, {buyer.country}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Address
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {buyer.noOfContacts}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      No Of Contacts
                     </TableCell>
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
@@ -364,11 +336,50 @@ const ListBuyers = (userData) => {
                       </Box>
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHead>
+                <TableBody>
+                  {buyers.map((buyer, index) => (
+                    <TableRow key={index}>
+                      <TableCell>
+                        <Avatar>{buyer.firstName[0]}</Avatar>
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {buyer.firstName} {buyer.lastName}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {buyer.email}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {buyer.phoneNumber}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {buyer.state}, {buyer.country}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {buyer.noOfContacts}
+                      </TableCell>
+                      <TableCell>
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                          <Edit
+                            onClick={() => handleEditBuyer(buyer)}
+                            sx={{ color: colors.primary_dark }}
+                          />
+                          <Visibility
+                            onClick={() => handleViewPurchasedPlots(buyer._id)}
+                            sx={{ color: colors.primary_dark }}
+                          />
+                          <CardMembership
+                            onClick={() => handleViewPurchasedPlans(buyer._id)}
+                            sx={{ color: colors.primary_dark }}
+                          />
+                        </Box>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </TableContainer>
-            
+
             <Box>
               <Dialog open={isOpen} onClose={() => setIsOpen(false)}>
                 <DialogTitle

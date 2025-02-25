@@ -57,7 +57,7 @@ const Profile = ({ userData }) => {
     fetchPurchasedPlans();
 
     setIsModalClosed(false);
-  }, [userData, isModalClosed]);
+  }, [userData, isModalClosed, showEditModal]);
 
   const handleSignOut = async () => {
     try {

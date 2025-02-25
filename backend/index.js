@@ -210,75 +210,75 @@ app.get("/api/wishlist/count/:userId", async (req, res) => {
 });
 
 // API to fetch user's wishlist
-// app.get("/api/wishlist/:userId", async (req, res) => {
-//   const { userId } = req.params;
-
-//   try {
-//     const user = await User.findById(userId).populate("wishlist");
-//     if (!user) {
-//       return res.status(404).json({ message: "User  not found" });
-//     }
-
-//     res.status(200).json({ wishlist: user.wishlist });
-//   } catch (error) {
-//     res.status(500).json({ message: "Error fetching wishlist", error });
-//   }
-// });
 app.get("/api/wishlist/:userId", async (req, res) => {
-  const { userId, page } = req.params;
-  const { sortby } = req.query;
-  const limit = 6;
-  const intPage = parseInt(page);
-  const startIndex = (intPage - 1) * limit;
-  const endIndex = intPage * limit;
+  const { userId } = req.params;
 
   try {
     const user = await User.findById(userId).populate("wishlist");
     if (!user) {
       return res.status(404).json({ message: "User  not found" });
     }
-    let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
-    if (sortby) {
-      if (sortby.startsWith("-")) {
-        const field = sortby.slice(1);
-        sorting = { [field]: -1 };
-      } else {
-        sorting = { [sortby]: 1 };
-      }
-    }
-    const plots = await Plot.find(query)
-      .skip(startIndex) // Pagination: Skip to the starting index
-      .limit(limit); // Pagination: Limit the number of results
 
-    const totalPlot = await Plot.countDocuments(query);
-    const result = {
-      totalPlot,
-      plotsPerPage: limit,
-      pageCount: Math.ceil(totalPlot / limit),
-      paginatedPlots: plots,
-    };
-
-    // Add next page information if applicable
-    if (endIndex < totalPlot) {
-      result.next = {
-        page: intPage + 1,
-      };
-    }
-
-    // Add previous page information if applicable
-    if (startIndex > 0) {
-      result.prev = {
-        page: intPage - 1,
-        limit,
-      };
-    }
-
-    // res.status(200).json({ wishlist: user.wishlist });
-    res.status(200).json(result);
+    res.status(200).json({ wishlist: user.wishlist });
   } catch (error) {
     res.status(500).json({ message: "Error fetching wishlist", error });
   }
 });
+// app.get("/api/wishlist/:userId", async (req, res) => {
+//   const { userId, page } = req.params;
+//   const { sortby } = req.query;
+//   const limit = 6;
+//   const intPage = parseInt(page);
+//   const startIndex = (intPage - 1) * limit;
+//   const endIndex = intPage * limit;
+
+//   try {
+//     const user = await User.findById(userId).populate("wishlist");
+//     if (!user) {
+//       return res.status(404).json({ message: "User  not found" });
+//     }
+//     let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+//     if (sortby) {
+//       if (sortby.startsWith("-")) {
+//         const field = sortby.slice(1);
+//         sorting = { [field]: -1 };
+//       } else {
+//         sorting = { [sortby]: 1 };
+//       }
+//     }
+//     const plots = await Plot.find(query)
+//       .skip(startIndex) // Pagination: Skip to the starting index
+//       .limit(limit); // Pagination: Limit the number of results
+
+//     const totalPlot = await Plot.countDocuments(query);
+//     const result = {
+//       totalPlot,
+//       plotsPerPage: limit,
+//       pageCount: Math.ceil(totalPlot / limit),
+//       paginatedPlots: plots,
+//     };
+
+//     // Add next page information if applicable
+//     if (endIndex < totalPlot) {
+//       result.next = {
+//         page: intPage + 1,
+//       };
+//     }
+
+//     // Add previous page information if applicable
+//     if (startIndex > 0) {
+//       result.prev = {
+//         page: intPage - 1,
+//         limit,
+//       };
+//     }
+
+//     // res.status(200).json({ wishlist: user.wishlist });
+//     res.status(200).json(result);
+//   } catch (error) {
+//     res.status(500).json({ message: "Error fetching wishlist", error });
+//   }
+// });
 
 app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
   const { userId, plotId } = req.params;

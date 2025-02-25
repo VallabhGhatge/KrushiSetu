@@ -5,6 +5,8 @@ import {
   Box,
   Checkbox,
   CircularProgress,
+  Dialog,
+  DialogContent,
   Divider,
   Fade,
   FormControl,
@@ -58,6 +60,7 @@ import EditPlot from "./EditPlot";
 import { Link } from "react-router-dom";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { admin, url } from "../ConstUrl/Url";
+import SignUp from "../auth/SignUp";
 
 const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
@@ -157,7 +160,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const [isRender, setIsRender] = useState(false);
   const [openToast, setOpenToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-
+  const [openLogin, setOpenLogin] = useState(false);
   useEffect(() => {
     // ***********************Local Server***********************
 
@@ -172,7 +175,17 @@ const ListPlots = ({ userData, setUserData }) => {
       })
       .catch((error) => console.error(error));
   }, []);
-
+  const handleOpen = () => {
+    setOpenLogin(true);
+  };
+  useEffect(() => {
+    if (userData) {
+      handleClose();
+    }
+  }, [userId]);
+  const handleClose = () => {
+    setOpenLogin(false);
+  };
   useEffect(() => {
     if (selectedCategory) {
       const category = categories.find(
@@ -372,7 +385,7 @@ const ListPlots = ({ userData, setUserData }) => {
     const plotId = plot?._id;
 
     if (!userData) {
-      alert("Please login to view plot details.");
+      handleOpen();
       return;
     } else if (userData.noOfContacts <= 0) {
       // If no contacts and plot details are not already viewed, show upgrade popup
@@ -1881,7 +1894,48 @@ const ListPlots = ({ userData, setUserData }) => {
                 </Box>
               </Card>
             ))}
-
+            <Dialog
+              // open={open}
+              open={openLogin}
+              onClose={handleClose}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: {
+                  width: "65%",
+                  maxWidth: "none",
+                  margin: "auto",
+                  overflow: "hidden",
+                  borderRadius: 5,
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: 5,
+                  marginBottom: 5,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    fontSize: 30,
+                    color: colors.primary_dark,
+                  }}
+                >
+                  SignUp into KrushiSetu
+                </Typography>
+              </Box>
+              <DialogContent sx={{ overflow: "hidden" }}>
+                <SignUp onClose={handleClose} />{" "}
+                {/* Render Signup inside popup */}
+              </DialogContent>
+            </Dialog>
             <ContactPopup
               open={openPopup}
               onClose={() => {

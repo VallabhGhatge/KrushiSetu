@@ -882,6 +882,51 @@ const demoTheme = extendTheme({
     },
   },
 });
+const StyledDashboard = styled("div")({
+  ".MuiPaper-root.MuiPaper-elevation.MuiPaper-elevation0.MuiDrawer-paper.MuiDrawer-paperAnchorLeft.MuiDrawer-paperAnchorDockedLeft":
+    {
+      maxWidth: "20% !important",
+    },
+  ".MuiDrawer-root.MuiDrawer-docked.css-1y8nxit-MuiDrawer-docked": {
+    maxWidth: "20%",
+  },
+  ".MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg": {
+    color: "rgb(58, 58, 58)",
+  },
+  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected": {
+    background: "var(--primary-dark-color) !important",
+  },
+  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiSvgIcon-root":
+    {
+      color: "#ffffff !important",
+    },
+  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiTypography-root":
+    {
+      color: "white !important",
+    },
+  ".css-rizt0-MuiTypography-root": {
+    fontFamily: "Poppins !important",
+    fontWeight: 600,
+  },
+  ".css-oc2eyy-MuiPaper-root-MuiDrawer-paper": {
+    background: "linear-gradient(to right, #fffdd065, #fffdd065) !important",
+  },
+  ".css-gr4hu4-MuiPaper-root-MuiAppBar-root": {
+    background: "linear-gradient(to right, #fffdd065, #fffdd065) !important",
+  },
+  ".css-oc2eyy-MuiPaper-root-MuiDrawer-paper": {
+    border: "0px !important",
+  },
+  ".css-gr4hu4-MuiPaper-root-MuiAppBar-root": {
+    border: "0px !important",
+  },
+  ".css-1093g50-MuiListItem-root": {
+    marginBottom: "4px !important",
+  },
+  ".css-u6ogs3-MuiInputBase-root-MuiOutlinedInput-root": {
+    paddingRight: "0px !important",
+  },
+});
 
 const Dashboard = (props) => {
   const searchInputRef = React.useRef(null);
@@ -911,6 +956,7 @@ const Dashboard = (props) => {
   //   }
   // }, [location.state, searchInputRef]);
   // *****************************************************
+
   const FetchPurchasedPlots = async () => {
     const response = await fetch(
       `${url}/api/purchasedPlots/${userDataMongoDb?._id}`
@@ -1013,11 +1059,15 @@ const Dashboard = (props) => {
       title: t("search"),
       icon: <SearchRounded />,
     },
-    {
-      segment: "profile",
-      title: t("profile"),
-      icon: <PersonRounded />,
-    },
+    ...(userDataMongoDb
+      ? [
+          {
+            segment: "profile",
+            title: t("profile"),
+            icon: <PersonRounded />,
+          },
+        ]
+      : []),
     ...(isAdmin
       ? [
           {
@@ -1250,57 +1300,59 @@ const Dashboard = (props) => {
   };
 
   return (
-    <AppProvider
-      navigation={NAVIGATION}
-      router={router}
-      theme={demoTheme}
-      branding={{
-        logo: (
-          <img
-            src="pomegranate.png"
-            alt="logo"
-            width={"40px"}
-            height={"80px"}
-          />
-        ),
-        title: (
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              fontSize: size.title,
-              color: colors.primary_dark,
-            }}
-          >
-            {t("krushiSetu")}
-          </Typography>
-        ),
-      }}
-    >
-      <DashboardLayout
-        slots={{
-          toolbarActions: () => (
-            <ToolbarActionsSearch
-              onSearchInputClick={handleSearchInputClick}
-              onSearchInputClickHome={handleSearchInputClickHome}
-              keyword={keyword}
-              setKeyword={setKeyword}
-              isAutoFocusSearchOn={isAutoFocusSearchOn}
-              onUpgradePlansClick={handleUpgradePlans}
-              onWishlistClick={handleWishlistPage}
-              userProfilePage={handleUserProfilePage}
-              userSupporPage={handleUserSupporPage}
-              inputRef={searchInputRef}
+    <StyledDashboard>
+      <AppProvider
+        navigation={NAVIGATION}
+        router={router}
+        theme={demoTheme}
+        branding={{
+          logo: (
+            <img
+              src="pomegranate.png"
+              alt="logo"
+              width={"40px"}
+              height={"80px"}
             />
           ),
-
-          sidebarFooter: SidebarFooter,
+          title: (
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: size.title,
+                color: colors.primary_dark,
+              }}
+            >
+              {t("krushiSetu")}
+            </Typography>
+          ),
         }}
       >
-        {" "}
-        {renderPageContent()}
-      </DashboardLayout>
-    </AppProvider>
+        <DashboardLayout
+          slots={{
+            toolbarActions: () => (
+              <ToolbarActionsSearch
+                onSearchInputClick={handleSearchInputClick}
+                onSearchInputClickHome={handleSearchInputClickHome}
+                keyword={keyword}
+                setKeyword={setKeyword}
+                isAutoFocusSearchOn={isAutoFocusSearchOn}
+                onUpgradePlansClick={handleUpgradePlans}
+                onWishlistClick={handleWishlistPage}
+                userProfilePage={handleUserProfilePage}
+                userSupporPage={handleUserSupporPage}
+                inputRef={searchInputRef}
+              />
+            ),
+
+            sidebarFooter: SidebarFooter,
+          }}
+        >
+          {" "}
+          {renderPageContent()}
+        </DashboardLayout>
+      </AppProvider>
+    </StyledDashboard>
   );
 };
 
