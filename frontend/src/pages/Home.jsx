@@ -22,6 +22,7 @@ import {
   Modal,
   Dialog,
   DialogContent,
+  Skeleton,
 } from "@mui/material";
 import {
   Close,
@@ -90,6 +91,7 @@ const Home = ({
   props,
   role,
   setUserData,
+  isLoading
   // purchasedPlots
 }) => {
   // const searchInputRef = useRef(null);
@@ -269,6 +271,8 @@ const Home = ({
       p: 4,
     };
 
+
+   
     return (
       <Modal open={open} onClose={onClose}>
         <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
@@ -773,10 +777,12 @@ const Home = ({
               maxWidth={false}
               PaperProps={{
                 sx: {
-                  width: "65%",
-                  maxWidth: "none",
+                  width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+                  maxWidth: "600px", // Limits width on larger screens
+                  height: "auto", // Auto height adjustment
+                  maxHeight: "90vh", // Prevent overflow on tall screens
                   margin: "auto",
-                  overflow: "hidden",
+                  overflow: "auto", // Enables scroll if content overflows
                   borderRadius: 5,
                 },
               }}
@@ -784,27 +790,28 @@ const Home = ({
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 5,
                   marginBottom: 5,
                 }}
               >
+                <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: colors.primary_dark,
+                    color: 'black',
                   }}
                 >
                   SignUp into KrushiSetu
                 </Typography>
               </Box>
-              <DialogContent sx={{ overflow: "hidden" }}>
-                <SignUp onClose={handleClose} />{" "}
-                {/* Render Signup inside popup */}
+
+              <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
+                <SignUp /> {/* Render Signup inside popup */}
               </DialogContent>
             </Dialog>
             <ContactPopup

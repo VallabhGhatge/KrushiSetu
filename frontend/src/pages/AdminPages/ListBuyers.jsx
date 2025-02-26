@@ -311,29 +311,16 @@ const ListBuyers = (userData) => {
                         fontWeight: 600,
                       }}
                     >
-                      No Of Contacts
+                      No of Contacts
                     </TableCell>
-                    <TableCell>
-                      <Box sx={{ display: "flex", gap: 1 }}>
-                        <Tooltip title="Edit">
-                        <Edit
-                          onClick={() => handleEditBuyer(buyer)}
-                          sx={{ color: colors.primary_dark }}
-                        />
-                        </Tooltip>
-                        <Tooltip title="Purchased Plots">
-                        <Visibility
-                          onClick={() => handleViewPurchasedPlots(buyer._id)}
-                          sx={{ color: colors.primary_dark }}
-                        />
-                        </Tooltip>
-                        <Tooltip title="Purchased Plans">
-                        <CardMembership
-                          onClick={() => handleViewPurchasedPlans(buyer._id)}
-                          sx={{ color: colors.primary_dark }}
-                        />
-                        </Tooltip>
-                      </Box>
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Actions
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -360,18 +347,24 @@ const ListBuyers = (userData) => {
                       </TableCell>
                       <TableCell>
                         <Box sx={{ display: "flex", gap: 1 }}>
+                          <Tooltip title="Edit">
                           <Edit
                             onClick={() => handleEditBuyer(buyer)}
                             sx={{ color: colors.primary_dark }}
                           />
+                          </Tooltip>
+                          <Tooltip title="Purchased Plot">
                           <Visibility
                             onClick={() => handleViewPurchasedPlots(buyer._id)}
                             sx={{ color: colors.primary_dark }}
                           />
+                          </Tooltip>
+                          <Tooltip title="Purchased Plan"> 
                           <CardMembership
                             onClick={() => handleViewPurchasedPlans(buyer._id)}
                             sx={{ color: colors.primary_dark }}
                           />
+                          </Tooltip>
                         </Box>
                       </TableCell>
                     </TableRow>

@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
-const EditProfile = ({ userData, closeModal, open, handleClose }) => {
+const EditProfile = ({ userData, closeModal, onClose }) => {
   const navigate = useNavigate();
   const [edited, setEdited] = useState(false);
 
@@ -83,63 +83,109 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
   }, [edited, navigate]);
 
   return (
-    <Dialog open={true} onClose={handleClose} maxWidth="sm" fullWidth>
+    <Dialog
+      open={true}
+      onClose={onClose}
+      maxWidth={false} // Disable default width constraints
+      fullWidth
+      PaperProps={{
+        sx: {
+          width: "80%", // Increased width to 80% of screen
+          maxWidth: "1000px", // Limit max width for extra-large screens
+          margin: "auto",
+          borderRadius: 5,
+        },
+      }}
+    >
       <DialogTitle
         sx={{
           fontFamily: fonts.poppins,
           fontWeight: 600,
           color: colors.primary_dark,
           textAlign: "center",
+          fontSize:size.title
         }}
       >
         Edit Your Profile
       </DialogTitle>
 
-      <DialogContent>
+      <DialogContent
+        sx={{
+          padding: 2,
+          overflowY: "auto",
+          maxHeight: "70vh", // Allow scrolling if content exceeds 70% of viewport height
+        }}
+      >
         <Box
           component="form"
           onSubmit={handleSubmit}
-          sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+          sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
         >
           <Box
             sx={{
               display: "flex",
               flexDirection: { xs: "column", md: "row" },
-              gap: 2,
+              gap: 10,
             }}
           >
             <Box
-              sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+                flex: 1,
+              }}
             >
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>First Name</Typography>
               <TextField
-                label="First Name"
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
                 fullWidth
                 required
                 size="small"
-              />
-              <TextField
-                label="Last Name"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}              />
+              </Box>
+             <Box>
+              <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Last Name</Typography>
+             <TextField
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+             </Box>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Gender</Typography>
               <TextField
-                label="Gender"
                 name="gender"
                 value={formData.gender}
                 onChange={handleChange}
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Age</Typography>
               <TextField
-                label="Age"
                 name="age"
                 type="number"
                 value={formData.age}
@@ -147,9 +193,16 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Email</Typography>
               <TextField
-                label="Email"
                 name="email"
                 type="email"
                 value={formData.email}
@@ -157,14 +210,26 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
             </Box>
 
             <Box
-              sx={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 3,
+                flex: 1,
+              }}
             >
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Phone Number</Typography>
               <TextField
-                label="Phone Number"
                 name="phoneNumber"
                 type="tel"
                 value={formData.phoneNumber}
@@ -172,9 +237,16 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>Country</Typography>
               <TextField
-                label="Country"
                 name="country"
                 value={formData.country}
                 onChange={handleChange}
@@ -182,34 +254,56 @@ const EditProfile = ({ userData, closeModal, open, handleClose }) => {
                 required
                 size="small"
                 disabled
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
+              <Box>
+                <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>State</Typography>
               <TextField
-                label="State"
                 name="state"
                 value={formData.state}
                 onChange={handleChange}
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
+              <Box>
+              <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, color:colors.text}}>
+                Takula
+              </Typography>
               <TextField
-                label="Tahsil"
                 name="tahsil"
                 value={formData.tahsil}
                 onChange={handleChange}
                 fullWidth
                 required
                 size="small"
+                InputProps={{
+                  sx: {
+                    borderRadius: 3, // 2 corresponds to 16px (MUI spacing scale)
+                  },
+                }}
               />
+              </Box>
             </Box>
           </Box>
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{ padding: "16px", justifyContent: "space-between" }}>
+      <DialogActions sx={{ padding: 2, justifyContent: "space-between" }}>
         <Button
           variant="contained"
-          onClick={handleClose}
+          onClick={onClose}
           size="small"
           sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
         >

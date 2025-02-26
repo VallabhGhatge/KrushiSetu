@@ -138,6 +138,17 @@ function ToolbarActionsSearch({
   const [role, setRole] = useState(null);
   const adminEmail = `${admin}`; //set up for admin email
   const [wishlistCount, setWishlistCount] = useState(0);
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+
+  const placeholders = ["new plots", "what you need...", "something new ?"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPlaceholderIndex((prevIndex) => (prevIndex + 1) % placeholders.length);
+    }, 1000); // Change placeholder every 3 seconds
+
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     if (userDataMongoDb) {
@@ -287,7 +298,7 @@ function ToolbarActionsSearch({
                 ),
                 sx: {
                   pr: 0.5,
-                  width: "500px",
+                  width: "700px",
                   borderRadius: "30px", // Adding a rounded border radius
                   transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
                   "&:focus": {
@@ -337,7 +348,7 @@ function ToolbarActionsSearch({
               maxWidth={false}
               PaperProps={{
                 sx: {
-                  width: "60%",
+                  width: "50%",
                   maxWidth: "none",
                   margin: "auto",
                   overflow: "hidden",
@@ -427,10 +438,12 @@ function ToolbarActionsSearch({
               maxWidth={false}
               PaperProps={{
                 sx: {
-                  width: "65%",
-                  maxWidth: "none",
+                  width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+                  maxWidth: "600px", // Limits width on larger screens
+                  height: "auto", // Auto height adjustment
+                  maxHeight: "90vh", // Prevent overflow on tall screens
                   margin: "auto",
-                  overflow: "hidden",
+                  overflow: "auto", // Enables scroll if content overflows
                   borderRadius: 5,
                 },
               }}
@@ -438,25 +451,27 @@ function ToolbarActionsSearch({
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 5,
                   marginBottom: 5,
                 }}
               >
+                <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: colors.primary_dark,
+                    color: "black",
                   }}
                 >
                   SignUp into KrushiSetu
                 </Typography>
               </Box>
-              <DialogContent sx={{ overflow: "hidden" }}>
+
+              <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
                 <SignUp /> {/* Render Signup inside popup */}
               </DialogContent>
             </Dialog>
@@ -503,7 +518,7 @@ function ToolbarActionsSearch({
           setKeyword(e.target.value);
         }}
         inputRef={inputRef}
-        placeholder="Search here..." // Placeholder text for the search bar
+        placeholder={`Search for ${placeholders[placeholderIndex]}`} // Dynamic placeholder
         slotProps={{
           input: {
             endAdornment: (
@@ -514,12 +529,17 @@ function ToolbarActionsSearch({
             ),
             sx: {
               pr: 0.5,
-              width: "500px",
-              borderRadius: "30px", // Adding a rounded border radius
-              transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
+              width: "600px",
+              borderRadius: "30px",
+              transition: "all 0.3s ease-in-out",
               "&:focus": {
-                borderColor: colors.primary_dark, // Focus border color
-                boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)", // Adding subtle glow on focus
+                borderColor: colors.primary_dark,
+                boxShadow: "0 0 0 2px rgba(1, 170, 79, 0.3)",
+              },
+              "&::placeholder": {
+                color: colors.primary_dark,
+                opacity: 1,
+                transition: "opacity 0.5s ease-in-out",
               },
             },
           },
@@ -707,6 +727,16 @@ function ToolbarActionsSearch({
                       }}
                     >
                       {userDetails?.email}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {userData?.role}
                     </Typography>
                   </Box>
                   <Divider />
@@ -1097,11 +1127,7 @@ const Dashboard = (props) => {
             title: t("managePlans"),
             icon: <CardMembershipRounded />,
           },
-          // {
-          //   segment: "free-plans",
-          //   title: "Free Plans",
-          //   icon: <CardMembershipIcon />,
-          // },
+
           {
             segment: "manage-dashboard",
             title: "Manage Dashboard",
@@ -1348,7 +1374,6 @@ const Dashboard = (props) => {
             sidebarFooter: SidebarFooter,
           }}
         >
-          {" "}
           {renderPageContent()}
         </DashboardLayout>
       </AppProvider>

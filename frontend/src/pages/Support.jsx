@@ -3,13 +3,13 @@ import { Box, Typography, Paper, TextField, Button } from "@mui/material";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
+import { colors, fonts, size } from "../ColorFont/color";
 
 const Support = () => {
   return (
-    <Box sx={{ padding: 4, backgroundColor: "#f5f5f5", minHeight: "100vh" }}>
+    <Box sx={{margin:'14px'}}>
       <Typography
-        variant="h3"
-        sx={{ fontWeight: 700, marginBottom: 4, textAlign: "center" }}
+        sx={{ fontWeight: 600, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark, marginBottom:5}}
       >
         Support Center
       </Typography>
@@ -32,11 +32,11 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <HelpOutlineIcon fontSize="large" color="primary" />
-          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+          <HelpOutlineIcon fontSize="large" sx={{color:colors.primary_dark}} />
+          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
             FAQs
           </Typography>
-          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+          <Typography  sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
             Check out our Frequently Asked Questions for quick answers.
           </Typography>
         </Paper>
@@ -52,11 +52,11 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <EmailIcon fontSize="large" color="primary" />
-          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+          <EmailIcon fontSize="large" sx={{color:colors.primary_dark}} />
+          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
             Email Support
           </Typography>
-          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+          <Typography sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
             Reach out to us at support@krushisetu.com for assistance.
           </Typography>
         </Paper>
@@ -72,18 +72,18 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <PhoneIcon fontSize="large" color="primary" />
-          <Typography variant="h6" sx={{ fontWeight: 600, marginTop: 2 }}>
+          <PhoneIcon fontSize="large" sx={{color:colors.primary_dark}} />
+          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
             Call Us
           </Typography>
-          <Typography variant="body2" sx={{ textAlign: "center", marginTop: 1 }}>
+          <Typography sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
             Call our support team at +91 12345 67890 during business hours.
           </Typography>
         </Paper>
       </Box>
 
       {/* Contact Form */}
-      <Paper
+      {/* <Paper
         elevation={4}
         sx={{
           marginTop: 6,
@@ -121,7 +121,7 @@ const Support = () => {
         <Button variant="contained" color="primary" fullWidth>
           Send Message
         </Button>
-      </Paper>
+      </Paper> */}
     </Box>
   );
 };
