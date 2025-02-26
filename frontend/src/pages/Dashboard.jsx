@@ -923,14 +923,14 @@ const StyledDashboard = styled("div")({
   ".MuiListItemIcon-root.css-1fx5hi-MuiListItemIcon-root svg": {
     color: "rgb(58, 58, 58)",
   },
-  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected": {
+  ".Mui-selected": {
     background: "var(--primary-dark-color) !important",
   },
-  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiSvgIcon-root":
+  ".Mui-selected .MuiSvgIcon-root":
     {
       color: "#ffffff !important",
     },
-  ".css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected .MuiTypography-root":
+  ".Mui-selected .MuiTypography-root":
     {
       color: "white !important",
     },
