@@ -124,13 +124,11 @@ const EditPlot = ({ plot, onClose }) => {
       sx={{
         padding: "14px",
         borderRadius: 2,
-        boxShadow: 3,
         maxWidth: 800,
         margin: "auto",
       }}
     >
       <Typography
-        variant="h5"
         sx={{
           fontFamily: fonts.poppins,
           marginBottom: 3,
@@ -143,9 +141,15 @@ const EditPlot = ({ plot, onClose }) => {
         Update Plot Details
       </Typography>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
-          <Box sx={{ flex: "1 1 calc(50% - 8px)" }}>
-            <Typography sx={{ fontFamily: fonts.poppins, marginBottom: 1 }}>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+            gap: 2,
+          }}
+        >
+          <Box>
+            <Typography sx={{ fontFamily: fonts.poppins, marginBottom:1, fontWeight:600, color:colors.text }}>
               Area
             </Typography>
             <TextField
@@ -154,26 +158,24 @@ const EditPlot = ({ plot, onClose }) => {
               onChange={handleChange}
               fullWidth
               variant="outlined"
+              size="small"
             />
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <Box>
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                fontWeight: 500,
-                marginBottom: "4px",
-                color: colors.primary_dark,
+                fontWeight:600,
+                marginBottom:1,
+                color:colors.text
               }}
             >
               Select Crop
             </Typography>
-            <FormControl size="small">
+            <FormControl size="small" fullWidth>
               <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
                 value={plotDetails.category}
-                onChange={(event) => handleChange(event)}
+                onChange={handleChange}
                 name="category"
               >
                 {categories.map((category) => (
@@ -184,24 +186,21 @@ const EditPlot = ({ plot, onClose }) => {
               </Select>
             </FormControl>
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <Box>
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                fontWeight: 500,
-                marginBottom: "4px",
-                color: colors.primary_dark,
+                fontWeight:600,
+                marginBottom:1,
+                color:colors.text
               }}
             >
               Select Subcategory
             </Typography>
-            <FormControl size="small">
+            <FormControl size="small" fullWidth>
               <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
                 value={plotDetails.subCategory}
-                onChange={(event) => handleChange(event)}
+                onChange={handleChange}
                 name="subCategory"
               >
                 {subCategories.map((subcategory) => (
@@ -212,8 +211,10 @@ const EditPlot = ({ plot, onClose }) => {
               </Select>
             </FormControl>
           </Box>
-          <Box sx={{ flex: "1 1 calc(50% - 8px)" }}>
-            <Typography sx={{ fontFamily: fonts.poppins, marginBottom: 1 }}>
+          <Box>
+            <Typography sx={{ fontFamily: fonts.poppins, fontWeight:600,
+                marginBottom:1,
+                color:colors.text}}>
               Amount
             </Typography>
             <TextField
@@ -222,10 +223,13 @@ const EditPlot = ({ plot, onClose }) => {
               onChange={handleChange}
               fullWidth
               variant="outlined"
+              size="small"
             />
           </Box>
-          <Box sx={{ flex: "1 1 calc(50% - 8px)" }}>
-            <Typography sx={{ fontFamily: fonts.poppins, marginBottom: 1 }}>
+          <Box>
+            <Typography sx={{ fontFamily: fonts.poppins, fontWeight:600,
+                marginBottom:1,
+                color:colors.text}}>
               Contact
             </Typography>
             <TextField
@@ -234,14 +238,14 @@ const EditPlot = ({ plot, onClose }) => {
               onChange={handleChange}
               fullWidth
               variant="outlined"
+              size="small"
             />
           </Box>
         </Box>
 
         <Box sx={{ marginTop: 3 }}>
           <Typography
-            variant="body2"
-            sx={{ fontFamily: fonts.poppins, marginBottom: 1 }}
+            sx={{ fontFamily: fonts.poppins, marginBottom: 1, fontWeight:600, color:colors.text }}
           >
             Photos
           </Typography>

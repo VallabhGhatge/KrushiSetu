@@ -1036,7 +1036,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         borderRadius: "20px",
                         backgroundColor: "#ffffff",
                         boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
-                        p: 4,
+                        p: '14px',
                         width: "100%",
                       }}
                     >
@@ -1081,7 +1081,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                       </Box>
 
-                      <Divider sx={{ mb: 3 }} />
+                      <Divider sx={{ mb: 2, marginTop:-2 }} />
 
                       {/* Filter Section Grid Layout */}
                       <Box
@@ -1895,17 +1895,18 @@ const ListPlots = ({ userData, setUserData }) => {
               </Card>
             ))}
             <Dialog
-              // open={open}
               open={openLogin}
               onClose={handleClose}
               fullWidth
               maxWidth={false}
               PaperProps={{
                 sx: {
-                  width: "65%",
-                  maxWidth: "none",
+                  width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+                  maxWidth: "600px", // Limits width on larger screens
+                  height: "auto", // Auto height adjustment
+                  maxHeight: "90vh", // Prevent overflow on tall screens
                   margin: "auto",
-                  overflow: "hidden",
+                  overflow: "auto", // Enables scroll if content overflows
                   borderRadius: 5,
                 },
               }}
@@ -1913,29 +1914,31 @@ const ListPlots = ({ userData, setUserData }) => {
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
+                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 5,
                   marginBottom: 5,
                 }}
               >
+                <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: colors.primary_dark,
+                    color:'black',
                   }}
                 >
                   SignUp into KrushiSetu
                 </Typography>
               </Box>
-              <DialogContent sx={{ overflow: "hidden" }}>
-                <SignUp onClose={handleClose} />{" "}
-                {/* Render Signup inside popup */}
+
+              <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
+                <SignUp onClose={handleClose}  /> {/* Render Signup inside popup */}
               </DialogContent>
             </Dialog>
+           
             <ContactPopup
               open={openPopup}
               onClose={() => {

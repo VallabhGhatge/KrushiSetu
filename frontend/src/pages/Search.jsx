@@ -833,7 +833,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       borderRadius: "20px",
                       backgroundColor: "#ffffff",
                       boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
-                      p: 4,
+                      p: "14px",
                       width: "100%",
                     }}
                   >
@@ -878,7 +878,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       </Typography>
                     </Box>
 
-                    <Divider sx={{ mb: 3 }} />
+                    <Divider sx={{ mb: 2, marginTop: -2 }} />
 
                     {/* Filter Section Grid Layout */}
                     <Box
@@ -1031,7 +1031,11 @@ const Search = ({ userData, keyword, setUserData }) => {
 
                     {/* Show Results Button */}
                     <Box
-                      sx={{ display: "flex", justifyContent: "center", mt: 4 }}
+                      sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        mt: 4,
+                      }}
                     >
                       <Button
                         variant="contained"
@@ -1176,9 +1180,9 @@ const Search = ({ userData, keyword, setUserData }) => {
                     onClick={() => handleWishlist(plot._id)}
                     sx={{
                       minWidth: 0,
-                      padding: 0.4,
-                      background: colors.primary_light,
-                      borderRadius: 5,
+                      padding: 0.5,
+                      background: "white",
+                      borderRadius: 3,
                       opacity: "90%",
                     }}
                   >
@@ -1481,47 +1485,51 @@ const Search = ({ userData, keyword, setUserData }) => {
             </Box>
           </Card>
         ))}
-        <Dialog
-          open={openLogin}
-          onClose={handleCloseLogin}
-          fullWidth
-          maxWidth={false}
-          PaperProps={{
-            sx: {
-              width: "65%",
-              maxWidth: "none",
-              margin: "auto",
-              overflow: "hidden",
-              borderRadius: 5,
-            },
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: 5,
-              marginBottom: 5,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                fontSize: 30,
-                color: colors.primary_dark,
+         <Dialog
+              open={openLogin}
+              onClose={handleCloseLogin}
+              fullWidth
+              maxWidth={false}
+              PaperProps={{
+                sx: {
+                  width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+                  maxWidth: "600px", // Limits width on larger screens
+                  height: "auto", // Auto height adjustment
+                  maxHeight: "90vh", // Prevent overflow on tall screens
+                  margin: "auto",
+                  overflow: "auto", // Enables scroll if content overflows
+                  borderRadius: 5,
+                },
               }}
             >
-              SignUp into KrushiSetu
-            </Typography>
-          </Box>
-          <DialogContent sx={{ overflow: "hidden" }}>
-            <SignUp onClose={handleCloseLogin} />{" "}
-            {/* Render Signup inside popup */}
-          </DialogContent>
-        </Dialog>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: 5,
+                  marginBottom: 5,
+                }}
+              >
+                <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    fontSize: 30,
+                    color:'black',
+                  }}
+                >
+                  SignUp into KrushiSetu
+                </Typography>
+              </Box>
+
+              <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
+                <SignUp onClose={handleCloseLogin}  /> {/* Render Signup inside popup */}
+              </DialogContent>
+            </Dialog>
+       
         <ContactPopup
           open={openPopup}
           onClose={handleCloseContact}

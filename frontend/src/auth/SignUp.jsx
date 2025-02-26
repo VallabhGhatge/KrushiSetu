@@ -57,7 +57,7 @@ const SignUp = (onClose) => {
         padding: 2,
       }}
     >
-      <Typography
+      {/* <Typography
         sx={{
           fontFamily: "Poppins, sans-serif",
           fontSize: "24px",
@@ -67,14 +67,14 @@ const SignUp = (onClose) => {
         }}
       >
         Welcome to KrushiSetu
-      </Typography>
+      </Typography> */}
 
       {!showRoleSelection ? (
         <>
           <Button
             variant="contained"
             sx={{
-              width: "30%",
+              width: "50%",
               borderRadius: 5,
               padding: 1,
               backgroundColor: "#49A74C",
@@ -90,19 +90,19 @@ const SignUp = (onClose) => {
               sx={{
                 display: "flex",
                 flexDirection: "row",
-                alignItems: "center",
+                // alignItems: "center",
                 justifyContent: "center",
                 gap: 1,
               }}
             >
-              <PersonAdd sx={{ fontSize: 30 }} /> New User
+              <PersonAdd  /> New User
             </Box>
           </Button>
 
           <Button
             variant="contained"
             sx={{
-              width: "30%",
+              width: "50%",
               gap: 1,
               borderRadius: 5,
               padding: 1,
@@ -123,12 +123,12 @@ const SignUp = (onClose) => {
                 sx={{
                   display: "flex",
                   flexDirection: "row",
-                  alignItems: "center",
+                  // alignItems: "center",
                   justifyContent: "center",
                   gap: 1,
                 }}
               >
-                <Google sx={{ fontSize: 30 }} /> Continue with Google
+                <Google/> Continue with Google
               </Box>
             )}
           </Button>
@@ -227,7 +227,7 @@ const SignUp = (onClose) => {
               sx={{
                 width: "100%",
                 gap: 1,
-                borderRadius: 5,
+                borderRadius: 5 ,
                 padding: 1,
                 backgroundImage: "linear-gradient(45deg, #49A74C, #33A44C)",
                 boxShadow: 2,
