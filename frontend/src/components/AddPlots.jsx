@@ -470,12 +470,16 @@ const AddPlots = ({
                     id="outlined-adornment-weight"
                     endAdornment={
                       <FormControl fullWidth size="small">
-                        <InputLabel>Unit</InputLabel>
+                        {/* <InputLabel>Unit</InputLabel> */}
                         <Select
                           value={selectedAreaUnit}
                           onChange={handleChange}
                           name="areaUnit"
+                          displayEmpty
                         >
+                          <MenuItem value="" disabled>
+                           Area Unit
+                          </MenuItem>
                           <MenuItem value="Acre">Acre</MenuItem>
                           <MenuItem value="Hector">Hector</MenuItem>
                           <MenuItem value="Ghuntas">Ghuntas</MenuItem>

@@ -46,122 +46,163 @@ const FAQs = () => {
   ];
 
   return (
-    <Box sx={{ margin: "14px" }}>
-      <Typography
+
+    <Box sx={{margin:'14px'}}> 
+       {/* Title */}
+       <Typography
         sx={{
           fontFamily: fonts.poppins,
-          fontWeight: 600,
-          fontSize: size.title,
+          fontWeight: 700,
+          fontSize:size.title,
           color: colors.primary_dark,
-          marginBottom: 5,
+          mb: 4,
         }}
       >
         Frequently Asked Questions (FAQs)
       </Typography>
 
-      <Paper
-        elevation={3}
+      <Box
+      sx={{
+        maxWidth: "1200px",
+        mx: "auto",
+        p: 3,
+        borderRadius: 3,
+      }}
+    >
+      {/* Header Section */}
+      <Box
         sx={{
-          padding: 2,
-          borderRadius: 3,
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          mb: 3,
+        }}
+      >
+        <QuestionAnswerIcon sx={{ mr: 1, color: colors.primary_dark }} />
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: "20px",
+            fontWeight: 700,
+            color: colors.primary_dark,
+          }}
+        >
+          Your Questions, Answered!
+        </Typography>
+      </Box>
+
+      {/* FAQs List */}
+      {faqs.map((faq, index) => (
+        <Accordion
+          key={index}
+          sx={{
+            mb: 2,
+            borderRadius: "10px",
+            overflow: "hidden",
+            borderLeft: `6px solid ${colors.primary_dark}`,
+            backgroundColor: "#fff",
+            transition: "transform 0.2s ease-in-out",
+            "&:hover": {
+              transform: "scale(1.02)",
+              backgroundColor: colors.primary_light,
+            },
+          }}
+        >
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon sx={{ color: colors.primary_dark }} />}
+            aria-controls={`panel${index}-content`}
+            id={`panel${index}-header`}
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: "16px",
+              padding: "14px",
+            }}
+          >
+            {faq.question}
+          </AccordionSummary>
+          <AccordionDetails sx={{ backgroundColor: "#fff", p: 2 }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: "14px",
+                color: colors.text,
+              }}
+            >
+              {faq.answer}
+            </Typography>
+          </AccordionDetails>
+        </Accordion>
+      ))}
+
+      {/* Contact Support Section */}
+      <Box
+        sx={{
+          mt: 5,
+          p: 3,
+          backgroundColor: "#fff",
+          border: `1px solid ${colors.primary_dark}`,
+          borderRadius: 4,
+          textAlign: "center",
+          boxShadow: "0px 2px 10px rgba(0,0,0,0.1)",
         }}
       >
         <Box
           sx={{
             display: "flex",
-            flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            marginBottom: 3,
+            mb: 1,
           }}
         >
-          <QuestionAnswerIcon sx={{ marginRight: 1 }} />
+          {/* <ContactSupportIcon sx={{ mr: 1 }} /> */}
           <Typography
             sx={{
+              fontWeight: 700,
               fontFamily: fonts.poppins,
-              fontSize: size.title,
-              fontWeight: 600,
+              fontSize: "16px",
             }}
           >
-            Your Questions Answered
+            Need More Help?
           </Typography>
         </Box>
 
-        {faqs.map((faq, index) => (
-          <Accordion key={index} sx={{ marginBottom: 2 }}>
-            <AccordionSummary
-              expandIcon={<ExpandMoreIcon />}
-              aria-controls={`panel${index}-content`}
-              id={`panel${index}-header`}
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                backgroundColor: colors.primary,
-                // borderRadius: 5,
-                "&:hover": { backgroundColor: colors.primary_dark },
-                fontSize: size.text,
-              }}
-            >
-              {faq.question}
-            </AccordionSummary>
-            <AccordionDetails sx={{ backgroundColor: colors.primary_light }}>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.text,
-                }}
-              >
-                {faq.answer}
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
-        ))}
-
-        <Box
-          sx={{
-            marginTop: 4,
-            padding: 2,
-            backgroundColor: colors.primary_light,
-            borderRadius: 5,
-            textAlign: "center",
-          }}
-        >
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              marginBottom: 1,
+        {/* Contact Info */}
+        <Typography sx={{ fontFamily: fonts.poppins, fontSize: "14px" }}>
+          Contact us at{" "}
+          <a
+            href="mailto:krushisetu@gmail.com"
+            style={{
+              color: colors.primary_dark,
+              textDecoration: "none",
+              fontWeight: "bold",
+              transition: "color 0.3s ease-in-out",
             }}
+            onMouseOver={(e) => (e.target.style.color = "#000000")}
+            onMouseOut={(e) => (e.target.style.color = colors.primary_dark)}
           >
-            <ContactSupportIcon sx={{ marginRight: 1 }} />
-            <Typography
-              sx={{
-                fontWeight: 600,
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-              }}
-            >
-              Need More Help?
-            </Typography>
-          </Box>
-
-          <Typography
-            sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+            krushisetu@gmail.com
+          </a>{" "}
+          or call us at{" "}
+          <a
+            href="tel:+917040180680"
+            style={{
+              color: colors.primary_dark,
+              textDecoration: "none",
+              fontWeight: "bold",
+              transition: "color 0.3s ease-in-out",
+            }}
+            onMouseOver={(e) => (e.target.style.color = "#000000")}
+            onMouseOut={(e) => (e.target.style.color = colors.primary_dark)}
           >
-            Contact us at{" "}
-            <strong style={{ color: colors.primary_dark }}>
-              krushisetu@gmail.com
-            </strong>{" "}
-            or call us at{" "}
-            <strong style={{ color: colors.primary_dark }}>7040180680</strong>.
-          </Typography>
-        </Box>
-      </Paper>
+            7040180680
+          </a>
+          .
+        </Typography>
+      </Box>
     </Box>
+    </Box>
+    
   );
 };
 

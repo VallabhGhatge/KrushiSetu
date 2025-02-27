@@ -82,6 +82,7 @@ import SearchBar from "./SearchBar";
 import TermsAndCondition from "./TermsAndCondition";
 import PrivacyPolicy from "./PrivacyPolicy";
 import FAQs from "./FAQs";
+import { color } from "framer-motion";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -924,7 +925,7 @@ const StyledDashboard = styled("div")({
     color: "rgb(58, 58, 58)",
   },
   ".Mui-selected": {
-    background: "var(--primary-dark-color) !important",
+    color: "var(--primary-dark-color) !important",
   },
   ".Mui-selected .MuiSvgIcon-root":
     {
