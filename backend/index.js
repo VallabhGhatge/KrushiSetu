@@ -210,20 +210,81 @@ app.get("/api/wishlist/count/:userId", async (req, res) => {
 });
 
 // API to fetch user's wishlist
+// app.get("/api/wishlist/:userId", async (req, res) => {
+//   const { userId } = req.params;
+
+//   try {
+//     const user = await User.findById(userId).populate("wishlist");
+//     if (!user) {
+//       return res.status(404).json({ message: "User  not found" });
+//     }
+
+//     res.status(200).json({ wishlist: user.wishlist });
+//   } catch (error) {
+//     res.status(500).json({ message: "Error fetching wishlist", error });
+//   }
+// });
+
 app.get("/api/wishlist/:userId", async (req, res) => {
   const { userId } = req.params;
+  const { page = 1, sortby } = req.query;
+  const limit = 9;
+  const intPage = parseInt(page) || 1;
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
 
   try {
+    // Find user and populate wishlist
     const user = await User.findById(userId).populate("wishlist");
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    res.status(200).json({ wishlist: user.wishlist });
+    // Default sorting
+    let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+    if (sortby) {
+      if (sortby.startsWith("-")) {
+        const field = sortby.slice(1);
+        sorting = { [field]: -1 };
+      } else {
+        sorting = { [sortby]: 1 };
+      }
+    }
+
+    // Query only the wishlist items (assuming wishlist contains Plot IDs)
+    const query = { _id: { $in: user.wishlist } };
+
+    // Fetch paginated plots
+    const plots = await Plot.find(query)
+      .sort(sorting) // Apply sorting
+      .skip(startIndex) // Pagination
+      .limit(limit);
+
+    const totalPlot = await Plot.countDocuments(query);
+
+    // Response structure
+    const result = {
+      totalPlot,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(totalPlot / limit),
+      paginatedPlots: plots,
+    };
+
+    if (endIndex < totalPlot) {
+      result.next = { page: intPage + 1 };
+    }
+    if (startIndex > 0) {
+      result.prev = { page: intPage - 1 };
+    }
+
+    res.status(200).json(result);
   } catch (error) {
-    res.status(500).json({ message: "Error fetching wishlist", error });
+    res
+      .status(500)
+      .json({ message: "Error fetching wishlist", error: error.message });
   }
 });
+
 // app.get("/api/wishlist/:userId", async (req, res) => {
 //   const { userId, page } = req.params;
 //   const { sortby } = req.query;
