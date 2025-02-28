@@ -89,11 +89,13 @@ const placeholders = ["new plots", "what you need...", "something new ?"];
 const Home = ({
   userData,
   props,
-  role,
   setUserData,
-  isLoading
+  isLoading,
+  userRole,
   // purchasedPlots
 }) => {
+  const role = userData?.role;
+
   // const searchInputRef = useRef(null);
   const navigate = useNavigate();
 
@@ -110,7 +112,25 @@ const Home = ({
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
   const [open, setOpen] = useState(false);
   const value = 5;
+  const [isBuyer, setIsBuyer] = useState(false);
+  const [isSeller, setIsSeller] = useState(false);
 
+  useEffect(() => {
+    if (role === "Buyer") {
+      setIsBuyer(true);
+      setIsSeller(false);
+    } else if (role === "Seller") {
+      setIsSeller(true);
+      setIsBuyer(false);
+    } else {
+      setIsBuyer(true);
+      setIsSeller(true);
+    }
+  }, [role]);
+
+  const handleButtonClick = (path) => {
+    navigate(path);
+  };
   useEffect(() => {
     const interval = setInterval(() => {
       setPlaceholderIndex((prevIndex) => (prevIndex + 1) % placeholders.length);
@@ -141,15 +161,7 @@ const Home = ({
     (plot) => plot.sponsoredHoursRemaining > 1
   );
 
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 2000,
-  };
+ 
 
   const Settings = {
     dots: true,
@@ -161,7 +173,7 @@ const Home = ({
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 2,
+          slidesToShow: 1,
         },
       },
       {
@@ -271,8 +283,6 @@ const Home = ({
       p: 4,
     };
 
-
-   
     return (
       <Modal open={open} onClose={onClose}>
         <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
@@ -803,7 +813,7 @@ const Home = ({
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: 'black',
+                    color: "black",
                   }}
                 >
                   SignUp into KrushiSetu
@@ -1433,92 +1443,86 @@ const Home = ({
               background: colors.primary_light,
               padding: 5,
               marginBottom: 4,
-              gap: 30,
+              gap: 40,
             }}
           >
-            <Box>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  color: colors.primary_dark,
-                  fontWeight: 600,
-                }}
-              >
-                Find Plots
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  marginBottom: 1,
-                }}
-              >
-                Select from thousands of option
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <Button
-                  variant="contained"
-                  size="small"
+
+            {/* If user is a Buyer, show only "Find Plots" */}
+
+            {isBuyer && (
+              
+              <Box>
+                <Typography
                   sx={{
+                    textAlign: "center",
                     fontFamily: fonts.poppins,
-                    backgroundImage: colors.button,
+                    fontSize: size.label,
+                    color: colors.primary_dark,
+                    fontWeight: 600,
                   }}
                 >
-                  Find Now
-                </Button>
-              </Box>
-            </Box>
-            <Divider orientation="vertical" flexItem />
-            <Box>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  color: colors.primary_dark,
-                  fontWeight: 600,
-                }}
-              >
-                List Your Plot
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  marginBottom: 1,
-                }}
-              >
-                Get the best price for your land
-              </Typography>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <Button
-                  variant="contained"
-                  size="small"
+                  Find Plots
+                </Typography>
+                <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    backgroundImage: colors.button,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
                   }}
                 >
-                  Free Posting
-                </Button>
+                  Select from thousands of options
+                </Typography>
+                <Box sx={{ display: "flex", justifyContent: "center" }}>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                    }}
+                  >
+                    Find Now
+                  </Button>
+                </Box>
               </Box>
-            </Box>
+            )}
+            {/* If user is a Seller, show only "Free Posting" */}
+            {isSeller && (
+              <Box>
+                <Typography
+                  sx={{
+                    textAlign: "center",
+                    fontFamily: fonts.poppins,
+                    fontSize: size.label,
+                    color: colors.primary_dark,
+                    fontWeight: 600,
+                  }}
+                >
+                  List Your Plot
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                    marginBottom: 1,
+                  }}
+                >
+                  Get the best price for your land
+                </Typography>
+                <Box sx={{ display: "flex", justifyContent: "center" }}>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                    }}
+                  >
+                    Free Posting
+                  </Button>
+                </Box>
+              </Box>
+            )}
           </Box>
 
           {/* aboutus t&c p&p faqs section */}

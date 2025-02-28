@@ -57,44 +57,37 @@ const TermsAndConditions = () => {
     },
   ];
   return (
-    <Box sx={{ margin: "14px" }}>
-      <Box sx={{ marginBottom: 5 }}>
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            fontWeight: 600,
-            fontSize: size.title,
-            color: colors.primary_dark,
-          }}
-        >
-          Terms & Conditions
-        </Typography>
-      </Box>
-
-      <Paper
-        elevation={3}
+    <Box sx={{margin:'14px'}}>
+      <Typography
         sx={{
-          padding: 2,
-          borderRadius: 3,
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          fontFamily: fonts.poppins,
+          fontWeight: 700,
+          fontSize: size.title,
+          color: colors.primary_dark,
+          mb: 4,
         }}
       >
+        Terms & Conditions
+      </Typography>
+
+      <Box sx={{ maxWidth: "1200px", mx: "auto", p: 3, borderRadius: 3 }}>
+        {/* Title Section */}
+
+        {/* Intro Section */}
         <Typography
           sx={{
             fontFamily: fonts.poppins,
             fontWeight: 600,
-            fontSize: size.title,
+            fontSize:size.subtitle,
+            textAlign: "center",
+            color: colors.primary_dark,
+            mb: 2,
           }}
         >
           Welcome to{" "}
           <Typography
             component="span"
-            sx={{
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              fontSize: size.title,
-              color: colors.primary_dark,
-            }}
+            sx={{ color: colors.primary_dark, fontWeight: 700 , fontSize:size.subtitle, fontFamily:fonts.poppins}}
           >
             KrushiSetu
           </Typography>
@@ -102,62 +95,71 @@ const TermsAndConditions = () => {
         <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: size.text,
-            marginBottom: 3,
+            fontSize: "14px",
+            textAlign: "center",
+            color: colors.text,
+            mb: 3,
           }}
         >
           By accessing or using our platform, you agree to abide by the
           following terms and conditions.
         </Typography>
 
+        {/* Terms & Conditions Sections */}
         {terms.map((term, index) => (
           <Box
             key={index}
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "flex-start",
-              gap: 2,
-              marginBottom: 3,
+              p: 3,
+              borderRadius: 3,
+              mb: 3,
+              backgroundColor: "#fff",
+              borderLeft: `6px solid ${colors.primary_dark}`,
+              boxShadow: "0px 2px 8px rgba(0,0,0,0.1)",
+              transition: "transform 0.2s ease-in-out",
+              "&:hover": {
+                transform: "scale(1.02)",
+                backgroundColor: colors.primary_light,
+              },
             }}
           >
-            <Box>{term.icon}</Box>
-            <Box>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+              <Box sx={{ mr: 2, color: colors.primary_dark }}>{term.icon}</Box>
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
                   fontWeight: 600,
-                  fontSize: size.subtitle,
+                  fontSize: "16px",
                 }}
               >
                 {index + 1}. {term.title}
               </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  color: colors.text,
-                  fontSize: size.formLabel,
-                }}
-              >
-                {term.content}
-              </Typography>
             </Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: "14px",
+                color: colors.text,
+              }}
+            >
+              {term.content}
+            </Typography>
           </Box>
         ))}
 
-        <Divider sx={{ marginY: 2 }} />
-
+        {/* Footer Section */}
+        <Divider sx={{ marginY: 3 }} />
         <Typography
           sx={{
-            fontFamily: fonts.poppins,
             textAlign: "center",
+            fontFamily: fonts.poppins,
+            fontSize: "14px",
             color: colors.text,
-            fontSize: size.formLabel,
           }}
         >
           © 2024 Krushisetu. All rights reserved.
         </Typography>
-      </Paper>
+      </Box>
     </Box>
   );
 };

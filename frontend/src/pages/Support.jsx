@@ -7,9 +7,15 @@ import { colors, fonts, size } from "../ColorFont/color";
 
 const Support = () => {
   return (
-    <Box sx={{margin:'14px'}}>
+    <Box sx={{ margin: "14px" }}>
       <Typography
-        sx={{ fontWeight: 600, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark, marginBottom:5}}
+        sx={{
+          fontWeight: 600,
+          fontFamily: fonts.poppins,
+          fontSize: size.title,
+          color: colors.primary_dark,
+          marginBottom: 5,
+        }}
       >
         Support Center
       </Typography>
@@ -32,11 +38,29 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <HelpOutlineIcon fontSize="large" sx={{color:colors.primary_dark}} />
-          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
+          <HelpOutlineIcon
+            fontSize="large"
+            sx={{ color: colors.primary_dark }}
+          />
+          <Typography
+            sx={{
+              fontWeight: 600,
+              marginTop: 2,
+              fontFamily: fonts.poppins,
+              fontSize: size.title,
+              color: colors.primary_dark,
+            }}
+          >
             FAQs
           </Typography>
-          <Typography  sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
+          <Typography
+            sx={{
+              textAlign: "center",
+              marginTop: 1,
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+            }}
+          >
             Check out our Frequently Asked Questions for quick answers.
           </Typography>
         </Paper>
@@ -52,12 +76,41 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <EmailIcon fontSize="large" sx={{color:colors.primary_dark}} />
-          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
+          <EmailIcon fontSize="large" sx={{ color: colors.primary_dark }} />
+          <Typography
+            sx={{
+              fontWeight: 600,
+              marginTop: 2,
+              fontFamily: fonts.poppins,
+              fontSize: size.title,
+              color: colors.primary_dark,
+            }}
+          >
             Email Support
           </Typography>
-          <Typography sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
-            Reach out to us at support@krushisetu.com for assistance.
+          <Typography
+            sx={{
+              textAlign: "center",
+              marginTop: 1,
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+            }}
+          >
+            Reach out to us at{" "}
+            <a
+              href="mailto:support@krushisetu.com"
+              style={{
+                color: "inherit",
+                textDecoration: "none",
+                fontWeight: "bold",
+                transition: "color 0.3s ease-in-out",
+              }}
+              onMouseOver={(e) => (e.target.style.color = "#000000")} // Change to your preferred hover color
+              onMouseOut={(e) => (e.target.style.color = "#49a74c")}
+            >
+              support@krushisetu.com
+            </a>{" "}
+            for assistance.
           </Typography>
         </Paper>
 
@@ -72,13 +125,43 @@ const Support = () => {
             backgroundColor: "white",
           }}
         >
-          <PhoneIcon fontSize="large" sx={{color:colors.primary_dark}} />
-          <Typography  sx={{ fontWeight: 600, marginTop: 2, fontFamily:fonts.poppins, fontSize:size.title, color:colors.primary_dark}}>
+          <PhoneIcon fontSize="large" sx={{ color: colors.primary_dark }} />
+          <Typography
+            sx={{
+              fontWeight: 600,
+              marginTop: 2,
+              fontFamily: fonts.poppins,
+              fontSize: size.title,
+              color: colors.primary_dark,
+            }}
+          >
             Call Us
           </Typography>
-          <Typography sx={{ textAlign: "center", marginTop: 1, fontFamily:fonts.poppins, fontSize:size.formLabel }}>
-            Call our support team at +91 12345 67890 during business hours.
-          </Typography>
+          <Typography
+  sx={{
+    textAlign: "center",
+    marginTop: 1,
+    fontFamily: fonts.poppins,
+    fontSize: size.formLabel,
+  }}
+>
+  Call our support team at{" "}
+  <a
+    href="tel:+911234567890"
+    style={{
+      color: "inherit",
+      textDecoration: "none",
+      fontWeight: "bold",
+      transition: "color 0.3s ease-in-out",
+    }}
+    onMouseOver={(e) => (e.target.style.color = "#000000")} // Change to preferred hover color
+    onMouseOut={(e) => (e.target.style.color = "#49a74c")}
+  >
+    +91 7040180680
+  </a>{" "}
+  during business hours.
+</Typography>
+
         </Paper>
       </Box>
 

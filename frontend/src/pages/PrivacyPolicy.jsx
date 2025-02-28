@@ -10,90 +10,143 @@ import { colors, fonts, size } from "../ColorFont/color";
 const PrivacyPolicy = () => {
   const sections = [
     {
-      icon: <InfoIcon sx={{fontSize:30, color: colors.primary_dark}} />,
+      icon: <InfoIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
       title: "Information We Collect",
       content:
         "We collect personal information such as name, phone number, email, and location. Additionally, we gather business-related information like the type of crops, quantity, and expected harvest date.",
     },
     {
-      icon: <PersonIcon sx={{fontSize:30, color: colors.primary_dark}} />,
+      icon: <PersonIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
       title: "How We Use Information",
       content:
         "The information we collect helps connect farmers with buyers and enhances user experience by providing personalized recommendations.",
     },
     {
-      icon: <SecurityIcon sx={{fontSize:30, color: colors.primary_dark}} />,
+      icon: <SecurityIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
       title: "Data Sharing & Security",
       content:
         "We do not sell user data to third parties. Our platform implements robust security measures to safeguard user information.",
     },
     {
-      icon: <LockIcon sx={{fontSize:30, color: colors.primary_dark}} />,
+      icon: <LockIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
       title: "User Rights",
       content:
         "Users have the right to request deletion or modification of their personal data at any time.",
     },
     {
-      icon: <UpdateIcon sx={{fontSize:30, color: colors.primary_dark}} />,
+      icon: <UpdateIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
       title: "Changes to Policy",
       content:
         "We reserve the right to modify this privacy policy, and users will be notified of any significant changes.",
     },
   ];
   return (
-    <Box sx={{ margin:'14px'}}>
+
+    <Box sx={{margin:'14px'}}>
+      {/* Title */}
       <Typography
-        sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title, color:colors.primary_dark, marginBottom:5}}
+        sx={{
+          fontFamily: fonts.poppins,
+          fontWeight: 700,
+          fontSize:size.title,
+          color: colors.primary_dark,
+          mb: 4,
+        }}
       >
         Privacy Policy
       </Typography>
 
-      <Paper
-        elevation={3}
+      <Box
+      sx={{
+        maxWidth: "1200px",
+        mx: "auto",
+        p: 3,
+        borderRadius: 3,
+      }}
+    >
+      {/* Intro Section */}
+      <Typography
         sx={{
-          padding: 2,
-          borderRadius: 3,
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          fontFamily: fonts.poppins,
+          fontSize: "20px",
+          fontWeight: 600,
+          color: colors.primary_dark,
+          textAlign: "center",
+          mb: 2,
         }}
       >
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600}}>
-          Protecting Your Privacy
-        </Typography>
-        <Typography  sx={{fontFamily:fonts.poppins, fontSize:size.text, marginBottom:3}}>
-          Your privacy is important to us. This policy outlines how we collect,
-          use, and protect your information.
-        </Typography>
+        Protecting Your Privacy
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: "14px",
+          textAlign: "center",
+          color: colors.text,
+          mb: 3,
+        }}
+      >
+        Your privacy is important to us. This policy outlines how we collect,
+        use, and protect your information.
+      </Typography>
 
-        {sections.map((section, index) => (
-          <Box
-            key={index}
+      {/* Privacy Sections */}
+      {sections.map((section, index) => (
+        <Box
+          key={index}
+          sx={{
+            p: 2,
+            borderRadius: 3,
+            mb: 3,
+            backgroundColor: "#fff",
+            borderLeft: `6px solid ${colors.primary_dark}`,
+            boxShadow: "0px 2px 8px rgba(0,0,0,0.1)",
+            transition: "transform 0.2s ease-in-out",
+            "&:hover": {
+              transform: "scale(1.02)",
+              backgroundColor: colors.primary_light,
+            },
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+            <Box sx={{ mr: 2, color: colors.primary_dark }}>{section.icon}</Box>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: "16px",
+              }}
+            >
+              {index + 1}. {section.title}
+            </Typography>
+          </Box>
+          <Typography
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "flex-start",
-              gap: 2,
-              marginBottom: 3,
+              fontFamily: fonts.poppins,
+              fontSize: "14px",
+              color: colors.text,
             }}
           >
-            <Box>{section.icon}</Box>
-            <Box>
-              <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.subtitle}}>
-                {index + 1}. {section.title}
-              </Typography>
-              <Typography sx={{fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>
-                {section.content}
-              </Typography>
-            </Box>
-          </Box>
-        ))}
+            {section.content}
+          </Typography>
+        </Box>
+      ))}
 
-        <Divider sx={{ marginY: 2 }} />
-
-        <Typography sx={{ textAlign: "center", fontFamily:fonts.poppins, fontSize:size.formLabel, color:colors.text}}>
-          © 2024 Krushisetu. All rights reserved.
-        </Typography>
-      </Paper>
+      {/* Footer Section */}
+      <Divider sx={{ marginY: 3 }} />
+      <Typography
+        sx={{
+          textAlign: "center",
+          fontFamily: fonts.poppins,
+          fontSize: "14px",
+          color: colors.text,
+        }}
+      >
+        © 2024 Krushisetu. All rights reserved.
+      </Typography>
     </Box>
+    </Box>
+    
   );
 };
 
