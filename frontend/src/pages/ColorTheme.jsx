@@ -51,8 +51,8 @@ const ColorTheme = () => {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        background: `linear-gradient(135deg, ${themes[selectedTheme].primary_light}, ${themes[selectedTheme].primary})`,
-        transition: "all 0.5s ease-in-out",
+        // background: `linear-gradient(135deg, ${themes[selectedTheme].primary_light}, ${themes[selectedTheme].primary})`,
+        // transition: "all 0.5s ease-in-out",
         padding: 4,
       }}
     >

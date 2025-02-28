@@ -42,6 +42,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
   console.log("userId:", userId);
 
   useEffect(() => {
+    console.log("Before", userId);
     if (userId) {
       // fetch(`${url}/api/wishlist/${userId}?page=${page}&sortby=${sortby}`)
       fetch(`${url}/api/wishlist/${userId}`)
@@ -309,7 +310,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                 width: "30%",
                 borderRadius: "30px",
                 background: colors.background,
-                boxShadow: 10,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                border: "1px solid rgba(128, 128, 128, 0.5)", // Light gray with transparency
               }}
             >
               <Box sx={{ position: "relative" }}>
@@ -337,7 +341,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                             height: "200px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: "16px",
+                            padding: "14px",
                           }}
                         />
                       ))}
@@ -351,7 +355,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         height: "200px",
                         objectFit: "cover",
                         borderRadius: "30px",
-                        padding: "16px",
+                        padding: "14px",
                       }}
                     />
                   )
@@ -364,7 +368,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       height: "200px",
                       objectFit: "cover",
                       borderRadius: "30px",
-                      padding: "16px",
+                      padding: "14px",
                     }}
                   />
                 )}
@@ -473,10 +477,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                   />
                   {/* )} */}
                 </Box>
-              </Box>
 
-              <CardContent>
-                <Box sx={{ marginBottom: 2 }}>
+                <Box
+                  sx={{ marginBottom: 2, marginTop: 2, paddingInline: "14px" }}
+                >
                   <Typography
                     sx={{
                       fontWeight: 500,
@@ -520,6 +524,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     flexDirection: "row",
                     alignItems: "baseline",
                     gap: 1,
+                    paddingInline: "14px",
                   }}
                 >
                   <Typography
@@ -541,14 +546,16 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     {plot.taluka || "Unknown Taluka"}
                   </Typography>
                 </Box>
+              </Box>
 
+              <CardContent>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "baseline",
                     justifyContent: "space-between",
-                    marginTop: 2,
+                    marginBottom: 2,
                     gap: 1,
                   }}
                 >
@@ -557,7 +564,6 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      marginTop: 1,
                       gap: 1,
                     }}
                   >
@@ -590,43 +596,41 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     ₹{plot.amount || "N/A"}
                   </Typography>
                 </Box>
+                <Box
+                  sx={{
+                    fontWeight: 600,
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {userData?.purchasedPlots?.some(
+                    (purchasedPlot) => purchasedPlot.plotId === plot._id
+                  ) ? (
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.title,
+                      }}
+                    >
+                      {plot.contactNumber || "no phone number"}
+                    </Typography>
+                  ) : (
+                    <Button
+                      variant="contained"
+                      sx={{
+                        backgroundImage: colors.button,
+                        width: "100%",
+                        borderRadius: 5,
+                        fontFamily: fonts.poppins,
+                      }}
+                      onClick={() => handleGetContact(plot)}
+                    >
+                      Get Contact
+                    </Button>
+                  )}
+                </Box>
               </CardContent>
-
-              <Box
-                sx={{
-                  fontWeight: 600,
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  p: "14px",
-                }}
-              >
-                {userData?.purchasedPlots?.some(
-                  (purchasedPlot) => purchasedPlot.plotId === plot._id
-                ) ? (
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.title,
-                    }}
-                  >
-                    {plot.contactNumber || "no phone number"}
-                  </Typography>
-                ) : (
-                  <Button
-                    variant="contained"
-                    sx={{
-                      backgroundImage: colors.button,
-                      width: "100%",
-                      borderRadius: 5,
-                      fontFamily: fonts.poppins,
-                    }}
-                    onClick={() => handleGetContact(plot)}
-                  >
-                    Get Contact
-                  </Button>
-                )}
-              </Box>
             </Card>
           ))}
         </Box>

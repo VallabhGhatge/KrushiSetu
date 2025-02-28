@@ -220,14 +220,14 @@ const Profile = ({ userData }) => {
   }
 
   return (
-    <Box sx={{ margin: "14px" }}>
+    <Box sx={{background:colors.background3}}>
+      <Box sx={{ margin: "14px" }}>
       <Box
         sx={{
           display: "flex",
           flexDirection: "row",
           alignItems: "baseline",
           justifyContent: "space-between",
-          marginTop: 4,
         }}
       >
         <Typography
@@ -632,6 +632,8 @@ const Profile = ({ userData }) => {
         </Fade>
       </Modal>
     </Box>
+    </Box>
+    
   );
 };
 

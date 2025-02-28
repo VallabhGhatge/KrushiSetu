@@ -25,6 +25,7 @@ import {
   Skeleton,
 } from "@mui/material";
 import {
+  Call,
   Close,
   Search,
   Star,
@@ -47,6 +48,7 @@ import { useActivePage } from "@toolpad/core/useActivePage";
 import { router } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import SignUp from "../auth/SignUp";
+import { Divide } from "lucide-react";
 const testimonials = [
   {
     name: "Vallabh Ghatge",
@@ -160,8 +162,6 @@ const Home = ({
   const sponsoredPlots = plots.filter(
     (plot) => plot.sponsoredHoursRemaining > 1
   );
-
- 
 
   const Settings = {
     dots: true,
@@ -400,6 +400,7 @@ const Home = ({
                   fontSize: 40,
                   color: colors.primary_dark,
                   fontWeight: 600,
+                  marginBottom: 10,
                 }}
               >
                 Bridge between Farmers & Global Market
@@ -408,7 +409,8 @@ const Home = ({
           </Box>
 
           {/* Searchbar */}
-          <Box
+
+          {/* <Box
             sx={{
               display: "flex",
               flexDirection: "row",
@@ -460,8 +462,7 @@ const Home = ({
                 },
               }}
             />
-          </Box>
-
+          </Box> */}
           {/* Sponsored Card section */}
           <Box sx={{ margin: "14px" }}>
             <Box
@@ -481,7 +482,10 @@ const Home = ({
                     width: "30%",
                     borderRadius: "30px",
                     background: colors.background,
-                    boxShadow: 10,
+                    border: "1px solid rgba(128, 128, 128, 0.5)", // Light gray with transparency
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                   }}
                 >
                   <Box sx={{ position: "relative" }}>
@@ -576,7 +580,7 @@ const Home = ({
                       <Typography
                         sx={{
                           fontFamily: fonts.poppins,
-                          fontSize: 10,
+                          fontSize: size.formLabel,
                         }}
                       >
                         {new Date(plot.createdAt).toLocaleString("en-US", {
@@ -597,83 +601,91 @@ const Home = ({
                         }}
                       />
                     </Box>
-                  </Box>
 
-                  <Box>
-                    <CardContent>
-                      <Box sx={{ marginBottom: 2 }}>
-                        <Typography
-                          sx={{
-                            fontWeight: 500,
-                            fontFamily: fonts.poppins,
-                            fontSize: size.label,
-                          }}
-                        >
-                          {plot.category.map((category, i) => {
-                            return (
-                              <>
-                                {category}
-                                {i < plot.category.length - 1 && ", "}{" "}
-                              </>
-                            );
-                          })}
-                        </Typography>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "row",
-                            alignItems: "center",
-                          }}
-                        >
-                          <SubdirectoryArrowRight />
-                          <Typography
-                            sx={{
-                              fontFamily: fonts.poppins,
-                              fontSize: size.subtitle,
-                              fontWeight: 600,
-                              color: colors.primary_dark,
-                            }}
-                          >
-                            {plot.subCategory}
-                          </Typography>
-                        </Box>
-                      </Box>
-
+                    <Box
+                      sx={{
+                        marginBottom: 2,
+                        marginTop: 2,
+                        paddingInline: "14px",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontWeight: 500,
+                          fontFamily: fonts.poppins,
+                          fontSize: size.label,
+                        }}
+                      >
+                        {plot.category.map((category, i) => {
+                          return (
+                            <>
+                              {category}
+                              {i < plot.category.length - 1 && ", "}{" "}
+                            </>
+                          );
+                        })}
+                      </Typography>
                       <Box
                         sx={{
                           display: "flex",
                           flexDirection: "row",
-                          alignItems: "baseline",
-                          gap: 1,
+                          alignItems: "center",
                         }}
                       >
+                        <SubdirectoryArrowRight />
                         <Typography
                           sx={{
                             fontFamily: fonts.poppins,
+                            fontSize: size.subtitle,
                             fontWeight: 600,
-                            fontSize: size.text,
+                            color: colors.primary_dark,
                           }}
                         >
-                          Address:
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: size.formLabel,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          {plot.state || "Unknown State"},{" "}
-                          {plot.taluka || "Unknown Taluka"}
+                          {plot.subCategory}
                         </Typography>
                       </Box>
+                    </Box>
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        gap: 1,
+                        paddingInline: "14px",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: size.text,
+                        }}
+                      >
+                        Address:
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        {plot.state || "Unknown State"},{" "}
+                        {plot.taluka || "Unknown Taluka"}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  <Box>
+                    <CardContent>
                       <Box
                         sx={{
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "baseline",
                           justifyContent: "space-between",
-                          marginTop: 2,
-                          gap: 1,
+                          marginBottom: 2,
+                          // gap: 1,
                         }}
                       >
                         <Box
@@ -681,7 +693,6 @@ const Home = ({
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
-                            marginTop: 1,
                             gap: 1,
                           }}
                         >
@@ -714,68 +725,73 @@ const Home = ({
                           ₹{plot.amount || "N/A"}
                         </Typography>
                       </Box>
-                    </CardContent>
-                    <CardActions
-                      disableSpacing
-                      sx={{
-                        fontWeight: 600,
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "space-between",
-                        padding: "14px",
-                      }}
-                    >
-                      {userData?.purchasedPlots?.some(
-                        (purchasedPlot) => purchasedPlot.plotId === plot._id
-                      ) ? (
-                        <Box
-                          sx={{
-                            width: "100%", // Makes it full width
-                            display: "flex",
-                            justifyContent: "center", // Centers horizontally
-                          }}
-                        >
+
+                      <Box
+                        sx={{
+                          fontWeight: 600,
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        {userData?.purchasedPlots?.some(
+                          (purchasedPlot) => purchasedPlot.plotId === plot._id
+                        ) ? (
                           <Box
                             sx={{
-                              textAlign: "center",
-                              backgroundColor: "green",
-                              borderRadius: 10,
+                              width: "100%", // Makes it full width
                               display: "flex",
-                              justifyContent: "center",
-                              alignItems: "center",
-                              padding: "6px 16px",
-                              width: "100%", // Ensures it takes full available width
-                              maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
-                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                              justifyContent: "center", // Centers horizontally
                             }}
                           >
-                            <Typography
+                            <Box
                               sx={{
-                                fontFamily: fonts.poppins,
-                                fontWeight: 600,
-                                fontSize: size.text,
-                                color: "white",
+                                textAlign: "center",
+                                backgroundColor: "green",
+                                borderRadius: 10,
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                gap: 1,
+                                padding: "6px 16px",
+                                width: "100%", // Ensures it takes full available width
+                                maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                               }}
                             >
-                              {plot.contactNumber || "no phone number"}
-                            </Typography>
+                              <Call sx={{ color: "white" }} />
+                              <Typography
+                                component="a"
+                                href={`tel:${plot.contactNumber}`}
+                                sx={{
+                                  fontFamily: fonts.poppins,
+                                  fontWeight: 600,
+                                  fontSize: size.text,
+                                  color: "white",
+                                  textDecoration: "none", // Removes underline
+                                  cursor: "pointer", // Indicates it's clickable
+                                }}
+                              >
+                                {plot.contactNumber || "No phone number"}
+                              </Typography>
+                            </Box>
                           </Box>
-                        </Box>
-                      ) : (
-                        <Button
-                          variant="contained"
-                          sx={{
-                            backgroundImage: colors.button,
-                            width: "100%",
-                            borderRadius: 5,
-                            fontFamily: fonts.poppins,
-                          }}
-                          onClick={() => handleGetContact(plot)}
-                        >
-                          Get Contact
-                        </Button>
-                      )}
-                    </CardActions>
+                        ) : (
+                          <Button
+                            variant="contained"
+                            sx={{
+                              backgroundImage: colors.button,
+                              width: "100%",
+                              borderRadius: 5,
+                              fontFamily: fonts.poppins,
+                            }}
+                            onClick={() => handleGetContact(plot)}
+                          >
+                            Get Contact
+                          </Button>
+                        )}
+                      </Box>
+                    </CardContent>
                   </Box>
                 </Card>
               ))}
@@ -831,8 +847,9 @@ const Home = ({
             />
           </Box>
 
+          <Divider sx={{ marginBottom: 5 }} />
           {/* Key suppot service section */}
-          <Box sx={{ background: colors.primary_light, padding: 1 }}>
+          <Box>
             <Box
               sx={{
                 display: "flex",
@@ -844,7 +861,7 @@ const Home = ({
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
+                  fontSize: 30,
                   fontWeight: 600,
                   color: colors.primary_dark,
                 }}
@@ -1446,11 +1463,9 @@ const Home = ({
               gap: 40,
             }}
           >
-
             {/* If user is a Buyer, show only "Find Plots" */}
 
             {isBuyer && (
-              
               <Box>
                 <Typography
                   sx={{

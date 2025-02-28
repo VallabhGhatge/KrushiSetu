@@ -138,30 +138,29 @@ const Support = () => {
             Call Us
           </Typography>
           <Typography
-  sx={{
-    textAlign: "center",
-    marginTop: 1,
-    fontFamily: fonts.poppins,
-    fontSize: size.formLabel,
-  }}
->
-  Call our support team at{" "}
-  <a
-    href="tel:+911234567890"
-    style={{
-      color: "inherit",
-      textDecoration: "none",
-      fontWeight: "bold",
-      transition: "color 0.3s ease-in-out",
-    }}
-    onMouseOver={(e) => (e.target.style.color = "#000000")} // Change to preferred hover color
-    onMouseOut={(e) => (e.target.style.color = "#49a74c")}
-  >
-    +91 7040180680
-  </a>{" "}
-  during business hours.
-</Typography>
-
+            sx={{
+              textAlign: "center",
+              marginTop: 1,
+              fontFamily: fonts.poppins,
+              fontSize: size.formLabel,
+            }}
+          >
+            Call our support team at{" "}
+            <a
+              href="tel:+911234567890"
+              style={{
+                color: "inherit",
+                textDecoration: "none",
+                fontWeight: "bold",
+                transition: "color 0.3s ease-in-out",
+              }}
+              onMouseOver={(e) => (e.target.style.color = "#000000")} // Change to preferred hover color
+              onMouseOut={(e) => (e.target.style.color = "#49a74c")}
+            >
+              +91 7040180680
+            </a>{" "}
+            during business hours.
+          </Typography>
         </Paper>
       </Box>
 
