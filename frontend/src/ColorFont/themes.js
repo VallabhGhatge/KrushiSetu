@@ -2,7 +2,7 @@ export const themes = {
   classic: {
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fffafa",
+    background3: "#fcfafa",
     text: "#868889",
     link: "#1A0DAB",
     border: "#EBEBEB",

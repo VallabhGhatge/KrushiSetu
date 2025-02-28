@@ -39,6 +39,7 @@ import Carousel from "react-material-ui-carousel";
 import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
+  Call,
   Close,
   Favorite,
   FavoriteBorder,
@@ -547,6 +548,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   if (!pageData) {
     return (
+      <>
       <Box sx={{ margin: "14px" }}>
         <Box
           sx={{
@@ -767,12 +769,13 @@ const Search = ({ userData, keyword, setUserData }) => {
             </Box>
           </Card>
         </Box>
-      </Box>
+      </Box></>
+      
     );
   }
 
   return (
-    <div>
+    <Box sx={{background:colors.background3}}>
       <ContactModal
         open={openContactModal}
         onClose={handleCloseContactModal}
@@ -1100,10 +1103,10 @@ const Search = ({ userData, keyword, setUserData }) => {
               width: "30%",
               borderRadius: "30px",
               background: colors.background,
-              boxShadow: 10,
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
+              border: "1px solid rgba(128, 128, 128, 0.5)", // Light gray with transparency
             }}
           >
             <Box sx={{ position: "relative" }}>
@@ -1194,35 +1197,34 @@ const Search = ({ userData, keyword, setUserData }) => {
                   </Button>
                 )}
               </Box>
-            </Box>
 
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
-                paddingInline: "14px",
-              }}
-            >
-              <Typography
+              <Box
                 sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  paddingInline: "14px",
                 }}
               >
-                {/* Posted at :{" "} */}
-                {new Date(plot.createdAt).toLocaleString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                  // hour: "numeric",
-                  // minute: "numeric",
-                  // hour12: true,
-                })}
-              </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                  }}
+                >
+                  {/* Posted at :{" "} */}
+                  {new Date(plot.createdAt).toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    // hour: "numeric",
+                    // minute: "numeric",
+                    // hour12: true,
+                  })}
+                </Typography>
 
-              {/* {isSeller ? (
+                {/* {isSeller ? (
                 <FormControlLabel
                   control={
                     <Android12Switch
@@ -1248,83 +1250,88 @@ const Search = ({ userData, keyword, setUserData }) => {
                   }}
                 />
               )} */}
-            </Box>
+              </Box>
 
-            <Box>
-              <CardContent>
-                <Box sx={{ marginBottom: 2 }}>
-                  <Typography
-                    sx={{
-                      fontWeight: 500,
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                    }}
-                  >
-                    {plot.category.map((category, i) => {
-                      return (
-                        <>
-                          {category}
-                          {i < plot.category.length - 1 && ", "}{" "}
-                        </>
-                      );
-                    })}
-                  </Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <SubdirectoryArrowRight />
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.subtitle,
-                        fontWeight: 600,
-                        color: colors.primary_dark,
-                      }}
-                    >
-                      {plot.subCategory}
-                    </Typography>
-                  </Box>
-                </Box>
+              <Box
+                sx={{ marginBottom: 2, marginTop: 2, paddingInline: "14px" }}
+              >
+                <Typography
+                  sx={{
+                    fontWeight: 500,
+                    fontFamily: fonts.poppins,
+                    fontSize: size.label,
+                  }}
+                >
+                  {plot.category.map((category, i) => {
+                    return (
+                      <>
+                        {category}
+                        {i < plot.category.length - 1 && ", "}{" "}
+                      </>
+                    );
+                  })}
+                </Typography>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
-                    alignItems: "baseline",
-                    gap: 1,
+                    alignItems: "center",
                   }}
                 >
+                  <SubdirectoryArrowRight />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
-                      fontSize: size.text,
+                      fontSize: size.subtitle,
                       fontWeight: 600,
+                      color: colors.primary_dark,
                     }}
                   >
-                    Address:
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                    }}
-                  >
-                    {plot.state || "Unknown State"},{" "}
-                    {plot.taluka || "Unknown Taluka"}
+                    {plot.subCategory}
                   </Typography>
                 </Box>
+              </Box>
 
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "baseline",
+                  gap: 1,
+                  paddingInline: "14px",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.text,
+                    fontWeight: 600,
+                  }}
+                >
+                  Address:
+                </Typography>
+
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: size.formLabel,
+                  }}
+                >
+                  {plot.state || "Unknown State"},{" "}
+                  {plot.taluka || "Unknown Taluka"}
+                </Typography>
+              </Box>
+            </Box>
+
+            <Box>
+              <CardContent>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    marginTop: 1,
+                    marginBottom: 2,
                     gap: 1,
                   }}
                 >
@@ -1368,19 +1375,17 @@ const Search = ({ userData, keyword, setUserData }) => {
                     </Typography>
                   </Box>
                 </Box>
-              </CardContent>
 
-              <Box
-                sx={{
-                  fontWeight: 600,
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  p: "14px",
-                }}
-              >
-                {/* Conditional Rendering */}
-                {/* {userData?.role == "Seller" ? (
+                <Box
+                  sx={{
+                    fontWeight: 600,
+                    display: "flex",
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  {/* Conditional Rendering */}
+                  {/* {userData?.role == "Seller" ? (
                   <>
                     <Typography>{plot.contactNumber}</Typography>
                     <Box>
@@ -1431,105 +1436,113 @@ const Search = ({ userData, keyword, setUserData }) => {
                     Get Contact
                   </Button>
                 )} */}
-                {userData?.purchasedPlots?.some(
-                  (purchasedPlot) => purchasedPlot.plotId === plot._id
-                ) ? (
-                  <Box
-                    sx={{
-                      width: "100%", // Makes it full width
-                      display: "flex",
-                      justifyContent: "center", // Centers horizontally
-                    }}
-                  >
+                  {userData?.purchasedPlots?.some(
+                    (purchasedPlot) => purchasedPlot.plotId === plot._id
+                  ) ? (
                     <Box
                       sx={{
-                        textAlign: "center",
-                        backgroundColor: "green",
-                        borderRadius: 10,
+                        width: "100%", // Makes it full width
                         display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        padding: "6px 16px",
-                        width: "100%", // Ensures it takes full available width
-                        maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
-                        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                        justifyContent: "center", // Centers horizontally
                       }}
                     >
-                      <Typography
+                      <Box
                         sx={{
-                          fontFamily: fonts.poppins,
-                          fontWeight: 600,
-                          fontSize: size.text,
-                          color: "white",
+                          textAlign: "center",
+                          backgroundColor: "green",
+                          borderRadius: 10,
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                          gap: 1,
+                          padding: "6px 16px",
+                          width: "100%", // Ensures it takes full available width
+                          maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                          boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                         }}
                       >
-                        {plot.contactNumber || "no phone number"}
-                      </Typography>
+                        <Call sx={{ color: "white" }} />
+                        <Typography
+                          component="a"
+                          href={`tel:${plot.contactNumber}`}
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontWeight: 600,
+                            fontSize: size.text,
+                            color: "white",
+                            textDecoration: "none", // Removes underline
+                            cursor: "pointer", // Indicates it's clickable
+                          }}
+                        >
+                          {plot.contactNumber || "No phone number"}
+                        </Typography>
+                      </Box>
                     </Box>
-                  </Box>
-                ) : (
-                  <Button
-                    variant="contained"
-                    sx={{
-                      backgroundImage: colors.button,
-                      width: "100%",
-                      borderRadius: 5,
-                      fontFamily: fonts.poppins,
-                    }}
-                    onClick={() => handleGetContact(plot)}
-                  >
-                    Get Contact
-                  </Button>
-                )}
-              </Box>
+                  ) : (
+                    <Button
+                      variant="contained"
+                      sx={{
+                        backgroundImage: colors.button,
+                        width: "100%",
+                        borderRadius: 5,
+                        fontFamily: fonts.poppins,
+                      }}
+                      onClick={() => handleGetContact(plot)}
+                    >
+                      Get Contact
+                    </Button>
+                  )}
+                </Box>
+              </CardContent>
             </Box>
           </Card>
         ))}
-         <Dialog
-              open={openLogin}
-              onClose={handleCloseLogin}
-              fullWidth
-              maxWidth={false}
-              PaperProps={{
-                sx: {
-                  width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
-                  maxWidth: "600px", // Limits width on larger screens
-                  height: "auto", // Auto height adjustment
-                  maxHeight: "90vh", // Prevent overflow on tall screens
-                  margin: "auto",
-                  overflow: "auto", // Enables scroll if content overflows
-                  borderRadius: 5,
-                },
+        <Dialog
+          open={openLogin}
+          onClose={handleCloseLogin}
+          fullWidth
+          maxWidth={false}
+          PaperProps={{
+            sx: {
+              width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+              maxWidth: "600px", // Limits width on larger screens
+              height: "auto", // Auto height adjustment
+              maxHeight: "90vh", // Prevent overflow on tall screens
+              margin: "auto",
+              overflow: "auto", // Enables scroll if content overflows
+              borderRadius: 5,
+            },
+          }}
+        >
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: 5,
+              marginBottom: 5,
+            }}
+          >
+            <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: 30,
+                color: "black",
               }}
             >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  marginTop: 5,
-                  marginBottom: 5,
-                }}
-              >
-                <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontWeight: 600,
-                    fontSize: 30,
-                    color:'black',
-                  }}
-                >
-                  SignUp into KrushiSetu
-                </Typography>
-              </Box>
+              SignUp into KrushiSetu
+            </Typography>
+          </Box>
 
-              <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
-                <SignUp onClose={handleCloseLogin}  /> {/* Render Signup inside popup */}
-              </DialogContent>
-            </Dialog>
-       
+          <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
+            <SignUp onClose={handleCloseLogin} />{" "}
+            {/* Render Signup inside popup */}
+          </DialogContent>
+        </Dialog>
+
         <ContactPopup
           open={openPopup}
           onClose={handleCloseContact}
@@ -1554,7 +1567,7 @@ const Search = ({ userData, keyword, setUserData }) => {
           page={page}
         />
       </Box>
-    </div>
+    </Box>
   );
 };
 
