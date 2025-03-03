@@ -1252,6 +1252,17 @@ const Search = ({ userData, keyword, setUserData }) => {
                   }}
                 />
               )} */}
+                <Chip
+                  size="small"
+                  label={plot?.isAvailable ? "For Sale" : "Sold"}
+                  sx={{
+                    background: plot?.isAvailable
+                      ? colors.primary
+                      : colors.sold,
+                    color: "black",
+                    fontFamily: fonts.poppins,
+                  }}
+                />
               </Box>
 
               <Box
@@ -1480,7 +1491,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Typography>
                       </Box>
                     </Box>
-                  ) : (
+                  ) : plot?.isAvailable ? (
                     <Button
                       variant="contained"
                       sx={{
@@ -1488,11 +1499,43 @@ const Search = ({ userData, keyword, setUserData }) => {
                         width: "100%",
                         borderRadius: 5,
                         fontFamily: fonts.poppins,
+                        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                       }}
                       onClick={() => handleGetContact(plot)}
                     >
                       Get Contact
                     </Button>
+                  ) : (
+                    <Box
+                      sx={{
+                        width: "100%",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        margin: "0 auto", // Centers the box
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          display: "inline-block",
+                          width: "100%", // Takes full width of parent (80% of the screen)
+                          textAlign: "center",
+                          padding: "6px",
+                          backgroundColor: "#D32F2F", // Red for urgency
+                          color: "white",
+                          fontWeight: "bold",
+                          fontSize: "16px",
+                          textTransform: "uppercase",
+                          // border: "3px solid white",
+                          borderRadius: 10,
+                          // transform: "rotate(-10deg)", // Stamp effect
+                          boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        SOLD
+                      </Box>
+                    </Box>
                   )}
                 </Box>
               </CardContent>

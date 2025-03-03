@@ -504,6 +504,7 @@ function ToolbarActionsSearch({
           </IconButton>
         </div>
       </Tooltip>
+      <p>{userDataMongoDb?.noOfContacts}</p>
       <TextField
         // label={t("search")}
         variant="outlined"
@@ -559,6 +560,7 @@ function ToolbarActionsSearch({
           },
         }}
       />
+
       <Stack
         sx={{
           display: "flex",
@@ -925,16 +927,14 @@ const StyledDashboard = styled("div")({
     color: "rgb(58, 58, 58)",
   },
   ".Mui-selected": {
-    color: "var(--primary-dark-color) !important", 
+    color: "var(--primary-dark-color) !important",
   },
-  ".Mui-selected .MuiSvgIcon-root":
-    {
-      color: "#ffffff !important",
-    },
-  ".Mui-selected .MuiTypography-root":
-    {
-      color: "white !important",
-    },
+  ".Mui-selected .MuiSvgIcon-root": {
+    color: "#ffffff !important",
+  },
+  ".Mui-selected .MuiTypography-root": {
+    color: "white !important",
+  },
   ".css-rizt0-MuiTypography-root": {
     fontFamily: "Poppins !important",
     fontWeight: 600,

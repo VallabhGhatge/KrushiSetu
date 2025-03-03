@@ -696,6 +696,7 @@ app.get("/api/plots", async (req, res) => {
     user,
     disabled,
     subCategory,
+    status,
   } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
@@ -708,6 +709,13 @@ app.get("/api/plots", async (req, res) => {
     // let sorting = { createdAt: -1 };
     let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
 
+    if (status) {
+      if (status === "sold") {
+        query.isAvailable = false;
+      } else if (status === "unsold") {
+        query.isAvailable = true;
+      }
+    }
     // sorting using updatedAt updated one is first
     // let sorting = { updatedAt: -1 };
     if (user) {
