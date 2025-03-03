@@ -326,8 +326,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       navButtonsProps={{
                         style: {
                           backgroundColor: colors.background,
-                          opacity: "30%",
+                          opacity: "50%",
                           color: colors.primary_dark,
+                          padding: 5,
+                          marginInline: 20,
                         },
                       }}
                     >

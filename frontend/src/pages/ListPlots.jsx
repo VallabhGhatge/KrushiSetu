@@ -46,7 +46,6 @@ import {
   CenterFocusStrong,
   Close,
   Edit,
-  ErrorOutline,
   Favorite,
   FavoriteBorder,
   FormatListNumbered,
@@ -607,7 +606,7 @@ const ListPlots = ({ userData, setUserData }) => {
 
   if (!pageData) {
     return (
-      <Box sx={{ margin: "14px",  }}>
+      <Box sx={{ margin: "14px" }}>
         <Box
           sx={{
             display: "flex",
@@ -904,11 +903,11 @@ const ListPlots = ({ userData, setUserData }) => {
     );
   };
   return (
-    <>
+    <Box sx={{ background: colors.background3 }}>
       {isUpgradePopupOpen && (
         <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
       )}
-      <Box sx={{ margin: "14px" ,background:colors.background3 }}>
+      <Box sx={{ margin: "14px" }}>
         {userData?.email == `${admin}` && (
           <Typography
             sx={{
@@ -1322,9 +1321,10 @@ const ListPlots = ({ userData, setUserData }) => {
                         navButtonsProps={{
                           style: {
                             backgroundColor: colors.background,
-                            opacity: "30%",
+                            opacity: "50%",
                             color: colors.primary_dark,
                             padding: 5,
+                            marginInline: 20,
                           },
                         }}
                       >
@@ -1369,72 +1369,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       }}
                     />
                   )}
-
                   {plot.sponsoredHoursRemaining > 0 && (
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        zIndex: 10,
-                        top: "-1px",
-                        right: "-1px",
-                        background: "rgba(186, 48, 48)", // 70% opacity
-                        color: "white",
-                        padding: "6px 10px",
-                        // borderStartStartRadius: "32px",
-                        borderEndStartRadius: "32px",
-                        boxShadow: "0px 20px 40px rgba(0, 0, 0, 0.2)",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.formLabel,
-                        }}
-                      >
-                        ⏳Sponsored Hours:{" "}
-                        {plotTimers[plot._id] || plot.sponsoredHoursRemaining}h
-                      </Typography>
-                    </Box>
-                  )}
-
-                  {/* {userData?.role === "Seller" && plot.isDisabled && (
-                    <Box
-                      sx={{
-                        position: "absolute",
-                        zIndex: 10,
-                        top: 250,
-                        right: 20,
-                        background: "red",
-                        color: "white",
-                        fontWeight: "bold",
-                        opacity: "80%",
-                        fontSize: "16px",
-                        padding: "16px 25px",
-                        transform: "rotate(-13deg)", // Slanted look
-                        textTransform: "uppercase",
-                        border: "2px solid white",
-                        boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "8px",
-                      }}
-                    >
-                      <ErrorOutline
-                        sx={{ fontFamily: fonts.poppins, fontSize: size.title }}
-                      />
-                      <Typography
-                        sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.label,
-                          fontWeight: 600,
-                        }}
-                      >
-                        Your Plot Disabled by Admin
-                      </Typography>
-                    </Box>
-                  )} */}
-
-                  {/* {plot.sponsoredHoursRemaining > 0 && (
                     <Box
                       sx={{
                         position: "absolute",
@@ -1453,7 +1388,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     >
                       SPONSORED
                     </Box>
-                  )} */}
+                  )}
 
                   <Box
                     sx={{
@@ -1722,18 +1657,16 @@ const ListPlots = ({ userData, setUserData }) => {
                           {
                             userData?.role == "Seller" ? (
                               <>
+                                <Box>
                                   <Box
                                     sx={{
                                       display: "flex",
                                       flexDirection: "row",
                                       alignItems: "center",
-                                      justifyContent: "space-between",
+                                      justifyContent: "center",
                                       gap: 2,
-                                      width: "100%", // Ensure full width to push content apart
-                                      marginBottom:2
                                     }}
                                   >
-                                    {/* Contact Number */}
                                     <Typography
                                       sx={{
                                         fontFamily: fonts.poppins,
@@ -1743,44 +1676,63 @@ const ListPlots = ({ userData, setUserData }) => {
                                     >
                                       {plot.contactNumber}
                                     </Typography>
+                                    {plot.sponsoredHoursRemaining > 0 && (
+                                      <Typography
+                                        variant="body2"
+                                        color="text.secondary"
+                                      >
+                                        Sponsored Hours Remaining:{" "}
+                                        {plotTimers[plot._id] ||
+                                          plot.sponsoredHoursRemaining}{" "}
+                                        hours
+                                      </Typography>
+                                    )}
+                                    {/* **********************TEST PURPOSE************************ */}
+                                    {userData?.role == `Seller` ? (
+                                      <p>
+                                        {plot.isDisabled
+                                          ? "Disabled by admin"
+                                          : ""}
+                                      </p>
+                                    ) : (
+                                      <></>
+                                    )}
 
-                                    {/* Edit & Sponsored Icons */}
+                                    {/* **********************TEST PURPOSE************************ */}
+
                                     <Box
                                       sx={{
                                         display: "flex",
-                                        flexDirection: "row",
-                                        gap: 2,
+                                        flexDirection: "column",
+                                        justifyContent: "center",
                                       }}
                                     >
                                       <Edit
                                         sx={{
                                           color: colors.primary_dark,
-                                          cursor: "pointer",
+                                          marginRight: 1,
                                         }}
                                         onClick={() => handleEditPlot(plot)}
                                       />
                                       <Campaign
-                                        sx={{
-                                          color: colors.primary_dark,
-                                          cursor: "pointer",
-                                        }}
+                                        sx={{ color: colors.primary_dark }}
                                         onClick={() =>
                                           handleAssignSponsoredHours(plot)
                                         }
                                       />
+                                      <SponsoredHoursPopup
+                                        open={openSponsoredHoursPopup}
+                                        onClose={() => {
+                                          setOpenSponsoredHoursPopup(false);
+                                          setIsRender(true);
+                                        }}
+                                        user={userData}
+                                        plot={selectedPlot}
+                                        onUpdateUser={handleUpdateUser}
+                                        // userData={userData}
+                                        // setUserData={setUserData}
+                                      />
                                     </Box>
-
-                                    {/* Sponsored Hours Popup */}
-                                    <SponsoredHoursPopup
-                                      open={openSponsoredHoursPopup}
-                                      onClose={() => {
-                                        setOpenSponsoredHoursPopup(false);
-                                        setIsRender(true);
-                                      }}
-                                      user={userData}
-                                      plot={selectedPlot}
-                                      onUpdateUser={handleUpdateUser}
-                                    />
                                   </Box>
 
                                   <Modal
@@ -1847,6 +1799,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                       />
                                     </Box>
                                   </Modal>
+                                </Box>
                               </>
                             ) : userData?.purchasedPlots?.some(
                                 (purchasedPlot) =>
@@ -2037,7 +1990,7 @@ const ListPlots = ({ userData, setUserData }) => {
           </Box>
         </>
       )}
-    </>
+    </Box>
   );
 };
 

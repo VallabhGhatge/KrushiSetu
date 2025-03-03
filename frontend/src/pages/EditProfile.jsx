@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
-const EditProfile = ({ userData, closeModal }) => {
+const EditProfile = ({ userData, closeModal, onClose }) => {
   const navigate = useNavigate();
   const [edited, setEdited] = useState(false);
 
@@ -311,6 +311,7 @@ const EditProfile = ({ userData, closeModal }) => {
         variant="contained"
         size="small"
         sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+        onClick={onClose}
       >
         Cancel
       </Button>
