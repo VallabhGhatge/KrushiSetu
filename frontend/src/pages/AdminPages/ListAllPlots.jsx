@@ -754,9 +754,10 @@ const ListPlots = ({ userData }) => {
                         navButtonsProps={{
                           style: {
                             backgroundColor: colors.background,
-                            opacity: "30%",
+                            opacity: "50%",
                             color: colors.primary_dark,
-                            padding: 3,
+                            padding: 5,
+                            marginInline: 20,
                           },
                         }}
                       >
@@ -935,22 +936,30 @@ const ListPlots = ({ userData }) => {
                           ₹{plot.amount || "N/A"}
                         </Typography>
                       </Box>
-                      <Button
-                        onClick={() =>
-                          handleDisable(plot._id, !plot.isDisabled)
-                        }
-                        variant="contained"
+                      <Box
                         sx={{
-                          backgroundImage: plot.isDisabled
-                            ? "#696969"
-                            : colors.button,
-
-                          // backgroundImage: colors.button,
-                          fontFamily: fonts.poppins,
+                          display: "flex",
+                          flexDirection: "row",
+                          justifyContent: "flex-end",
                         }}
                       >
-                        {plot.isDisabled ? "Enable Plot" : "Disable Plot"}
-                      </Button>
+                        <Button
+                          onClick={() =>
+                            handleDisable(plot._id, !plot.isDisabled)
+                          }
+                          variant="contained"
+                          sx={{
+                            backgroundImage: plot.isDisabled
+                              ? "#49a74c"
+                              : colors.primary_dark,
+
+                            // backgroundImage: colors.button,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          {plot.isDisabled ? "Enable Plot" : "Disable Plot"}
+                        </Button>
+                      </Box>
                     </Box>
                   </CardContent>
                 </Box>

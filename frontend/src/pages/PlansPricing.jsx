@@ -120,7 +120,7 @@ const PlansPricing = ({ userData, setUserData }) => {
   };
 
   return (
-    <>
+    <Box sx={{background:colors.background3}}>
       {isBuyer && (
         <Box>
           <Box
@@ -469,7 +469,7 @@ const PlansPricing = ({ userData, setUserData }) => {
           userData={userData}
         />
       )}
-    </>
+    </Box>
   );
 };
 

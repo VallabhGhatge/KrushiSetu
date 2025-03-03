@@ -925,8 +925,7 @@ const StyledDashboard = styled("div")({
     color: "rgb(58, 58, 58)",
   },
   ".Mui-selected": {
-    color: "var(--primary-dark-color) !important",
-    
+    color: "var(--primary-dark-color) !important", 
   },
   ".Mui-selected .MuiSvgIcon-root":
     {
