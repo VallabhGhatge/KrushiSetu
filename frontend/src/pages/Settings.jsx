@@ -1,11 +1,15 @@
 import { Box, Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import ColorTheme from "./ColorTheme";
 import { colors, fonts, size } from "../ColorFont/color";
 import PrivacyPolicy from "./PrivacyPolicy";
 import TermsAndConditions from "./TermsAndCondition";
+import EditProfile from "./EditProfile";
+import FAQs from "./FAQs";
+import LanguageSelector from "../language/LanguageSelector";
+import FontTheme from "./FontTheme";
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -18,7 +22,7 @@ function TabPanel(props) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{marginTop:3}}>{children}</Box>}
+      {value === index && <Box sx={{ marginTop: 3 }}>{children}</Box>}
     </div>
   );
 }
@@ -30,8 +34,11 @@ function a11yProps(index) {
   };
 }
 
-const Settings = () => {
+const Settings = ({ userData }) => {
+  console.log("user data in setting page", userData);
   const [value, setValue] = React.useState(0);
+
+  const [userDataForEdit, setUserDataForEdit] = useState(userData);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -45,39 +52,63 @@ const Settings = () => {
           fontWeight: 600,
           color: colors.primary_dark,
           padding: "14px",
-          marginBottom: 4,
+          // marginBottom: 4,
         }}
       >
         Settings
       </Typography>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          aria-label="basic tabs example"
-          sx={{
-            fontFamily: fonts.poppins,
-            fontWeight: 600,
-            background: colors.primary_light,
-          }}
-        >
-          <Tab label="Theme" {...a11yProps(0)} />
-          <Tab label="Edit Profile" {...a11yProps(1)} />
-          <Tab label="Privacy Policy" {...a11yProps(2)} />
-          <Tab label="Terms & Conditions" {...a11yProps(3)} />
-        </Tabs>
-      </Box>
+      <Box sx={{ borderBottom: 1, borderColor: "divider", width: "100%" }}>
+  <Box
+    sx={{
+      width: "100%",
+      background: colors.primary_light,
+      display: "flex",
+      justifyContent: "center",
+    }}
+  >
+    <Tabs
+      value={value}
+      onChange={handleChange}
+      aria-label="basic tabs example"
+      sx={{
+        fontFamily: fonts.poppins,
+        fontWeight: 600,
+      }}
+    >
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Themes" {...a11yProps(0)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Fonts" {...a11yProps(1)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Edit Profile" {...a11yProps(2)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Privacy Policy" {...a11yProps(3)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Terms & Conditions" {...a11yProps(4)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="FAQ's" {...a11yProps(5)} />
+      <Tab sx={{ fontFamily: fonts.poppins, fontWeight: 600 }} label="Change Language" {...a11yProps(6)} />
+    </Tabs>
+  </Box>
+</Box>
+
+
       <TabPanel value={value} index={0}>
         <ColorTheme />
       </TabPanel>
       <TabPanel value={value} index={1}>
-        Edit Profile
+        <FontTheme/>
       </TabPanel>
       <TabPanel value={value} index={2}>
-        <PrivacyPolicy/>
+        <EditProfile
+          userData={userDataForEdit} // Pass the data to the edit component
+        />
       </TabPanel>
       <TabPanel value={value} index={3}>
-        <TermsAndConditions/>
+        <PrivacyPolicy />
+      </TabPanel>
+      <TabPanel value={value} index={4}>
+        <TermsAndConditions />
+      </TabPanel>
+      <TabPanel value={value} index={5}>
+        <FAQs/>
+      </TabPanel>
+      <TabPanel value={value} index={6}>
+        <LanguageSelector/>
       </TabPanel>
     </Box>
   );

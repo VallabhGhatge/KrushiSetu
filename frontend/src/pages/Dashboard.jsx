@@ -925,16 +925,14 @@ const StyledDashboard = styled("div")({
     color: "rgb(58, 58, 58)",
   },
   ".Mui-selected": {
-    color: "var(--primary-dark-color) !important", 
+    color: "var(--primary-dark-color) !important",
   },
-  ".Mui-selected .MuiSvgIcon-root":
-    {
-      color: "#ffffff !important",
-    },
-  ".Mui-selected .MuiTypography-root":
-    {
-      color: "white !important",
-    },
+  ".Mui-selected .MuiSvgIcon-root": {
+    color: "#ffffff !important",
+  },
+  ".Mui-selected .MuiTypography-root": {
+    color: "white !important",
+  },
   ".css-rizt0-MuiTypography-root": {
     fontFamily: "Poppins !important",
     fontWeight: 600,
@@ -1301,7 +1299,13 @@ const Dashboard = (props) => {
       case "/viewed-plots/:userId":
         return <ViewedPlots userData={userDataMongoDb} />;
       case "/settings":
-        return <Settings />;
+        return (
+          <Settings
+            userData={userDataMongoDb}
+            role={role}
+            setUserData={setUserDataMongoDb}
+          />
+        );
       case "/about":
         return <About />;
       case "/support":

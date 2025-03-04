@@ -1,7 +1,12 @@
 import { themes } from "./themes";
+import { fontThemes } from "./fontTheme";
+
 
 const storedTheme = localStorage.getItem("theme");
 const currentTheme = themes[storedTheme] || themes.classic;
+
+const storedFontTheme = localStorage.getItem("fontTheme");
+const currentFontTheme = fontThemes[storedFontTheme] || fontThemes.classic;
 
 export const colors = {
   background: currentTheme.background,
@@ -22,8 +27,11 @@ export const colors = {
 
 // fonts family
 export const fonts = {
-  poppins: "Poppins",
+  poppins: currentFontTheme.poppins,
+  // secondary: currentFontTheme.secondary,
+  // heading: currentFontTheme.heading,
 };
+
 
 //font size
 export const size = {
