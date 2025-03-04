@@ -1,7 +1,6 @@
 import { themes } from "./themes";
 import { fontThemes } from "./fontTheme";
 
-
 const storedTheme = localStorage.getItem("theme");
 const currentTheme = themes[storedTheme] || themes.classic;
 
@@ -31,7 +30,6 @@ export const fonts = {
   // secondary: currentFontTheme.secondary,
   // heading: currentFontTheme.heading,
 };
-
 
 //font size
 export const size = {
