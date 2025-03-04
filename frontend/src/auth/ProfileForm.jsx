@@ -174,7 +174,17 @@ const Profile = () => {
   }
 
   return (
-    <Box sx={{ display: "flex", flexDirection:'row', alignItems:'center', justifyContent:'center', marginTop:5, gap:20, marginBottom:5 }}>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        marginTop: 5,
+        gap: 20,
+        marginBottom: 5,
+      }}
+    >
       {/* Left content */}
       <Card
         sx={{
@@ -276,7 +286,10 @@ const Profile = () => {
 
       {/* right content */}
       <Box>
-        <Paper elevation={5} sx={{padding:'14px', borderRadius:5, width:700}}>
+        <Paper
+          elevation={5}
+          sx={{ padding: "14px", borderRadius: 5, width: 700 }}
+        >
           <Box>
             <Typography
               gutterBottom
