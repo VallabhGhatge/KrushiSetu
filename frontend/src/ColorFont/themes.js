@@ -35,7 +35,7 @@ export const themes = {
     sidebar_primary_dark: "",
     sidebar_primary_light: "",
   },
-  retro: {
+  tangerine : {
     background: "#FFFFFF",
     background2: "#F4F5F9",
     background3: "#fffafa",
@@ -55,4 +55,44 @@ export const themes = {
     sidebar_primary_dark: "",
     sidebar_primary_light: "",
   },
+  bubblegum :{
+    background: "#FFFFFF",
+    background2: "#F4F5F9",
+    background3: "#fffafa",
+    text: "#868889",
+    link: "#ADD8E6",
+    border: "#b27883",
+    primary: "#b27883",
+    primary_dark: "#814b56",
+    primary_light: "#e5a7b2",
+    button: "linear-gradient(to right,#814b56, #814b56)",
+    button1: "linear-gradient(to top ,#814b56,#4682B4)",
+    button2: "linear-gradient(to top ,#4682B4,#6495ED)",
+    red: "#DC143C",
+    sold: "#808080",
+
+    sidebar_primary: "",
+    sidebar_primary_dark: "",
+    sidebar_primary_light: "",
+  },
+  woodland:{
+    background: "#FFFFFF",
+    background2: "#F4F5F9",
+    background3: "#fffafa",
+    text: "#868889",
+    link: "#ADD8E6",
+    border: "#a39c46",
+    primary: "#a39c46",
+    primary_dark: "#726e18",
+    primary_light: "#d6cd74",
+    button: "linear-gradient(to right,#726e18, #726e18)",
+    button1: "linear-gradient(to top ,#726e18,#4682B4)",
+    button2: "linear-gradient(to top ,#4682B4,#6495ED)",
+    red: "#DC143C",
+    sold: "#808080",
+
+    sidebar_primary: "",
+    sidebar_primary_dark: "",
+    sidebar_primary_light: "",
+  }
 };

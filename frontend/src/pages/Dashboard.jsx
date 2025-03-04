@@ -1301,7 +1301,13 @@ const Dashboard = (props) => {
       case "/viewed-plots/:userId":
         return <ViewedPlots userData={userDataMongoDb} />;
       case "/settings":
-        return <Settings />;
+        return (
+          <Settings
+            userData={userDataMongoDb}
+            role={role}
+            setUserData={setUserDataMongoDb}
+          />
+        );
       case "/about":
         return <About />;
       case "/support":
