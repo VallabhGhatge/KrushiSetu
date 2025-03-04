@@ -11,9 +11,9 @@ const FontTheme = () => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty("--primary-font", fontThemes[selectedFontTheme].primary);
-    root.style.setProperty("--secondary-font", fontThemes[selectedFontTheme].secondary);
-    root.style.setProperty("--heading-font", fontThemes[selectedFontTheme].heading);
+    root.style.setProperty("--primary-font", fontThemes[selectedFontTheme].poppins);
+    // root.style.setProperty("--secondary-font", fontThemes[selectedFontTheme].secondary);
+    // root.style.setProperty("--heading-font", fontThemes[selectedFontTheme].heading);
   }, [selectedFontTheme]);
 
   const handleFontThemeChange = (theme) => {
@@ -44,7 +44,7 @@ const FontTheme = () => {
       </Box>
       <Button
         variant="contained"
-        sx={{ marginTop: 3, fontFamily: fonts.primary }}
+        sx={{ marginTop: 3, fontFamily: fonts.poppins }}
         onClick={() => window.location.reload()}
       >
         Apply Font Theme

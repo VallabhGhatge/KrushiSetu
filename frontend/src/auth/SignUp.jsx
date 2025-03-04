@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
 import { url } from "../ConstUrl/Url";
-import { fonts, size } from "../ColorFont/color";
+import { colors, fonts, size } from "../ColorFont/color";
 
 const SignUp = (onClose) => {
   const [loadingGoogle, setLoadingGoogle] = useState(false);
@@ -77,7 +77,7 @@ const SignUp = (onClose) => {
               width: "50%",
               borderRadius: 5,
               padding: 1,
-              backgroundColor: "#49A74C",
+              backgroundImage:colors.button,
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
@@ -106,7 +106,7 @@ const SignUp = (onClose) => {
               gap: 1,
               borderRadius: 5,
               padding: 1,
-              backgroundImage: "linear-gradient(45deg, #49A74C, #33A44C)",
+              backgroundImage:colors.button,
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
@@ -229,7 +229,7 @@ const SignUp = (onClose) => {
                 gap: 1,
                 borderRadius: 5 ,
                 padding: 1,
-                backgroundImage: "linear-gradient(45deg, #49A74C, #33A44C)",
+                backgroundImage:colors.button,
                 boxShadow: 2,
                 transition: "all 0.3s ease",
                 "&:hover": { backgroundColor: "#33A44C" },
