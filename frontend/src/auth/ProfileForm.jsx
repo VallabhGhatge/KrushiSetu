@@ -222,11 +222,11 @@ const Profile = () => {
         {/* User Information */}
         <CardContent>
           <Typography
-            variant="h5"
             sx={{
               fontFamily: fonts.poppins,
               fontWeight: "bold",
               color: colors.primary_dark,
+              fontSize:size.title
             }}
           >
             {t("welcome")} {userDetails.username}
@@ -396,7 +396,7 @@ const Profile = () => {
                     fullWidth
                     // size="small"
                     margin="dense"
-                    disabled
+                    // disabled
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
                 </Box>
