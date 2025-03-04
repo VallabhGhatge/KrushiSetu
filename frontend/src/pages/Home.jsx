@@ -159,7 +159,7 @@ const Home = ({
       .catch((error) => console.error(error));
   }, [userData]);
 
-  const sponsoredPlots = plots.filter(
+  const sponsoredPlots = plots?.filter(
     (plot) => plot.sponsoredHoursRemaining > 1
   );
 
@@ -475,7 +475,7 @@ const Home = ({
                 marginBottom: 10,
               }}
             >
-              {sponsoredPlots.slice(0, 3).map((plot, index) => (
+              {sponsoredPlots?.slice(0, 3).map((plot, index) => (
                 <Card
                   key={index}
                   sx={{

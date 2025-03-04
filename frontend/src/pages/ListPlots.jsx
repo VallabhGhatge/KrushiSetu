@@ -175,18 +175,22 @@ const ListPlots = ({ userData, setUserData }) => {
       Ghuntas: 100,
     };
 
-    // Sort the areas
     areas.sort((a, b) => {
       const aValueInHectares = a.area / conversionFactors[a.areaUnit];
       const bValueInHectares = b.area / conversionFactors[b.areaUnit];
 
-      // If the converted values are equal, sort by unit
-      if (aValueInHectares === bValueInHectares) {
-        const unitOrder = ["Hectares", "Acre", "Ghuntas"];
-        return unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+      // Sort by area unit first
+      const unitOrder = ["Hectares", "Acre", "Ghuntas"];
+      const unitDiff =
+        unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+
+      // If the area units are the same, sort by area value
+      if (unitDiff === 0) {
+        return aValueInHectares - bValueInHectares;
       }
 
-      return aValueInHectares - bValueInHectares;
+      // If the area units are different, sort by unit
+      return unitDiff;
     });
 
     return areas;
