@@ -166,6 +166,32 @@ const ListPlots = ({ userData, setUserData }) => {
   const [prevFilterStatus, setPrevFilterStatus] = useState("");
   const [showResultsClicked, setShowResultsClicked] = useState(false);
   const [statusClicked, setStatusClicked] = useState(false);
+
+  const sortAreas = (areas) => {
+    // Define conversion factors
+    const conversionFactors = {
+      Hectares: 1,
+      Acre: 2.471,
+      Ghuntas: 100,
+    };
+
+    // Sort the areas
+    areas.sort((a, b) => {
+      const aValueInHectares = a.area / conversionFactors[a.areaUnit];
+      const bValueInHectares = b.area / conversionFactors[b.areaUnit];
+
+      // If the converted values are equal, sort by unit
+      if (aValueInHectares === bValueInHectares) {
+        const unitOrder = ["Hectares", "Acre", "Ghuntas"];
+        return unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+      }
+
+      return aValueInHectares - bValueInHectares;
+    });
+
+    return areas;
+  };
+
   useEffect(() => {
     // ***********************Local Server***********************
 
@@ -315,8 +341,13 @@ const ListPlots = ({ userData, setUserData }) => {
         // });
         // **********************************************************************
 
-        setPlots(data.paginatedPlots);
+        const sortedPlots = sortAreas(data.paginatedPlots);
+
+        setPlots(sortedPlots);
         setPageData(data);
+
+        // setPlots(data.paginatedPlots);
+        // setPageData(data);
       })
       .catch((error) => console.error(error));
     setIsModalClosed(false);
@@ -487,6 +518,20 @@ const ListPlots = ({ userData, setUserData }) => {
     } = event;
     setSortBy(value);
     setPage(1);
+
+    // if (value === "amount") {
+    //   plots.sort((a, b) => {
+    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
+    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
+    //     return amountA - amountB;
+    //   });
+    // } else if (value === "-amount") {
+    //   plots.sort((a, b) => {
+    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
+    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
+    //     return amountB - amountA;
+    //   });
+    // }
   };
 
   // ************************************************************************************************
