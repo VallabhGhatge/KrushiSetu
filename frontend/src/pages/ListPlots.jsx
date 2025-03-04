@@ -162,6 +162,36 @@ const ListPlots = ({ userData, setUserData }) => {
   const [openToast, setOpenToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [openLogin, setOpenLogin] = useState(false);
+  const [filterStatus, setFilterStatus] = useState("");
+  const [prevFilterStatus, setPrevFilterStatus] = useState("");
+  const [showResultsClicked, setShowResultsClicked] = useState(false);
+  const [statusClicked, setStatusClicked] = useState(false);
+
+  const sortAreas = (areas) => {
+    // Define conversion factors
+    const conversionFactors = {
+      Hectares: 1,
+      Acre: 2.471,
+      Ghuntas: 100,
+    };
+
+    // Sort the areas
+    areas.sort((a, b) => {
+      const aValueInHectares = a.area / conversionFactors[a.areaUnit];
+      const bValueInHectares = b.area / conversionFactors[b.areaUnit];
+
+      // If the converted values are equal, sort by unit
+      if (aValueInHectares === bValueInHectares) {
+        const unitOrder = ["Hectares", "Acre", "Ghuntas"];
+        return unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+      }
+
+      return aValueInHectares - bValueInHectares;
+    });
+
+    return areas;
+  };
+
   useEffect(() => {
     // ***********************Local Server***********************
 
@@ -203,7 +233,9 @@ const ListPlots = ({ userData, setUserData }) => {
     setDisplayCat(false);
     setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
   };
-
+  useEffect(() => {
+    setPrevFilterStatus(filterStatus);
+  }, [filterStatus]);
   const handleDisable = (plotId, isDisabled) => {
     setDisabledPlots((prevDisabledPlots) => ({
       ...prevDisabledPlots,
@@ -239,7 +271,8 @@ const ListPlots = ({ userData, setUserData }) => {
     setSelectedCategory("");
     setSelectedSubCategory("");
     setPage(1);
-    // setSortBy("");
+    setSortBy("");
+    setFilterStatus("");
   };
 
   const handleAddPlotClick = () => {
@@ -251,6 +284,7 @@ const ListPlots = ({ userData, setUserData }) => {
 
   const handleShowResult = () => {
     setShowResult(true);
+    setShowResultsClicked(true);
 
     if (selectedCategory && selectedSubCategory) {
       setFilterCategory([selectedCategory]);
@@ -261,13 +295,14 @@ const ListPlots = ({ userData, setUserData }) => {
       setFilterSubCategory(selectedSubCategory);
     }
     setPage(1);
+    setFilterStatus(filterStatus);
   };
 
   // Fetch data from the backend
   useEffect(() => {
     // Construct the URL dynamically
     // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
-    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
+    let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&status=${filterStatus}`;
 
     if (email == `${admin}`) {
       URI += `&disabled=true&disabled=false`;
@@ -306,24 +341,35 @@ const ListPlots = ({ userData, setUserData }) => {
         // });
         // **********************************************************************
 
-        setPlots(data.paginatedPlots);
+        const sortedPlots = sortAreas(data.paginatedPlots);
+
+        setPlots(sortedPlots);
         setPageData(data);
+
+        // setPlots(data.paginatedPlots);
+        // setPageData(data);
       })
       .catch((error) => console.error(error));
     setIsModalClosed(false);
+    if (showResultsClicked) {
+      setShowResultsClicked(false);
+    }
   }, [
     filterCategory,
     filterSubCategory,
     // state,
     // tehsil,
     page,
-    sortBy,
+    // sortBy,
     available,
     userData,
     isModalClosed,
     showResult,
     disabledPlots,
     isRender,
+
+    filterStatus,
+    showResultsClicked,
   ]);
 
   const handleUpdatePlot = (updatedPlot) => {
@@ -472,6 +518,20 @@ const ListPlots = ({ userData, setUserData }) => {
     } = event;
     setSortBy(value);
     setPage(1);
+
+    // if (value === "amount") {
+    //   plots.sort((a, b) => {
+    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
+    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
+    //     return amountA - amountB;
+    //   });
+    // } else if (value === "-amount") {
+    //   plots.sort((a, b) => {
+    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
+    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
+    //     return amountB - amountA;
+    //   });
+    // }
   };
 
   // ************************************************************************************************
@@ -1201,6 +1261,29 @@ const ListPlots = ({ userData, setUserData }) => {
                           </FormControl>
                         )}
                       </Box>
+
+                      <FormControl size="small" fullWidth>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Status
+                        </Typography>
+                        <Select
+                          value={filterStatus}
+                          onChange={(event) =>
+                            setFilterStatus(event.target.value)
+                          }
+                        >
+                          <MenuItem value="">All</MenuItem>
+                          <MenuItem value="sold">Sold</MenuItem>
+                          <MenuItem value="unsold">Unsold</MenuItem>
+                        </Select>
+                      </FormControl>
 
                       {/* Sort By Section */}
                       <Box sx={{ mt: 3 }}>

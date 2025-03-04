@@ -504,6 +504,7 @@ function ToolbarActionsSearch({
           </IconButton>
         </div>
       </Tooltip>
+      <p>{userDataMongoDb?.noOfContacts}</p>
       <TextField
         // label={t("search")}
         variant="outlined"
@@ -559,6 +560,7 @@ function ToolbarActionsSearch({
           },
         }}
       />
+
       <Stack
         sx={{
           display: "flex",

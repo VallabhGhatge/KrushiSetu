@@ -109,6 +109,10 @@ const Settings = ({ userData }) => {
       </TabPanel>
       <TabPanel value={value} index={6}>
         <LanguageSelector/>
+        <PrivacyPolicy />
+      </TabPanel>
+      <TabPanel value={value} index={3}>
+        <TermsAndConditions />
       </TabPanel>
     </Box>
   );

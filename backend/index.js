@@ -434,7 +434,8 @@ const plotSchema = new mongoose.Schema(
       enum: ["Acre", "Hector", "Ghuntas"],
     },
     amount: {
-      type: String,
+      // type: String,
+      type: Number,
     },
     contactNumber: { type: String },
     photos: { type: [String] },
@@ -696,6 +697,7 @@ app.get("/api/plots", async (req, res) => {
     user,
     disabled,
     subCategory,
+    status,
   } = req.query;
   const limit = 6;
   const intPage = parseInt(page);
@@ -708,6 +710,13 @@ app.get("/api/plots", async (req, res) => {
     // let sorting = { createdAt: -1 };
     let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
 
+    if (status) {
+      if (status === "sold") {
+        query.isAvailable = false;
+      } else if (status === "unsold") {
+        query.isAvailable = true;
+      }
+    }
     // sorting using updatedAt updated one is first
     // let sorting = { updatedAt: -1 };
     if (user) {
@@ -736,8 +745,9 @@ app.get("/api/plots", async (req, res) => {
     if (sortby) {
       sorting = { [sortby]: 1 };
       if (sortby.startsWith("-")) {
-        const field = sortby.slice(1);
-        sorting = { [field]: -1 };
+        // const field = sortby.slice(1);
+        // sorting = { [field]: -1 };
+        sorting = { [sortby]: -1 };
       }
     }
     // Sort plots by sponsored hours
