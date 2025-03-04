@@ -18,7 +18,7 @@ function TabPanel(props) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{marginTop:3}}>{children}</Box>}
+      {value === index && <Box sx={{ marginTop: 3 }}>{children}</Box>}
     </div>
   );
 }
@@ -74,10 +74,10 @@ const Settings = () => {
         Edit Profile
       </TabPanel>
       <TabPanel value={value} index={2}>
-        <PrivacyPolicy/>
+        <PrivacyPolicy />
       </TabPanel>
       <TabPanel value={value} index={3}>
-        <TermsAndConditions/>
+        <TermsAndConditions />
       </TabPanel>
     </Box>
   );
