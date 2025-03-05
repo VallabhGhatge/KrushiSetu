@@ -265,7 +265,6 @@ const Search = ({ userData, keyword, setUserData }) => {
   const handleClearFilter = (event) => {
     setShowResult(true);
     setDisplayCity(false);
-
     setDisplayCat(false);
     setFilterCategory([]);
     setFilterSubCategory([]);
@@ -274,6 +273,7 @@ const Search = ({ userData, keyword, setUserData }) => {
     setSelectedCategory("");
     setSelectedSubCategory("");
     setPage(1);
+    setstateid(0);
     // setSortBy("");
   };
 
@@ -891,56 +891,66 @@ const Search = ({ userData, keyword, setUserData }) => {
                         gap: 3,
                       }}
                     >
-                      {/* State */}
-                      <FormControl size="small" fullWidth>
-                        <Typography
-                          sx={{
-                            fontWeight: 500,
-                            color: colors.text,
-                            mb: 1,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          State
-                        </Typography>
-                        <StateSelect
-                          countryid={countryid}
-                          onChange={(e) => {
-                            setState(e.name);
-                            setstateid(e.id);
-                            setPage(1);
-                          }}
-                          onClick={() => setDisplayCity(true)}
-                          placeHolder="Select State"
-                          required
-                        />
-                      </FormControl>
+{/* State Selection */}
+<FormControl size="small" fullWidth>
+  <Typography
+    sx={{
+      fontWeight: 500,
+      color: colors.text,
+      mb: 1,
+      fontFamily: fonts.poppins,
+    }}
+  >
+    State
+  </Typography>
+  <StateSelect
+    countryid={countryid}
+    onChange={(e) => {
+      setState(e.name);
+      setstateid(e.id);
+      setPage(1);
+    }}
+    onClick={() => setDisplayCity(true)}
+    placeHolder="Select State"
+    required
+  />
+</FormControl>
 
-                      {/* Taluka */}
-                      {displayCity && (
-                        <FormControl size="small" fullWidth>
-                          <Typography
-                            sx={{
-                              fontWeight: 500,
-                              color: colors.text,
-                              mb: 1,
-                              fontFamily: fonts.poppins,
-                            }}
-                          >
-                            Taluka
-                          </Typography>
-                          <CitySelect
-                            countryid={countryid}
-                            stateid={stateid}
-                            onChange={(e) => {
-                              setTehsil(e.name);
-                              setPage(1);
-                            }}
-                            placeHolder="Select City"
-                            required
-                          />
-                        </FormControl>
-                      )}
+{/* Taluka (CitySelect) - Disabled Until State is Selected */}
+<FormControl size="small" fullWidth>
+  <Typography
+    sx={{
+      fontWeight: 500,
+      color: colors.text,
+      mb: 1,
+      fontFamily: fonts.poppins,
+    }}
+  >
+    Taluka
+  </Typography>
+
+  {stateid ? (
+    <CitySelect
+      countryid={countryid}
+      stateid={stateid}
+      onChange={(e) => {
+        setTehsil(e.name);
+        setPage(1);
+      }}
+      placeHolder="Select City"
+      required
+    />
+  ) : (
+    <TextField
+      size="small"
+      fullWidth
+      placeholder="Select State First"
+      disabled
+    />
+  )}
+</FormControl>
+
+
 
                       {/* Category */}
                       <FormControl size="small" fullWidth>
@@ -956,9 +966,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Typography>
                         <Select
                           value={selectedCategory}
-                          onChange={(event) =>
-                            setSelectedCategory(event.target.value)
-                          }
+                          onChange={(event) => {
+                            setSelectedCategory(event.target.value);
+                            setSelectedSubCategory(""); // Reset subcategory when category changes
+                          }}
                           onClick={() => setDisplayCat(true)}
                         >
                           {categories.map((category) => (
@@ -973,32 +984,31 @@ const Search = ({ userData, keyword, setUserData }) => {
                       </FormControl>
 
                       {/* Sub Category */}
-                      {displayCat && (
-                        <FormControl size="small" fullWidth>
-                          <Typography
-                            sx={{
-                              fontWeight: 500,
-                              color: colors.text,
-                              mb: 1,
-                              fontFamily: fonts.poppins,
-                            }}
-                          >
-                            Sub Category
-                          </Typography>
-                          <Select
-                            value={selectedSubCategory}
-                            onChange={(event) =>
-                              setSelectedSubCategory(event.target.value)
-                            }
-                          >
-                            {subCategories.map((subcategory) => (
-                              <MenuItem key={subcategory} value={subcategory}>
-                                {subcategory}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-                      )}
+                      <FormControl size="small" fullWidth>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Sub Category
+                        </Typography>
+                        <Select
+                          value={selectedSubCategory}
+                          onChange={(event) =>
+                            setSelectedSubCategory(event.target.value)
+                          }
+                          disabled={!selectedCategory} // Disable until a category is selected
+                        >
+                          {subCategories.map((subcategory) => (
+                            <MenuItem key={subcategory} value={subcategory}>
+                              {subcategory}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
                     </Box>
 
                     {/* Sort By Section */}

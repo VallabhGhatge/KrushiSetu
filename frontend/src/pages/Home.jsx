@@ -1020,7 +1020,7 @@ const Home = ({
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
-                            gap: 1,
+                            // gap: 1,
                           }}
                         >
                           <Typography

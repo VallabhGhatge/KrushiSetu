@@ -56,6 +56,7 @@ import {
   LocalMallRounded,
   PersonRounded,
   SearchRounded,
+  Contacts,
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -504,7 +505,39 @@ function ToolbarActionsSearch({
           </IconButton>
         </div>
       </Tooltip>
-      <p>{userDataMongoDb?.noOfContacts}</p>
+      <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: 1,
+        padding: "6px 12px",
+        borderRadius: 2,
+        backgroundColor: "#ffffff",
+        border: `1px solid ${colors.primary_dark}`,
+      }}
+    >
+      <Contacts sx={{ color: colors.primary_dark, fontSize: 20 }} />
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: size.label,
+          color: "#333",
+          fontWeight: 500,
+        }}
+      >
+        No.of Contacts:
+      </Typography>
+      <Typography
+        sx={{
+          fontFamily: fonts.poppins,
+          fontSize: size.label,
+          fontWeight: "bold",
+          color: colors.primary_dark,
+        }}
+      >
+        {userDataMongoDb?.noOfContacts || 0}
+      </Typography>
+    </Box>
       <TextField
         // label={t("search")}
         variant="outlined"
@@ -531,7 +564,7 @@ function ToolbarActionsSearch({
             ),
             sx: {
               pr: 0.5,
-              width: "600px",
+              width: "500px",
               borderRadius: "30px",
               transition: "all 0.3s ease-in-out",
               "&:focus": {
