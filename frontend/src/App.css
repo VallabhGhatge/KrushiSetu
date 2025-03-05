@@ -67,14 +67,14 @@ body {
   border: 0px !important;
 }
 
-.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected {
+.Mui-selected {
   background: var(--primary-dark-color) !important;
 }
-.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
+.Mui-selected
   .MuiTypography-root {
   color: white !important;
 }
-.css-mk1z4a-MuiButtonBase-root-MuiListItemButton-root.Mui-selected
+.Mui-selected
   .MuiSvgIcon-root {
   color: #ffffff !important;
 }
