@@ -118,6 +118,7 @@ function useDemoRouter(initialPath) {
 }
 
 function ToolbarActionsSearch({
+  onLogoClick,
   onSearchInputClick,
   keyword,
   setKeyword,
@@ -1087,6 +1088,11 @@ const Dashboard = (props) => {
     FetchPurchasedPlots();
   }, [location.state, focusSearchInput]);
 
+  useEffect(() => {
+    if (router.pathname !== "/") {
+      router.navigate("/dashboard");
+    }
+  }, []);
   // *****************************************************
 
   const handleSearchInputClick = () => {
