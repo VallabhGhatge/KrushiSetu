@@ -197,12 +197,6 @@ const ListPlots = ({ userData, setUserData }) => {
   };
 
   useEffect(() => {
-    // ***********************Local Server***********************
-
-    // fetch(`http://localhost:5000/api/get-categories`)
-
-    // ***********************Live Server***********************
-
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
@@ -235,7 +229,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const handleCancel = () => {
     setDisplayCity(false);
     setDisplayCat(false);
-    setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
+    setOpen(false);
   };
   useEffect(() => {
     setPrevFilterStatus(filterStatus);
@@ -322,7 +316,7 @@ const ListPlots = ({ userData, setUserData }) => {
     } else {
       URI += `&disabled=false`;
     }
-    // console.log("Url: " + url);
+
     //filter data according to category
     fetch(URI)
       .then((response) => {
@@ -475,25 +469,6 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`${URI}/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
   // pagination
   const handleChange = (event, value) => {
     setPage(value);
@@ -529,20 +504,6 @@ const ListPlots = ({ userData, setUserData }) => {
     } = event;
     setSortBy(value);
     setPage(1);
-
-    // if (value === "amount") {
-    //   plots.sort((a, b) => {
-    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
-    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
-    //     return amountA - amountB;
-    //   });
-    // } else if (value === "-amount") {
-    //   plots.sort((a, b) => {
-    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
-    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
-    //     return amountB - amountA;
-    //   });
-    // }
   };
 
   // ************************************************************************************************
