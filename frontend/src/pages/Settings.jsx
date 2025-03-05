@@ -86,41 +86,41 @@ const Settings = ({ userData }) => {
             aria-label="basic tabs example"
             sx={{
               fontFamily: fonts.poppins,
-              fontWeight: 600,
+              fontWeight: 800,
             }}
           >
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Themes"
               {...a11yProps(0)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Fonts"
               {...a11yProps(1)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Edit Profile"
               {...a11yProps(2)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Privacy Policy"
               {...a11yProps(3)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Terms & Conditions"
               {...a11yProps(4)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="FAQ's"
               {...a11yProps(5)}
             />
             <Tab
-              sx={{ fontFamily: fonts.poppins, fontWeight: 600 }}
+              sx={{ fontFamily: fonts.poppins, fontWeight: 800 }}
               label="Change Language"
               {...a11yProps(6)}
             />
@@ -214,10 +214,6 @@ const Settings = ({ userData }) => {
       </TabPanel>
       <TabPanel value={value} index={6}>
         <LanguageSelector />
-        <PrivacyPolicy />
-      </TabPanel>
-      <TabPanel value={value} index={3}>
-        <TermsAndConditions />
       </TabPanel>
     </Box>
   );
