@@ -175,30 +175,28 @@ const ListPlots = ({ userData, setUserData }) => {
       Ghuntas: 100,
     };
 
-    // Sort the areas
     areas.sort((a, b) => {
       const aValueInHectares = a.area / conversionFactors[a.areaUnit];
       const bValueInHectares = b.area / conversionFactors[b.areaUnit];
 
-      // If the converted values are equal, sort by unit
-      if (aValueInHectares === bValueInHectares) {
-        const unitOrder = ["Hectares", "Acre", "Ghuntas"];
-        return unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+      // Sort by area unit first
+      const unitOrder = ["Hectares", "Acre", "Ghuntas"];
+      const unitDiff =
+        unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+
+      // If the area units are the same, sort by area value
+      if (unitDiff === 0) {
+        return aValueInHectares - bValueInHectares;
       }
 
-      return aValueInHectares - bValueInHectares;
+      // If the area units are different, sort by unit
+      return unitDiff;
     });
 
     return areas;
   };
 
   useEffect(() => {
-    // ***********************Local Server***********************
-
-    // fetch(`http://localhost:5000/api/get-categories`)
-
-    // ***********************Live Server***********************
-
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
@@ -231,7 +229,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const handleCancel = () => {
     setDisplayCity(false);
     setDisplayCat(false);
-    setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
+    setOpen(false);
   };
   useEffect(() => {
     setPrevFilterStatus(filterStatus);
@@ -318,7 +316,7 @@ const ListPlots = ({ userData, setUserData }) => {
     } else {
       URI += `&disabled=false`;
     }
-    // console.log("Url: " + url);
+
     //filter data according to category
     fetch(URI)
       .then((response) => {
@@ -367,8 +365,8 @@ const ListPlots = ({ userData, setUserData }) => {
     showResult,
     disabledPlots,
     isRender,
-
-    filterStatus,
+    statusClicked,
+    // filterStatus,
     showResultsClicked,
   ]);
 
@@ -471,25 +469,6 @@ const ListPlots = ({ userData, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`${URI}/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
   // pagination
   const handleChange = (event, value) => {
     setPage(value);
@@ -511,27 +490,20 @@ const ListPlots = ({ userData, setUserData }) => {
     setOpenEditModal(false);
     setIsModalClosed((prev) => !prev);
   };
-
+  const handleSortStatus = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setStatusClicked(true);
+    setPage(1);
+    setFilterStatus(value);
+  };
   const handleSort = (event) => {
     const {
       target: { value },
     } = event;
     setSortBy(value);
     setPage(1);
-
-    // if (value === "amount") {
-    //   plots.sort((a, b) => {
-    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
-    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
-    //     return amountA - amountB;
-    //   });
-    // } else if (value === "-amount") {
-    //   plots.sort((a, b) => {
-    //     const amountA = parseFloat(a.amount.replace(/,/g, ""));
-    //     const amountB = parseFloat(b.amount.replace(/,/g, ""));
-    //     return amountB - amountA;
-    //   });
-    // }
   };
 
   // ************************************************************************************************
@@ -1275,9 +1247,10 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                         <Select
                           value={filterStatus}
-                          onChange={(event) =>
-                            setFilterStatus(event.target.value)
-                          }
+                          // onChange={(event) =>
+                          //   setFilterStatus(event.target.value)
+                          // }
+                          onChange={handleSortStatus}
                         >
                           <MenuItem value="">All</MenuItem>
                           <MenuItem value="sold">Sold</MenuItem>

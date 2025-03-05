@@ -773,7 +773,27 @@ app.get("/api/plots", async (req, res) => {
 
     // Fetch the plots with sorting and pagination
     const plots = await Plot.find(query)
-      .sort(sorting) // Apply sorting
+      .sort(sorting)
+      // .sort((a, b) => {
+      //   const conversionFactors = {
+      //     Hectares: 1,
+      //     Acre: 2.471,
+      //     Ghuntas: 100,
+      //   };
+
+      //   const aValueInHectares = a.area / conversionFactors[a.areaUnit];
+      //   const bValueInHectares = b.area / conversionFactors[b.areaUnit];
+
+      //    const unitOrder = ["Hectares", "Acre", "Ghuntas"];
+      //   const unitDiff =
+      //     unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
+
+      //    if (unitDiff === 0) {
+      //     return aValueInHectares - bValueInHectares;
+      //   }
+
+      //    return unitDiff;
+      // })
       .skip(startIndex) // Pagination: Skip to the starting index
       .limit(limit); // Pagination: Limit the number of results
 
