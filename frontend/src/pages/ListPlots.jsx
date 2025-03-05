@@ -371,8 +371,8 @@ const ListPlots = ({ userData, setUserData }) => {
     showResult,
     disabledPlots,
     isRender,
-
-    filterStatus,
+    statusClicked,
+    // filterStatus,
     showResultsClicked,
   ]);
 
@@ -515,7 +515,14 @@ const ListPlots = ({ userData, setUserData }) => {
     setOpenEditModal(false);
     setIsModalClosed((prev) => !prev);
   };
-
+  const handleSortStatus = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setStatusClicked(true);
+    setPage(1);
+    setFilterStatus(value);
+  };
   const handleSort = (event) => {
     const {
       target: { value },
@@ -1279,9 +1286,10 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                         <Select
                           value={filterStatus}
-                          onChange={(event) =>
-                            setFilterStatus(event.target.value)
-                          }
+                          // onChange={(event) =>
+                          //   setFilterStatus(event.target.value)
+                          // }
+                          onChange={handleSortStatus}
                         >
                           <MenuItem value="">All</MenuItem>
                           <MenuItem value="sold">Sold</MenuItem>
