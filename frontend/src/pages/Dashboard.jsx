@@ -57,6 +57,7 @@ import {
   PersonRounded,
   SearchRounded,
   Contacts,
+  AccessTime,
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -84,6 +85,7 @@ import TermsAndCondition from "./TermsAndCondition";
 import PrivacyPolicy from "./PrivacyPolicy";
 import FAQs from "./FAQs";
 import { color } from "framer-motion";
+import { Clock, Hourglass } from "lucide-react";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -505,39 +507,78 @@ function ToolbarActionsSearch({
           </IconButton>
         </div>
       </Tooltip>
-      <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1,
-        padding: "6px 12px",
-        borderRadius: 2,
-        backgroundColor: "#ffffff",
-        border: `1px solid ${colors.primary_dark}`,
-      }}
-    >
-      <Contacts sx={{ color: colors.primary_dark, fontSize: 20 }} />
-      <Typography
-        sx={{
-          fontFamily: fonts.poppins,
-          fontSize: size.label,
-          color: "#333",
-          fontWeight: 500,
-        }}
-      >
-        No.of Contacts:
-      </Typography>
-      <Typography
-        sx={{
-          fontFamily: fonts.poppins,
-          fontSize: size.label,
-          fontWeight: "bold",
-          color: colors.primary_dark,
-        }}
-      >
-        {userDataMongoDb?.noOfContacts || 0}
-      </Typography>
-    </Box>
+
+      {userDataMongoDb?.role === "Buyer" && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            padding: "6px 12px",
+            borderRadius: 2,
+            backgroundColor: "#ffffff",
+            border: `1px solid ${colors.primary_dark}`,
+          }}
+        >
+          <Contacts sx={{ color: colors.primary_dark, fontSize: 20 }} />
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              color: "#333",
+              fontWeight: 500,
+            }}
+          >
+            No.of Contacts:
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              fontWeight: "bold",
+              color: colors.primary_dark,
+            }}
+          >
+            {userDataMongoDb?.noOfContacts || 0}
+          </Typography>
+        </Box>
+      )}
+      {userDataMongoDb?.role === "Seller" && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            padding: "6px 12px",
+            borderRadius: 2,
+            backgroundColor: "#ffffff",
+            border: `1px solid ${colors.primary_dark}`,
+          }}
+        >
+          <AccessTime sx={{ color: colors.primary_dark, fontSize: 20 }} />
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              color: "#333",
+              fontWeight: 500,
+            }}
+          >
+            No.of Hours
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: size.label,
+              fontWeight: "bold",
+              color: colors.primary_dark,
+            }}
+          >
+            {userDataMongoDb?.sponseredHours || 0}
+          </Typography>
+        </Box>
+      )}
+
       <TextField
         // label={t("search")}
         variant="outlined"
@@ -636,33 +677,37 @@ function ToolbarActionsSearch({
 
         {userDetails.email !== adminEmail && (
           <>
-            <Divider orientation="vertical" flexItem />
+            {/* <Divider orientation="vertical" flexItem /> */}
 
             {showFavBtn && (
-              <Box>
-                <Tooltip title="Wishlist">
-                  <Badge
-                    badgeContent={userDataMongoDb?.wishlist?.length}
-                    sx={{
-                      "& .MuiBadge-badge": {
-                        fontSize: "10px", // Adjust font size
-                        height: "16px", // Reduce height
-                        minWidth: "16px", // Reduce width
-                        padding: "0 4px", // Adjust padding for a better fit
-                        background: "#C91A1A",
-                        color: "white",
-                      },
-                    }}
-                  >
-                    <FavoriteIcon
-                      sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                      onClick={() => {
-                        onWishlistClick();
+              <>
+                <Divider orientation="vertical" flexItem />
+
+                <Box>
+                  <Tooltip title="Wishlist">
+                    <Badge
+                      badgeContent={userDataMongoDb?.wishlist?.length}
+                      sx={{
+                        "& .MuiBadge-badge": {
+                          fontSize: "10px", // Adjust font size
+                          height: "16px", // Reduce height
+                          minWidth: "16px", // Reduce width
+                          padding: "0 4px", // Adjust padding for a better fit
+                          background: "#C91A1A",
+                          color: "white",
+                        },
                       }}
-                    />
-                  </Badge>
-                </Tooltip>
-              </Box>
+                    >
+                      <FavoriteIcon
+                        sx={{ color: colors.primary_dark, cursor: "pointer" }}
+                        onClick={() => {
+                          onWishlistClick();
+                        }}
+                      />
+                    </Badge>
+                  </Tooltip>
+                </Box>
+              </>
             )}
             <Divider orientation="vertical" flexItem />
 

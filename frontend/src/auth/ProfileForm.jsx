@@ -236,7 +236,7 @@ const Profile = () => {
               fontFamily: fonts.poppins,
               fontWeight: "bold",
               color: colors.primary_dark,
-              fontSize:size.title
+              fontSize: size.title,
             }}
           >
             {t("welcome")} {userDetails.username}
@@ -401,7 +401,7 @@ const Profile = () => {
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
-                  <TextField
+                  {/* <TextField
                     label={t("role")}
                     name="role"
                     value={formData.role}
@@ -411,7 +411,21 @@ const Profile = () => {
                     margin="dense"
                     // disabled
                     InputProps={{ style: { borderRadius: "8px" } }}
-                  />
+                  /> */}
+                  {/* dropdown for Seller and Buyer role */}
+                  <FormControl sx={{ m: 1, minWidth: 120 }}>
+                    <InputLabel id="demo-simple-select-label">Role</InputLabel>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      value={formData.role}
+                      onChange={handleInputChange}
+                      name="role"
+                    >
+                      <MenuItem value={"Seller"}>Seller</MenuItem>
+                      <MenuItem value={"Buyer"}>Buyer</MenuItem>
+                    </Select>
+                  </FormControl>
                 </Box>
               </Box>
               <Box sx={{ mt: 2 }}>
