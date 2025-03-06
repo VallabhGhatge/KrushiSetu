@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { fontThemes } from "../ColorFont/fontTheme";
-import { Box, Typography, Paper, Button } from "@mui/material";
+import { Box, Typography, Paper, Button, Divider } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
 const FontTheme = () => {
@@ -29,21 +29,24 @@ const FontTheme = () => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        padding: 4,
+        padding: "14px",
       }}
     >
-      <Typography
-        sx={{
-          fontFamily: fontThemes[selectedFontTheme].poppins,
-          fontSize: 40,
-          fontWeight: 600,
-          color: colors.primary_dark,
-        }}
-      >
-        Font Switcher
-      </Typography>
-      <Box sx={{ display: "flex", gap: 2, marginTop: 2 }}>
+      <Box>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            color: colors.primary_dark,
+            marginBottom:5
+          }}
+        >
+          Font Switcher
+        </Typography>
+      </Box>
+
+      <Box sx={{ display: "flex", gap: 2, marginBottom:5 }}>
         {Object.keys(fontThemes).map((theme) => (
           <Paper
             key={theme}
@@ -53,18 +56,23 @@ const FontTheme = () => {
               padding: "6px 20px",
               borderRadius: 3,
               cursor: "pointer",
-              border: selectedFontTheme === theme ? "2px solid black" : "none",
+              border: selectedFontTheme === theme ? "3px solid #333" : "none",
               textAlign: "center",
             }}
           >
             <Typography
-              sx={{ fontFamily: fontThemes[theme].poppins, fontSize: 20, fontWeight:600 }}
+              sx={{
+                fontFamily: fontThemes[theme].poppins,
+                fontSize: 20,
+                fontWeight: 600,
+              }}
             >
               {theme}
             </Typography>
           </Paper>
         ))}
       </Box>
+
 
       <Paper elevation={5} sx={{ padding: 4, marginTop: 5, borderRadius: 5 }}>
         <Box>

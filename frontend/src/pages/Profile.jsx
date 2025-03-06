@@ -33,6 +33,16 @@ const Profile = ({ userData }) => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [userDataForEdit, setUserDataForEdit] = useState(null);
   const [isModalClosed, setIsModalClosed] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState(userData);
+
+  const handleEditClick = () => {
+    setIsEditing((prev) => !prev);
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   useEffect(() => {
     const user = auth.currentUser;
@@ -69,10 +79,40 @@ const Profile = ({ userData }) => {
     }
   };
 
-  const handleEditClick = () => {
-    setShowEditModal(true);
-    setUserDataForEdit(userData);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsEditing((prev) => !prev);
+    const userId = userData._id;
+    try {
+      const response = await fetch(
+        `${url}/api/users/update-profile/${userId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(data.message);
+        closeModal();
+      } else {
+        alert("Error updating profile: " + data.message);
+      }
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      alert("Error updating profile");
+    }
   };
+
+  // const handleEditClick = () => {
+  //   setShowEditModal(true);
+  //   setUserDataForEdit(userData);
+  // };
 
   const closeModal = () => {
     setShowEditModal(false);
@@ -241,6 +281,21 @@ const Profile = ({ userData }) => {
           >
             User
           </Typography>
+          <Button
+            variant="contained"
+            size="small"
+            onClick={handleSignOut}
+            sx={{
+              fontFamily: fonts.poppins,
+              background: "#C91A1A",
+              borderRadius: 20,
+              padding: "8px 20px",
+              gap: 0.5,
+            }}
+          >
+            <LogoutIcon sx={{ fontSize: 20 }} />
+            {t("signout")}
+          </Button>
         </Box>
 
         <Box sx={{ marginBottom: 4 }}>
@@ -248,7 +303,7 @@ const Profile = ({ userData }) => {
             sx={{
               display: "flex",
               flexDirection: "row",
-              justifyContent: "space-between",
+              justifyContent: "flex-end", // Align content to the end
               alignItems: "center",
             }}
           >
@@ -259,21 +314,39 @@ const Profile = ({ userData }) => {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 2,
+                justifyContent: "flex-end",
               }}
             >
-              {/* Avatar Section */}
-              <Box sx={{ position: "relative" }}>
-                <Avatar
-                  src={userDetails.photoURL}
+              {/* User Details */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "flex-end",
+                }}
+              >
+                <Typography
                   sx={{
-                    width: 70,
-                    height: 70,
+                    fontSize: 20,
+                    color: colors.primary_dark,
+                    fontWeight: 600,
+                    fontFamily: fonts.poppins,
                   }}
                 >
-                  {userDetails.username.charAt(0).toUpperCase()}
-                </Avatar>
+                  {t("welcome")}, {userDetails.username}
+                </Typography>
+                <Typography sx={{ fontSize: 13, fontFamily: fonts.poppins }}>
+                  {t("Email")}: {userDetails.email}
+                </Typography>
+              </Box>
 
-                {/* Edit Button on Avatar */}
+              {/* Avatar Section */}
+              <Box sx={{ position: "relative" }}>
+                <Avatar src={formData.photoURL} sx={{ width: 70, height: 70 }}>
+                  {formData.username
+                    ? formData.username.charAt(0).toUpperCase()
+                    : "U"}
+                </Avatar>
                 <Tooltip title="Edit">
                   <Edit
                     onClick={handleEditClick}
@@ -292,340 +365,296 @@ const Profile = ({ userData }) => {
                   />
                 </Tooltip>
               </Box>
-
-              {/* User Details */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontSize: 20,
-                    color: colors.primary_dark,
-                    fontWeight: 600,
-                    fontFamily: fonts.poppins,
-                  }}
-                >
-                  {t("welcome")}, {userDetails.username}
-                </Typography>
-                <Typography sx={{ fontSize: 13, fontFamily: fonts.poppins }}>
-                  {t("Email")}: {userDetails.email}
-                </Typography>
-              </Box>
             </Box>
-            <Button
-              variant="contained"
-              size="small"
-              onClick={handleSignOut}
-              sx={{
-                fontFamily: fonts.poppins,
-                backgroundImage: colors.button,
-                borderRadius: 20,
-                padding: "8px 20px",
-                gap: 1,
-              }}
-            >
-              <LogoutIcon sx={{ fontSize: 20 }} />
-              {t("sign_out")}
-            </Button>
           </Box>
         </Box>
 
-        {userData && (
-          <>
-            <Box>
-              {/* first line */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 10,
-                  marginBottom: 3,
-                  marginInline: 5,
-                }}
-              >
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("firstname")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.firstName}
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("lastname")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.lastName}
-                  </Typography>
-                </Box>
+        {formData && (
+          <Box>
+            {/* First Line */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 10,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("firstname")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}
+                />
               </Box>
-
-              {/* second line */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 10,
-                  marginBottom: 3,
-                  marginInline: 5,
-                }}
-              >
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("phone")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.phoneNumber}
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("Email")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.email}
-                  </Typography>
-                </Box>
-              </Box>
-
-              {/* third line */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 10,
-                  marginBottom: 3,
-                  marginInline: 5,
-                }}
-              >
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("gender")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.gender}
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("age")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.age}
-                  </Typography>
-                </Box>
-              </Box>
-
-              {/* fourth line */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 10,
-                  marginBottom: 3,
-                  marginInline: 5,
-                }}
-              >
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("role")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.role}
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("country")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.country}
-                  </Typography>
-                </Box>
-              </Box>
-
-              {/* fifth line */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 10,
-                  marginBottom: 3,
-                  marginInline: 5,
-                }}
-              >
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("state")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.state}
-                  </Typography>
-                </Box>
-
-                <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                  <Typography
-                    sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                  >
-                    {t("tahsil")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      color: colors.text,
-                      background: "white",
-                      padding: 1,
-                      border: "1px solid #ccc",
-                      borderRadius: 2,
-                    }}
-                  >
-                    {userData.tahsil}
-                  </Typography>
-                </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("lastname")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
               </Box>
             </Box>
-          </>
+
+            {/* Second Line */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 10,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("phone")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="phoneNumber"
+                  value={formData.phoneNumber}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("Email")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+            </Box>
+
+            {/* Third Line */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 10,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("gender")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="gender"
+                  value={formData.gender}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("age")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="age"
+                  value={formData.age}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+            </Box>
+
+            {/* Fourth Line */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 10,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("role")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="role"
+                  value={formData.role}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("country")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+            </Box>
+
+            {/* Fifth Line */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                gap: 10,
+                marginBottom: 3,
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("state")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="state"
+                  value={formData.state}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                >
+                  {t("tahsil")}
+                </Typography>
+                <TextField
+                  fullWidth
+                  variant="outlined"
+                  size="small"
+                  name="tahsil"
+                  value={formData.tahsil}
+                  onChange={handleChange}
+                  disabled={!isEditing}
+                  sx={{
+                    background: "white",
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: 3, // Ensures input field also has rounded corners
+                    },
+                  }}                />
+              </Box>
+            </Box>
+
+            {/* Save Button */}
+            {isEditing && (
+              <Box sx={{ textAlign: "center", marginTop: 2 }}>
+                <Button
+                  variant="contained"
+                  onClick={handleSubmit}
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    backgroundImage: colors.button,
+                    borderRadius:5
+                  }}
+                >
+                  Save Changes
+                </Button>
+              </Box>
+            )}
+          </Box>
         )}
-
-        {/* Edit Modal */}
-        <Modal
-          open={showEditModal}
-          onClose={closeModal}
-          // closeAfterTransition
-          // slots={{ backdrop: Backdrop }}
-          // slotProps={{
-          //   backdrop: {
-          //     timeout: 500,
-          //   },
-          // }}
-        >
-          <Fade in={showEditModal}>
-            <Box sx={{ width: 400, margin: "auto", padding: 3 }}>
-              <EditProfile
-                userData={userDataForEdit} // Pass the data to the edit component
-                closeModal={closeModal}
-              />
-            </Box>
-          </Fade>
-        </Modal>
       </Box>
     </Box>
   );

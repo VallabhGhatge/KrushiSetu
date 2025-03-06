@@ -44,33 +44,31 @@ const ColorTheme = () => {
       sx={{
         display: "flex",
         flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
         padding: "14px",
       }}
     >
-      {/* Heading */}
+      <Box >
+        {/* Heading */}
       <Typography
         sx={{
-          color: themes[selectedTheme].primary_dark,
+          color: colors.primary_dark,
           fontFamily: fonts.poppins,
-          marginBottom: 2,
-          textAlign: "center",
-          fontSize: 40,
+          marginBottom: 5,
+          fontSize:size.title,
           fontWeight: 600,
         }}
       >
         Theme Switcher
       </Typography>
+      </Box>
+      
       {/* Theme Selection Buttons */}
       <Box
         sx={{
           display: "flex",
           flexDirection: "row",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: 2,
-          marginBottom: 4,
+          gap: 4,
+          marginBottom: 5,
         }}
       >
         {[
@@ -95,12 +93,7 @@ const ColorTheme = () => {
             colorSet: ["#726e18", "#a39c46", "#d6cd74", "#868889", "#fcfafa"],
           },
         ].map(({ theme, colorSet }) => (
-          <Box
-            key={theme}
-            sx={{
-              position: "relative",
-            }}
-          >
+          <Box key={theme}>
             <Paper
               elevation={5}
               onClick={() => handleThemeChange(theme)} // Click event moved to Paper
@@ -191,76 +184,7 @@ const ColorTheme = () => {
       </Box>
 
       {/* Theme Display Section */}
-      <Paper
-        elevation={5}
-        sx={{
-          width: "100%",
-          padding: 4,
-          borderRadius: 4,
-          backgroundColor: themes[selectedTheme].background3,
-          color: themes[selectedTheme].text,
-          transition: "all 0.3s ease-in-out",
-          boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.1)", // Added shadow
-          textAlign: "center", // Center align content
-        }}
-      >
-        {/* Title */}
-        <Typography
-          sx={{
-            color: themes[selectedTheme].primary_dark,
-            fontFamily: fonts.poppins,
-            marginBottom: 3,
-            fontSize: "1.8rem", // Increased font size
-            fontWeight: 600,
-          }}
-        >
-          Apply Custom Theme
-        </Typography>
-
-        {/* Content */}
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            marginBottom: 4, // Increased margin
-            lineHeight: 1.6,
-            color:colors.text
-          }}
-        >
-          "Customize your experience with a fresh theme. Simply apply the theme
-          to see the changes. Choose from a variety of carefully crafted themes
-          to match your style and mood. Whether you prefer a classic look, a
-          modern touch, or something bold and vibrant, there's a theme for
-          everyone. Experiment with different colors and find the perfect match
-          for your workspace or browsing experience." Let me know if you want
-          any tweaks! 🚀🎨
-        </Typography>
-
-        {/* Apply Button */}
-        <Box sx={{ display: "flex", justifyContent: "center" }}>
-          <Button
-            variant="contained"
-            sx={{
-              background: themes[selectedTheme].button,
-              padding: "10px 30px",
-              fontSize: "1rem",
-              borderRadius: "30px",
-              boxShadow: "0px 2px 6px rgba(0, 0, 0, 0.15)", // Added shadow
-              transition: "transform 0.3s, box-shadow 0.3s",
-              fontFamily: fonts.poppins,
-              "&:hover": {
-                transform: "scale(1.05)",
-                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.2)", // Increased shadow on hover
-                fontFamily: fonts.poppins,
-              },
-            }}
-            onClick={() => {
-              window.location.reload();
-            }}
-          >
-            Apply Theme
-          </Button>
-        </Box>
-      </Paper>
+     
     </Box>
   );
 };
