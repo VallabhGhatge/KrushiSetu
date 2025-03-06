@@ -2098,6 +2098,15 @@ app.post("/payment/response", async (req, res) => {
     res.status(500).json({ message: "Error updating order status" });
   }
 });
+
+app.post("/api/payment-success", async (req, res) => {
+  const { plan } = req.body;
+
+  // Call the onPayNow function
+  onPayNow(plan);
+
+  res.json({ message: "Payment success API call received" });
+});
 async function updateOrderStatus(orderId, status) {
   // Update the order status in your database
   // ...
