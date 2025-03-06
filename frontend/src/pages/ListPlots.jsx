@@ -21,6 +21,7 @@ import {
   Snackbar,
   styled,
   Switch,
+  TextField,
 } from "@mui/material";
 import Backdrop from "@mui/material/Backdrop";
 
@@ -167,35 +168,6 @@ const ListPlots = ({ userData, setUserData }) => {
   const [showResultsClicked, setShowResultsClicked] = useState(false);
   const [statusClicked, setStatusClicked] = useState(false);
 
-  const sortAreas = (areas) => {
-    // Define conversion factors
-    const conversionFactors = {
-      Hectares: 1,
-      Acre: 2.471,
-      Ghuntas: 100,
-    };
-
-    areas.sort((a, b) => {
-      const aValueInHectares = a.area / conversionFactors[a.areaUnit];
-      const bValueInHectares = b.area / conversionFactors[b.areaUnit];
-
-      // Sort by area unit first
-      const unitOrder = ["Hectares", "Acre", "Ghuntas"];
-      const unitDiff =
-        unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
-
-      // If the area units are the same, sort by area value
-      if (unitDiff === 0) {
-        return aValueInHectares - bValueInHectares;
-      }
-
-      // If the area units are different, sort by unit
-      return unitDiff;
-    });
-
-    return areas;
-  };
-
   useEffect(() => {
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
@@ -271,6 +243,7 @@ const ListPlots = ({ userData, setUserData }) => {
     setPage(1);
     setSortBy("");
     setFilterStatus("");
+    setstateid(0);
   };
 
   const handleAddPlotClick = () => {
@@ -339,13 +312,13 @@ const ListPlots = ({ userData, setUserData }) => {
         // });
         // **********************************************************************
 
-        const sortedPlots = sortAreas(data.paginatedPlots);
+        // const sortedPlots = sortAreas(data.paginatedPlots);
 
-        setPlots(sortedPlots);
-        setPageData(data);
-
-        // setPlots(data.paginatedPlots);
+        // setPlots(sortedPlots);
         // setPageData(data);
+
+        setPlots(data.paginatedPlots);
+        setPageData(data);
       })
       .catch((error) => console.error(error));
     setIsModalClosed(false);
@@ -1117,15 +1090,14 @@ const ListPlots = ({ userData, setUserData }) => {
                       <Divider sx={{ mb: 2, marginTop: -2 }} />
 
                       {/* Filter Section Grid Layout */}
-                      <Box
+                      {/* <Box
                         sx={{
                           display: "grid",
                           gridTemplateColumns: "1fr 1fr",
                           gap: 3,
                         }}
                       >
-                        {/* State */}
-                        <FormControl size="small" fullWidth>
+                         <FormControl size="small" fullWidth>
                           <Typography
                             sx={{
                               fontWeight: 500,
@@ -1149,8 +1121,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           />
                         </FormControl>
 
-                        {/* Taluka */}
-                        {displayCity && (
+                         {displayCity && (
                           <FormControl size="small" fullWidth>
                             <Typography
                               sx={{
@@ -1175,8 +1146,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           </FormControl>
                         )}
 
-                        {/* Category */}
-                        <FormControl size="small" fullWidth>
+                         <FormControl size="small" fullWidth>
                           <Typography
                             sx={{
                               fontWeight: 500,
@@ -1205,8 +1175,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Select>
                         </FormControl>
 
-                        {/* Sub Category */}
-                        {displayCat && (
+                         {displayCat && (
                           <FormControl size="small" fullWidth>
                             <Typography
                               sx={{
@@ -1232,6 +1201,131 @@ const ListPlots = ({ userData, setUserData }) => {
                             </Select>
                           </FormControl>
                         )}
+                      </Box> */}
+                      {/* Filter Section Grid Layout */}
+                      <Box
+                        sx={{
+                          display: "grid",
+                          gridTemplateColumns: "1fr 1fr",
+                          gap: 3,
+                        }}
+                      >
+                        {/* State Selection */}
+                        <FormControl size="small" fullWidth>
+                          <Typography
+                            sx={{
+                              fontWeight: 500,
+                              color: colors.text,
+                              mb: 1,
+                              fontFamily: fonts.poppins,
+                            }}
+                          >
+                            State
+                          </Typography>
+                          <StateSelect
+                            countryid={countryid}
+                            onChange={(e) => {
+                              setState(e.name);
+                              setstateid(e.id);
+                              setPage(1);
+                            }}
+                            onClick={() => setDisplayCity(true)}
+                            placeHolder="Select State"
+                            required
+                          />
+                        </FormControl>
+
+                        {/* Taluka (CitySelect) - Disabled Until State is Selected */}
+                        <FormControl size="small" fullWidth>
+                          <Typography
+                            sx={{
+                              fontWeight: 500,
+                              color: colors.text,
+                              mb: 1,
+                              fontFamily: fonts.poppins,
+                            }}
+                          >
+                            Taluka
+                          </Typography>
+
+                          {stateid ? (
+                            <CitySelect
+                              countryid={countryid}
+                              stateid={stateid}
+                              onChange={(e) => {
+                                setTehsil(e.name);
+                                setPage(1);
+                              }}
+                              placeHolder="Select City"
+                              required
+                            />
+                          ) : (
+                            <TextField
+                              size="small"
+                              fullWidth
+                              placeholder="Select State First"
+                              disabled
+                            />
+                          )}
+                        </FormControl>
+
+                        {/* Category */}
+                        <FormControl size="small" fullWidth>
+                          <Typography
+                            sx={{
+                              fontWeight: 500,
+                              color: colors.text,
+                              mb: 1,
+                              fontFamily: fonts.poppins,
+                            }}
+                          >
+                            Category
+                          </Typography>
+                          <Select
+                            value={selectedCategory}
+                            onChange={(event) => {
+                              setSelectedCategory(event.target.value);
+                              setSelectedSubCategory(""); // Reset subcategory when category changes
+                            }}
+                            onClick={() => setDisplayCat(true)}
+                          >
+                            {categories.map((category) => (
+                              <MenuItem
+                                key={category._id}
+                                value={category.categoryType}
+                              >
+                                {category.categoryType}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
+
+                        {/* Sub Category */}
+                        <FormControl size="small" fullWidth>
+                          <Typography
+                            sx={{
+                              fontWeight: 500,
+                              color: colors.text,
+                              mb: 1,
+                              fontFamily: fonts.poppins,
+                            }}
+                          >
+                            Sub Category
+                          </Typography>
+                          <Select
+                            value={selectedSubCategory}
+                            onChange={(event) =>
+                              setSelectedSubCategory(event.target.value)
+                            }
+                            disabled={!selectedCategory} // Disable until a category is selected
+                          >
+                            {subCategories.map((subcategory) => (
+                              <MenuItem key={subcategory} value={subcategory}>
+                                {subcategory}
+                              </MenuItem>
+                            ))}
+                          </Select>
+                        </FormControl>
                       </Box>
 
                       <FormControl size="small" fullWidth>

@@ -684,7 +684,29 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
 });
 // search plots using key
 
+// api for display sponsored plots
+app.get("/api/display-plots-home", async (req, res) => {
+  try {
+    const sponsoredPlots = await Plot.find({
+      sponsoredHoursRemaining: { $gt: 0 },
+    })
+      .sort({ sponsoredHoursRemaining: -1 })
+      .limit(3);
+
+    const recentPlots = await Plot.find()
+      .sort({ createdAt: -1 })
+      .limit(3 - sponsoredPlots.length);
+
+    const plots = [...sponsoredPlots, ...recentPlots];
+
+    res.status(200).json(plots);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching sponsored plots" });
+  }
+});
+
 // fetch plots
+
 app.get("/api/plots", async (req, res) => {
   // console.log("GET Filter api", req.query);
   const {

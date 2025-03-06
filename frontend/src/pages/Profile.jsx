@@ -220,7 +220,7 @@ const Profile = ({ userData }) => {
   }
 
   return (
-    <Box sx={{ background: colors.background3 }}>
+    <Box sx={{ background: colors.background3, flex: 1 }}>
       <Box sx={{ margin: "14px" }}>
         <Box
           sx={{
