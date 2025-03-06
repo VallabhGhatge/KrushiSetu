@@ -1320,7 +1320,20 @@ const ListPlots = ({ userData, setUserData }) => {
                 )}
               </Popper>
             </Box>
-
+            {plots.length == 0 && (
+              <>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    color: colors.primary_dark,
+                    fontSize: size.title,
+                  }}
+                >
+                  No Plots Added
+                </Typography>
+              </>
+            )}
             <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
               <Grid item>
                 <Box
