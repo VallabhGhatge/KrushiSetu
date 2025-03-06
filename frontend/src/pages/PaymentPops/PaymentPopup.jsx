@@ -173,8 +173,8 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         <Alert
           onClose={handleCloseToast}
           severity="success"
-          sx={{ backgroundColor: 'black', color: 'white' }} // Change background color to green
-          >
+          sx={{ backgroundColor: "black", color: "white" }} // Change background color to green
+        >
           Payment Successful! 🎉
         </Alert>
       </Snackbar>
