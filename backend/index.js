@@ -692,7 +692,6 @@ app.get("/api/display-plots-home", async (req, res) => {
     })
       .sort({ sponsoredHoursRemaining: -1 })
       .limit(3);
-
     const recentPlots = await Plot.find()
       .sort({ createdAt: -1 })
       .limit(3 - sponsoredPlots.length);
@@ -1561,63 +1560,6 @@ app.post("/api/update-plot", async (req, res) => {
   }
 });
 
-// payment gateway usign razorpay
-app.post("/orders", async (req, res) => {
-  const razorpay = new razorpay({
-    key_id: "",
-    key_secret: "",
-  });
-
-  const options = {
-    amount: req.body.amount,
-    currency: req.body.currency,
-    receipt: "receipt#1",
-    payment_capture: 1,
-  };
-
-  try {
-    const response = await razorpayment.orders.create(options);
-
-    res.json({
-      order_id: response.id,
-      currency: response.currency,
-      amount: response.amount,
-      // payment_url: response.payment_url,
-    });
-  } catch (error) {
-    console.error("Error creating order:", error);
-    res.status(500).json({ message: "Error creating order", error });
-  }
-});
-
-app.get("/payment/:paymentId", async (req, res) => {
-  const { paymentId } = req.params;
-
-  const razorpay = new razorpay({
-    key_id: "",
-    key_secret: "",
-  });
-
-  try {
-    const payment = await razorpay.payment(paymentId);
-
-    if (!payment) {
-      return res.status(404).json({ message: "Payment not found" });
-    }
-    res.json({
-      // id: payment.id,
-      status: payment.status,
-      method: payment.method,
-      currency: payment.currency,
-      amount: payment.amount,
-      // description: payment.description,
-    });
-  } catch (error) {
-    console.error("Error fetching payment:", error);
-    res.status(500).json({ message: "Error fetching payment", error });
-  }
-});
-
 // API endpoint to handle "View Details" button click
 app.post("/api/view-plot-details", async (req, res) => {
   const { userId, plotId } = req.body;
@@ -2079,6 +2021,135 @@ app.delete("/api/delete-banner-images/:id", async (req, res) => {
   }
 });
 
+// *******************************************************************************************
+
+const razorpay = new Razorpay({
+  key_id: "rzp_test_RuGaghXNGVGs9W",
+  key_secret: "vjXDSbPR6UwAIg1gSfqd22AY",
+});
+
+app.post("/orders", async (req, res) => {
+  const options = {
+    amount: req.body.amount, // amount in the smallest currency unit
+    currency: "INR",
+    receipt: "receipt#1",
+    payment_capture: 1,
+  };
+
+  try {
+    const response = await razorpay.orders.create(options);
+    res.json({
+      id: response.id,
+      currency: response.currency,
+      amount: response.amount,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error creating order" });
+  }
+});
+
+app.get("/payment/:orderId", async (req, res) => {
+  const orderId = req.params.orderId;
+  const paymentLink = `https://api.razorpay.com/v1/checkout/embedded?order_id=${orderId}&key_id=${razorpay.key_id}`;
+
+  res.redirect(paymentLink);
+});
+
+// app.get("/payment/:orderId", async (req, res) => {
+//   const orderId = req.params.orderId;
+//   const upiIntent = `upi://pay?pa=${razorpay.key_id}&pn=Your%20Business%20Name&am=${orderId}&cu=INR`;
+//   res.redirect(upiIntent);
+// });
+
+// app.get("/payment/:orderId", async (req, res) => {
+//   const orderId = req.params.orderId;
+//   const upiQrCode = await razorpay.orders.createQrCode(orderId);
+//   res.json({ qrCode: upiQrCode });
+// });
+
+app.post("/payment/response", async (req, res) => {
+  const paymentId = req.body.razorpay_payment_id;
+  const orderId = req.body.razorpay_order_id;
+  const signature = req.body.razorpay_signature;
+
+  // Verify the payment signature
+  const generatedSignature = crypto.createHmac(
+    "sha256",
+    "vjXDSbPR6UwAIg1gSfqd22AY"
+  );
+  generatedSignature.update(orderId + "|" + paymentId);
+  if (generatedSignature.digest("hex") !== signature) {
+    return res.status(400).json({ message: "Invalid payment signature" });
+  }
+
+  // Update the order status
+  try {
+    const response = await razorpay.payments.fetch(paymentId);
+    if (response.status === "captured") {
+      await updateOrderStatus(orderId, "paid");
+      res.json({ message: "Payment successful" });
+      res.send(`<script>window.close();</script>`);
+    } else {
+      res.json({ message: "Payment failed" });
+    }
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error updating order status" });
+  }
+});
+async function updateOrderStatus(orderId, status) {
+  // Update the order status in your database
+  // ...
+
+  // Get the user ID from the order data
+  const userId = getOrderData(orderId).userId;
+
+  // Get the plan details from the order data
+  const plan = getOrderData(orderId).plan;
+
+  // Update the user's data in your database
+  if (plan.contacts) {
+    // Add contacts to the user
+    await User.findByIdAndUpdate(userId, {
+      $inc: { noOfContacts: plan.contacts },
+    });
+  } else if (plan.sponseredHrs) {
+    // Add sponsored hours to the user
+    await User.findByIdAndUpdate(userId, {
+      $inc: { sponseredHours: plan.sponseredHrs },
+    });
+  }
+
+  console.log(`Order ${orderId} status updated to ${status}`);
+}
+// app.post("/payment/response", async (req, res) => {
+//   const paymentId = req.body.razorpay_payment_id;
+//   const orderId = req.body.razorpay_order_id;
+//   const signature = req.body.razorpay_signature;
+
+//   // Verify the payment signature
+//   const generatedSignature = crypto.createHmac("sha256", "YOUR_KEY_SECRET");
+//   generatedSignature.update(orderId + "|" + paymentId);
+//   if (generatedSignature.digest("hex") !== signature) {
+//     return res.status(400).json({ message: "Invalid payment signature" });
+//   }
+
+//   // Update the order status
+//   try {
+//     const response = await razorpay.payments.fetch(paymentId);
+//     if (response.status === "captured") {
+//       // Update the order status to paid
+//       await updateOrderStatus(orderId, "paid");
+//       res.json({ message: "Payment successful" });
+//     } else {
+//       res.json({ message: "Payment failed" });
+//     }
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ message: "Error updating order status" });
+//   }
+// });
 // *******************************************************************************************
 
 const PORT = 5000;

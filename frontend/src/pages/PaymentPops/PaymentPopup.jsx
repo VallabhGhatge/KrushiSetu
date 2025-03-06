@@ -6,11 +6,54 @@ import { colors, fonts, size } from "../../ColorFont/color";
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   const [openToast, setOpenToast] = useState(false);
 
+  // const handlePayNow = async () => {
+  //   onPayNow(plan); (Call this function inside to add the data to user )
+  //   setOpenToast(true); // Show success toast
+  // };
   const handlePayNow = async () => {
-    onPayNow(plan);
-    setOpenToast(true); // Show success toast
+    try {
+      const response = await fetch("http://localhost:5000/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          amount: plan.discountedPrice * 100, // amount in the smallest currency unit
+        }),
+      });
+
+      const data = await response.json();
+      const orderId = data.id;
+
+      window.location.href = `http://localhost:5000/payment/${orderId}`;
+    } catch (error) {
+      console.error(error);
+    }
   };
 
+  const createOrder = async () => {
+    const response = await fetch("http://localhost:5000/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        amount: 100, // amount in the smallest currency unit
+      }),
+    });
+
+    const data = await response.json();
+    return data.id;
+  };
+
+  const getPaymentLink = async (orderId) => {
+    const response = await fetch(`http://localhost:5000/payment/${orderId}`, {
+      method: "GET",
+    });
+
+    const data = await response.json();
+    return data.paymentLink;
+  };
   const handleCloseToast = () => {
     setOpenToast(false);
   };
