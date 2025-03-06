@@ -14,4 +14,16 @@ export const fontThemes = {
     //   secondary: "'Merriweather', serif",
     //   heading: "'Cormorant Garamond', serif",
     },
+    roboto:{
+        poppins: "Roboto",
+    },
+    opensans:{
+        poppins: "Open Sans",
+    },
+    oswald:{
+        poppins: "Oswald",
+    },
+    montserrat:{
+        poppins: "Montserrat",
+    }
   };

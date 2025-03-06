@@ -2,7 +2,7 @@ export const themes = {
   classic: {
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fcfafa",
+    background3: "#fafafa",
     text: "#868889",
     link: "#1A0DAB",
     border: "#EBEBEB",
@@ -18,7 +18,7 @@ export const themes = {
   modern: {
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fffafa",
+    background3: "#fafafa",
     text: "#868889",
     link: "#ADD8E6",
     border: "#6495ED",
@@ -38,7 +38,7 @@ export const themes = {
   tangerine : {
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fffafa",
+    background3: "#fafafa",
     text: "#868889",
     link: "#FFD700",
     border: "#FFA07A",
@@ -58,7 +58,7 @@ export const themes = {
   bubblegum :{
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fffafa",
+    background3: "#fafafa",
     text: "#868889",
     link: "#ADD8E6",
     border: "#b27883",
@@ -78,7 +78,7 @@ export const themes = {
   woodland:{
     background: "#FFFFFF",
     background2: "#F4F5F9",
-    background3: "#fffafa",
+    background3: "#fafafa",
     text: "#868889",
     link: "#ADD8E6",
     border: "#a39c46",
