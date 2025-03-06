@@ -138,7 +138,7 @@ const PlansPricing = ({ userData, setUserData }) => {
   };
 
   return (
-    <Box sx={{ background: colors.background3 }}>
+    <Box sx={{background:colors.background3, minHeight:'100vh', width:'100%'}}>
       {isBuyer && (
         <Box>
           <Box
