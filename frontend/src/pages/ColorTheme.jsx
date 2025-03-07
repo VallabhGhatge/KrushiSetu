@@ -4,10 +4,13 @@ import { Button, Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
 const ColorTheme = () => {
+  // const userId = "67bc629b627bb3fdecd6b04c";
+  const userId = "6799b8b2c3740257e178111a";
+
   const [selectedTheme, setSelectedTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
     return storedTheme && themes[storedTheme] ? storedTheme : "classic"; // Ensure valid theme
-  })
+  });
 
   useEffect(() => {
     const root = document.documentElement;
@@ -29,8 +32,14 @@ const ColorTheme = () => {
     if (storedTheme && themes[storedTheme]) {
       const root = document.documentElement;
       root.style.setProperty("--primary-color", themes[storedTheme].primary);
-      root.style.setProperty("--primary-dark-color", themes[storedTheme].primary_dark);
-      root.style.setProperty("--primary-light-color", themes[storedTheme].primary_light);
+      root.style.setProperty(
+        "--primary-dark-color",
+        themes[storedTheme].primary_dark
+      );
+      root.style.setProperty(
+        "--primary-light-color",
+        themes[storedTheme].primary_light
+      );
     } else {
       setSelectedTheme("classic"); // Reset to default theme if invalid
     }
@@ -39,6 +48,17 @@ const ColorTheme = () => {
   const handleThemeChange = (theme) => {
     setSelectedTheme(theme);
     localStorage.setItem("theme", theme);
+
+    fetch(`http://localhost:5000/api/users/${userId}/theme`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ theme }),
+    })
+      .then((response) => response.json())
+      .then((data) => console.log("Theme updated successfully"))
+      .catch((error) => console.error("Error updating theme", error));
   };
 
   return (
@@ -49,21 +69,21 @@ const ColorTheme = () => {
         padding: "14px",
       }}
     >
-      <Box >
+      <Box>
         {/* Heading */}
-      <Typography
-        sx={{
-          color: colors.primary_dark,
-          fontFamily: fonts.poppins,
-          marginBottom: 5,
-          fontSize:size.title,
-          fontWeight: 600,
-        }}
-      >
-        Theme Switcher
-      </Typography>
+        <Typography
+          sx={{
+            color: colors.primary_dark,
+            fontFamily: fonts.poppins,
+            marginBottom: 5,
+            fontSize: size.title,
+            fontWeight: 600,
+          }}
+        >
+          Theme Switcher
+        </Typography>
       </Box>
-      
+
       {/* Theme Selection Buttons */}
       <Box
         sx={{
@@ -186,7 +206,6 @@ const ColorTheme = () => {
       </Box>
 
       {/* Theme Display Section */}
-     
     </Box>
   );
 };

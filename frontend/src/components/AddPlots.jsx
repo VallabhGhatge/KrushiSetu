@@ -478,11 +478,11 @@ const AddPlots = ({
                           displayEmpty
                         >
                           <MenuItem value="" disabled>
-                           Area Unit
+                            Area Unit
                           </MenuItem>
                           <MenuItem value="Acre">Acre</MenuItem>
-                          <MenuItem value="Hector">Hector</MenuItem>
-                          <MenuItem value="Ghuntas">Ghuntas</MenuItem>
+                          <MenuItem value="Hectare">Hectare</MenuItem>
+                          <MenuItem value="Guntha">Guntha</MenuItem>
                         </Select>
                       </FormControl>
                     }

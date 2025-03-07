@@ -111,7 +111,7 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [openLogin, setOpenLogin] = useState(false);
   const [filterStatus, setFilterStatus] = useState("");
   const [statusClicked, setStatusClicked] = useState(false);
-
+  const [ownPlots, setOwnPlots] = useState(false);
   const ContactModal = ({ open, onClose, contactNumber }) => {
     return (
       <Modal
@@ -190,6 +190,10 @@ const Search = ({ userData, keyword, setUserData }) => {
       // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
       let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}&disabled=false&status=${filterStatus}`;
 
+      if (ownPlots) {
+        // URI += `&user=${userId}&disabled=true&disabled=false`;
+        URI += `&user=${userId}`;
+      }
       const response = await fetch(URI);
 
       if (!response.ok) {
@@ -277,6 +281,7 @@ const Search = ({ userData, keyword, setUserData }) => {
     setSelectedSubCategory("");
     setPage(1);
     setstateid(0);
+    setOwnPlots(false);
     // setSortBy("");
   };
 
@@ -374,6 +379,19 @@ const Search = ({ userData, keyword, setUserData }) => {
       setFilterCategory([selectedCategory]);
     } else if (selectedSubCategory) {
       setFilterSubCategory(selectedSubCategory);
+    }
+
+    if (ownPlots) {
+      setFilterCategory([]);
+      setFilterSubCategory([]);
+      setState("");
+      setTehsil("");
+      setSelectedCategory("");
+      setSelectedSubCategory("");
+      setPage(1);
+      setstateid(0);
+      setFilterStatus("");
+      setStatusClicked(false);
     }
     setPage(1);
     setFilterStatus(filterStatus);
@@ -1022,6 +1040,24 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Select>
                       </FormControl>
                     </Box>
+                    {/* select option where he can sort his plots */}
+                    {/* check box to set some data */}
+                    <Box sx={{ mt: 2 }}>
+                      <FormControlLabel
+                        control={
+                          <Checkbox
+                            checked={ownPlots}
+                            onChange={() => {
+                              setOwnPlots(true);
+                              setPage(1);
+                            }}
+                            color="primary"
+                          />
+                        }
+                        label="View Your Plots"
+                      />
+                    </Box>
+
                     <FormControl size="small" fullWidth>
                       <Typography
                         sx={{
@@ -1108,6 +1144,34 @@ const Search = ({ userData, keyword, setUserData }) => {
               )}
             </Popper>
           </Box>
+
+          {plots.length === 0 && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "50vh",
+                textAlign: "center",
+                animation: "fadeIn 0.5s ease-in-out",
+              }}
+            >
+              <Box sx={{ width: 120, height: 120, mb: 2, opacity: 0.7 }} />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  fontSize: size.title,
+                  mb: 1,
+                }}
+              >
+                No Plots Found
+              </Typography>
+            </Box>
+          )}
+
           <Grid container sx={{ justifyContent: "center" }}>
             <Grid item>
               <Box
@@ -1640,23 +1704,25 @@ const Search = ({ userData, keyword, setUserData }) => {
         />
       </Box>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          margin: 4,
-        }}
-      >
-        <Pagination
-          count={pageData?.pageCount}
-          variant="outlined"
-          shape="rounded"
-          onChange={handleChange}
-          page={page}
-        />
-      </Box>
+      {pageData?.pageCount > 1 && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            margin: 4,
+          }}
+        >
+          <Pagination
+            count={pageData?.pageCount}
+            variant="outlined"
+            shape="rounded"
+            onChange={handleChange}
+            page={page}
+          />
+        </Box>
+      )}
     </Box>
   );
 };

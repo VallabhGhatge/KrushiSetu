@@ -232,7 +232,7 @@ import { colors } from "../ColorFont/color";
 import { Box } from "lucide-react";
 import FontTheme from "./FontTheme";
 
-const Settings = () => {
+const Settings = (user) => {
   const [openThemePopup, setOpenThemePopup] = useState(false);
 
   const handleThemePopup = () => {
@@ -241,11 +241,10 @@ const Settings = () => {
 
   return (
     <>
-       <Divider/>
-       <ColorTheme/>
-       <Divider/>
-       <FontTheme/>
-       
+      <Divider />
+      <ColorTheme user={user} />
+      <Divider />
+      <FontTheme user={user} />
     </>
   );
 };

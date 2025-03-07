@@ -1414,20 +1414,33 @@ const ListPlots = ({ userData, setUserData }) => {
                 )}
               </Popper>
             </Box>
-            {plots.length == 0 && (
-              <>
+            {plots.length === 0 && (
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "50vh",
+                  textAlign: "center",
+                  animation: "fadeIn 0.5s ease-in-out",
+                }}
+              >
+                <Box sx={{ width: 120, height: 120, mb: 2, opacity: 0.7 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     color: colors.primary_dark,
                     fontSize: size.title,
+                    mb: 1,
                   }}
                 >
                   No Plots Added
                 </Typography>
-              </>
+              </Box>
             )}
+
             <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
               <Grid item>
                 <Box
@@ -1790,344 +1803,340 @@ const ListPlots = ({ userData, setUserData }) => {
                   </Box>
                 </Box>
 
-                
-                  <CardContent>
+                <CardContent>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "baseline",
+                      justifyContent: "space-between",
+                      marginBottom: 2,
+                      // gap: 1,
+                    }}
+                  >
                     <Box
                       sx={{
                         display: "flex",
                         flexDirection: "row",
-                        alignItems: "baseline",
-                        justifyContent: "space-between",
-                        marginBottom: 2,
-                        // gap: 1,
+                        alignItems: "center",
+                        gap: 1,
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <Typography
-                          sx={{
-                            fontWeight: 600,
-                            fontFamily: fonts.poppins,
-                            fontSize: size.text,
-                          }}
-                        >
-                          Area:
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: size.formLabel,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          {plot.area || "N/A"} {plot.areaUnit}
-                        </Typography>
-                      </Box>
                       <Typography
                         sx={{
-                          fontFamily: fonts.poppins,
                           fontWeight: 600,
-                          fontSize: size.title,
-                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: size.text,
                         }}
                       >
-                        ₹{plot.amount || "N/A"}
+                        Area:
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: size.formLabel,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        {plot.area || "N/A"} {plot.areaUnit}
                       </Typography>
                     </Box>
-
-                    <Box
+                    <Typography
                       sx={{
+                        fontFamily: fonts.poppins,
                         fontWeight: 600,
-                        display: "flex",
-                        flexDirection: "row",
-                        justifyContent: "space-between",
-                        // padding:'14px'
+                        fontSize: size.title,
+                        color: colors.primary_dark,
                       }}
                     >
-                      {/* Conditional Rendering */}
-                      {userData?.email == `${admin}` ? (
-                        <FormControlLabel
-                          control={
-                            <Android12Switch
-                              onChange={() =>
-                                handleDisable(plot._id, !plot.isDisabled)
-                              }
-                              checked={!plot.isDisabled}
-                            />
-                          }
-                          label={plot.isDisabled ? "Disabled" : "Enabled"}
-                          sx={{
-                            color: "black",
-                            fontFamily: fonts.poppins,
-                            fontSize: size.formLabel,
-                          }}
-                        />
-                      ) : (
-                        <>
-                          {
-                            userData?.role == "Seller" ? (
-                              <>
-                                <Box>
-                                  <Box sx={{ marginBottom: 1 }}>
+                      ₹{plot.amount || "N/A"}
+                    </Typography>
+                  </Box>
+
+                  <Box
+                    sx={{
+                      fontWeight: 600,
+                      display: "flex",
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      // padding:'14px'
+                    }}
+                  >
+                    {/* Conditional Rendering */}
+                    {userData?.email == `${admin}` ? (
+                      <FormControlLabel
+                        control={
+                          <Android12Switch
+                            onChange={() =>
+                              handleDisable(plot._id, !plot.isDisabled)
+                            }
+                            checked={!plot.isDisabled}
+                          />
+                        }
+                        label={plot.isDisabled ? "Disabled" : "Enabled"}
+                        sx={{
+                          color: "black",
+                          fontFamily: fonts.poppins,
+                          fontSize: size.formLabel,
+                        }}
+                      />
+                    ) : (
+                      <>
+                        {
+                          userData?.role == "Seller" ? (
+                            <>
+                              <Box>
+                                <Box sx={{ marginBottom: 1 }}>
+                                  <Typography
+                                    sx={{ fontFamily: fonts.poppins }}
+                                  >
+                                    Sponsored Hours Remaining:{" "}
+                                    <strong>
+                                      {plot.sponsoredHoursRemaining > 0
+                                        ? plotTimers[plot._id] ||
+                                          plot.sponsoredHoursRemaining
+                                        : 0}{" "}
+                                      Hours
+                                    </strong>
+                                  </Typography>
+                                </Box>
+
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    justifyContent: "space-between", // Ensures space between items
+                                    width: "100%", // Ensures full width usage
+                                    maxWidth: "600px", // Prevents excessive stretching
+                                    gap: 2, // Adds spacing
+                                  }}
+                                >
+                                  {/* Left Side: Contact Number Box */}
+                                  <Box
+                                    sx={{
+                                      backgroundColor: colors.primary_dark,
+                                      borderRadius: 10,
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "center",
+                                      padding: "6px 16px",
+                                      boxShadow:
+                                        "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                                      flexShrink: 0, // Prevents unnecessary stretching
+                                    }}
+                                  >
                                     <Typography
-                                      sx={{ fontFamily: fonts.poppins }}
+                                      sx={{
+                                        fontFamily: fonts.poppins,
+                                        fontWeight: 600,
+                                        fontSize: size.text,
+                                        color: "white",
+                                        textDecoration: "none",
+                                        cursor: "pointer",
+                                      }}
                                     >
-                                      Sponsored Hours Remaining:{" "}
-                                      <strong>
-                                        {plot.sponsoredHoursRemaining > 0
-                                          ? plotTimers[plot._id] ||
-                                            plot.sponsoredHoursRemaining
-                                          : 0}{" "}
-                                        Hours
-                                      </strong>
+                                      {plot.contactNumber}
                                     </Typography>
                                   </Box>
 
-                                  <Box
+                                  {/* Right Side: Sponsor Button */}
+                                  <Button
+                                    variant="contained"
+                                    onClick={() =>
+                                      handleAssignSponsoredHours(plot)
+                                    }
                                     sx={{
+                                      fontFamily: fonts.poppins,
+                                      backgroundImage: colors.button,
                                       display: "flex",
-                                      flexDirection: "row",
                                       alignItems: "center",
-                                      justifyContent: "space-between", // Ensures space between items
-                                      width: "100%", // Ensures full width usage
-                                      maxWidth: "600px", // Prevents excessive stretching
-                                      gap: 2, // Adds spacing
+                                      justifyContent: "center",
+                                      textTransform: "none",
+                                      gap: 0.5,
+                                      borderRadius: 10,
+                                      flexShrink: 0, // Prevents button from stretching
                                     }}
                                   >
-                                    {/* Left Side: Contact Number Box */}
+                                    Sponsor
+                                    <Campaign sx={{ fontSize: 20 }} />
+                                  </Button>
+                                </Box>
+
+                                <Modal
+                                  open={openEditModal}
+                                  onClose={handleCloseEditModal}
+                                >
+                                  <Box
+                                    sx={{
+                                      position: "absolute",
+                                      top: "50%",
+                                      left: "50%",
+                                      transform: "translate(-50%, -50%)",
+                                      width: "60%",
+                                      background: colors.background3,
+                                      border: "2px solid #000",
+                                      boxShadow: 5,
+                                    }}
+                                  >
                                     <Box
                                       sx={{
-                                        backgroundColor: colors.primary_dark,
-                                        borderRadius: 10,
                                         display: "flex",
+                                        flexDirection: "row",
+                                        justifyContent: "space-between",
                                         alignItems: "center",
-                                        justifyContent: "center",
-                                        padding: "6px 16px",
-                                        boxShadow:
-                                          "0px 4px 10px rgba(0, 0, 0, 0.3)",
-                                        flexShrink: 0, // Prevents unnecessary stretching
+                                        marginBottom: 2,
                                       }}
                                     >
                                       <Typography
-                                        sx={{
-                                          fontFamily: fonts.poppins,
-                                          fontWeight: 600,
-                                          fontSize: size.text,
-                                          color: "white",
-                                          textDecoration: "none",
-                                          cursor: "pointer",
-                                        }}
+                                        sx={{ fontFamily: fonts.poppins }}
                                       >
-                                        {plot.contactNumber}
+                                        Created At :{" "}
+                                        {new Date(
+                                          plot.createdAt
+                                        ).toLocaleString("en-US", {
+                                          year: "numeric",
+                                          month: "long",
+                                          day: "numeric",
+                                          hour: "numeric",
+                                          minute: "numeric",
+                                          hour12: true,
+                                        })}
+                                      </Typography>
+                                      <Typography
+                                        sx={{ fontFamily: fonts.poppins }}
+                                      >
+                                        Updated At :
+                                        {new Date(
+                                          plot.updatedAt
+                                        ).toLocaleString("en-US", {
+                                          year: "numeric",
+                                          month: "long",
+                                          day: "numeric",
+                                          hour: "numeric",
+                                          minute: "numeric",
+                                          hour12: true,
+                                        })}
                                       </Typography>
                                     </Box>
 
-                                    {/* Right Side: Sponsor Button */}
-                                    <Button
-                                      variant="contained"
-                                      onClick={() =>
-                                        handleAssignSponsoredHours(plot)
-                                      }
-                                      sx={{
-                                        fontFamily: fonts.poppins,
-                                        backgroundImage: colors.button,
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        textTransform: "none",
-                                        gap: 0.5,
-                                        borderRadius: 10,
-                                        flexShrink: 0, // Prevents button from stretching
-                                      }}
-                                    >
-                                      Sponsor
-                                      <Campaign sx={{ fontSize: 20 }} />
-                                    </Button>
+                                    <EditPlot
+                                      plot={editPlot}
+                                      onClose={handleCloseEditModal}
+                                      onUpdate={handleUpdatePlot}
+                                    />
                                   </Box>
-
-                                  <Modal
-                                    open={openEditModal}
-                                    onClose={handleCloseEditModal}
-                                  >
-                                    <Box
-                                      sx={{
-                                        position: "absolute",
-                                        top: "50%",
-                                        left: "50%",
-                                        transform: "translate(-50%, -50%)",
-                                        width: "60%",
-                                        background: colors.background3,
-                                        border: "2px solid #000",
-                                        boxShadow: 5,
-                                      }}
-                                    >
-                                      <Box
-                                        sx={{
-                                          display: "flex",
-                                          flexDirection: "row",
-                                          justifyContent: "space-between",
-                                          alignItems: "center",
-                                          marginBottom: 2,
-                                        }}
-                                      >
-                                        <Typography
-                                          sx={{ fontFamily: fonts.poppins }}
-                                        >
-                                          Created At :{" "}
-                                          {new Date(
-                                            plot.createdAt
-                                          ).toLocaleString("en-US", {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                            hour: "numeric",
-                                            minute: "numeric",
-                                            hour12: true,
-                                          })}
-                                        </Typography>
-                                        <Typography
-                                          sx={{ fontFamily: fonts.poppins }}
-                                        >
-                                          Updated At :
-                                          {new Date(
-                                            plot.updatedAt
-                                          ).toLocaleString("en-US", {
-                                            year: "numeric",
-                                            month: "long",
-                                            day: "numeric",
-                                            hour: "numeric",
-                                            minute: "numeric",
-                                            hour12: true,
-                                          })}
-                                        </Typography>
-                                      </Box>
-
-                                      <EditPlot
-                                        plot={editPlot}
-                                        onClose={handleCloseEditModal}
-                                        onUpdate={handleUpdatePlot}
-                                      />
-                                    </Box>
-                                  </Modal>
-                                </Box>
-                              </>
-                            ) : userData?.purchasedPlots?.some(
-                                (purchasedPlot) =>
-                                  purchasedPlot.plotId === plot._id
-                              ) ? (
-                              <Box
-                                sx={{
-                                  width: "100%", // Makes it full width
-                                  display: "flex",
-                                  justifyContent: "center", // Centers horizontally
-                                }}
-                              >
-                                <Box
-                                  sx={{
-                                    textAlign: "center",
-                                    backgroundColor: "green",
-                                    borderRadius: 10,
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
-                                    gap: 1,
-                                    padding: "6px 16px",
-                                    width: "100%", // Ensures it takes full available width
-                                    maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
-                                    boxShadow:
-                                      "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
-                                  }}
-                                >
-                                  <Call sx={{ color: "white" }} />
-                                  <Typography
-                                    component="a"
-                                    href={`tel:${plot.contactNumber}`}
-                                    sx={{
-                                      fontFamily: fonts.poppins,
-                                      fontWeight: 600,
-                                      fontSize: size.text,
-                                      color: "white",
-                                      textDecoration: "none", // Removes underline
-                                      cursor: "pointer", // Indicates it's clickable
-                                    }}
-                                  >
-                                    {plot.contactNumber || "No phone number"}
-                                  </Typography>
-                                </Box>
+                                </Modal>
                               </Box>
-                            ) : plot?.isAvailable ? (
-                              <Button
-                                variant="contained"
-                                sx={{
-                                  backgroundImage: colors.button,
-                                  width: "100%",
-                                  borderRadius: 5,
-                                  fontFamily: fonts.poppins,
-                                  boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
-                                }}
-                                onClick={() => handleGetContact(plot)}
-                              >
-                                Get Contact
-                              </Button>
-                            ) : (
+                            </>
+                          ) : userData?.purchasedPlots?.some(
+                              (purchasedPlot) =>
+                                purchasedPlot.plotId === plot._id
+                            ) ? (
+                            <Box
+                              sx={{
+                                width: "100%", // Makes it full width
+                                display: "flex",
+                                justifyContent: "center", // Centers horizontally
+                              }}
+                            >
                               <Box
                                 sx={{
-                                  width: "100%",
+                                  textAlign: "center",
+                                  backgroundColor: "green",
+                                  borderRadius: 10,
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
-                                  margin: "0 auto", // Centers the box
+                                  gap: 1,
+                                  padding: "6px 16px",
+                                  width: "100%", // Ensures it takes full available width
+                                  maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                                  boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                                 }}
                               >
-                                <Box
+                                <Call sx={{ color: "white" }} />
+                                <Typography
+                                  component="a"
+                                  href={`tel:${plot.contactNumber}`}
                                   sx={{
-                                    display: "inline-block",
-                                    width: "100%", // Takes full width of parent (80% of the screen)
-                                    textAlign: "center",
-                                    padding: "6px",
-                                    backgroundColor: "#D32F2F", // Red for urgency
-                                    color: "white",
-                                    fontWeight: "bold",
-                                    fontSize: "16px",
-                                    textTransform: "uppercase",
-                                    // border: "3px solid white",
-                                    borderRadius: 10,
-                                    // transform: "rotate(-10deg)", // Stamp effect
-                                    boxShadow:
-                                      "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                                     fontFamily: fonts.poppins,
+                                    fontWeight: 600,
+                                    fontSize: size.text,
+                                    color: "white",
+                                    textDecoration: "none", // Removes underline
+                                    cursor: "pointer", // Indicates it's clickable
                                   }}
                                 >
-                                  SOLD
-                                </Box>
+                                  {plot.contactNumber || "No phone number"}
+                                </Typography>
                               </Box>
-                            )
-                            //  (
+                            </Box>
+                          ) : plot?.isAvailable ? (
+                            <Button
+                              variant="contained"
+                              sx={{
+                                backgroundImage: colors.button,
+                                width: "100%",
+                                borderRadius: 5,
+                                fontFamily: fonts.poppins,
+                                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                              }}
+                              onClick={() => handleGetContact(plot)}
+                            >
+                              Get Contact
+                            </Button>
+                          ) : (
+                            <Box
+                              sx={{
+                                width: "100%",
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                margin: "0 auto", // Centers the box
+                              }}
+                            >
+                              <Box
+                                sx={{
+                                  display: "inline-block",
+                                  width: "100%", // Takes full width of parent (80% of the screen)
+                                  textAlign: "center",
+                                  padding: "6px",
+                                  backgroundColor: "#D32F2F", // Red for urgency
+                                  color: "white",
+                                  fontWeight: "bold",
+                                  fontSize: "16px",
+                                  textTransform: "uppercase",
+                                  // border: "3px solid white",
+                                  borderRadius: 10,
+                                  // transform: "rotate(-10deg)", // Stamp effect
+                                  boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                                  fontFamily: fonts.poppins,
+                                }}
+                              >
+                                SOLD
+                              </Box>
+                            </Box>
+                          )
+                          //  (
 
-                            //   <Button
-                            //     variant="contained"
-                            //     sx={{
-                            //       backgroundImage: colors.button,
-                            //       width: "100%",
-                            //       borderRadius: 5,
-                            //       fontFamily: fonts.poppins,
-                            //     }}
-                            //     onClick={() => handleGetContact(plot)}
-                            //   >
-                            //     Get Contact
-                            //   </Button>
-                            // )
-                          }
-                        </>
-                      )}
-                    </Box>
-                  </CardContent>
-               
+                          //   <Button
+                          //     variant="contained"
+                          //     sx={{
+                          //       backgroundImage: colors.button,
+                          //       width: "100%",
+                          //       borderRadius: 5,
+                          //       fontFamily: fonts.poppins,
+                          //     }}
+                          //     onClick={() => handleGetContact(plot)}
+                          //   >
+                          //     Get Contact
+                          //   </Button>
+                          // )
+                        }
+                      </>
+                    )}
+                  </Box>
+                </CardContent>
               </Card>
             ))}
             <Dialog
@@ -2186,23 +2195,26 @@ const ListPlots = ({ userData, setUserData }) => {
               contactNumber={selectedPlot?.contactNumber}
             />
           </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              margin: 4,
-            }}
-          >
-            <Pagination
-              count={pageData?.pageCount}
-              variant="outlined"
-              shape="rounded"
-              onChange={handleChange}
-              page={page}
-            />
-          </Box>
+
+          {pageData?.pageCount > 1 && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                margin: 4,
+              }}
+            >
+              <Pagination
+                count={pageData?.pageCount}
+                variant="outlined"
+                shape="rounded"
+                onChange={handleChange}
+                page={page}
+              />
+            </Box>
+          )}
         </>
       )}
     </Box>
