@@ -657,18 +657,18 @@ function ToolbarActionsSearch({
             open={isOpen}
             onClose={handleCloseLanguage}
             fullWidth
-            maxWidth={false}
+            maxWidth="md" // Set a proper max width
             PaperProps={{
               sx: {
-                width: "60%",
-                maxWidth: "none",
+                width: "90%", // Use percentage instead of fixed width
+                maxWidth: "900px", // Set a reasonable max width
                 margin: "auto",
                 overflow: "hidden",
                 borderRadius: 5,
               },
             }}
           >
-            <DialogContent sx={{ overflow: "hidden" }}>
+            <DialogContent sx={{ overflow: "auto", padding: 3 }}>
               <LanguageSelector />
             </DialogContent>
           </Dialog>

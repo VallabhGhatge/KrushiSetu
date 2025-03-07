@@ -1,7 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import "./LanguageSelector.css";
 import { Box, Button, Typography } from "@mui/material";
 import { fonts, colors } from "../ColorFont/color";
 
@@ -17,98 +16,82 @@ const LanguageSelector = () => {
   return (
     <Box
       sx={{
+        height: "80vh", 
         display: "flex",
-        flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        margin: 20,
+        background:colors.primary_dark,
+        color: "#fff",
       }}
     >
-      <Box>
+      <Box
+        sx={{
+          padding: 5,
+          borderRadius: 3,
+          backdropFilter: "blur(10px)",
+          background: "rgba(255, 255, 255, 0.1)",
+          boxShadow: "0px 10px 30px rgba(0,0,0,0.2)",
+          textAlign: "center",
+          width: "90%",
+          maxWidth: "400px",
+        }}
+      >
         <Typography
           sx={{
-            fontSize: 30,
-            fontWeight: 600,
+            fontSize: 28,
+            fontWeight: "bold",
             marginBottom: 3,
             fontFamily: fonts.poppins,
-            color: colors.primary_dark,
+            letterSpacing: 1,
           }}
         >
-          Select Language/भाषा चुनें/भाषा निवडा
+          🌍 Select Your Language
         </Typography>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 3,
-          }}
-        >
-          <Button
-            variant="contained"
-            onClick={() => changeLanguage("en")}
-            sx={{
-              width: "80%",
-              backgroundImage: colors.button,
-              display: "flex",
-              flexDirection: "row",
-              fontSize: 20,
-              padding: 1,
-              gap: 2,
-              borderRadius: 5,
-            }}
-          >
-            <img src="letter-aa.png" alt="" style={{ width: 40 }} />
-            <Typography sx={{ fontFamily: fonts.poppins }}>
-              {t("english")}
-            </Typography>
-          </Button>
-          <Button
-            variant="contained"
-            onClick={() => changeLanguage("hin")}
-            sx={{
-              width: "80%",
-              backgroundImage: colors.button,
-              display: "flex",
-              flexDirection: "row",
-              fontSize: 20,
-              padding: 1,
-              gap: 2,
-              borderRadius: 5,
-            }}
-          >
-            <img
-              src="letter-a.png"
-              alt=""
-              style={{ width: 40, borderRadius: 15 }}
-            />
-            <Typography sx={{ fontFamily: fonts.poppins }}>
-              {t("हिन्दी")}
-            </Typography>
-          </Button>
 
-          <Button
-            variant="contained"
-            onClick={() => changeLanguage("mar")}
-            sx={{
-              width: "80%",
-              backgroundImage: colors.button,
-              display: "flex",
-              flexDirection: "row",
-              fontSize: 20,
-              padding: 1,
-              gap: 2,
-              borderRadius: 5,
-            }}
-          >
-            <img
-              src="letter-k.png"
-              alt=""
-              style={{ width: 40, borderRadius: 15 }}
-            />
-            <Typography>{t("मराठी")}</Typography>
-          </Button>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {[
+            { lang: "en", label: "English", icon: "letter-aa.png" },
+            { lang: "hin", label: "हिन्दी", icon: "letter-a.png" },
+            { lang: "mar", label: "मराठी", icon: "letter-k.png" },
+          ].map(({ lang, label, icon }) => (
+            <Button
+              key={lang}
+              variant="contained"
+              onClick={() => changeLanguage(lang)}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 2,
+                fontSize: 20,
+                padding: "12px 20px",
+                borderRadius: 10,
+                background: "rgba(255, 255, 255, 0.2)",
+                color: "#fff",
+                backdropFilter: "blur(5px)",
+                fontFamily: fonts.poppins,
+                transition: "all 0.3s",
+                "&:hover": {
+                  background: "rgba(255, 255, 255, 0.4)",
+                  transform: "scale(1.05)",
+                  boxShadow: "0px 5px 15px rgba(0,0,0,0.3)",
+                },
+              }}
+            >
+              <img
+                src={icon}
+                alt={label}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: "20%",
+                  background: "white",
+                  padding: 5,
+                }}
+              />
+              {t(label)}
+            </Button>
+          ))}
         </Box>
       </Box>
     </Box>

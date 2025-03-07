@@ -1532,6 +1532,58 @@ const ListPlots = ({ userData, setUserData }) => {
                       }}
                     />
                   )}
+                  {userData?.role === "Seller" && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        zIndex: 10,
+                        top: 15,
+                        right: 15,
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        padding: 1,
+                      }}
+                    >
+                      <Edit
+                        sx={{
+                          minWidth: 0,
+                          padding: 0.5,
+                          background: "white",
+                          borderRadius: 2,
+                          opacity: "90%",
+                          cursor: "pointer", // Ensure it's clickable
+                        }}
+                        onClick={() => handleEditPlot(plot)}
+                      />
+                    </Box>
+                  )}
+
+                  {userData?.role === `Seller` && plot.isDisabled ? (
+                    <Box
+                      sx={{
+                        position: "absolute", // Absolute positioning within a relative parent
+                        zIndex: 1000, // Ensure it's above other elements
+                        top: "35%", // Keep it at a fixed percentage from the top
+                        left: "50%", // Center it horizontally
+                        transform: "translateX(-50%)", // Correct centering
+                        background: "red",
+                        color: "white",
+                        fontFamily: "Arial, sans-serif",
+                        padding: "10px 30px",
+                        fontWeight: "bold",
+                        fontSize: "20px",
+                        textTransform: "uppercase",
+                        border: "3px solid white",
+                        boxShadow: "5px 5px 100px rgba(0, 0, 0, 0.5)",
+                        display: "inline-block",
+                        whiteSpace: "nowrap", // Prevent text from wrapping
+                      }}
+                    >
+                      Plot Disabled by Admin
+                    </Box>
+                  ) : null}
+
                   {plot.sponsoredHoursRemaining > 0 && (
                     <Box
                       sx={{
@@ -1579,7 +1631,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           minWidth: 0,
                           padding: 0.5,
                           background: "white",
-                          borderRadius: 3,
+                          borderRadius: 2,
                           opacity: "90%",
                         }}
                       >
@@ -1738,7 +1790,7 @@ const ListPlots = ({ userData, setUserData }) => {
                   </Box>
                 </Box>
 
-                <Box>
+                
                   <CardContent>
                     <Box
                       sx={{
@@ -1821,81 +1873,81 @@ const ListPlots = ({ userData, setUserData }) => {
                             userData?.role == "Seller" ? (
                               <>
                                 <Box>
+                                  <Box sx={{ marginBottom: 1 }}>
+                                    <Typography
+                                      sx={{ fontFamily: fonts.poppins }}
+                                    >
+                                      Sponsored Hours Remaining:{" "}
+                                      <strong>
+                                        {plot.sponsoredHoursRemaining > 0
+                                          ? plotTimers[plot._id] ||
+                                            plot.sponsoredHoursRemaining
+                                          : 0}{" "}
+                                        Hours
+                                      </strong>
+                                    </Typography>
+                                  </Box>
+
                                   <Box
                                     sx={{
                                       display: "flex",
                                       flexDirection: "row",
                                       alignItems: "center",
-                                      justifyContent: "center",
-                                      gap: 2,
+                                      justifyContent: "space-between", // Ensures space between items
+                                      width: "100%", // Ensures full width usage
+                                      maxWidth: "600px", // Prevents excessive stretching
+                                      gap: 2, // Adds spacing
                                     }}
                                   >
-                                    <Typography
-                                      sx={{
-                                        fontFamily: fonts.poppins,
-                                        fontWeight: 600,
-                                        fontSize: size.title,
-                                      }}
-                                    >
-                                      {plot.contactNumber}
-                                    </Typography>
-                                    {plot.sponsoredHoursRemaining > 0 && (
-                                      <Typography
-                                        variant="body2"
-                                        color="text.secondary"
-                                      >
-                                        Sponsored Hours Remaining:{" "}
-                                        {plotTimers[plot._id] ||
-                                          plot.sponsoredHoursRemaining}{" "}
-                                        hours
-                                      </Typography>
-                                    )}
-                                    {/* **********************TEST PURPOSE************************ */}
-                                    {userData?.role == `Seller` ? (
-                                      <p>
-                                        {plot.isDisabled
-                                          ? "Disabled by admin"
-                                          : ""}
-                                      </p>
-                                    ) : (
-                                      <></>
-                                    )}
-
-                                    {/* **********************TEST PURPOSE************************ */}
-
+                                    {/* Left Side: Contact Number Box */}
                                     <Box
                                       sx={{
+                                        backgroundColor: colors.primary_dark,
+                                        borderRadius: 10,
                                         display: "flex",
-                                        flexDirection: "column",
+                                        alignItems: "center",
                                         justifyContent: "center",
+                                        padding: "6px 16px",
+                                        boxShadow:
+                                          "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                                        flexShrink: 0, // Prevents unnecessary stretching
                                       }}
                                     >
-                                      <Edit
+                                      <Typography
                                         sx={{
-                                          color: colors.primary_dark,
-                                          marginRight: 1,
+                                          fontFamily: fonts.poppins,
+                                          fontWeight: 600,
+                                          fontSize: size.text,
+                                          color: "white",
+                                          textDecoration: "none",
+                                          cursor: "pointer",
                                         }}
-                                        onClick={() => handleEditPlot(plot)}
-                                      />
-                                      <Campaign
-                                        sx={{ color: colors.primary_dark }}
-                                        onClick={() =>
-                                          handleAssignSponsoredHours(plot)
-                                        }
-                                      />
-                                      <SponsoredHoursPopup
-                                        open={openSponsoredHoursPopup}
-                                        onClose={() => {
-                                          setOpenSponsoredHoursPopup(false);
-                                          setIsRender(true);
-                                        }}
-                                        user={userData}
-                                        plot={selectedPlot}
-                                        onUpdateUser={handleUpdateUser}
-                                        // userData={userData}
-                                        // setUserData={setUserData}
-                                      />
+                                      >
+                                        {plot.contactNumber}
+                                      </Typography>
                                     </Box>
+
+                                    {/* Right Side: Sponsor Button */}
+                                    <Button
+                                      variant="contained"
+                                      onClick={() =>
+                                        handleAssignSponsoredHours(plot)
+                                      }
+                                      sx={{
+                                        fontFamily: fonts.poppins,
+                                        backgroundImage: colors.button,
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        textTransform: "none",
+                                        gap: 0.5,
+                                        borderRadius: 10,
+                                        flexShrink: 0, // Prevents button from stretching
+                                      }}
+                                    >
+                                      Sponsor
+                                      <Campaign sx={{ fontSize: 20 }} />
+                                    </Button>
                                   </Box>
 
                                   <Modal
@@ -2075,7 +2127,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       )}
                     </Box>
                   </CardContent>
-                </Box>
+               
               </Card>
             ))}
             <Dialog

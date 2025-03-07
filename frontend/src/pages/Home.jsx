@@ -424,6 +424,7 @@ const Home = ({
             {/* <Box
               sx={{
                 display: "flex",
+                flexDirection:'row',
                 flexWrap: "wrap",
                 gap: 5,
                 justifyContent: "center",
