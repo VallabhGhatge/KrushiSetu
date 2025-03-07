@@ -12,7 +12,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   // };
   const handlePayNow = async () => {
     try {
-      const response = await fetch("http://localhost:5000/orders", {
+      const response = await fetch(`${url}/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -25,14 +25,14 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       const data = await response.json();
       const orderId = data.id;
 
-      window.location.href = `http://localhost:5000/payment/${orderId}`;
+      window.location.href = `${url}/payment/${orderId}`;
     } catch (error) {
       console.error(error);
     }
   };
 
   const createOrder = async () => {
-    const response = await fetch("http://localhost:5000/orders", {
+    const response = await fetch(`${url}/orders`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -47,7 +47,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   };
 
   const getPaymentLink = async (orderId) => {
-    const response = await fetch(`http://localhost:5000/payment/${orderId}`, {
+    const response = await fetch(`${url}/payment/${orderId}`, {
       method: "GET",
     });
 

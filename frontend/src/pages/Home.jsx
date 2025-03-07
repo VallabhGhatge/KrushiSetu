@@ -144,7 +144,7 @@ const Home = ({
   const fetchSponsoredPlots = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/display-plots-home`
+        `${url}/api/display-plots-home`
       );
 
       if (!response.ok) {
