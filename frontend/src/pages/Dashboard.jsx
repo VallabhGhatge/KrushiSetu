@@ -1008,6 +1008,9 @@ const StyledDashboard = styled("div")({
   ".Mui-selected": {
     color: "var(--primary-dark-color) !important",
   },
+  ".MuiPaginationItem-page.Mui-selected": {
+    color: "white!important",
+  },
   ".Mui-selected .MuiSvgIcon-root": {
     color: "#ffffff !important",
   },

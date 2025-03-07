@@ -12,6 +12,7 @@ const ColorTheme = () => {
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty("--primary-color", themes[selectedTheme].primary);
+
     root.style.setProperty(
       "--primary-dark-color",
       themes[selectedTheme].primary_dark
@@ -24,6 +25,7 @@ const ColorTheme = () => {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
+    console.log("stored theme", themes[storedTheme].primary_dark);
     if (storedTheme && themes[storedTheme]) {
       const root = document.documentElement;
       root.style.setProperty("--primary-color", themes[storedTheme].primary);

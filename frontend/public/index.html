@@ -38,8 +38,17 @@
     @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
   </style>
   <script>
+    if (!localStorage.getItem("theme")) {
+      localStorage.setItem("theme", "classic");
+    }
+
+    if (!localStorage.getItem("fontTheme")) {
+      localStorage.setItem("fontTheme", "classic");
+    }
     const storedTheme = localStorage.getItem("theme");
     const storedFontTheme = localStorage.getItem("fontTheme");
+
+    console.log("Theme selected inside index: ", storedFontTheme, storedTheme);
     if (storedTheme) {
       const root = document.documentElement;
       const theme = {

@@ -1,10 +1,22 @@
 import { themes } from "./themes";
 import { fontThemes } from "./fontTheme";
 
-const storedTheme = localStorage.getItem("theme");
+
+if(! localStorage.getItem("theme") ){
+  localStorage.setItem("theme", "classic");
+}
+
+if(! localStorage.getItem("fontTheme") ){
+  localStorage.setItem("fontTheme", "classic");
+}
+
+const storedTheme = localStorage.getItem("theme") ;
+
 const currentTheme = themes[storedTheme] || themes.classic;
 
 const storedFontTheme = localStorage.getItem("fontTheme");
+
+console.log("Stored value", storedTheme, storedFontTheme);
 const currentFontTheme = fontThemes[storedFontTheme] || fontThemes.classic;
 
 export const colors = {
