@@ -3,7 +3,7 @@ import { themes } from "../ColorFont/themes";
 import { Button, Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
-const ColorTheme = (user) => {
+const ColorTheme = () => {
   // const userId = "67bc629b627bb3fdecd6b04c";
   const userId = "6799b8b2c3740257e178111a";
 
