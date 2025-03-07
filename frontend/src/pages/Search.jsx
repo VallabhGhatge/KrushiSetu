@@ -109,6 +109,9 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [openContactModal, setOpenContactModal] = useState(false);
   const [contactNumber, setContactNumber] = useState("");
   const [openLogin, setOpenLogin] = useState(false);
+  const [filterStatus, setFilterStatus] = useState("");
+  const [statusClicked, setStatusClicked] = useState(false);
+
   const ContactModal = ({ open, onClose, contactNumber }) => {
     return (
       <Modal
@@ -185,7 +188,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
     try {
       // let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}`;
-      let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}&disabled=false`;
+      let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}&search=${keyword}&disabled=false&status=${filterStatus}`;
 
       const response = await fetch(URI);
 
@@ -373,6 +376,7 @@ const Search = ({ userData, keyword, setUserData }) => {
       setFilterSubCategory(selectedSubCategory);
     }
     setPage(1);
+    setFilterStatus(filterStatus);
   };
 
   const handleWishlist = (plotId) => {
@@ -457,6 +461,16 @@ const Search = ({ userData, keyword, setUserData }) => {
       })
       .catch((error) => console.error(error));
   };
+
+  const handleSortStatus = (event) => {
+    const {
+      target: { value },
+    } = event;
+    setStatusClicked(true);
+    setPage(1);
+    setFilterStatus(value);
+  };
+
   useEffect(() => {
     fetchViewedPlots();
   }, [userId]);
@@ -891,66 +905,64 @@ const Search = ({ userData, keyword, setUserData }) => {
                         gap: 3,
                       }}
                     >
-{/* State Selection */}
-<FormControl size="small" fullWidth>
-  <Typography
-    sx={{
-      fontWeight: 500,
-      color: colors.text,
-      mb: 1,
-      fontFamily: fonts.poppins,
-    }}
-  >
-    State
-  </Typography>
-  <StateSelect
-    countryid={countryid}
-    onChange={(e) => {
-      setState(e.name);
-      setstateid(e.id);
-      setPage(1);
-    }}
-    onClick={() => setDisplayCity(true)}
-    placeHolder="Select State"
-    required
-  />
-</FormControl>
+                      {/* State Selection */}
+                      <FormControl size="small" fullWidth>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          State
+                        </Typography>
+                        <StateSelect
+                          countryid={countryid}
+                          onChange={(e) => {
+                            setState(e.name);
+                            setstateid(e.id);
+                            setPage(1);
+                          }}
+                          onClick={() => setDisplayCity(true)}
+                          placeHolder="Select State"
+                          required
+                        />
+                      </FormControl>
 
-{/* Taluka (CitySelect) - Disabled Until State is Selected */}
-<FormControl size="small" fullWidth>
-  <Typography
-    sx={{
-      fontWeight: 500,
-      color: colors.text,
-      mb: 1,
-      fontFamily: fonts.poppins,
-    }}
-  >
-    Taluka
-  </Typography>
+                      {/* Taluka (CitySelect) - Disabled Until State is Selected */}
+                      <FormControl size="small" fullWidth>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Taluka
+                        </Typography>
 
-  {stateid ? (
-    <CitySelect
-      countryid={countryid}
-      stateid={stateid}
-      onChange={(e) => {
-        setTehsil(e.name);
-        setPage(1);
-      }}
-      placeHolder="Select City"
-      required
-    />
-  ) : (
-    <TextField
-      size="small"
-      fullWidth
-      placeholder="Select State First"
-      disabled
-    />
-  )}
-</FormControl>
-
-
+                        {stateid ? (
+                          <CitySelect
+                            countryid={countryid}
+                            stateid={stateid}
+                            onChange={(e) => {
+                              setTehsil(e.name);
+                              setPage(1);
+                            }}
+                            placeHolder="Select City"
+                            required
+                          />
+                        ) : (
+                          <TextField
+                            size="small"
+                            fullWidth
+                            placeholder="Select State First"
+                            disabled
+                          />
+                        )}
+                      </FormControl>
 
                       {/* Category */}
                       <FormControl size="small" fullWidth>
@@ -1010,6 +1022,29 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Select>
                       </FormControl>
                     </Box>
+                    <FormControl size="small" fullWidth>
+                      <Typography
+                        sx={{
+                          fontWeight: 500,
+                          color: colors.text,
+                          mb: 1,
+                          fontFamily: fonts.poppins,
+                        }}
+                      >
+                        Status
+                      </Typography>
+                      <Select
+                        value={filterStatus}
+                        // onChange={(event) =>
+                        //   setFilterStatus(event.target.value)
+                        // }
+                        onChange={handleSortStatus}
+                      >
+                        <MenuItem value="">All</MenuItem>
+                        <MenuItem value="sold">Sold</MenuItem>
+                        <MenuItem value="unsold">Unsold</MenuItem>
+                      </Select>
+                    </FormControl>
 
                     {/* Sort By Section */}
                     <Box sx={{ mt: 3 }}>
