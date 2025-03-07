@@ -1640,23 +1640,25 @@ const Search = ({ userData, keyword, setUserData }) => {
         />
       </Box>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          margin: 4,
-        }}
-      >
-        <Pagination
-          count={pageData?.pageCount}
-          variant="outlined"
-          shape="rounded"
-          onChange={handleChange}
-          page={page}
-        />
-      </Box>
+      {pageData?.pageCount > 1 && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            margin: 4,
+          }}
+        >
+          <Pagination
+            count={pageData?.pageCount}
+            variant="outlined"
+            shape="rounded"
+            onChange={handleChange}
+            page={page}
+          />
+        </Box>
+      )}
     </Box>
   );
 };
