@@ -164,6 +164,7 @@ const userSchema = new mongoose.Schema({
   referralCode: { type: String },
   referredBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   freePlan: { type: mongoose.Schema.Types.ObjectId, ref: "FreePlan" },
+  theme: { type: String, default: "classic" },
 });
 
 const User = mongoose.model("User", userSchema);
@@ -431,7 +432,7 @@ const plotSchema = new mongoose.Schema(
     },
     areaUnit: {
       type: String,
-      enum: ["Acre", "Hector", "Ghuntas"],
+      enum: ["Acre", "Hectare", "Guntha"],
     },
     amount: {
       // type: String,
@@ -2161,5 +2162,34 @@ async function updateOrderStatus(orderId, status) {
 // });
 // *******************************************************************************************
 
+// color theme store in database
+app.put("/api/users/:id/theme", async (req, res) => {
+  const { id } = req.params;
+  const { theme } = req.body;
+
+  try {
+    const user = await User.findByIdAndUpdate(id, { theme }, { new: true });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error updating user theme", error });
+  }
+});
+
+app.get("/api/users/:id/theme", async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json({ theme: user.theme });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching user theme", error });
+  }
+});
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
