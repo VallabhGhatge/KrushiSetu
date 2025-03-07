@@ -288,12 +288,14 @@ const Profile = ({ userData }) => {
             sx={{
               fontFamily: fonts.poppins,
               background: "#C91A1A",
-              borderRadius: 20,
+              borderRadius: 2,
               padding: "8px 20px",
               gap: 0.5,
+              fontSize: size.formLabel,
+              textTransform: "none", // Prevents uppercase text
             }}
           >
-            <LogoutIcon sx={{ fontSize: 20 }} />
+            <LogoutIcon sx={{ fontSize: size.label }} />
             {t("signout")}
           </Button>
         </Box>
@@ -341,30 +343,42 @@ const Profile = ({ userData }) => {
               </Box>
 
               {/* Avatar Section */}
-              <Box sx={{ position: "relative" }}>
-                <Avatar src={formData.photoURL} sx={{ width: 70, height: 70 }}>
-                  {formData.username
-                    ? formData.username.charAt(0).toUpperCase()
-                    : "U"}
-                </Avatar>
-                <Tooltip title="Edit">
-                  <Edit
-                    onClick={handleEditClick}
-                    sx={{
-                      position: "absolute",
-                      bottom: 0,
-                      right: 0,
-                      background: "#fff",
-                      borderRadius: "50%",
-                      padding: "4px",
-                      fontSize: 25,
-                      cursor: "pointer",
-                      boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
-                      color: colors.primary_dark,
-                    }}
-                  />
-                </Tooltip>
-              </Box>
+              <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+  {/* Avatar Container (Relative for Edit Positioning) */}
+  <Box sx={{ position: "relative", display: "inline-block" }}>
+    <Avatar src={formData.photoURL} sx={{ width: 70, height: 70 }}>
+      {formData.username
+        ? formData.username.charAt(0).toUpperCase()
+        : "U"}
+    </Avatar>
+
+    {/* Edit Icon Positioned on Avatar */}
+    <Tooltip title="Edit">
+      <Edit
+        onClick={handleEditClick}
+        sx={{
+          position: "absolute",
+          bottom: 2, // Adjust to keep inside avatar
+          right: 2, // Adjust to keep inside avatar
+          background: "#fff",
+          borderRadius: "50%",
+          padding: "4px",
+          fontSize: 25, // Reduce size if needed
+          cursor: "pointer",
+          boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
+          color: colors.primary_dark,
+        }}
+      />
+    </Tooltip>
+  </Box>
+
+  {/* Role Text Below Avatar */}
+  <Typography sx={{ fontSize:size.text, fontWeight: 600,fontFamily:fonts.poppins, marginLeft:0.5, color:colors.primary_dark }}>
+    {formData.role}
+  </Typography>
+</Box>
+
+
             </Box>
           </Box>
         </Box>
@@ -389,7 +403,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
@@ -397,7 +410,7 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
                   }}
                 />
@@ -411,7 +424,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
@@ -419,9 +431,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
             </Box>
 
@@ -443,7 +456,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="phoneNumber"
                   value={formData.phoneNumber}
                   onChange={handleChange}
@@ -451,9 +463,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1 }}>
                 <Typography
@@ -464,7 +477,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -472,9 +484,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
             </Box>
 
@@ -496,7 +509,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="gender"
                   value={formData.gender}
                   onChange={handleChange}
@@ -504,9 +516,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1 }}>
                 <Typography
@@ -517,7 +530,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="age"
                   value={formData.age}
                   onChange={handleChange}
@@ -525,9 +537,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
             </Box>
 
@@ -549,7 +562,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
@@ -557,9 +569,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1 }}>
                 <Typography
@@ -570,7 +583,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
@@ -578,9 +590,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
             </Box>
 
@@ -602,7 +615,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="state"
                   value={formData.state}
                   onChange={handleChange}
@@ -610,9 +622,10 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
               <Box sx={{ flex: 1 }}>
                 <Typography
@@ -623,7 +636,6 @@ const Profile = ({ userData }) => {
                 <TextField
                   fullWidth
                   variant="outlined"
-                  size="small"
                   name="tahsil"
                   value={formData.tahsil}
                   onChange={handleChange}
@@ -631,22 +643,26 @@ const Profile = ({ userData }) => {
                   sx={{
                     background: "white",
                     "& .MuiOutlinedInput-root": {
-                      borderRadius: 3, // Ensures input field also has rounded corners
+                      borderRadius: 2, // Ensures input field also has rounded corners
                     },
-                  }}                />
+                  }}
+                />
               </Box>
             </Box>
 
             {/* Save Button */}
             {isEditing && (
-              <Box sx={{ textAlign: "center", marginTop: 2 }}>
+              <Box sx={{ textAlign: "end", marginTop: 2 }}>
                 <Button
                   variant="contained"
                   onClick={handleSubmit}
                   sx={{
                     fontFamily: fonts.poppins,
                     backgroundImage: colors.button,
-                    borderRadius:5
+                    borderRadius: 2,
+                    padding: "8px 20px",
+                    fontSize: size.formLabel,
+                    textTransform: "none", // Prevents uppercase text
                   }}
                 >
                   Save Changes

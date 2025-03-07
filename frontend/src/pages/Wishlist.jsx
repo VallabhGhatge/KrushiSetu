@@ -14,7 +14,13 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
-import { Close, Favorite, SubdirectoryArrowRight } from "@mui/icons-material";
+import {
+  Call,
+  Close,
+  Favorite,
+  GetApp,
+  SubdirectoryArrowRight,
+} from "@mui/icons-material";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 import EditPlot from "./EditPlot";
@@ -312,23 +318,21 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       padding: 1,
                     }}
                   >
-                    <Button
+                    <Favorite
+                      onClick={() => {
+                        handleRemoveFromWishlist(plot._id);
+                        handleToast("Removed from wishlist"); // Show toast when the button is clicked
+                      }}
                       sx={{
                         minWidth: 0,
-                        padding: 0.5,
+                        padding: "2px",
                         backgroundColor: "#ffffff",
-                        borderRadius: 3,
+                        borderRadius: 2,
                         opacity: "90%",
+                        cursor: "pointer", // Ensure it's clickable
+                        color: "#C91A1A",
                       }}
-                    >
-                      <Favorite
-                        onClick={() => {
-                          handleRemoveFromWishlist(plot._id);
-                          handleToast("Removed from wishlist"); // Show toast when the button is clicked
-                        }}
-                        sx={{ color: "#C91A1A" }}
-                      />
-                    </Button>
+                    />
 
                     <Snackbar
                       open={openToast}
@@ -519,25 +523,60 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     {userData?.purchasedPlots?.some(
                       (purchasedPlot) => purchasedPlot.plotId === plot._id
                     ) ? (
-                      <Typography
+                      <Box
                         sx={{
-                          fontFamily: fonts.poppins,
-                          fontSize: size.title,
+                          width: "100%", // Makes it full width
+                          display: "flex",
+                          justifyContent: "center", // Centers horizontally
                         }}
                       >
-                        {plot.contactNumber || "no phone number"}
-                      </Typography>
+                        <Box
+                          sx={{
+                            textAlign: "center",
+                            backgroundColor: "green",
+                            borderRadius: 2,
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            gap: 0.5,
+                            padding: "8px 20px",
+                            width: "100%", // Ensures it takes full available width
+                            maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
+                            boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                          }}
+                        >
+                          <Call sx={{ color: "white", fontSize:size.label }} />
+                          <Typography
+                            component="a"
+                            href={`tel:${plot.contactNumber}`}
+                            sx={{
+                              fontFamily: fonts.poppins,
+                              fontWeight: 600,
+                              fontSize: size.formLabel,
+                              color: "white",
+                              textDecoration: "none", // Removes underline
+                              cursor: "pointer", // Indicates it's clickable
+                            }}
+                          >
+                            {plot.contactNumber || "No phone number"}
+                          </Typography>
+                        </Box>
+                      </Box>
                     ) : (
                       <Button
                         variant="contained"
                         sx={{
                           backgroundImage: colors.button,
                           width: "100%",
-                          borderRadius: 5,
+                          borderRadius: 2,
                           fontFamily: fonts.poppins,
+                          padding: "8px 20px",
+                          fontSize: size.formLabel,
+                          textTransform: "none",
                         }}
                         onClick={() => handleGetContact(plot)}
                       >
+                        <GetApp sx={{ fontSize: size.label }} />
                         Get Contact
                       </Button>
                     )}

@@ -146,7 +146,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              padding: 5,
+              padding: '14px',
             }}
           >
             <Typography
@@ -170,7 +170,7 @@ const PlansPricing = ({ userData, setUserData }) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: 15,
+                fontSize: size.text,
                 fontWeight: 500,
                 marginBottom: 4,
                 color: colors.primary_dark,
@@ -293,8 +293,11 @@ const PlansPricing = ({ userData, setUserData }) => {
                     sx={{
                       width: "100%",
                       backgroundImage: colors.button,
-                      borderRadius: 5,
+                      borderRadius: 2,
                       fontFamily: fonts.poppins,
+                      padding:'8px 20px',
+                      fontSize:size.formLabel,
+                      textTransform: "none",
                     }}
                     onClick={() => handleChoosePlanBuyer(plan)}
                   >
@@ -464,7 +467,10 @@ const PlansPricing = ({ userData, setUserData }) => {
                     sx={{
                       width: "100%",
                       backgroundImage: colors.button,
-                      borderRadius: 5,
+                      borderRadius: 2,
+                      padding:'8px 20px',
+                      fontSize:size.formLabel,
+                      textTransform: "none",
                     }}
                     onClick={() => handleChoosePlanSeller(plan)}
                   >
