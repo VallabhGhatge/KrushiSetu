@@ -1414,20 +1414,33 @@ const ListPlots = ({ userData, setUserData }) => {
                 )}
               </Popper>
             </Box>
-            {plots.length == 0 && (
-              <>
+            {plots.length === 0 && (
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: "50vh",
+                  textAlign: "center",
+                  animation: "fadeIn 0.5s ease-in-out",
+                }}
+              >
+                <Box sx={{ width: 120, height: 120, mb: 2, opacity: 0.7 }} />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     color: colors.primary_dark,
                     fontSize: size.title,
+                    mb: 1,
                   }}
                 >
                   No Plots Added
                 </Typography>
-              </>
+              </Box>
             )}
+
             <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
               <Grid item>
                 <Box
