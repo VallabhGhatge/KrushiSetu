@@ -92,7 +92,7 @@ const StyledButton = styled(Button)({
   justifyContent: "center",
   gap: "8px",
   backgroundImage: colors.button,
-  borderRadius: 20,
+  borderRadius: 2,
 });
 
 const StyledFavoriteIcon = styled(FavoriteIcon)({
@@ -304,7 +304,7 @@ function ToolbarActionsSearch({
                 sx: {
                   pr: 0.5,
                   width: "700px",
-                  borderRadius: "30px", // Adding a rounded border radius
+                  borderRadius: 2, // Adding a rounded border radius
                   transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
                   "&:focus": {
                     borderColor: colors.primary_dark, // Focus border color
@@ -406,11 +406,22 @@ function ToolbarActionsSearch({
 
           <Box>
             <Tooltip title="Plans">
-              <StyledButton
+              <Button
                 onClick={() => {
                   onUpgradePlansClick();
                 }}
                 variant="contained"
+                sx={{backgroundImage: colors.button,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 1, // Ensures spacing between text and image
+                  fontFamily: fonts.poppins,
+                  borderRadius: 2,
+                  padding: "6px 12px",
+                  fontSize: size.text,
+                  textTransform: "none",
+                }}
               >
                 {t("upgrade")}
                 <img
@@ -419,7 +430,7 @@ function ToolbarActionsSearch({
                   height={"20px"}
                   width={"20px"}
                 />
-              </StyledButton>
+              </Button>
             </Tooltip>
             <Divider orientation="vertical" flexItem />
           </Box>
@@ -561,11 +572,10 @@ function ToolbarActionsSearch({
             sx={{
               fontFamily: fonts.poppins,
               fontSize: size.label,
-              color: "#333",
-              fontWeight: 500,
+              color: "black",
             }}
           >
-            No.of Hours
+            No.of Hours:
           </Typography>
           <Typography
             sx={{
@@ -605,9 +615,9 @@ function ToolbarActionsSearch({
               </IconButton>
             ),
             sx: {
-              pr: 0.5,
+              // pr: 0.5,
               width: "500px",
-              borderRadius: "30px",
+              borderRadius: 2,
               transition: "all 0.3s ease-in-out",
               "&:focus": {
                 borderColor: colors.primary_dark,
@@ -717,21 +727,29 @@ function ToolbarActionsSearch({
                 variant="contained"
                 sx={{
                   backgroundImage: colors.button,
-                  gap: 1,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 1, // Ensures spacing between text and image
                   fontFamily: fonts.poppins,
-                  borderRadius: 20,
+                  borderRadius: 2,
+                  padding: "6px 12px",
+                  fontSize: size.text,
+                  textTransform: "none", // Optional: Prevents uppercase text in MUI Button
                 }}
-                onClick={() => {
-                  onUpgradePlansClick();
-                }}
+                onClick={onUpgradePlansClick}
               >
-                {t("upgrade")}
-                <img
-                  src="crown.png"
-                  alt="logo"
-                  height={"20px"}
-                  width={"20px"}
-                />
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 0.5, // Space between text and image
+                  }}
+                >
+                  {t("upgrade")}
+                  <img src="crown.png" alt="logo" height="20px" width="20px" />
+                </Box>
               </Button>
             </Tooltip>
             <Divider orientation="vertical" flexItem />
@@ -902,13 +920,33 @@ function ToolbarActionsSearch({
                           color: colors.primary_dark,
                           fontFamily: fonts.poppins,
                           fontSize: 16,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 1, // Ensures spacing between text and image
                           "&:hover": { cursor: "pointer" },
+                          textTransform: "none", // Prevents uppercase transformation
                         }}
-                        onClick={() => {
-                          onUpgradePlansClick();
-                        }}
+                        onClick={onUpgradePlansClick}
                       >
-                        {t("upgrade")}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 0.5, // Controls spacing between text and image
+                            paddingTop:1,
+                            paddingBottom:1
+                          }}
+                        >
+                          {t("upgrade")}
+                          <img
+                            src="crown.png"
+                            alt="logo"
+                            height="20px"
+                            width="20px"
+                          />
+                        </Box>
                       </Button>
                     </Box>
                   </Box>

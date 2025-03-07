@@ -101,14 +101,29 @@ const PaymentPopupBuyer = ({ plan, onClose, onPayNow, userData }) => {
             sx={{
               width: "100%",
               backgroundImage: colors.button,
+              color: "#fff",
               borderRadius: 2,
+              padding: "8px  20px",
+              fontSize: size.formLabel,
+              fontFamily: fonts.poppins,
             }}
             onClick={handlePayNow}
           >
             Pay Now
           </Button>
         </Box>
-        <Button sx={{ marginTop: 2, width: "100%" }} onClick={onClose}>
+        <Button
+          sx={{
+            width: "100%",
+            borderColor: colors.primary_dark,
+            color: colors.primary_dark,
+            borderRadius: 2,
+            padding: "8px  20px",
+            fontSize: size.formLabel,
+            fontFamily: fonts.poppins,
+          }}
+          onClick={onClose}
+        >
           Close
         </Button>
       </Paper>

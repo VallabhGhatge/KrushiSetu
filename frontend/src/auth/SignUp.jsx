@@ -75,43 +75,43 @@ const SignUp = (onClose) => {
             variant="contained"
             sx={{
               width: "50%",
-              borderRadius: 5,
-              padding: 1,
-              backgroundImage:colors.button,
+              borderRadius: 2,
+              padding: "8px 20px",
+              backgroundImage: colors.button,
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.text,
+              fontSize: size.formLabel,
               fontFamily: fonts.poppins,
+              textTransform: "none",
+              display: "flex", // Ensures flex layout
+              alignItems: "center", // Centers content vertically
+              justifyContent: "center", // Centers content horizontally
+              gap: 1, // Adds space between icon and text
             }}
-            onClick={() => setShowRoleSelection(true)} // Show role selection page
+            onClick={() => setShowRoleSelection(true)}
           >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                // alignItems: "center",
-                justifyContent: "center",
-                gap: 1,
-              }}
-            >
-              <PersonAdd  /> New User
-            </Box>
+            <PersonAdd sx={{ fontSize: size.label }} />
+              New User
           </Button>
 
           <Button
             variant="contained"
             sx={{
               width: "50%",
-              gap: 1,
-              borderRadius: 5,
-              padding: 1,
-              backgroundImage:colors.button,
+              display: "flex", // Ensures proper alignment
+              alignItems: "center", // Centers icon and text vertically
+              justifyContent: "center", // Centers content horizontally
+              gap: 1, // Ensures spacing between icon and text
+              borderRadius: 2,
+              padding: "8px 20px ",
+              backgroundImage: colors.button,
               boxShadow: 2,
               transition: "all 0.3s ease",
               "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.text,
+              fontSize: size.formLabel,
               fontFamily: fonts.poppins,
+              textTransform: "none",
             }}
             onClick={signInWithGoogle}
             disabled={loadingGoogle}
@@ -119,17 +119,10 @@ const SignUp = (onClose) => {
             {loadingGoogle ? (
               <CircularProgress size={24} style={{ color: "white" }} />
             ) : (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  // alignItems: "center",
-                  justifyContent: "center",
-                  gap: 1,
-                }}
-              >
-                <Google/> Continue with Google
-              </Box>
+              <>
+                <Google sx={{ fontSize: size.label }} />
+                  Continue with Google
+              </>
             )}
           </Button>
         </>
@@ -227,14 +220,15 @@ const SignUp = (onClose) => {
               sx={{
                 width: "100%",
                 gap: 1,
-                borderRadius: 5 ,
-                padding: 1,
-                backgroundImage:colors.button,
+                borderRadius: 2,
+                padding: '8px 40px',
+                backgroundImage: colors.button,
                 boxShadow: 2,
                 transition: "all 0.3s ease",
                 "&:hover": { backgroundColor: "#33A44C" },
-                fontSize: size.text,
+                fontSize: size.formLabel,
                 fontFamily: fonts.poppins,
+                textTransform: "none",
               }}
               onClick={signInWithGoogle}
               disabled={!selectedRole || loadingGoogle}
@@ -243,7 +237,7 @@ const SignUp = (onClose) => {
                 <CircularProgress size={24} style={{ color: "white" }} />
               ) : (
                 <>
-                  <Google /> Continue with Google
+                  <Google sx={{fontSize:size.label}}/> Continue with Google
                 </>
               )}
             </Button>

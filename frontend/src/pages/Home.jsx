@@ -27,6 +27,7 @@ import {
 import {
   Call,
   Close,
+  GetApp,
   Search,
   Star,
   StarBorder,
@@ -1049,7 +1050,6 @@ const Home = ({
                             >
                               <Call sx={{ color: "white" }} />
                               <Typography
-                                component="a"
                                 href={`tel:${plot.contactNumber}`}
                                 sx={{
                                   fontFamily: fonts.poppins,
@@ -1070,11 +1070,15 @@ const Home = ({
                             sx={{
                               backgroundImage: colors.button,
                               width: "100%",
-                              borderRadius: 5,
+                              borderRadius: 2,
                               fontFamily: fonts.poppins,
+                              padding:'8px 20px',
+                              fontSize:size.formLabel,
+                              textTransform: "none", // Prevents uppercase text
                             }}
                             onClick={() => handleGetContact(plot)}
                           >
+                            <GetApp sx={{fontSize:size.label}}/>{" "}
                             Get Contact
                           </Button>
                         )}
@@ -1778,10 +1782,14 @@ const Home = ({
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
                   <Button
                     variant="contained"
-                    size="small"
                     sx={{
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
+                      padding:'8px 20px',
+                      fontSize:size.text,
+                      borderRadius:2,
+                      textTransform: "none", // Prevents uppercase text
+                      fontSize:size.formLabel
                     }}
                   >
                     Find Now
@@ -1815,10 +1823,13 @@ const Home = ({
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
                   <Button
                     variant="contained"
-                    size="small"
                     sx={{
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
+                      padding:'8px 20px',
+                      fontSize:size.formLabel,
+                      borderRadius:2,
+                      textTransform: "none", // Prevents uppercase text
                     }}
                   >
                     Free Posting

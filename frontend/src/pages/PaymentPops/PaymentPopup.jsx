@@ -164,18 +164,13 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         >
           <Button
             variant="contained"
-            size="small"
             sx={{
               width: "100%",
               backgroundImage: colors.button,
               color: "#fff",
-              borderRadius: 8,
-              paddingY: 1,
-              fontSize: 18,
-              "&:hover": {
-                transform: "scale(1.05)",
-                transition: "all 0.3s ease",
-              },
+              borderRadius: 2,
+              padding: "8px  20px",
+              fontSize: size.formLabel,
               fontFamily: fonts.poppins,
             }}
             onClick={handlePayNow}
@@ -185,19 +180,13 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
 
           <Button
             variant="outlined"
-            size="small"
             sx={{
               width: "100%",
               borderColor: colors.primary_dark,
               color: colors.primary_dark,
-              borderRadius: 8,
-              paddingY: 1,
-              fontSize: 18,
-              "&:hover": {
-                backgroundColor: "rgba(0, 0, 0, 0.1)",
-                transform: "scale(1.05)",
-                transition: "all 0.3s ease",
-              },
+              borderRadius: 2,
+              padding: "8px  20px",
+              fontSize: size.formLabel,
               fontFamily: fonts.poppins,
             }}
             onClick={onClose}
