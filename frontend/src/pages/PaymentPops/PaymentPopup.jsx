@@ -3,7 +3,7 @@ import { Box, Paper, Typography, Button, Snackbar, Alert } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
-
+import { rzkey } from "../../ConstUrl/Url";
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   const [openToast, setOpenToast] = useState(false);
 
@@ -11,50 +11,112 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   //   onPayNow(plan); (Call this function inside to add the data to user )
   //   setOpenToast(true); // Show success toast
   // };
+
+  // const handlePayNow = async () => {
+  //   try {
+  //     const response = await fetch(`${url}/orders`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({
+  //         amount: plan.discountedPrice * 100,
+  //       }),
+  //     });
+
+  //     const data = await response.json();
+  //     const orderId = data.id;
+
+  //     window.location.href = `${url}/payment/${orderId}`;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+
+  const loadRazorpayScript = (src) => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
   const handlePayNow = async () => {
+    const res = await loadRazorpayScript(
+      "https://checkout.razorpay.com/v1/checkout.js"
+    );
+
+    if (!res) {
+      alert("Razorpay SDK failed to load. Check your internet connection.");
+      return;
+    }
+
     try {
-      const response = await fetch(`${url}/orders`, {
+      const orderResponse = await fetch(`http://localhost:5000/create-order`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: plan.discountedPrice * 100, // amount in the smallest currency unit
+          amount: plan.discountedPrice,
+          currency: "INR",
         }),
       });
 
-      const data = await response.json();
-      const orderId = data.id;
+      const orderData = await orderResponse.json();
+      console.log("Order created:", orderData);
 
-      window.location.href = `${url}/payment/${orderId}`;
+      const options = {
+        key: process.env.REACT_APP_RAZORPAY_KEY_ID,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "Your Company Name",
+        description: `Payment for ${plan.name}`,
+        order_id: orderData.id,
+        handler: async function (response) {
+          console.log("Payment response from Razorpay:", response);
+
+          try {
+            const verifyResponse = await fetch(
+              `http://localhost:5000/verify-payment`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(response),
+              }
+            );
+
+            const verifyData = await verifyResponse.json();
+            console.log("Verification response:", verifyData);
+
+            if (verifyData.success) {
+              setOpenToast(true);
+              onPayNow(plan);
+              onClose();
+            } else {
+              alert("Payment verification failed");
+            }
+          } catch (err) {
+            console.error("Error verifying payment:", err);
+            alert("Error verifying payment. Check console logs.");
+          }
+        },
+        prefill: {
+          name: userData?.name || "Customer",
+          email: userData?.email || "customer@example.com",
+          contact: userData?.phone || "9999999999",
+        },
+        theme: { color: "#3399cc" },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
     } catch (error) {
-      console.error(error);
+      console.error("Payment initiation failed:", error);
+      alert("Something went wrong. Please try again later.");
     }
   };
 
-  const createOrder = async () => {
-    const response = await fetch(`${url}/orders`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        amount: 100, // amount in the smallest currency unit
-      }),
-    });
-
-    const data = await response.json();
-    return data.id;
-  };
-
-  const getPaymentLink = async (orderId) => {
-    const response = await fetch(`${url}/payment/${orderId}`, {
-      method: "GET",
-    });
-
-    const data = await response.json();
-    return data.paymentLink;
-  };
   const handleCloseToast = () => {
     setOpenToast(false);
   };

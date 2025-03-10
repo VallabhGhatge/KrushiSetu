@@ -2,19 +2,13 @@ import React, { useEffect, useState } from "react";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./auth/LogIn.jsx";
-import Signup from "./auth/SignUp.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./auth/ProfileForm.jsx";
-import LanguageSelector from "./language/LanguageSelector.jsx";
-import Wishlist from "./pages/Wishlist.jsx";
-import Search from "./pages/Search.jsx";
-import ThemeProvider from "./ThemeProvider";
-import ColorTheme from "./pages/ColorTheme.jsx";
 import { themes } from "./ColorFont/themes.js";
 const App = () => {
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
-    return storedTheme && themes[storedTheme] ? storedTheme : "classic"; // Ensure valid theme
+    return storedTheme && themes[storedTheme] ? storedTheme : "classic";
   });
 
   // useEffect(() => {
@@ -27,7 +21,7 @@ const App = () => {
   //       setTheme(theme);
   //     })
   //     .catch((error) => console.error("Error fetching user theme", error));
-  // }, []);
+  // }, [ ]);
   return (
     <div>
       <Router>

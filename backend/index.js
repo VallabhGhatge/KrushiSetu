@@ -11,6 +11,7 @@ const schedule = require("node-schedule");
 const jwt = require("jsonwebtoken");
 const moment = require("moment");
 const admin = require("firebase-admin");
+const crypto = require("crypto");
 
 const { initializeApp } = require("firebase-admin/app");
 
@@ -2024,122 +2025,44 @@ app.delete("/api/delete-banner-images/:id", async (req, res) => {
 
 // *******************************************************************************************
 
-const razorpay = new Razorpay({
-  key_id: "rzp_test_RuGaghXNGVGs9W",
-  key_secret: "vjXDSbPR6UwAIg1gSfqd22AY",
-});
+// app.post("/orders", async (req, res) => {
+//   const options = {
+//     amount: req.body.amount, // amount in the smallest currency unit
+//     currency: "INR",
+//     receipt: "receipt#1",
+//     payment_capture: 1,
+//   };
 
-app.post("/orders", async (req, res) => {
-  const options = {
-    amount: req.body.amount, // amount in the smallest currency unit
-    currency: "INR",
-    receipt: "receipt#1",
-    payment_capture: 1,
-  };
-
-  try {
-    const response = await razorpay.orders.create(options);
-    res.json({
-      id: response.id,
-      currency: response.currency,
-      amount: response.amount,
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error creating order" });
-  }
-});
-
-app.get("/payment/:orderId", async (req, res) => {
-  const orderId = req.params.orderId;
-  const paymentLink = `https://api.razorpay.com/v1/checkout/embedded?order_id=${orderId}&key_id=${razorpay.key_id}`;
-
-  res.redirect(paymentLink);
-});
-
-// app.get("/payment/:orderId", async (req, res) => {
-//   const orderId = req.params.orderId;
-//   const upiIntent = `upi://pay?pa=${razorpay.key_id}&pn=Your%20Business%20Name&am=${orderId}&cu=INR`;
-//   res.redirect(upiIntent);
+//   try {
+//     const response = await razorpay.orders.create(options);
+//     res.json({
+//       id: response.id,
+//       currency: response.currency,
+//       amount: response.amount,
+//     });
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ message: "Error creating order" });
+//   }
 // });
 
 // app.get("/payment/:orderId", async (req, res) => {
 //   const orderId = req.params.orderId;
-//   const upiQrCode = await razorpay.orders.createQrCode(orderId);
-//   res.json({ qrCode: upiQrCode });
+//   const paymentLink = `https://api.razorpay.com/v1/checkout/embedded?order_id=${orderId}&key_id=${razorpay.key_id}`;
+
+//   res.redirect(paymentLink);
 // });
 
-app.post("/payment/response", async (req, res) => {
-  const paymentId = req.body.razorpay_payment_id;
-  const orderId = req.body.razorpay_order_id;
-  const signature = req.body.razorpay_signature;
-
-  // Verify the payment signature
-  const generatedSignature = crypto.createHmac(
-    "sha256",
-    "vjXDSbPR6UwAIg1gSfqd22AY"
-  );
-  generatedSignature.update(orderId + "|" + paymentId);
-  if (generatedSignature.digest("hex") !== signature) {
-    return res.status(400).json({ message: "Invalid payment signature" });
-  }
-
-  // Update the order status
-  try {
-    const response = await razorpay.payments.fetch(paymentId);
-    if (response.status === "captured") {
-      await updateOrderStatus(orderId, "paid");
-      res.json({ message: "Payment successful" });
-      res.send(`<script>window.close();</script>`);
-    } else {
-      res.json({ message: "Payment failed" });
-    }
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error updating order status" });
-  }
-});
-
-app.post("/api/payment-success", async (req, res) => {
-  const { plan } = req.body;
-
-  // Call the onPayNow function
-  onPayNow(plan);
-
-  res.json({ message: "Payment success API call received" });
-});
-async function updateOrderStatus(orderId, status) {
-  // Update the order status in your database
-  // ...
-
-  // Get the user ID from the order data
-  const userId = getOrderData(orderId).userId;
-
-  // Get the plan details from the order data
-  const plan = getOrderData(orderId).plan;
-
-  // Update the user's data in your database
-  if (plan.contacts) {
-    // Add contacts to the user
-    await User.findByIdAndUpdate(userId, {
-      $inc: { noOfContacts: plan.contacts },
-    });
-  } else if (plan.sponseredHrs) {
-    // Add sponsored hours to the user
-    await User.findByIdAndUpdate(userId, {
-      $inc: { sponseredHours: plan.sponseredHrs },
-    });
-  }
-
-  console.log(`Order ${orderId} status updated to ${status}`);
-}
 // app.post("/payment/response", async (req, res) => {
 //   const paymentId = req.body.razorpay_payment_id;
 //   const orderId = req.body.razorpay_order_id;
 //   const signature = req.body.razorpay_signature;
 
 //   // Verify the payment signature
-//   const generatedSignature = crypto.createHmac("sha256", "YOUR_KEY_SECRET");
+//   const generatedSignature = crypto.createHmac(
+//     "sha256",
+//     "vjXDSbPR6UwAIg1gSfqd22AY"
+//   );
 //   generatedSignature.update(orderId + "|" + paymentId);
 //   if (generatedSignature.digest("hex") !== signature) {
 //     return res.status(400).json({ message: "Invalid payment signature" });
@@ -2149,9 +2072,9 @@ async function updateOrderStatus(orderId, status) {
 //   try {
 //     const response = await razorpay.payments.fetch(paymentId);
 //     if (response.status === "captured") {
-//       // Update the order status to paid
 //       await updateOrderStatus(orderId, "paid");
 //       res.json({ message: "Payment successful" });
+//       res.send(`<script>window.close();</script>`);
 //     } else {
 //       res.json({ message: "Payment failed" });
 //     }
@@ -2160,7 +2083,108 @@ async function updateOrderStatus(orderId, status) {
 //     res.status(500).json({ message: "Error updating order status" });
 //   }
 // });
+
+// app.post("/api/payment-success", async (req, res) => {
+//   const { plan } = req.body;
+
+//   // Call the onPayNow function
+//   onPayNow(plan);
+
+//   res.json({ message: "Payment success API call received" });
+// });
+// async function updateOrderStatus(orderId, status) {
+//   // Update the order status in your database
+//   // ...
+
+//   // Get the user ID from the order data
+//   const userId = getOrderData(orderId).userId;
+
+//   // Get the plan details from the order data
+//   const plan = getOrderData(orderId).plan;
+
+//   // Update the user's data in your database
+//   if (plan.contacts) {
+//     // Add contacts to the user
+//     await User.findByIdAndUpdate(userId, {
+//       $inc: { noOfContacts: plan.contacts },
+//     });
+//   } else if (plan.sponseredHrs) {
+//     // Add sponsored hours to the user
+//     await User.findByIdAndUpdate(userId, {
+//       $inc: { sponseredHours: plan.sponseredHrs },
+//     });
+//   }
+
+//   console.log(`Order ${orderId} status updated to ${status}`);
+// }
+
 // *******************************************************************************************
+// ******************************* API FOR RAZOR PAY FINAL********************************************************
+
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET,
+});
+// Create Razorpay Order
+app.post("/create-order", async (req, res) => {
+  try {
+    const { amount, currency } = req.body;
+
+    const options = {
+      amount: amount * 100,
+      currency: currency || "INR",
+      receipt: `receipt_${Date.now()}`,
+    };
+
+    const order = await razorpay.orders.create(options);
+    res.json(order);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Verify Payment Signature
+app.post("/verify-payment", (req, res) => {
+  try {
+    console.log("Received payment verification request:", req.body);
+
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } =
+      req.body;
+
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Missing payment details" });
+    }
+
+    const generated_signature = crypto
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex");
+
+    if (generated_signature === razorpay_signature) {
+      console.log("Payment verification successful!");
+      return res.json({
+        success: true,
+        message: "Payment verified successfully!",
+      });
+    } else {
+      console.log("Invalid payment signature!");
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid payment signature" });
+    }
+  } catch (error) {
+    console.error("Error verifying payment:", error);
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+});
+
+// ****************************************STORING THEME IN BACKEND*******************************************
 
 // color theme store in database
 app.put("/api/users/:id/theme", async (req, res) => {

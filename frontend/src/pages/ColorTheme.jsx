@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { themes } from "../ColorFont/themes";
-import { Button, Box, Typography, Paper } from "@mui/material";
+import { Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
 const ColorTheme = () => {
@@ -9,7 +9,7 @@ const ColorTheme = () => {
 
   const [selectedTheme, setSelectedTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
-    return storedTheme && themes[storedTheme] ? storedTheme : "classic"; // Ensure valid theme
+    return storedTheme && themes[storedTheme] ? storedTheme : "classic";
   });
 
   useEffect(() => {
@@ -28,15 +28,15 @@ const ColorTheme = () => {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
-    console.log("stored theme", themes[storedTheme].primary_dark);
+    console.log("stored theme", themes[storedTheme]?.primary_dark);
     if (storedTheme && themes[storedTheme]) {
       const root = document.documentElement;
-      root.style.setProperty("--primary-color", themes[storedTheme].primary);
-      root.style.setProperty(
+      root?.style.setProperty("--primary-color", themes[storedTheme].primary);
+      root?.style.setProperty(
         "--primary-dark-color",
         themes[storedTheme].primary_dark
       );
-      root.style.setProperty(
+      root?.style.setProperty(
         "--primary-light-color",
         themes[storedTheme].primary_light
       );
