@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   Alert,
   Box,
-  Checkbox,
   CircularProgress,
   Dialog,
   DialogContent,
@@ -12,7 +11,6 @@ import {
   FormControl,
   FormControlLabel,
   Grid,
-  ListItemText,
   Modal,
   Pagination,
   Paper,
@@ -23,14 +21,12 @@ import {
   Switch,
   TextField,
 } from "@mui/material";
-import Backdrop from "@mui/material/Backdrop";
 
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
@@ -38,44 +34,33 @@ import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
   Call,
   Campaign,
-  CenterFocusStrong,
   Close,
   Edit,
   Favorite,
   FavoriteBorder,
-  FormatListNumbered,
-  RestartAlt,
-  SixK,
   SubdirectoryArrowRight,
-  SwapHorizRounded,
-  SwapVert,
   Tune,
 } from "@mui/icons-material";
 import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
-import { Link } from "react-router-dom";
-import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { admin, url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
 
-const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
-
-const ITEM_HEIGHT = 48;
-const ITEM_PADDING_TOP = 8;
-const MenuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250,
-    },
-  },
-};
+// const ITEM_HEIGHT = 48;
+// const ITEM_PADDING_TOP = 8;
+// const MenuProps = {
+//   PaperProps: {
+//     style: {
+//       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+//       width: 250,
+//     },
+//   },
+// };
 
 const Android12Switch = styled(Switch)(({ theme }) => ({
   padding: 8,
@@ -288,6 +273,9 @@ const ListPlots = ({ userData, setUserData }) => {
       URI += `&disabled=false`;
     } else {
       URI += `&disabled=false`;
+    }
+    if (sortBy === "sponsoredHoursRemaining") {
+      URI += `&sponsoredHoursRemaining=true`;
     }
 
     //filter data according to category
