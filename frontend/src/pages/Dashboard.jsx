@@ -128,6 +128,8 @@ function ToolbarActionsSearch({
   userProfilePage,
   userSupporPage,
   userData,
+  onContactClick,
+  onHoursClick,
 }) {
   const inputRef = React.useRef(null);
   const searchInputRef = React.useRef(inputRef);
@@ -411,7 +413,8 @@ function ToolbarActionsSearch({
                   onUpgradePlansClick();
                 }}
                 variant="contained"
-                sx={{backgroundImage: colors.button,
+                sx={{
+                  backgroundImage: colors.button,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -540,6 +543,9 @@ function ToolbarActionsSearch({
               color: "#333",
               fontWeight: 500,
             }}
+            onClick={() => {
+              onContactClick();
+            }}
           >
             No.of Contacts:
           </Typography>
@@ -549,6 +555,7 @@ function ToolbarActionsSearch({
               fontSize: size.label,
               fontWeight: "bold",
               color: colors.primary_dark,
+              cursor: "pointer",
             }}
           >
             {userDataMongoDb?.noOfContacts || 0}
@@ -573,6 +580,10 @@ function ToolbarActionsSearch({
               fontFamily: fonts.poppins,
               fontSize: size.label,
               color: "black",
+              cursor: "pointer",
+            }}
+            onClick={() => {
+              onHoursClick();
             }}
           >
             No.of Hours:
@@ -935,8 +946,8 @@ function ToolbarActionsSearch({
                             alignItems: "center",
                             justifyContent: "center",
                             gap: 0.5, // Controls spacing between text and image
-                            paddingTop:1,
-                            paddingBottom:1
+                            paddingTop: 1,
+                            paddingBottom: 1,
                           }}
                         >
                           {t("upgrade")}
@@ -1097,6 +1108,8 @@ const Dashboard = (props) => {
   const [searchInputFocused, setSearchInputFocused] = useState(false);
   const [role, setRole] = useState(null);
   const [purchasedPlots, setPurchasedPlots] = useState(null);
+  const [isUserID, setIsUserID] = useState(null);
+
   // useEffect(() => {
   //   if (
   //     location.state &&
@@ -1153,6 +1166,12 @@ const Dashboard = (props) => {
   const handleWishlistPage = () => {
     router.navigate("/wishlist/:userId");
   };
+  const handleContactClick = () => {
+    router.navigate("/buyed-plans");
+  };
+  const handleHoursClick = () => {
+    router.navigate("/buyed-plans-seller");
+  };
   const handleUserProfilePage = () => {
     router.navigate("/profile");
   };
@@ -1191,6 +1210,12 @@ const Dashboard = (props) => {
           setUserDataMongoDb(data);
 
           const role = data?.role;
+
+          const userId = data?._id;
+          console.log(`User from dashboard : ${userId}`);
+          setIsUserID(data?._id);
+          console.log("user after set value in setIsUserID", isUserID);
+
           setRole(role);
           console.log("role:", role);
           if (role == "Buyer") {
@@ -1431,6 +1456,7 @@ const Dashboard = (props) => {
             userData={userDataMongoDb}
             role={role}
             setUserData={setUserDataMongoDb}
+            isUserID={isUserID}
           />
         );
       case "/about":
@@ -1500,6 +1526,8 @@ const Dashboard = (props) => {
                 userProfilePage={handleUserProfilePage}
                 userSupporPage={handleUserSupporPage}
                 inputRef={searchInputRef}
+                onContactClick={handleContactClick}
+                onHoursClick={handleHoursClick}
               />
             ),
 

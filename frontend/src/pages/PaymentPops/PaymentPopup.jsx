@@ -12,27 +12,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   //   setOpenToast(true); // Show success toast
   // };
 
-  // const handlePayNow = async () => {
-  //   try {
-  //     const response = await fetch(`${url}/orders`, {
-  //       method: "POST",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({
-  //         amount: plan.discountedPrice * 100,
-  //       }),
-  //     });
-
-  //     const data = await response.json();
-  //     const orderId = data.id;
-
-  //     window.location.href = `${url}/payment/${orderId}`;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
   const loadRazorpayScript = (src) => {
     return new Promise((resolve) => {
       const script = document.createElement("script");
@@ -70,7 +49,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "Your Company Name",
+        name: `${userData.firstName} ${userData.lastName}`,
         description: `Payment for ${plan.name}`,
         order_id: orderData.id,
         handler: async function (response) {

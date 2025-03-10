@@ -166,6 +166,7 @@ const userSchema = new mongoose.Schema({
   referredBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   freePlan: { type: mongoose.Schema.Types.ObjectId, ref: "FreePlan" },
   theme: { type: String, default: "classic" },
+  fontTheme: { type: String, default: "classic" },
 });
 
 const User = mongoose.model("User", userSchema);
@@ -740,6 +741,7 @@ app.get("/api/plots", async (req, res) => {
         query.isAvailable = true;
       }
     }
+
     // sorting using updatedAt updated one is first
     // let sorting = { updatedAt: -1 };
     if (user) {
@@ -774,12 +776,10 @@ app.get("/api/plots", async (req, res) => {
       }
     }
     // Sort plots by sponsored hours
-    // if (sortby === "sponsoredHoursRemaining") {
-    //   sorting = { sponsoredHoursRemaining: -1 };
-    // }
-    // if (sponsored === "true") {
-    //   query.sponsoredHoursRemaining = { $gt: 0 };
-    // }
+    if (sortby === "sponsoredHoursRemaining") {
+      query.sponsoredHoursRemaining = { $gt: 0 };
+      sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+    }
 
     if (search) {
       const keyword = search;
@@ -2023,100 +2023,7 @@ app.delete("/api/delete-banner-images/:id", async (req, res) => {
   }
 });
 
-// *******************************************************************************************
-
-// app.post("/orders", async (req, res) => {
-//   const options = {
-//     amount: req.body.amount, // amount in the smallest currency unit
-//     currency: "INR",
-//     receipt: "receipt#1",
-//     payment_capture: 1,
-//   };
-
-//   try {
-//     const response = await razorpay.orders.create(options);
-//     res.json({
-//       id: response.id,
-//       currency: response.currency,
-//       amount: response.amount,
-//     });
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Error creating order" });
-//   }
-// });
-
-// app.get("/payment/:orderId", async (req, res) => {
-//   const orderId = req.params.orderId;
-//   const paymentLink = `https://api.razorpay.com/v1/checkout/embedded?order_id=${orderId}&key_id=${razorpay.key_id}`;
-
-//   res.redirect(paymentLink);
-// });
-
-// app.post("/payment/response", async (req, res) => {
-//   const paymentId = req.body.razorpay_payment_id;
-//   const orderId = req.body.razorpay_order_id;
-//   const signature = req.body.razorpay_signature;
-
-//   // Verify the payment signature
-//   const generatedSignature = crypto.createHmac(
-//     "sha256",
-//     "vjXDSbPR6UwAIg1gSfqd22AY"
-//   );
-//   generatedSignature.update(orderId + "|" + paymentId);
-//   if (generatedSignature.digest("hex") !== signature) {
-//     return res.status(400).json({ message: "Invalid payment signature" });
-//   }
-
-//   // Update the order status
-//   try {
-//     const response = await razorpay.payments.fetch(paymentId);
-//     if (response.status === "captured") {
-//       await updateOrderStatus(orderId, "paid");
-//       res.json({ message: "Payment successful" });
-//       res.send(`<script>window.close();</script>`);
-//     } else {
-//       res.json({ message: "Payment failed" });
-//     }
-//   } catch (err) {
-//     console.error(err);
-//     res.status(500).json({ message: "Error updating order status" });
-//   }
-// });
-
-// app.post("/api/payment-success", async (req, res) => {
-//   const { plan } = req.body;
-
-//   // Call the onPayNow function
-//   onPayNow(plan);
-
-//   res.json({ message: "Payment success API call received" });
-// });
-// async function updateOrderStatus(orderId, status) {
-//   // Update the order status in your database
-//   // ...
-
-//   // Get the user ID from the order data
-//   const userId = getOrderData(orderId).userId;
-
-//   // Get the plan details from the order data
-//   const plan = getOrderData(orderId).plan;
-
-//   // Update the user's data in your database
-//   if (plan.contacts) {
-//     // Add contacts to the user
-//     await User.findByIdAndUpdate(userId, {
-//       $inc: { noOfContacts: plan.contacts },
-//     });
-//   } else if (plan.sponseredHrs) {
-//     // Add sponsored hours to the user
-//     await User.findByIdAndUpdate(userId, {
-//       $inc: { sponseredHours: plan.sponseredHrs },
-//     });
-//   }
-
-//   console.log(`Order ${orderId} status updated to ${status}`);
-// }
+// ***************************API FOR RAZORPAY****************************************************************
 
 // *******************************************************************************************
 // ******************************* API FOR RAZOR PAY FINAL********************************************************
@@ -2189,10 +2096,14 @@ app.post("/verify-payment", (req, res) => {
 // color theme store in database
 app.put("/api/users/:id/theme", async (req, res) => {
   const { id } = req.params;
-  const { theme } = req.body;
+  const { theme, fontTheme } = req.body;
 
   try {
-    const user = await User.findByIdAndUpdate(id, { theme }, { new: true });
+    const user = await User.findByIdAndUpdate(
+      id,
+      { theme, fontTheme },
+      { new: true }
+    );
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }

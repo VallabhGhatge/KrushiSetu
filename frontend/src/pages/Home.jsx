@@ -32,6 +32,7 @@ import {
   Star,
   StarBorder,
   SubdirectoryArrowRight,
+  VisibilityOff,
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { fonts, colors, size } from "../ColorFont/color";
@@ -144,9 +145,7 @@ const Home = ({
 
   const fetchSponsoredPlots = async () => {
     try {
-      const response = await fetch(
-        `${url}/api/display-plots-home`
-      );
+      const response = await fetch(`${url}/api/display-plots-home`);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -1023,9 +1022,25 @@ const Home = ({
                           justifyContent: "space-between",
                         }}
                       >
-                        {userData?.purchasedPlots?.some(
-                          (purchasedPlot) => purchasedPlot.plotId === plot._id
-                        ) ? (
+                        {userData?.role === "Seller" ? (
+                          <Button
+                            variant="contained"
+                            sx={{
+                              backgroundImage: colors.button,
+                              width: "100%",
+                              borderRadius: 2,
+                              fontFamily: fonts.poppins,
+                              padding: "8px 20px",
+                              fontSize: size.formLabel,
+                              textTransform: "none", // Prevents uppercase text
+                            }}
+                          >
+                            <VisibilityOff sx={{ fontSize: size.label }} />
+                            you can't view the contact
+                          </Button>
+                        ) : userData?.purchasedPlots?.some(
+                            (purchasedPlot) => purchasedPlot.plotId === plot._id
+                          ) ? (
                           <Box
                             sx={{
                               width: "100%", // Makes it full width
@@ -1050,6 +1065,7 @@ const Home = ({
                             >
                               <Call sx={{ color: "white" }} />
                               <Typography
+                                component="a"
                                 href={`tel:${plot.contactNumber}`}
                                 sx={{
                                   fontFamily: fonts.poppins,
@@ -1072,14 +1088,13 @@ const Home = ({
                               width: "100%",
                               borderRadius: 2,
                               fontFamily: fonts.poppins,
-                              padding:'8px 20px',
-                              fontSize:size.formLabel,
+                              padding: "8px 20px",
+                              fontSize: size.formLabel,
                               textTransform: "none", // Prevents uppercase text
                             }}
                             onClick={() => handleGetContact(plot)}
                           >
-                            <GetApp sx={{fontSize:size.label}}/>{" "}
-                            Get Contact
+                            <GetApp sx={{ fontSize: size.label }} /> Get Contact
                           </Button>
                         )}
                       </Box>
@@ -1785,11 +1800,11 @@ const Home = ({
                     sx={{
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
-                      padding:'8px 20px',
-                      fontSize:size.text,
-                      borderRadius:2,
+                      padding: "8px 20px",
+                      fontSize: size.text,
+                      borderRadius: 2,
                       textTransform: "none", // Prevents uppercase text
-                      fontSize:size.formLabel
+                      fontSize: size.formLabel,
                     }}
                   >
                     Find Now
@@ -1826,9 +1841,9 @@ const Home = ({
                     sx={{
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
-                      padding:'8px 20px',
-                      fontSize:size.formLabel,
-                      borderRadius:2,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
+                      borderRadius: 2,
                       textTransform: "none", // Prevents uppercase text
                     }}
                   >

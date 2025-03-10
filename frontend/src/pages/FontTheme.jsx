@@ -3,25 +3,53 @@ import { fontThemes } from "../ColorFont/fontTheme";
 import { Box, Typography, Paper, Button, Divider } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
-const FontTheme = () => {
+const FontTheme = ({ userId }) => {
   const [selectedFontTheme, setSelectedFontTheme] = useState(() => {
-    const storedTheme = localStorage.getItem("fontTheme");
-    return storedTheme && fontThemes[storedTheme] ? storedTheme : "classic";
+    const storedFontTheme = localStorage.getItem("fontTheme");
+    return storedFontTheme && fontThemes[storedFontTheme]
+      ? storedFontTheme
+      : "classic";
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty(
-      "--primary-font",
-      fontThemes[selectedFontTheme].poppins
+    root?.style.setProperty(
+      "--font-family",
+      fontThemes[selectedFontTheme]?.fontFamily
     );
-    // root.style.setProperty("--secondary-font", fontThemes[selectedFontTheme].secondary);
-    // root.style.setProperty("--heading-font", fontThemes[selectedFontTheme].heading);
   }, [selectedFontTheme]);
+
+  useEffect(() => {
+    const storedFontTheme = localStorage.getItem("fontTheme");
+    console.log("stored font theme", fontThemes[storedFontTheme]?.fontFamily);
+    console.log("user id for test", userId);
+
+    if (storedFontTheme && fontThemes[storedFontTheme]) {
+      const root = document.documentElement;
+      root?.style.setProperty(
+        "--font-family",
+        fontThemes[storedFontTheme].fontFamily
+      );
+    } else {
+      setSelectedFontTheme("classic"); // Reset to default font theme if invalid
+    }
+  }, []);
 
   const handleFontThemeChange = (theme) => {
     setSelectedFontTheme(theme);
     localStorage.setItem("fontTheme", theme);
+    console.log("userId");
+
+    fetch(`http://localhost:5000/api/users/${userId}/theme`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ fontTheme: theme }),
+    })
+      .then((response) => response.json())
+      .then((data) => console.log("Font theme updated", data))
+      .catch((error) => console.error("Error updating font theme", error));
   };
 
   return (
@@ -39,14 +67,14 @@ const FontTheme = () => {
             fontSize: size.title,
             fontWeight: 600,
             color: colors.primary_dark,
-            marginBottom:5
+            marginBottom: 5,
           }}
         >
           Font Switcher
         </Typography>
       </Box>
 
-      <Box sx={{ display: "flex", gap: 2, marginBottom:5 }}>
+      <Box sx={{ display: "flex", gap: 2, marginBottom: 5 }}>
         {Object.keys(fontThemes).map((theme) => (
           <Paper
             key={theme}
@@ -62,7 +90,7 @@ const FontTheme = () => {
           >
             <Typography
               sx={{
-                fontFamily: fontThemes[theme].poppins,
+                fontFamily: fontThemes[theme].fontFamily,
                 fontSize: 20,
                 fontWeight: 600,
               }}
@@ -73,12 +101,11 @@ const FontTheme = () => {
         ))}
       </Box>
 
-
       <Paper elevation={5} sx={{ padding: 4, marginTop: 5, borderRadius: 5 }}>
         <Box>
           <Typography
             sx={{
-              fontFamily: fontThemes[selectedFontTheme].poppins,
+              fontFamily: fontThemes[selectedFontTheme].fontFamily,
               fontSize: size.title,
               fontWeight: 600,
               textAlign: "center",
@@ -89,7 +116,7 @@ const FontTheme = () => {
           </Typography>
           <Typography
             sx={{
-              fontFamily: fontThemes[selectedFontTheme].poppins,
+              fontFamily: fontThemes[selectedFontTheme].fontFamily,
               fontSize: size.label,
               textAlign: "center",
             }}
