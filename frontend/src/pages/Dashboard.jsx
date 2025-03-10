@@ -225,16 +225,6 @@ function ToolbarActionsSearch({
     }
   };
 
-  // const fetchcount = () => {
-  //   fetch("http://localhost:5000/api/wishlist/:userId")
-  //     .then((response) => response.json())
-  //     .then((data) => {
-  //       const totalPlots = data.totalPlot;
-  //       setTotalPlots(totalPlots);
-  //       // Use the totalPlots variable as needed
-  //     });
-  // };
-
   const handleOpen = () => {
     setOpen(true);
   };

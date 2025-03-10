@@ -33,7 +33,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
     }
 
     try {
-      const orderResponse = await fetch(`http://localhost:5000/create-order`, {
+      const orderResponse = await fetch(`${url}/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -57,7 +57,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
 
           try {
             const verifyResponse = await fetch(
-              `http://localhost:5000/verify-payment`,
+              `${url}/verify-payment`,
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

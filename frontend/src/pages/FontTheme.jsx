@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { fontThemes } from "../ColorFont/fontTheme";
 import { Box, Typography, Paper, Button, Divider } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
 
 const FontTheme = ({ userId }) => {
   const [selectedFontTheme, setSelectedFontTheme] = useState(() => {
@@ -40,7 +41,7 @@ const FontTheme = ({ userId }) => {
     localStorage.setItem("fontTheme", theme);
     console.log("userId");
 
-    fetch(`http://localhost:5000/api/users/${userId}/theme`, {
+    fetch(`${url}/api/users/${userId}/theme`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

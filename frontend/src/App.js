@@ -26,7 +26,7 @@ const App = () => {
   useEffect(() => {
     fetchUserData();
     const userId = "67ce83a2fce266442302c212"; //for test purposes only
-    fetch(`http://localhost:5000/api/users/${userId}/theme`)
+    fetch(`${url}/api/users/${userId}/theme`)
       .then((response) => response.json())
       .then((data) => {
         const theme = data.theme;

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { themes } from "../ColorFont/themes";
 import { Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
+import { url } from "../ConstUrl/Url";
 
 const ColorTheme = ({ userId }) => {
   // const userId = "67bc629b627bb3fdecd6b04c";
@@ -51,7 +52,7 @@ const ColorTheme = ({ userId }) => {
     localStorage.setItem("theme", theme);
     console.log("userId");
 
-    fetch(`http://localhost:5000/api/users/${userId}/theme`, {
+    fetch(`${url}/api/users/${userId}/theme`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

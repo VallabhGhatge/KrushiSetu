@@ -43,7 +43,6 @@ const ManageDashboard = () => {
   const [updatedImage, setUpdatedImage] = useState(null);
 
   useEffect(() => {
-    // fetch("http://localhost:5000/api/get-banner-images")
     fetch(`${url}/api/get-banner-images`)
       .then((response) => response.json())
       .then((data) => {
