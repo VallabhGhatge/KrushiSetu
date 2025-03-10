@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { themes } from "../ColorFont/themes";
-import { Button, Box, Typography, Paper } from "@mui/material";
+import { Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 
-const ColorTheme = () => {
+const ColorTheme = ({ userId }) => {
   // const userId = "67bc629b627bb3fdecd6b04c";
-  const userId = "6799b8b2c3740257e178111a";
-
+  // const isUserID = "6799b8b2c3740257e178111a";
   const [selectedTheme, setSelectedTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
-    return storedTheme && themes[storedTheme] ? storedTheme : "classic"; // Ensure valid theme
+    return storedTheme && themes[storedTheme] ? storedTheme : "classic";
   });
 
   useEffect(() => {
@@ -28,15 +27,17 @@ const ColorTheme = () => {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
-    console.log("stored theme", themes[storedTheme].primary_dark);
+    console.log("stored theme", themes[storedTheme]?.primary_dark);
+    console.log("user id for test", userId);
+
     if (storedTheme && themes[storedTheme]) {
       const root = document.documentElement;
-      root.style.setProperty("--primary-color", themes[storedTheme].primary);
-      root.style.setProperty(
+      root?.style.setProperty("--primary-color", themes[storedTheme].primary);
+      root?.style.setProperty(
         "--primary-dark-color",
         themes[storedTheme].primary_dark
       );
-      root.style.setProperty(
+      root?.style.setProperty(
         "--primary-light-color",
         themes[storedTheme].primary_light
       );
@@ -48,6 +49,7 @@ const ColorTheme = () => {
   const handleThemeChange = (theme) => {
     setSelectedTheme(theme);
     localStorage.setItem("theme", theme);
+    console.log("userId");
 
     fetch(`http://localhost:5000/api/users/${userId}/theme`, {
       method: "PUT",
@@ -57,7 +59,7 @@ const ColorTheme = () => {
       body: JSON.stringify({ theme }),
     })
       .then((response) => response.json())
-      .then((data) => console.log("Theme updated successfully"))
+      .then((data) => console.log("Theme updated", userId))
       .catch((error) => console.error("Error updating theme", error));
   };
 

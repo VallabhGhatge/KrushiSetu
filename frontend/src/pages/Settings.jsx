@@ -232,9 +232,11 @@ import { colors } from "../ColorFont/color";
 import { Box } from "lucide-react";
 import FontTheme from "./FontTheme";
 
-const Settings = (user) => {
+const Settings = (isUserID, userData) => {
   const [openThemePopup, setOpenThemePopup] = useState(false);
 
+  const userId = isUserID?.isUserID;
+  console.log("User  ID:", userId);
   const handleThemePopup = () => {
     setOpenThemePopup(!openThemePopup);
   };
@@ -242,9 +244,9 @@ const Settings = (user) => {
   return (
     <>
       <Divider />
-      <ColorTheme user={user} />
+      <ColorTheme userId={userId} />
       <Divider />
-      <FontTheme user={user} />
+      <FontTheme userId={userId} />
     </>
   );
 };

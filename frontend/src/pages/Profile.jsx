@@ -79,8 +79,9 @@ const Profile = ({ userData }) => {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
+    // e.preventDefault();
+    // reload the window when this function is called
     setIsEditing((prev) => !prev);
     const userId = userData._id;
     try {
@@ -100,6 +101,7 @@ const Profile = ({ userData }) => {
       if (response.ok) {
         alert(data.message);
         closeModal();
+        window.location.reload();
       } else {
         alert("Error updating profile: " + data.message);
       }
@@ -343,42 +345,57 @@ const Profile = ({ userData }) => {
               </Box>
 
               {/* Avatar Section */}
-              <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-  {/* Avatar Container (Relative for Edit Positioning) */}
-  <Box sx={{ position: "relative", display: "inline-block" }}>
-    <Avatar src={formData.photoURL} sx={{ width: 70, height: 70 }}>
-      {formData.username
-        ? formData.username.charAt(0).toUpperCase()
-        : "U"}
-    </Avatar>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                }}
+              >
+                {/* Avatar Container (Relative for Edit Positioning) */}
+                <Box sx={{ position: "relative", display: "inline-block" }}>
+                  <Avatar
+                    src={formData.photoURL}
+                    sx={{ width: 70, height: 70 }}
+                  >
+                    {formData.username
+                      ? formData.username.charAt(0).toUpperCase()
+                      : "U"}
+                  </Avatar>
 
-    {/* Edit Icon Positioned on Avatar */}
-    <Tooltip title="Edit">
-      <Edit
-        onClick={handleEditClick}
-        sx={{
-          position: "absolute",
-          bottom: 2, // Adjust to keep inside avatar
-          right: 2, // Adjust to keep inside avatar
-          background: "#fff",
-          borderRadius: "50%",
-          padding: "4px",
-          fontSize: 25, // Reduce size if needed
-          cursor: "pointer",
-          boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
-          color: colors.primary_dark,
-        }}
-      />
-    </Tooltip>
-  </Box>
+                  {/* Edit Icon Positioned on Avatar */}
+                  <Tooltip title="Edit">
+                    <Edit
+                      onClick={handleEditClick}
+                      sx={{
+                        position: "absolute",
+                        bottom: 2, // Adjust to keep inside avatar
+                        right: 2, // Adjust to keep inside avatar
+                        background: "#fff",
+                        borderRadius: "50%",
+                        padding: "4px",
+                        fontSize: 25, // Reduce size if needed
+                        cursor: "pointer",
+                        boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
+                        color: colors.primary_dark,
+                      }}
+                    />
+                  </Tooltip>
+                </Box>
 
-  {/* Role Text Below Avatar */}
-  <Typography sx={{ fontSize:size.text, fontWeight: 600,fontFamily:fonts.poppins, marginLeft:0.5, color:colors.primary_dark }}>
-    {formData.role}
-  </Typography>
-</Box>
-
-
+                {/* Role Text Below Avatar */}
+                <Typography
+                  sx={{
+                    fontSize: size.text,
+                    fontWeight: 600,
+                    fontFamily: fonts.poppins,
+                    marginLeft: 0.5,
+                    color: colors.primary_dark,
+                  }}
+                >
+                  {formData.role}
+                </Typography>
+              </Box>
             </Box>
           </Box>
         </Box>

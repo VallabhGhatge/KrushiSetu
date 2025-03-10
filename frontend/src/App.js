@@ -2,32 +2,44 @@ import React, { useEffect, useState } from "react";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./auth/LogIn.jsx";
-import Signup from "./auth/SignUp.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./auth/ProfileForm.jsx";
-import LanguageSelector from "./language/LanguageSelector.jsx";
-import Wishlist from "./pages/Wishlist.jsx";
-import Search from "./pages/Search.jsx";
-import ThemeProvider from "./ThemeProvider";
-import ColorTheme from "./pages/ColorTheme.jsx";
 import { themes } from "./ColorFont/themes.js";
+import { fontThemes } from "./ColorFont/fontTheme.js";
+import { url } from "./ConstUrl/Url.js";
+import { auth } from "./auth/firebase-config/firebase.js";
 const App = () => {
   const [theme, setTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
-    return storedTheme && themes[storedTheme] ? storedTheme : "classic"; // Ensure valid theme
+    return storedTheme && themes[storedTheme] ? storedTheme : "classic";
   });
 
-  // useEffect(() => {
-  //   const userId = "67bc629b627bb3fdecd6b04c";
-  //   fetch(`http://localhost:5000/api/users/${userId}/theme`)
-  //     .then((response) => response.json())
-  //     .then((data) => {
-  //       const theme = data.theme;
-  //       localStorage.setItem("theme", theme);
-  //       setTheme(theme);
-  //     })
-  //     .catch((error) => console.error("Error fetching user theme", error));
-  // }, []);
+  const [selectedFontTheme, setSelectedFontTheme] = useState(() => {
+    const storedFontTheme = localStorage.getItem("fontTheme");
+    return storedFontTheme && fontThemes[storedFontTheme]
+      ? storedFontTheme
+      : "classic";
+  });
+
+  const fetchUserData = () => {};
+
+  useEffect(() => {
+    fetchUserData();
+    const userId = "67ce83a2fce266442302c212"; //for test purposes only
+    fetch(`http://localhost:5000/api/users/${userId}/theme`)
+      .then((response) => response.json())
+      .then((data) => {
+        const theme = data.theme;
+        localStorage.setItem("theme", theme);
+
+        setTheme(theme);
+
+        const fontTheme = data.fontTheme;
+        localStorage.setItem("fontTheme", fontTheme);
+        setSelectedFontTheme(fontTheme);
+      })
+      .catch((error) => console.error("Error fetching user theme", error));
+  }, []);
   return (
     <div>
       <Router>

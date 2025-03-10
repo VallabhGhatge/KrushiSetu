@@ -47,6 +47,7 @@ import {
   SubdirectoryArrowRight,
   SwapVert,
   Tune,
+  VisibilityOff,
 } from "@mui/icons-material";
 import EditPlot from "./EditPlot";
 import Backdrop from "@mui/material/Backdrop";
@@ -1558,9 +1559,25 @@ const Search = ({ userData, keyword, setUserData }) => {
                     Get Contact
                   </Button>
                 )} */}
-                  {userData?.purchasedPlots?.some(
-                    (purchasedPlot) => purchasedPlot.plotId === plot._id
-                  ) ? (
+                  {userData?.role == "Seller" ? (
+                    <Button
+                      variant="contained"
+                      sx={{
+                        backgroundImage: colors.button,
+                        width: "100%",
+                        borderRadius: 2,
+                        fontFamily: fonts.poppins,
+                        padding: "8px 20px",
+                        fontSize: size.formLabel,
+                        textTransform: "none", // Prevents uppercase text
+                      }}
+                    >
+                      <VisibilityOff sx={{ fontSize: size.label }} />
+                      you can't view the contact
+                    </Button>
+                  ) : userData?.purchasedPlots?.some(
+                      (purchasedPlot) => purchasedPlot.plotId === plot._id
+                    ) ? (
                     <Box
                       sx={{
                         width: "100%", // Makes it full width
