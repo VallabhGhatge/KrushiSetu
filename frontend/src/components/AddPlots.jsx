@@ -583,8 +583,15 @@ const AddPlots = ({
                   component="label"
                   variant="contained"
                   startIcon={<CloudUploadIcon />}
+                  sx={{
+                    backgroundImage: colors.button,
+                    padding: "8px 20px",
+                    fontSize: size.formLabel,
+                    textTransform: "none",
+                    borderRadius:2
+                  }}
                 >
-                  Upload files
+                  Upload Files
                   <VisuallyHiddenInput
                     type="file"
                     onChange={handleFileChange}
@@ -609,7 +616,14 @@ const AddPlots = ({
             <Box sx={{ flex: 1 }}></Box>
             <Box sx={{ flex: 1 }}>
               <Button
-                sx={{ backgroundImage: colors.button, width: "100%" }}
+                sx={{
+                  backgroundImage: colors.button,
+                  width: "100%",
+                  padding: "8px 20px",
+                  fontSize: size.formLabel,
+                  textTransform: "none",
+                  borderRadius:2
+                }}
                 variant="contained"
                 onClick={handleSubmit}
               >

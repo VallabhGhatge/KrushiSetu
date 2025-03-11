@@ -65,6 +65,7 @@ const TermsAndConditions = () => {
           fontSize: size.title,
           color: colors.primary_dark,
           mb: 4,
+          textAlign:'center'
         }}
       >
         Terms & Conditions

@@ -56,6 +56,7 @@ const FAQs = () => {
           fontSize:size.title,
           color: colors.primary_dark,
           mb: 4,
+          textAlign:'center'
         }}
       >
         Frequently Asked Questions (FAQs)
