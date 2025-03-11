@@ -1388,8 +1388,7 @@ const Dashboard = (props) => {
             keyword={keyword}
             userData={userDataMongoDb}
             role={role}
-
-            // setUserData={setUserDataMongoDb}
+            setUserData={setUserDataMongoDb}
           />
         );
       case "/list-property":
