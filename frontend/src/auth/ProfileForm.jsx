@@ -143,7 +143,7 @@ const Profile = () => {
           tahsil: "",
           age: "",
           // role:"",
-          role: location.state?.role,
+          role: location.state?.role, //Nikhil - why u are updating role?
           email: userDetails?.email || "",
           phoneNumber: userDetails?.phoneNumber || "",
         });

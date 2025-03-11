@@ -16,7 +16,6 @@ const currentTheme = themes[storedTheme] || themes.classic;
 
 const storedFontTheme = localStorage.getItem("fontTheme");
 
-console.log("Stored value", storedTheme, storedFontTheme);
 const currentFontTheme = fontThemes[storedFontTheme] || fontThemes.classic;
 
 export const colors = {

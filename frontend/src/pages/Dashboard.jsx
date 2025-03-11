@@ -14,8 +14,8 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
 import {
   Avatar,
   Badge,
@@ -88,6 +88,8 @@ import PrivacyPolicy from "./PrivacyPolicy";
 import FAQs from "./FAQs";
 import { color } from "framer-motion";
 import { Clock, Hourglass } from "lucide-react";
+import { fontThemes } from "../ColorFont/fontTheme";
+import { themes } from "../ColorFont/themes";
 
 const StyledButton = styled(Button)({
   display: "flex",
@@ -187,7 +189,6 @@ function ToolbarActionsSearch({
           })
           .then((data) => {
             setUserDataMongoDb(data);
-
             const role = data?.role;
             setRole(role);
             console.log("role:", role);
@@ -206,6 +207,7 @@ function ToolbarActionsSearch({
 
     return () => unsubscribe();
   }, []);
+
   const fetchcount = async () => {
     if (!userDetails) {
       console.log("login");
@@ -1058,8 +1060,8 @@ const StyledDashboard = styled("div")({
   ".Mui-selected .MuiTypography-root": {
     color: "white !important",
   },
-  ".css-rizt0-MuiTypography-root": {
-    fontFamily: "Poppins !important",
+  ".MuiListItemButton-gutters .MuiTypography-root": {
+    fontFamily: "var(--primary-font) !important",
     fontWeight: 600,
   },
   ".css-oc2eyy-MuiPaper-root-MuiDrawer-paper": {
@@ -1102,17 +1104,6 @@ const Dashboard = (props) => {
   const [purchasedPlots, setPurchasedPlots] = useState(null);
   const [isUserID, setIsUserID] = useState(null);
 
-  // useEffect(() => {
-  //   if (
-  //     location.state &&
-  //     location.state.focusSearch &&
-  //     searchInputRef.current
-  //   ) {
-  //     searchInputRef.current.focus();
-  //   }
-  // }, [location.state, searchInputRef]);
-  // *****************************************************
-
   const FetchPurchasedPlots = async () => {
     const response = await fetch(
       `${url}/api/purchasedPlots/${userDataMongoDb?._id}`
@@ -1139,7 +1130,6 @@ const Dashboard = (props) => {
       router.navigate("/dashboard");
     }
   }, []);
-  // *****************************************************
 
   const handleSearchInputClick = () => {
     if (router.pathname !== "/search") {
@@ -1181,6 +1171,7 @@ const Dashboard = (props) => {
 
   // if user is an admin
   useEffect(() => {
+    //Nikhil Added code for fetching font and color theme
     auth.onAuthStateChanged((user) => {
       if (user && user.email === `${admin}`) {
         setIsAdmin(true);
@@ -1189,6 +1180,30 @@ const Dashboard = (props) => {
       }
 
       const identifier = user?.email || user?.phoneNumber;
+
+      console.log("Identifier Details:", identifier);
+
+      if(!identifier){
+        const theme =localStorage.getItem("theme");
+        const fontTheme =localStorage.getItem("fontTheme");
+        console.log("localstorage theme", theme);
+        // Update the UI with the new theme and font theme
+        const root = document.documentElement;
+        root.style.setProperty(
+          "--primary-color",
+          themes[theme].primary
+        );
+        root.style.setProperty(
+          "--primary-dark-color",
+          themes[theme].primary_dark
+        );
+        root.style.setProperty(
+          "--primary-light-color",
+          themes[theme].primary_light
+        );
+        root.style.setProperty("--primary-font", fontThemes[fontTheme].poppins);
+
+      }
 
       fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
         .then((response) => {
@@ -1200,13 +1215,26 @@ const Dashboard = (props) => {
         })
         .then((data) => {
           setUserDataMongoDb(data);
+          // Update the UI with the new theme and font theme
+          const root = document.documentElement;
+          root.style.setProperty(
+            "--primary-color",
+            themes[data?.theme].primary
+          );
+          root.style.setProperty(
+            "--primary-dark-color",
+            themes[data?.theme].primary_dark
+          );
+          root.style.setProperty(
+            "--primary-light-color",
+            themes[data?.theme].primary_light
+          );
+          root.style.setProperty("--primary-font", fontThemes[data?.fontTheme].poppins);
 
           const role = data?.role;
 
           const userId = data?._id;
-          console.log(`User from dashboard : ${userId}`);
           setIsUserID(data?._id);
-          console.log("user after set value in setIsUserID", isUserID);
 
           setRole(role);
           console.log("role:", role);
@@ -1357,14 +1385,11 @@ const Dashboard = (props) => {
         ]),
   ];
 
-
-
   const darkTheme = createTheme({
     palette: {
-      mode: 'dark',
+      mode: "dark",
     },
   });
-  
 
   const renderPageContent = () => {
     console.log("router:", router.pathname);
@@ -1374,13 +1399,9 @@ const Dashboard = (props) => {
       case "/dashboard":
         return (
           <Home
-            purchasedPlots={purchasedPlots}
             role={role}
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
-            searchInputRef={searchInputRef}
-            router={router}
-            handleSearchInputClick={handleSearchInputClick}
           />
         );
       case "/searchbar":
@@ -1487,62 +1508,61 @@ const Dashboard = (props) => {
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
 
-       <StyledDashboard>
-      <AppProvider
-        navigation={NAVIGATION}
-        router={router}
-        theme={demoTheme}
-        branding={{
-          logo: (
-            <img
-              src="pomegranate.png"
-              alt="logo"
-              width={"40px"}
-              height={"80px"}
-            />
-          ),
-          title: (
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                fontSize: size.title,
-                color: colors.primary_dark,
-              }}
-            >
-              {t("krushiSetu")}
-            </Typography>
-          ),
-        }}
-      >
-        <DashboardLayout
-          slots={{
-            toolbarActions: () => (
-              <ToolbarActionsSearch
-                onSearchInputClick={handleSearchInputClick}
-                onSearchInputClickHome={handleSearchInputClickHome}
-                keyword={keyword}
-                setKeyword={setKeyword}
-                isAutoFocusSearchOn={isAutoFocusSearchOn}
-                onUpgradePlansClick={handleUpgradePlans}
-                onWishlistClick={handleWishlistPage}
-                userProfilePage={handleUserProfilePage}
-                userSupporPage={handleUserSupporPage}
-                inputRef={searchInputRef}
-                onContactClick={handleContactClick}
-                onHoursClick={handleHoursClick}
+      <StyledDashboard>
+        <AppProvider
+          navigation={NAVIGATION}
+          router={router}
+          theme={demoTheme}
+          branding={{
+            logo: (
+              <img
+                src="pomegranate.png"
+                alt="logo"
+                width={"40px"}
+                height={"80px"}
               />
             ),
-
-            sidebarFooter: SidebarFooter,
+            title: (
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  fontSize: size.title,
+                  color: colors.primary_dark,
+                }}
+              >
+                {t("krushiSetu")}
+              </Typography>
+            ),
           }}
         >
-          {renderPageContent()}
-        </DashboardLayout>
-      </AppProvider>
-    </StyledDashboard>
+          <DashboardLayout
+            slots={{
+              toolbarActions: () => (
+                <ToolbarActionsSearch
+                  onSearchInputClick={handleSearchInputClick}
+                  onSearchInputClickHome={handleSearchInputClickHome}
+                  keyword={keyword}
+                  setKeyword={setKeyword}
+                  isAutoFocusSearchOn={isAutoFocusSearchOn}
+                  onUpgradePlansClick={handleUpgradePlans}
+                  onWishlistClick={handleWishlistPage}
+                  userProfilePage={handleUserProfilePage}
+                  userSupporPage={handleUserSupporPage}
+                  inputRef={searchInputRef}
+                  onContactClick={handleContactClick}
+                  onHoursClick={handleHoursClick}
+                />
+              ),
+
+              sidebarFooter: SidebarFooter,
+            }}
+          >
+            {renderPageContent()}
+          </DashboardLayout>
+        </AppProvider>
+      </StyledDashboard>
     </ThemeProvider>
-   
   );
 };
 

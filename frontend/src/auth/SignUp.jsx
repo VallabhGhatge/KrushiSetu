@@ -57,17 +57,6 @@ const SignUp = (onClose) => {
         padding: 2,
       }}
     >
-      {/* <Typography
-        sx={{
-          fontFamily: "Poppins, sans-serif",
-          fontSize: "24px",
-          fontWeight: 600,
-          color: "#333",
-          marginBottom: 0, // Remove space between the texts
-        }}
-      >
-        Welcome to KrushiSetu
-      </Typography> */}
 
       {!showRoleSelection ? (
         <>
@@ -198,21 +187,6 @@ const SignUp = (onClose) => {
               gap: 3,
             }}
           >
-            {/* <Button
-              variant="contained"
-              sx={{
-                borderRadius: 5,
-                padding: 1.5,
-                backgroundColor: "#d32f2f",
-                boxShadow: 2,
-                transition: "all 0.3s ease",
-                "&:hover": { backgroundColor: "#c62828" },
-              }}
-              onClick={handleBack} // Go back to the first page
-            >
-              Back
-            </Button> */}
-
             <ArrowBack onClick={handleBack} />
 
             <Button

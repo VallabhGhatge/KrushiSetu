@@ -1,8 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select from "@mui/material/Select";
 import {
   Avatar,
   Box,
@@ -45,12 +41,10 @@ import CountUp from "react-countup";
 import { url } from "../ConstUrl/Url";
 import Carousel from "react-material-ui-carousel";
 import ContactPopup from "../components/ViewDetails";
-import { Navigate, Router, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useActivePage } from "@toolpad/core/useActivePage";
-import { router } from "react-router-dom";
-import SearchBar from "./SearchBar";
 import SignUp from "../auth/SignUp";
-import { Divide } from "lucide-react";
+
 const testimonials = [
   {
     name: "Vallabh Ghatge",
@@ -91,14 +85,10 @@ const labels = {
 const placeholders = ["new plots", "what you need...", "something new ?"];
 
 const Home = ({
+  role,
   userData,
-  props,
   setUserData,
-  isLoading,
-  userRole,
-  // purchasedPlots
 }) => {
-  const role = userData?.role;
 
   // const searchInputRef = useRef(null);
   const navigate = useNavigate();
@@ -159,13 +149,6 @@ const Home = ({
     }
   };
 
-  // useEffect(() => {
-  //   fetch(`${url}/api/plots?disabled=false`)
-  //     .then((response) => response.json())
-  //     .then((data) => setPlots(data.paginatedPlots))
-  //     .catch((error) => console.error(error));
-  // }, [userData]);
-
   const sponsoredPlots = plots?.filter(
     (plot) => plot.sponsoredHoursRemaining > 1
   );
@@ -197,6 +180,7 @@ const Home = ({
     }
     fetchViewedPlots();
   }, [userId]);
+
   const fetchViewedPlots = () => {
     if (userId) {
       fetch(`${url}/api/purchasedPlots/${userId}`)
@@ -216,11 +200,7 @@ const Home = ({
     setOpen(true);
   };
 
-  // useEffect(() => {
-  //   fetch(`${url}/api/images`).then((response) =>
-  //     response.json().then((data) => setImages(data))
-  //   );
-  // }, []);
+
   const handleGetContact = (plot) => {
     const userId = userData?._id;
     console.log("user data to test", userData);

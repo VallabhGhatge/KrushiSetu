@@ -2,13 +2,9 @@ import * as React from "react";
 import {
   Box,
   Typography,
-  Card,
-  CardContent,
-  Grid,
   Divider,
   Paper,
 } from "@mui/material";
-import { fontGrid } from "@mui/material/styles/cssUtils";
 import { colors, fonts, size } from "../ColorFont/color";
 import { Flag, Visibility } from "@mui/icons-material";
 

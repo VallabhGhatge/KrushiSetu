@@ -15,7 +15,7 @@ const crypto = require("crypto");
 
 const { initializeApp } = require("firebase-admin/app");
 
-// ++++++++++++++++++++++ESTTING UP JWT ++++++++++++++++++++++
+// ++++++++++++++++++++++ SETTING UP JWT ++++++++++++++++++++++
 
 const config = {
   secretKey: "your-secret-key-here",
@@ -107,13 +107,16 @@ require("dotenv").config();
 app.use(cors());
 app.use(bodyParser.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-// MongoDB connection
+
+
+// ++++++++++++++++++++++ MongoDB Connection ++++++++++++++++++++++
 
 // use this url for local
 // const mongoURI = process.env.MONGODB_URI;
 
 // mongo url for live server
 const mongoURI = process.env.MONGODB_URI_LIVE;
+
 mongoose
   .connect(mongoURI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log("MongoDB connected"))
@@ -131,10 +134,14 @@ const purchasedPlanSchema = new mongoose.Schema({
     },
   },
 });
+
+
 const purchasedPlotSchema = new mongoose.Schema({
   plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
   purchaseDate: { type: Date, default: Date.now },
 });
+
+
 // Define schemas and modelsconst
 const userSchema = new mongoose.Schema({
   firstName: String,
@@ -149,15 +156,8 @@ const userSchema = new mongoose.Schema({
   tahsil: String,
   wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   noOfContacts: { type: Number, default: 0 },
-  // purchasedPlots: [
-  //   {
-  //     plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
-  //     purchaseDate: { type: Date, default: Date.now },
-  //   },
-  // ],
   plotsAdded: [{ type: mongoose.Schema.Types.ObjectId, ref: "Plot" }],
   sponsoredHoursRemaining: { type: Number, default: 0 },
-
   purchasedPlots: [purchasedPlotSchema],
   purchasedPlans: [purchasedPlanSchema],
   sponseredHours: { type: Number, default: 0 },
@@ -211,22 +211,6 @@ app.get("/api/wishlist/count/:userId", async (req, res) => {
     res.status(500).json({ message: "Error fetching wishlist count", error });
   }
 });
-
-// API to fetch user's wishlist
-// app.get("/api/wishlist/:userId", async (req, res) => {
-//   const { userId } = req.params;
-
-//   try {
-//     const user = await User.findById(userId).populate("wishlist");
-//     if (!user) {
-//       return res.status(404).json({ message: "User  not found" });
-//     }
-
-//     res.status(200).json({ wishlist: user.wishlist });
-//   } catch (error) {
-//     res.status(500).json({ message: "Error fetching wishlist", error });
-//   }
-// });
 
 app.get("/api/wishlist/:userId", async (req, res) => {
   const { userId } = req.params;
@@ -284,65 +268,9 @@ app.get("/api/wishlist/:userId", async (req, res) => {
   } catch (error) {
     res
       .status(500)
-      .json({ message: "Error fetching wishlist", error: error.message });
+      .json({ message: "Error fetching wishlist", error });
   }
 });
-
-// app.get("/api/wishlist/:userId", async (req, res) => {
-//   const { userId, page } = req.params;
-//   const { sortby } = req.query;
-//   const limit = 6;
-//   const intPage = parseInt(page);
-//   const startIndex = (intPage - 1) * limit;
-//   const endIndex = intPage * limit;
-
-//   try {
-//     const user = await User.findById(userId).populate("wishlist");
-//     if (!user) {
-//       return res.status(404).json({ message: "User  not found" });
-//     }
-//     let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
-//     if (sortby) {
-//       if (sortby.startsWith("-")) {
-//         const field = sortby.slice(1);
-//         sorting = { [field]: -1 };
-//       } else {
-//         sorting = { [sortby]: 1 };
-//       }
-//     }
-//     const plots = await Plot.find(query)
-//       .skip(startIndex) // Pagination: Skip to the starting index
-//       .limit(limit); // Pagination: Limit the number of results
-
-//     const totalPlot = await Plot.countDocuments(query);
-//     const result = {
-//       totalPlot,
-//       plotsPerPage: limit,
-//       pageCount: Math.ceil(totalPlot / limit),
-//       paginatedPlots: plots,
-//     };
-
-//     // Add next page information if applicable
-//     if (endIndex < totalPlot) {
-//       result.next = {
-//         page: intPage + 1,
-//       };
-//     }
-
-//     // Add previous page information if applicable
-//     if (startIndex > 0) {
-//       result.prev = {
-//         page: intPage - 1,
-//         limit,
-//       };
-//     }
-
-//     // res.status(200).json({ wishlist: user.wishlist });
-//     res.status(200).json(result);
-//   } catch (error) {
-//     res.status(500).json({ message: "Error fetching wishlist", error });
-//   }
-// });
 
 app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
   const { userId, plotId } = req.params;
@@ -376,13 +304,11 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
       .status(200)
       .json({ success: true, message: "Plot removed from wishlist" });
   } catch (error) {
-    console.error("Error removing plot from wishlist:", error);
-    res.status(500).json({ success: false, message: "Internal server error" });
+    res.status(500).json({ message: "Error Removing plot from Wishlist: ", error });
   }
 });
 
 // api for purchasedPlots
-
 app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
 
@@ -437,7 +363,6 @@ const plotSchema = new mongoose.Schema(
       enum: ["Acre", "Hectare", "Guntha"],
     },
     amount: {
-      // type: String,
       type: Number,
     },
     contactNumber: { type: String },
@@ -463,9 +388,7 @@ const plotSchema = new mongoose.Schema(
 
 const Plot = mongoose.model("Plot", plotSchema);
 
-// enable disable************************************************
 // Api to get particluar plot
-
 app.get("/api/get-single-plot/:id", async (req, res) => {
   const { id } = req.params;
 
@@ -501,7 +424,6 @@ app.put("/api/plots/:id/disable", async (req, res) => {
     res.status(500).json({ message: "Error updating plot status", error });
   }
 });
-// *************************************
 
 const cropCategorySchema = new mongoose.Schema({
   categoryType: { type: String, required: true },
@@ -509,8 +431,6 @@ const cropCategorySchema = new mongoose.Schema({
 });
 
 const CropCategory = mongoose.model("CropCategory", cropCategorySchema);
-
-// const CropCategory = mongoose.model("CropCategory", crop);
 
 app.post("/api/add-category", async (req, res) => {
   const { categoryType, subCategories } = req.body;
@@ -530,6 +450,7 @@ app.post("/api/add-category", async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 });
+
 app.get("/api/get-categories", async (req, res) => {
   try {
     const categories = await CropCategory.find();
@@ -554,6 +475,7 @@ app.put("/api/update-category/:id", async (req, res) => {
     res.status(500).send({ error: "Failed to update category" });
   }
 });
+
 app.delete("/api/delete-category/:id", async (req, res) => {
   try {
     const category = await CropCategory.findByIdAndDelete(req.params.id);
@@ -565,22 +487,8 @@ app.delete("/api/delete-category/:id", async (req, res) => {
     res.status(500).send({ error: "Failed to delete category" });
   }
 });
-// ***********test**************************
 
-// ***********************************
 
-// const storage = multer.diskStorage({
-//   destination: (req, file, cb) => {
-//     if (req.body.type === "banner") {
-//       cb(null, "banner-images/");
-//     } else {
-//       cb(null, "uploads/");
-//     }
-//   },
-//   filename: (req, file, cb) => {
-//     cb(null, Date.now() + path.extname(file.originalname));
-//   },
-// });
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
@@ -685,7 +593,6 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
     res.status(500).json({ message: "Error updating plot details", error });
   }
 });
-// search plots using key
 
 // api for display sponsored plots
 app.get("/api/display-plots-home", async (req, res) => {
@@ -708,9 +615,7 @@ app.get("/api/display-plots-home", async (req, res) => {
 });
 
 // fetch plots
-
 app.get("/api/plots", async (req, res) => {
-  // console.log("GET Filter api", req.query);
   const {
     category,
     state,
@@ -798,26 +703,6 @@ app.get("/api/plots", async (req, res) => {
     // Fetch the plots with sorting and pagination
     const plots = await Plot.find(query)
       .sort(sorting)
-      // .sort((a, b) => {
-      //   const conversionFactors = {
-      //     Hectares: 1,
-      //     Acre: 2.471,
-      //     Ghuntas: 100,
-      //   };
-
-      //   const aValueInHectares = a.area / conversionFactors[a.areaUnit];
-      //   const bValueInHectares = b.area / conversionFactors[b.areaUnit];
-
-      //    const unitOrder = ["Hectares", "Acre", "Ghuntas"];
-      //   const unitDiff =
-      //     unitOrder.indexOf(a.areaUnit) - unitOrder.indexOf(b.areaUnit);
-
-      //    if (unitDiff === 0) {
-      //     return aValueInHectares - bValueInHectares;
-      //   }
-
-      //    return unitDiff;
-      // })
       .skip(startIndex) // Pagination: Skip to the starting index
       .limit(limit); // Pagination: Limit the number of results
 
@@ -853,7 +738,6 @@ app.get("/api/plots", async (req, res) => {
 });
 
 // Delete plots
-
 app.delete("/api/plots/:id", async (req, res) => {
   const userId = req.params.id;
 
@@ -889,18 +773,12 @@ app.post("/api/user-data", async (req, res) => {
 
 // ***********************************default values schemas********************************
 const defaultValuesSchema = new mongoose.Schema({
-  noOfContacts: { type: Number, default: 10 },
-  sponsoredHours: { type: Number, default: 5 },
+  noOfContacts: { type: Number, default: 0 },
+  sponsoredHours: { type: Number, default: 0 },
 });
 
 const DefaultValues = mongoose.model("DefaultValues", defaultValuesSchema);
 
-// const defaultValues = new DefaultValues({
-//   noOfContacts: 10,
-//   sponsoredHours: 5,
-// });
-
-// defaultValues.save();
 app.put("/api/default-values", async (req, res) => {
   try {
     const defaultValues = await DefaultValues.findOneAndUpdate({}, req.body, {
@@ -912,6 +790,7 @@ app.put("/api/default-values", async (req, res) => {
     res.status(500).json({ error: "Failed to update default values" });
   }
 });
+
 app.get("/api/get-default-values", async (req, res) => {
   try {
     const defaultValues = await DefaultValues.findOne();
@@ -985,6 +864,7 @@ app.get("/api/users/get-user-by-id/:id", async (req, res) => {
     res.status(500).json({ message: "Server error while fetching user." });
   }
 });
+
 // API for getting user data
 app.get("/api/user-data/:identifier", (req, res) => {
   const { identifier } = req.params;
@@ -1120,24 +1000,21 @@ app.put("/api/users/edit-hrs/:id", async (req, res) => {
 
 const buyerPlanPurchasedBySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-
-  // i wanna display name of user
-
   buyerPlanPurchaseDate: { type: Date, default: Date.now },
 });
+
 // Plan Schema
 const plansBuyer = new mongoose.Schema({
   name: String,
   originalPrice: Number,
   discountedPrice: Number,
-  // renewalPrice: Number,
   contacts: Number,
   buyerPlanPurchasedBy: [buyerPlanPurchasedBySchema],
 });
 
 const Plan = mongoose.model("Plan", plansBuyer);
 
-// Add a new plan// Add a new plan
+// Add a new plan
 app.post("/api/plans", async (req, res) => {
   const { name, originalPrice, discountedPrice, renewalPrice, contacts } =
     req.body;
@@ -1157,6 +1034,7 @@ app.post("/api/plans", async (req, res) => {
     res.status(500).json({ message: "Error adding plan", error });
   }
 });
+
 // Fetch all plans
 app.get("/api/plans", async (req, res) => {
   try {
@@ -1201,7 +1079,6 @@ app.get("/api/plans-purchasedby/:id", async (req, res) => {
 
 // API endpoint to fetch purchased plans for a user
 
-// API endpoint to fetch a plan by its ID
 // API endpoint to fetch a plan by its ID
 app.get("/api/plans/:id", async (req, res) => {
   const { id } = req.params;
@@ -1376,6 +1253,7 @@ app.post("/api/buy-seller-plan", async (req, res) => {
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
+
 // api to display or get the plans data
 app.get("/api/get-seller-plans", async (req, res) => {
   try {
@@ -1397,6 +1275,7 @@ app.get("/api/get-seller-plans-by-id/:id", async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
 // api to update the seller plans
 app.put("/api/update-seller-plans/:id", async (req, res) => {
   try {
@@ -1669,11 +1548,6 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
-// **********************************************************************************
-// *******************************************************************************************************************************************
-// *******************************************************************************************************************************************
-
-// Function to reduce sponsored hours
 
 // Function to reduce sponsored hours
 async function reduceSponsoredHours(plotId) {
@@ -1726,51 +1600,6 @@ async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
     }
   });
 }
-
-// *******************************************************************************************************************************************
-// *******************************************************************************************************************************************
-// async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
-//   const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
-//   const rule = new schedule.RecurrenceRule();
-//   rule.hour = new schedule.Range(0, 23, 1);
-//   const job = schedule.scheduleJob(rule, () => {
-//     reduceSponsoredHours(plotId);
-//   });
-// }
-
-// async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
-//   const date = new Date(`${startDate}T${startTime}:00.000Z`);
-//   const job = schedule.scheduleJob(date, () => {
-//     const intervalId = setInterval(() => {
-//       reduceSponsoredHours(plotId);
-//     }, 60 * 60 * 1000);
-
-//     Plot.findById(plotId).then((plot) => {
-//       if (plot.sponsoredHoursRemaining <= 0) {
-//         clearInterval(intervalId);
-//       }
-//     });
-//   });
-
-//   const rule = new schedule.RecurrenceRule();
-//   rule.hour = new schedule.Range(0, 23, 1);
-//   const job2 = schedule.scheduleJob(rule, () => {
-//     reduceSponsoredHours(plotId);
-//   });
-// }
-// *************************Testing Purpose Funtional code For Hour Reducing *********************************************************
-
-// Schedule the function to run every minute
-
-// const job = schedule.scheduleJob("* * * *", () => {
-//   Plot.find({ sponsoredHoursRemaining: { $gt: 0 } }).then((plots) => {
-//     plots.forEach((plot) => {
-//       reduceSponsoredHours(plot._id);
-//     });
-//   });
-// });
-
-// ***********************************************************************************************************************************
 
 app.get("/api/get-sponsor-hours", async (req, res) => {
   const userId = req.query.userId;
@@ -1884,6 +1713,8 @@ const freePlan = new FreePlan({
 });
 freePlan.save();
 
+
+
 // ********************** DASHBOARD MANAGEMENT BY ADMIN********************************
 
 const imageSchema = new mongoose.Schema({
@@ -1892,13 +1723,6 @@ const imageSchema = new mongoose.Schema({
 });
 
 const Image = mongoose.model("Image", imageSchema);
-
-// const imageSchema = new mongoose.Schema({
-//   name: String,
-//   file: String,
-// });
-
-// const Image = mongoose.model("Image", imageSchema);
 
 // Add image
 app.post("/api/images", async (req, res) => {
@@ -1911,7 +1735,6 @@ app.post("/api/images", async (req, res) => {
     res.status(500).json({ message: "Error adding image", error });
   }
 });
-// *******************************************************************************************
 
 // Edit image
 app.put("/api/images/:id", async (req, res) => {
@@ -1948,7 +1771,7 @@ app.get("/api/images", async (req, res) => {
     res.status(500).json({ message: "Error fetching images", error });
   }
 });
-// *******************************************************************************************
+
 
 // *********************************Modified API FOR IMAGES***********************************
 
@@ -2024,10 +1847,8 @@ app.delete("/api/delete-banner-images/:id", async (req, res) => {
   }
 });
 
-// ***************************API FOR RAZORPAY****************************************************************
 
-// *******************************************************************************************
-// ******************************* API FOR RAZOR PAY FINAL********************************************************
+// ******************************* API FOR RAZOR PAY ********************************************************
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
@@ -2099,6 +1920,7 @@ app.put("/api/users/:id/theme", async (req, res) => {
   const { id } = req.params;
   const { theme, fontTheme } = req.body;
 
+  console.log("Stored theme: ", theme, fontTheme);
   try {
     const user = await User.findByIdAndUpdate(
       id,
