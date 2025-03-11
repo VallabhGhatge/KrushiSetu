@@ -223,6 +223,7 @@ const Home = ({
   // }, []);
   const handleGetContact = (plot) => {
     const userId = userData?._id;
+    console.log("user data to test", userData);
     const plotId = plot?._id;
 
     if (!userData) {
