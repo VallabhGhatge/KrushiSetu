@@ -179,9 +179,6 @@ function ToolbarActionsSearch({
         });
         const identifier = user?.email || user?.phoneNumber;
 
-      console.log("Identifier Details outside:", identifier);
-
-
         fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
           .then((response) => {
             if (response.ok) {
@@ -1184,29 +1181,21 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      console.log("Identifier Details inside:", identifier);
-
-      if(!identifier){
-
-        console.log("inside loop");
-
-        if(! localStorage.getItem("theme") ){
+      if (identifier ===  undefined) {
+ 
+        if (!localStorage.getItem("theme")) {
           localStorage.setItem("theme", "classic");
         }
-        
-        if(! localStorage.getItem("fontTheme") ){
+
+        if (!localStorage.getItem("fontTheme")) {
           localStorage.setItem("fontTheme", "classic");
         }
 
-        const theme =localStorage.getItem("theme");
-        const fontTheme =localStorage.getItem("fontTheme");
-        console.log("localstorage theme", theme);
+        const theme = localStorage.getItem("theme");
+        const fontTheme = localStorage.getItem("fontTheme");
         // Update the UI with the new theme and font theme
         const root = document.documentElement;
-        root.style.setProperty(
-          "--primary-color",
-          themes[theme].primary
-        );
+        root.style.setProperty("--primary-color", themes[theme].primary);
         root.style.setProperty(
           "--primary-dark-color",
           themes[theme].primary_dark
@@ -1216,7 +1205,6 @@ const Dashboard = (props) => {
           themes[theme].primary_light
         );
         root.style.setProperty("--primary-font", fontThemes[fontTheme].poppins);
-
       }
 
       fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
@@ -1243,7 +1231,10 @@ const Dashboard = (props) => {
             "--primary-light-color",
             themes[data?.theme].primary_light
           );
-          root.style.setProperty("--primary-font", fontThemes[data?.fontTheme].poppins);
+          root.style.setProperty(
+            "--primary-font",
+            fontThemes[data?.fontTheme].poppins
+          );
 
           const role = data?.role;
 
