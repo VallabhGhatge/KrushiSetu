@@ -179,6 +179,9 @@ function ToolbarActionsSearch({
         });
         const identifier = user?.email || user?.phoneNumber;
 
+      console.log("Identifier Details outside:", identifier);
+
+
         fetch(`${url}/api/user-data/${encodeURIComponent(identifier)}`)
           .then((response) => {
             if (response.ok) {
@@ -1181,9 +1184,11 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      console.log("Identifier Details:", identifier);
+      console.log("Identifier Details inside:", identifier);
 
       if(!identifier){
+
+        console.log("inside loop");
 
         if(! localStorage.getItem("theme") ){
           localStorage.setItem("theme", "classic");
@@ -1192,7 +1197,7 @@ const Dashboard = (props) => {
         if(! localStorage.getItem("fontTheme") ){
           localStorage.setItem("fontTheme", "classic");
         }
-        
+
         const theme =localStorage.getItem("theme");
         const fontTheme =localStorage.getItem("fontTheme");
         console.log("localstorage theme", theme);
