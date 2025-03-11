@@ -1184,6 +1184,15 @@ const Dashboard = (props) => {
       console.log("Identifier Details:", identifier);
 
       if(!identifier){
+
+        if(! localStorage.getItem("theme") ){
+          localStorage.setItem("theme", "classic");
+        }
+        
+        if(! localStorage.getItem("fontTheme") ){
+          localStorage.setItem("fontTheme", "classic");
+        }
+        
         const theme =localStorage.getItem("theme");
         const fontTheme =localStorage.getItem("fontTheme");
         console.log("localstorage theme", theme);
