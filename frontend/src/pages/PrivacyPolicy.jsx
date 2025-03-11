@@ -51,6 +51,7 @@ const PrivacyPolicy = () => {
           fontSize:size.title,
           color: colors.primary_dark,
           mb: 4,
+          textAlign:'center'
         }}
       >
         Privacy Policy

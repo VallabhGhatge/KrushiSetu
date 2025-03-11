@@ -14,6 +14,8 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
 import {
   Avatar,
   Badge,
@@ -1355,6 +1357,15 @@ const Dashboard = (props) => {
         ]),
   ];
 
+
+
+  const darkTheme = createTheme({
+    palette: {
+      mode: 'dark',
+    },
+  });
+  
+
   const renderPageContent = () => {
     console.log("router:", router.pathname);
     switch (router.pathname) {
@@ -1473,7 +1484,10 @@ const Dashboard = (props) => {
   };
 
   return (
-    <StyledDashboard>
+    <ThemeProvider theme={darkTheme}>
+      <CssBaseline />
+
+       <StyledDashboard>
       <AppProvider
         navigation={NAVIGATION}
         router={router}
@@ -1527,6 +1541,8 @@ const Dashboard = (props) => {
         </DashboardLayout>
       </AppProvider>
     </StyledDashboard>
+    </ThemeProvider>
+   
   );
 };
 

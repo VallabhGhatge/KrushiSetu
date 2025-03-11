@@ -43,6 +43,7 @@ import {
   Edit,
   Favorite,
   FavoriteBorder,
+  GetApp,
   SubdirectoryArrowRight,
   Tune,
 } from "@mui/icons-material";
@@ -881,11 +882,17 @@ const ListPlots = ({ userData, setUserData }) => {
             >
               You need to purchase a plan to view plot contact details.
             </Typography>
-            <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2 }}>
+            <Box sx={{ display: "flex", justifyContent: "center", gap: 2 }}>
               <Button
                 variant="contained"
-                color="primary"
-                sx={{ borderRadius: 2, backgroundImage: colors.button }}
+                fullWidth
+                sx={{
+                  borderRadius: 2,
+                  backgroundImage: colors.button,
+                  fontSize: size.formLabel,
+                  padding: "8px 20px",
+                  textTransform: "none",
+                }}
               >
                 Upgrade Plan
               </Button>
@@ -942,30 +949,25 @@ const ListPlots = ({ userData, setUserData }) => {
                 flexDirection: "row",
                 justifyContent: "center",
                 alignItems: "center",
-                gap: 1,
+                gap: 0.5,
               }}
             >
               <Box>
                 <Button
                   variant="contained"
-                  size="small"
                   sx={{
                     backgroundImage: colors.button,
                     fontFamily: fonts.poppins,
-                    whiteSpace: "nowrap",
-                    padding: "6px 12px",
-                    backgroundColor: "#4CAF50",
-                    color: "white",
-                    "&:hover": {
-                      backgroundColor: "#45a049",
-                    },
+                    padding: "8px 20px",
+                    fontSize: size.formLabel,
+                    textTransform: "none", // Prevents automatic uppercase transformation
                   }}
                   startIcon={
                     <AddIcon sx={{ fontSize: "small", color: "white" }} />
-                  } // White icon
+                  }
                   onClick={handleAddPlotClick}
                 >
-                  ADD PLOT {/* Text as shown in the image */}
+                  Add Plot {/* Now in lowercase */}
                 </Button>
               </Box>
             </Box>
@@ -1381,13 +1383,14 @@ const ListPlots = ({ userData, setUserData }) => {
                       >
                         <Button
                           variant="contained"
-                          size="large"
                           sx={{
-                            fontWeight: 600,
                             backgroundImage: colors.button,
                             width: "100%",
-                            borderRadius: "30px",
+                            borderRadius: 2,
                             fontFamily: fonts.poppins,
+                            padding: "8px 20px",
+                            fontSize: size.formLabel,
+                            textTransform: "none",
                           }}
                           onClick={() => {
                             handleShowResult();
@@ -1590,12 +1593,12 @@ const ListPlots = ({ userData, setUserData }) => {
                       sx={{
                         position: "absolute",
                         zIndex: 10,
-                        top: 80,
+                        top: 85,
                         left: -25, // Adjust left position for the corner
                         background: "linear-gradient(to left,#FFD700,#FFD700)",
                         fontFamily: fonts.poppins,
                         color: "black",
-                        padding: "5px 40px",
+                        padding: "6px 42px",
                         transform: "rotate(-45deg)", // Rotate for ribbon effect
                         transformOrigin: "0 0",
                         fontWeight: "bold",
@@ -1903,28 +1906,19 @@ const ListPlots = ({ userData, setUserData }) => {
                                   <Box
                                     sx={{
                                       backgroundColor: colors.primary_dark,
-                                      borderRadius: 10,
+                                      borderRadius: 2,
                                       display: "flex",
                                       alignItems: "center",
                                       justifyContent: "center",
-                                      padding: "6px 16px",
+                                      padding: "8px 20px",
                                       boxShadow:
                                         "0px 4px 10px rgba(0, 0, 0, 0.3)",
                                       flexShrink: 0, // Prevents unnecessary stretching
+                                      color: "white",
+                                      fontFamily: fonts.poppins,
                                     }}
                                   >
-                                    <Typography
-                                      sx={{
-                                        fontFamily: fonts.poppins,
-                                        fontWeight: 600,
-                                        fontSize: size.text,
-                                        color: "white",
-                                        textDecoration: "none",
-                                        cursor: "pointer",
-                                      }}
-                                    >
-                                      {plot.contactNumber}
-                                    </Typography>
+                                    {plot.contactNumber}
                                   </Box>
 
                                   {/* Right Side: Sponsor Button */}
@@ -1941,8 +1935,8 @@ const ListPlots = ({ userData, setUserData }) => {
                                       justifyContent: "center",
                                       textTransform: "none",
                                       gap: 0.5,
-                                      borderRadius: 10,
-                                      flexShrink: 0, // Prevents button from stretching
+                                      borderRadius: 2,
+                                      padding: "8px 20px",
                                     }}
                                   >
                                     Sponsor
@@ -2031,25 +2025,26 @@ const ListPlots = ({ userData, setUserData }) => {
                                 sx={{
                                   textAlign: "center",
                                   backgroundColor: "green",
-                                  borderRadius: 10,
+                                  borderRadius: 2,
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
                                   gap: 1,
-                                  padding: "6px 16px",
+                                  padding: "8px 20px",
                                   width: "100%", // Ensures it takes full available width
                                   maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
                                   boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                                 }}
                               >
-                                <Call sx={{ color: "white" }} />
+                                <Call
+                                  sx={{ color: "white", fontSize: size.label }}
+                                />
                                 <Typography
                                   component="a"
                                   href={`tel:${plot.contactNumber}`}
                                   sx={{
                                     fontFamily: fonts.poppins,
                                     fontWeight: 600,
-                                    fontSize: size.text,
                                     color: "white",
                                     textDecoration: "none", // Removes underline
                                     cursor: "pointer", // Indicates it's clickable
@@ -2065,13 +2060,17 @@ const ListPlots = ({ userData, setUserData }) => {
                               sx={{
                                 backgroundImage: colors.button,
                                 width: "100%",
-                                borderRadius: 5,
+                                borderRadius: 2,
                                 fontFamily: fonts.poppins,
                                 boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
+                                padding: "8px 20px",
+                                fontSize: size.formLabel,
+                                textTransform: "none",
                               }}
                               onClick={() => handleGetContact(plot)}
                             >
-                              Get Contact
+                              <GetApp sx={{ fontSize: size.label }} /> Get
+                              Contact
                             </Button>
                           ) : (
                             <Box
@@ -2088,20 +2087,17 @@ const ListPlots = ({ userData, setUserData }) => {
                                   display: "inline-block",
                                   width: "100%", // Takes full width of parent (80% of the screen)
                                   textAlign: "center",
-                                  padding: "6px",
+                                  padding: "8px 20px",
                                   backgroundColor: "#D32F2F", // Red for urgency
                                   color: "white",
-                                  fontWeight: "bold",
-                                  fontSize: "16px",
-                                  textTransform: "uppercase",
-                                  // border: "3px solid white",
-                                  borderRadius: 10,
-                                  // transform: "rotate(-10deg)", // Stamp effect
+                                  fontSize: size.text,
+                                  borderRadius: 2,
                                   boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                                   fontFamily: fonts.poppins,
+                                  textTransform: "none",
                                 }}
                               >
-                                SOLD
+                                <Typography>Sold</Typography>
                               </Box>
                             </Box>
                           )

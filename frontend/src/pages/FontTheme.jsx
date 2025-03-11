@@ -91,7 +91,7 @@ const FontTheme = ({ userId }) => {
           >
             <Typography
               sx={{
-                fontFamily: fontThemes[theme].fontFamily,
+                fontFamily: fontThemes[theme].poppins,
                 fontSize: 20,
                 fontWeight: 600,
               }}
@@ -106,7 +106,7 @@ const FontTheme = ({ userId }) => {
         <Box>
           <Typography
             sx={{
-              fontFamily: fontThemes[selectedFontTheme].fontFamily,
+              fontFamily: fontThemes[selectedFontTheme].poppins,
               fontSize: size.title,
               fontWeight: 600,
               textAlign: "center",
@@ -117,7 +117,7 @@ const FontTheme = ({ userId }) => {
           </Typography>
           <Typography
             sx={{
-              fontFamily: fontThemes[selectedFontTheme].fontFamily,
+              fontFamily: fontThemes[selectedFontTheme].poppins,
               fontSize: size.label,
               textAlign: "center",
             }}
