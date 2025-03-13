@@ -11,6 +11,7 @@ import {
   FormControl,
   FormControlLabel,
   Grid,
+  IconButton,
   Modal,
   Pagination,
   Paper,
@@ -1412,22 +1413,34 @@ const ListPlots = ({ userData, setUserData }) => {
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
-                  height: "50vh",
-                  textAlign: "center",
                   animation: "fadeIn 0.5s ease-in-out",
+                  height: "80vh",
                 }}
               >
-                <Box sx={{ width: 120, height: 120, mb: 2, opacity: 0.7 }} />
+                <Box
+                  component="img"
+                  src="NoPlotFound.png" // Update with the correct path
+                  alt="No Document Found"
+                  sx={{ width: 250, height: "auto" }}
+                />
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontWeight: 600,
-                    color: colors.primary_dark,
-                    fontSize: size.title,
-                    mb: 1,
+                    fontWeight: 700,
+                    fontSize: "24px",
                   }}
                 >
-                  No Plots Added
+                  SORRY!
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 400,
+                    color: colors.text,
+                    fontSize: "16px",
+                  }}
+                >
+                  We haven't found any Plot
                 </Typography>
               </Box>
             )}
@@ -2140,6 +2153,23 @@ const ListPlots = ({ userData, setUserData }) => {
                 },
               }}
             >
+              {/* Close Icon Button */}
+              <IconButton
+                aria-label="close"
+                onClick={handleClose} // Close the dialog on click
+                sx={{
+                  position: "absolute", // Position the button absolutely
+                  right: 10, // Distance from the right edge
+                  top: 10, // Distance from the top edge
+                  zIndex: 1, // Ensure it's above other content
+                  color: "gray", // Customize the icon color
+                  "&:hover": {
+                    backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
+                  },
+                }}
+              >
+                <Close />
+              </IconButton>
               <Box
                 sx={{
                   display: "flex",
@@ -2147,7 +2177,6 @@ const ListPlots = ({ userData, setUserData }) => {
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 5,
-                  marginBottom: 5,
                 }}
               >
                 <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
@@ -2156,10 +2185,15 @@ const ListPlots = ({ userData, setUserData }) => {
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: "black",
+                    color: colors.primary_dark,
                   }}
                 >
-                  SignUp into KrushiSetu
+                  Welcome to KrushiSetu
+                </Typography>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
+                >
+                  Bridge Between Farmers and Exporter
                 </Typography>
               </Box>
 

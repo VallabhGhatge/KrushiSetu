@@ -6,17 +6,18 @@ import {
   CircularProgress,
   Paper,
 } from "@mui/material";
-import { ArrowBack, Google, PersonAdd } from "@mui/icons-material";
+import { ArrowBack, Google } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
 import { url } from "../ConstUrl/Url";
 import { colors, fonts, size } from "../ColorFont/color";
 
-const SignUp = (onClose) => {
+const SignUp = () => {
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [selectedRole, setSelectedRole] = useState("");
   const [showRoleSelection, setShowRoleSelection] = useState(false);
+  const [showGoogleLogin, setShowGoogleLogin] = useState(false);
   const navigate = useNavigate();
 
   const signInWithGoogle = async () => {
@@ -42,10 +43,6 @@ const SignUp = (onClose) => {
     }
   };
 
-  const handleBack = () => {
-    setShowRoleSelection(false); // Show the first page with options again
-  };
-
   return (
     <Box
       sx={{
@@ -53,91 +50,71 @@ const SignUp = (onClose) => {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 3,
+        gap: 2,
         padding: 2,
       }}
     >
-
-      {!showRoleSelection ? (
+      {!showRoleSelection && !showGoogleLogin ? (
         <>
-          <Button
-            variant="contained"
+          <Typography
             sx={{
-              width: "50%",
-              borderRadius: 2,
-              padding: "8px 20px",
-              backgroundImage: colors.button,
-              boxShadow: 2,
-              transition: "all 0.3s ease",
-              "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.formLabel,
               fontFamily: fonts.poppins,
-              textTransform: "none",
-              display: "flex", // Ensures flex layout
-              alignItems: "center", // Centers content vertically
-              justifyContent: "center", // Centers content horizontally
-              gap: 1, // Adds space between icon and text
+              fontWeight: 600,
+              fontSize: size.title,
             }}
-            onClick={() => setShowRoleSelection(true)}
           >
-            <PersonAdd sx={{ fontSize: size.label }} />
-              New User
-          </Button>
-
-          <Button
-            variant="contained"
-            sx={{
-              width: "50%",
-              display: "flex", // Ensures proper alignment
-              alignItems: "center", // Centers icon and text vertically
-              justifyContent: "center", // Centers content horizontally
-              gap: 1, // Ensures spacing between icon and text
-              borderRadius: 2,
-              padding: "8px 20px ",
-              backgroundImage: colors.button,
-              boxShadow: 2,
-              transition: "all 0.3s ease",
-              "&:hover": { backgroundColor: "#33A44C" },
-              fontSize: size.formLabel,
-              fontFamily: fonts.poppins,
-              textTransform: "none",
-            }}
-            onClick={signInWithGoogle}
-            disabled={loadingGoogle}
-          >
-            {loadingGoogle ? (
-              <CircularProgress size={24} style={{ color: "white" }} />
-            ) : (
-              <>
-                <Google sx={{ fontSize: size.label }} />
-                  Continue with Google
-              </>
-            )}
-          </Button>
+            Are You New User?
+          </Typography>
+          <Box sx={{ display: "flex", gap: 2 }}>
+            <Button
+              variant="contained"
+              sx={{
+                backgroundImage: colors.button,
+                color: "white",
+                borderRadius: 2,
+                padding: "8px 30px",
+                textTransform: "none",
+              }}
+              onClick={() => setShowRoleSelection(true)}
+            >
+              Yes
+            </Button>
+            <Button
+              variant="contained"
+              sx={{
+                backgroundColor: "#c21717",
+                color: "white",
+                borderRadius: 2,
+                padding: "8px 30px",
+                textTransform: "none",
+              }}
+              onClick={() => setShowGoogleLogin(true)}
+            >
+              No
+            </Button>
+          </Box>
         </>
-      ) : (
+      ) : showRoleSelection ? (
         <>
           <Typography
             sx={{
               fontFamily: fonts.poppins,
               fontSize: size.label,
-              fontWeight: 500,
+              fontWeight: 600,
               color: "#555",
             }}
           >
-            Are you Farmer/Supplier ?
+            Please, Select a Role
           </Typography>
-          <Box sx={{ display: "flex", gap: 2, marginBottom: 3 }}>
+          <Box sx={{ display: "flex", gap: 2 }}>
             <Paper
               elevation={3}
               sx={{
-                padding: 2,
-                borderRadius: 5,
+                padding: "10px 30px ",
+                borderRadius: 3,
                 cursor: "pointer",
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                backgroundColor:
-                  selectedRole === "Seller" ? "#49A74C" : "white",
                 border:
                   selectedRole === "Seller"
                     ? "2px solid #49A74C"
@@ -147,19 +124,30 @@ const SignUp = (onClose) => {
               }}
               onClick={() => setSelectedRole("Seller")}
             >
-              <img src="farmer1.png" alt="" style={{ width: 50, height: 50 }} />
-              Farmer
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <img
+                  src="farmer.png"
+                  alt=""
+                  style={{ width: 60, height: 60 }}
+                />
+                Farmer
+              </Box>
             </Paper>
-
             <Paper
               elevation={3}
               sx={{
-                padding: 2,
-                borderRadius: 5,
+                padding: "10px 30px ",
+                borderRadius: 3,
                 cursor: "pointer",
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                backgroundColor: selectedRole === "Buyer" ? "#49A74C" : "white",
                 border:
                   selectedRole === "Buyer"
                     ? "2px solid #49A74C"
@@ -169,51 +157,102 @@ const SignUp = (onClose) => {
               }}
               onClick={() => setSelectedRole("Buyer")}
             >
-              <img
-                src="supplier.png"
-                alt=""
-                style={{ width: 50, height: 50 }}
-              />
-              Supplier
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <img
+                  src="supplier.png"
+                  alt=""
+                  style={{ width: 60, height: 60 }}
+                />
+                Supplier
+              </Box>
             </Paper>
           </Box>
-
           <Box
             sx={{
               display: "flex",
               flexDirection: "row",
-              alignItems: "center",
               justifyContent: "center",
-              gap: 3,
+              alignItems: "center",
             }}
           >
-            <ArrowBack onClick={handleBack} />
-
+            {/* <Button
+              startIcon={<ArrowBack />}
+              onClick={() => setShowRoleSelection(false)}
+            /> */}
             <Button
               variant="contained"
               sx={{
-                width: "100%",
-                gap: 1,
-                borderRadius: 2,
-                padding: '8px 40px',
                 backgroundImage: colors.button,
-                boxShadow: 2,
-                transition: "all 0.3s ease",
-                "&:hover": { backgroundColor: "#33A44C" },
-                fontSize: size.formLabel,
-                fontFamily: fonts.poppins,
+                color: "white",
+                borderRadius: 2,
                 textTransform: "none",
+                padding: "8px 20px",
+                display: "flex", // Use Flexbox
+                alignItems: "center", // Vertically center items
+                justifyContent: "center", // Horizontally center items
+                gap: 1, // Add spacing between icon and text
               }}
               onClick={signInWithGoogle}
-              disabled={!selectedRole || loadingGoogle}
+              disabled={loadingGoogle || !selectedRole}
             >
-              {loadingGoogle ? (
+              <Google sx={{ fontSize: 20 }} />
+              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
+                 {loadingGoogle ? (
                 <CircularProgress size={24} style={{ color: "white" }} />
               ) : (
-                <>
-                  <Google sx={{fontSize:size.label}}/> Continue with Google
-                </>
+                "Continue with Google"
               )}
+              </Typography>
+             
+            </Button>
+          </Box>
+        </>
+      ) : (
+        <>
+          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title}}>Login with Google to Continue</Typography>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            {/* <Button
+              startIcon={<ArrowBack />}
+              onClick={() => setShowGoogleLogin(false)}
+            /> */}
+            <Button
+              variant="contained"
+              sx={{
+                backgroundImage: colors.button,
+                color: "white",
+                borderRadius: 2,
+                textTransform: "none",
+                padding: "8px 20px",
+                display: "flex", // Use Flexbox
+                alignItems: "center", // Vertically center items
+                justifyContent: "center", // Horizontally center items
+                gap: 1, // Add spacing between icon and text
+              }}
+              onClick={signInWithGoogle}
+              disabled={loadingGoogle}
+            >
+              <Google sx={{ fontSize: 20 }} />
+              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
+                 {loadingGoogle ? (
+                <CircularProgress size={24} style={{ color: "white" }} />
+              ) : (
+                "Continue with Google"
+              )}
+              </Typography>
             </Button>
           </Box>
         </>
