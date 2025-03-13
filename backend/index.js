@@ -14,6 +14,10 @@ const admin = require("firebase-admin");
 const crypto = require("crypto");
 
 const { initializeApp } = require("firebase-admin/app");
+require("dotenv").config();
+// Middleware
+app.use(cors());
+app.use(bodyParser.json());
 
 // ++++++++++++++++++++++ SETTING UP JWT ++++++++++++++++++++++
 
@@ -102,12 +106,7 @@ app.get("/protected", verifyToken, async (req, res) => {
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-require("dotenv").config();
-// Middleware
-app.use(cors());
-app.use(bodyParser.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
 
 // ++++++++++++++++++++++ MongoDB Connection ++++++++++++++++++++++
 
@@ -135,12 +134,10 @@ const purchasedPlanSchema = new mongoose.Schema({
   },
 });
 
-
 const purchasedPlotSchema = new mongoose.Schema({
   plotId: { type: mongoose.Schema.Types.ObjectId, ref: "Plot" },
   purchaseDate: { type: Date, default: Date.now },
 });
-
 
 // Define schemas and modelsconst
 const userSchema = new mongoose.Schema({
@@ -266,9 +263,7 @@ app.get("/api/wishlist/:userId", async (req, res) => {
 
     res.status(200).json(result);
   } catch (error) {
-    res
-      .status(500)
-      .json({ message: "Error fetching wishlist", error });
+    res.status(500).json({ message: "Error fetching wishlist", error });
   }
 });
 
@@ -304,7 +299,9 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
       .status(200)
       .json({ success: true, message: "Plot removed from wishlist" });
   } catch (error) {
-    res.status(500).json({ message: "Error Removing plot from Wishlist: ", error });
+    res
+      .status(500)
+      .json({ message: "Error Removing plot from Wishlist: ", error });
   }
 });
 
@@ -488,7 +485,6 @@ app.delete("/api/delete-category/:id", async (req, res) => {
   }
 });
 
-
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
@@ -609,6 +605,18 @@ app.get("/api/display-plots-home", async (req, res) => {
     const plots = [...sponsoredPlots, ...recentPlots];
 
     res.status(200).json(plots);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching sponsored plots" });
+  }
+});
+
+// api for display only plots with sponsoredHoursRemaining
+app.get("/api/sponsored-plots", async (req, res) => {
+  try {
+    const sponsoredPlots = await Plot.find({
+      sponsoredHoursRemaining: { $gt: 0 },
+    });
+    res.status(200).json(sponsoredPlots);
   } catch (error) {
     res.status(500).json({ message: "Error fetching sponsored plots" });
   }
@@ -1713,8 +1721,6 @@ const freePlan = new FreePlan({
 });
 freePlan.save();
 
-
-
 // ********************** DASHBOARD MANAGEMENT BY ADMIN********************************
 
 const imageSchema = new mongoose.Schema({
@@ -1771,7 +1777,6 @@ app.get("/api/images", async (req, res) => {
     res.status(500).json({ message: "Error fetching images", error });
   }
 });
-
 
 // *********************************Modified API FOR IMAGES***********************************
 
@@ -1846,7 +1851,6 @@ app.delete("/api/delete-banner-images/:id", async (req, res) => {
     res.status(500).json({ message: "Error deleting image", error });
   }
 });
-
 
 // ******************************* API FOR RAZOR PAY ********************************************************
 
