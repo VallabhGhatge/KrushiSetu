@@ -284,7 +284,8 @@ const Search = ({ userData, keyword, setUserData }) => {
     setPage(1);
     setstateid(0);
     setOwnPlots(false);
-    // setSortBy("");
+    setSortBy("");
+    setFilterStatus("");
   };
 
   const handleChange = (event, value) => {
@@ -998,12 +999,20 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Typography>
                         <Select
                           value={selectedCategory}
+                          displayEmpty // This makes the placeholder visible when no value is selected
                           onChange={(event) => {
                             setSelectedCategory(event.target.value);
                             setSelectedSubCategory(""); // Reset subcategory when category changes
                           }}
                           onClick={() => setDisplayCat(true)}
+                          sx={{ color: selectedCategory ? "inherit" : "gray" }} // Change color when placeholder is active
                         >
+                          {/* Placeholder */}
+                          <MenuItem value="" disabled>
+                            Select a Category
+                          </MenuItem>
+
+                          {/* Dynamic Category List */}
                           {categories.map((category) => (
                             <MenuItem
                               key={category._id}
@@ -1017,6 +1026,7 @@ const Search = ({ userData, keyword, setUserData }) => {
 
                       {/* Sub Category */}
                       <FormControl size="small" fullWidth>
+                        {/* Label for Select Dropdown */}
                         <Typography
                           sx={{
                             fontWeight: 500,
@@ -1027,93 +1037,127 @@ const Search = ({ userData, keyword, setUserData }) => {
                         >
                           Sub Category
                         </Typography>
+
                         <Select
                           value={selectedSubCategory}
                           onChange={(event) =>
                             setSelectedSubCategory(event.target.value)
                           }
-                          disabled={!selectedCategory} // Disable until a category is selected
+                          displayEmpty // Ensures the placeholder appears when no selection is made
+                          disabled={!selectedCategory} // Disable dropdown if no category is selected
+                          sx={{
+                            color: selectedSubCategory ? "inherit" : "gray", // Placeholder color
+                          }}
                         >
-                          {subCategories.map((subcategory) => (
-                            <MenuItem key={subcategory} value={subcategory}>
-                              {subcategory}
+                          {/* Placeholder */}
+                          <MenuItem value="" disabled>
+                            Select a Subcategory
+                          </MenuItem>
+
+                          {/* Dynamic Subcategory List */}
+                          {subCategories.length > 0 ? (
+                            subCategories.map((subcategory) => (
+                              <MenuItem key={subcategory} value={subcategory}>
+                                {subcategory}
+                              </MenuItem>
+                            ))
+                          ) : (
+                            <MenuItem value="" disabled>
+                              No Subcategories Available
                             </MenuItem>
-                          ))}
+                          )}
                         </Select>
                       </FormControl>
+
+                      <FormControl size="small" fullWidth>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Status
+                        </Typography>
+                        <Select
+                          value={filterStatus}
+                          displayEmpty // Ensures the placeholder is shown when no value is selected
+                          onChange={handleSortStatus}
+                          sx={{ color: filterStatus ? "inherit" : "gray" }} // Gray color for placeholder
+                        >
+                          {/* Placeholder */}
+                          <MenuItem value="" disabled>
+                            Select Status
+                          </MenuItem>
+
+                          {/* Status Options */}
+                          <MenuItem value="all">All</MenuItem>
+                          <MenuItem value="sold">Sold</MenuItem>
+                          <MenuItem value="unsold">Unsold</MenuItem>
+                        </Select>
+                      </FormControl>
+
+                      {/* Sort By Section */}
+                      <Box>
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            color: colors.text,
+                            mb: 1,
+                            fontFamily: fonts.poppins,
+                          }}
+                        >
+                          Sort By
+                        </Typography>
+                        <FormControl size="small" fullWidth>
+                          <Select
+                            value={sortBy}
+                            onChange={handleSort}
+                            displayEmpty // Ensures the placeholder is shown when no value is selected
+                            sx={{ color: sortBy ? "inherit" : "gray" }} // Gray color for placeholder
+                          >
+                            {/* Placeholder */}
+                            <MenuItem value="" disabled>
+                              Sort By
+                            </MenuItem>
+
+                            {/* Sorting Options */}
+                            <MenuItem value={"area"}>
+                              📏 Area: Low To High
+                            </MenuItem>
+                            <MenuItem value={"-area"}>
+                              📏 Area: High To Low
+                            </MenuItem>
+                            <MenuItem value={"amount"}>
+                              💰 Amount: Low To High
+                            </MenuItem>
+                            <MenuItem value={"-amount"}>
+                              💰 Amount: High To Low
+                            </MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Box>
                     </Box>
                     {/* select option where he can sort his plots */}
                     {/* check box to set some data */}
-                    <Box sx={{ mt: 2 }}>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={ownPlots}
-                            onChange={() => {
-                              setOwnPlots(true);
-                              setPage(1);
-                            }}
-                            color="primary"
-                          />
-                        }
-                        label="View Your Plots"
-                      />
-                    </Box>
-
-                    <FormControl size="small" fullWidth>
-                      <Typography
-                        sx={{
-                          fontWeight: 500,
-                          color: colors.text,
-                          mb: 1,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        Status
-                      </Typography>
-                      <Select
-                        value={filterStatus}
-                        // onChange={(event) =>
-                        //   setFilterStatus(event.target.value)
-                        // }
-                        onChange={handleSortStatus}
-                      >
-                        <MenuItem value="">All</MenuItem>
-                        <MenuItem value="sold">Sold</MenuItem>
-                        <MenuItem value="unsold">Unsold</MenuItem>
-                      </Select>
-                    </FormControl>
-
-                    {/* Sort By Section */}
-                    <Box sx={{ mt: 3 }}>
-                      <Typography
-                        sx={{
-                          fontWeight: 500,
-                          color: colors.text,
-                          mb: 1,
-                          fontFamily: fonts.poppins,
-                        }}
-                      >
-                        Sort By
-                      </Typography>
-                      <FormControl size="small" fullWidth>
-                        <Select value={sortBy} onChange={handleSort}>
-                          <MenuItem value={""}>Default</MenuItem>
-                          <MenuItem value={"area"}>
-                            📏 Area: Low To High
-                          </MenuItem>
-                          <MenuItem value={"-area"}>
-                            📏 Area: High To Low
-                          </MenuItem>
-                          <MenuItem value={"amount"}>
-                            💰 Amount: Low To High
-                          </MenuItem>
-                          <MenuItem value={"-amount"}>
-                            💰 Amount: High To Low
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Box>
+                    {userData?.role == "Seller" && (
+                      <Box sx={{ mt: 2 }}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={ownPlots}
+                              onChange={() => {
+                                setOwnPlots(true);
+                                setPage(1);
+                              }}
+                              color="primary"
+                            />
+                          }
+                          label="View my Plots only"
+                        />
+                      </Box>
+                    )}
 
                     {/* Show Results Button */}
                     <Box
@@ -1130,8 +1174,11 @@ const Search = ({ userData, keyword, setUserData }) => {
                           fontWeight: 600,
                           backgroundImage: colors.button,
                           width: "100%",
-                          borderRadius: "30px",
+                          borderRadius: 2,
                           fontFamily: fonts.poppins,
+                          padding:'8px 20px',
+                          fontSize:size.formLabel,
+                          textTransform:'none'
                         }}
                         onClick={() => {
                           handleShowResult();
@@ -1200,7 +1247,7 @@ const Search = ({ userData, keyword, setUserData }) => {
             sx={{
               fontFamily: fonts.poppins,
               fontWeight: 400,
-              color:colors.text,
+              color: colors.text,
               fontSize: "16px",
             }}
           >
@@ -1291,6 +1338,27 @@ const Search = ({ userData, keyword, setUserData }) => {
                 />
               )}
 
+              {plot.sponsoredHoursRemaining > 0 && (
+                <Box
+                  sx={{
+                    position: "absolute",
+                    zIndex: 10,
+                    top: 85,
+                    left: -25, // Adjust left position for the corner
+                    background: "linear-gradient(to left,#FFD700,#FFD700)",
+                    fontFamily: fonts.poppins,
+                    color: "black",
+                    padding: "6px 42px",
+                    transform: "rotate(-45deg)", // Rotate for ribbon effect
+                    transformOrigin: "0 0",
+                    fontWeight: "bold",
+                    fontSize: "12px", // Adjust font size to fit within the ribbon
+                  }}
+                >
+                  SPONSORED
+                </Box>
+              )}
+
               <Box
                 sx={{
                   position: "absolute",
@@ -1336,6 +1404,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                   sx={{
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
+                    color: colors.dark,
                   }}
                 >
                   {/* Posted at :{" "} */}
@@ -1343,9 +1412,6 @@ const Search = ({ userData, keyword, setUserData }) => {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
-                    // hour: "numeric",
-                    // minute: "numeric",
-                    // hour12: true,
                   })}
                 </Typography>
 
@@ -1381,8 +1447,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                   sx={{
                     background: plot?.isAvailable
                       ? colors.primary
-                      : colors.sold,
-                    color: "black",
+                      : colors.text,
+                    color: colors.dark,
                     fontFamily: fonts.poppins,
                   }}
                 />
@@ -1396,6 +1462,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     fontWeight: 500,
                     fontFamily: fonts.poppins,
                     fontSize: size.label,
+                    color: colors.dark,
                   }}
                 >
                   {plot.category.map((category, i) => {
@@ -1414,7 +1481,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     alignItems: "center",
                   }}
                 >
-                  <SubdirectoryArrowRight />
+                    <SubdirectoryArrowRight sx={{color: colors.dark}}/>
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -1442,6 +1509,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     fontFamily: fonts.poppins,
                     fontSize: size.text,
                     fontWeight: 600,
+                    color: colors.dark
                   }}
                 >
                   Address:
@@ -1451,6 +1519,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                   sx={{
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
+                    color: colors.dark
                   }}
                 >
                   {plot.state || "Unknown State"},{" "}
@@ -1484,6 +1553,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: size.text,
+                        color: colors.dark
                       }}
                     >
                       Area:
@@ -1492,6 +1562,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
+                        color: colors.dark
                       }}
                     >
                       {plot.area || "N/A"} Ghuntas
@@ -1642,6 +1713,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         padding: "8px 20px",
                         fontSize: size.formLabel,
                         textTransform: "none",
+                        color: colors.light
                       }}
                       onClick={() => handleGetContact(plot)}
                     >
@@ -1663,17 +1735,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                           display: "inline-block",
                           width: "100%", // Takes full width of parent (80% of the screen)
                           textAlign: "center",
-                          padding: "6px",
+                          padding: "8px 20px",
                           backgroundColor: "#D32F2F", // Red for urgency
                           color: "white",
                           fontWeight: "bold",
                           fontSize: "16px",
                           textTransform: "uppercase",
                           // border: "3px solid white",
-                          borderRadius: 10,
+                          borderRadius: 2,
                           // transform: "rotate(-10deg)", // Stamp effect
                           boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                           fontFamily: fonts.poppins,
+                          textTransform:'none'
                         }}
                       >
                         SOLD
