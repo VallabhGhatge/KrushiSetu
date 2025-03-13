@@ -313,7 +313,7 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
       select:
-        "category subCategory state taluka village amount photos contactNumber isAvailable sponsoredHurs isOnSale area areaUnit",
+        "category subCategory state taluka village amount photos contactNumber isAvailable sponsoredHoursRemaining isOnSale area areaUnit",
     });
 
     if (!user) {
@@ -350,15 +350,12 @@ const plotSchema = new mongoose.Schema(
     subCategory: { type: String },
     area: {
       type: Number,
-      validate: {
-        validator: Number.isInteger,
-        message: "{VALUE} is not an integer value",
-      },
     },
     areaUnit: {
       type: String,
       enum: ["Acre", "Hectare", "Guntha"],
     },
+    areaInSquareMeters: { type: Number },
     amount: {
       type: Number,
     },
@@ -507,7 +504,22 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
       photos: req.files.map((file) => file.path),
       areaUnit: req.body.areaUnit,
     };
+    let areaInSquareMeters;
+    switch (plotData.areaUnit) {
+      case "Acre":
+        areaInSquareMeters = plotData.area * 4046.8564224; // 1 acre ≈ 4046.8564224 m²
+        break;
+      case "Hectare":
+        areaInSquareMeters = plotData.area * 10000; // 1 hectare = 10000 m²
+        break;
+      case "Guntha":
+        areaInSquareMeters = plotData.area * 1011.7141056; // 1 guntha ≈ 1011.7141056 m²
+        break;
+      default:
+        throw new Error(`Invalid area unit: ${plotData.areaUnit}`);
+    }
 
+    plotData.areaInSquareMeters = areaInSquareMeters;
     const newPlot = new Plot(plotData);
     await newPlot.save();
 
@@ -682,13 +694,18 @@ app.get("/api/plots", async (req, res) => {
 
     // Apply custom sorting if `sortby` is provided
     if (sortby) {
-      sorting = { [sortby]: 1 };
-      if (sortby.startsWith("-")) {
-        // const field = sortby.slice(1);
-        // sorting = { [field]: -1 };
-        sorting = { [sortby]: -1 };
+      if (sortby === "area") {
+        sorting = { areaInSquareMeters: 1 };
+      } else if (sortby === "-area") {
+        sorting = { areaInSquareMeters: -1 };
+      } else {
+        sorting = { [sortby]: 1 };
+        if (sortby.startsWith("-")) {
+          sorting = { [sortby.slice(1)]: -1 };
+        }
       }
     }
+
     // Sort plots by sponsored hours
     if (sortby === "sponsoredHoursRemaining") {
       query.sponsoredHoursRemaining = { $gt: 0 };

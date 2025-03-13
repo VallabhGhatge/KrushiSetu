@@ -136,6 +136,7 @@ function ToolbarActionsSearch({
   userData,
   onContactClick,
   onHoursClick,
+  onFindNowClick,
 }) {
   const inputRef = React.useRef(null);
   const searchInputRef = React.useRef(inputRef);
@@ -371,7 +372,7 @@ function ToolbarActionsSearch({
                 horizontal: "left", // Align with the right edge of the icon
               }}
             >
-              <DialogContent >
+              <DialogContent>
                 <LanguageSelector />
               </DialogContent>
             </Menu>
@@ -698,42 +699,42 @@ function ToolbarActionsSearch({
         }}
       >
         <Box>
-            <Tooltip title="Language Selector">
-              <GTranslate
-                onClick={handleOpenLanguage}
-                style={{ color: colors.primary_dark, cursor: "pointer" }}
-              />
-            </Tooltip>
+          <Tooltip title="Language Selector">
+            <GTranslate
+              onClick={handleOpenLanguage}
+              style={{ color: colors.primary_dark, cursor: "pointer" }}
+            />
+          </Tooltip>
 
-            {/* Dropdown Menu */}
-            <Menu
-              anchorEl={anchorEl} // Anchor to the GTranslate icon
-              open={Boolean(anchorEl)} // Open when anchorEl is set
-              onClose={handleCloseLanguage} // Close when clicking outside
-              PaperProps={{
-                sx: {
-                  width: "200px", // Set a fixed width for the dropdown
-                  maxHeight: "400px", // Limit height to prevent overflow
-                  overflow: "auto", // Enable scrolling if content overflows
-                  borderRadius: 2, // Rounded corners
-                  boxShadow: "0px 4px 40px rgba(0, 0, 0, 0.1)", // Add a subtle shadow
-                  border: "1px solid rgb(223, 222, 222)", // Smooth border color
-                },
-              }}
-              anchorOrigin={{
-                vertical: "bottom", // Position below the icon
-                horizontal: "right", // Align with the right edge of the icon
-              }}
-              transformOrigin={{
-                vertical: "top", // Align the top of the dropdown with the bottom of the icon
-                horizontal: "right", // Align with the right edge of the icon
-              }}
-            >
-              <DialogContent >
-                <LanguageSelector />
-              </DialogContent>
-            </Menu>
-          </Box>
+          {/* Dropdown Menu */}
+          <Menu
+            anchorEl={anchorEl} // Anchor to the GTranslate icon
+            open={Boolean(anchorEl)} // Open when anchorEl is set
+            onClose={handleCloseLanguage} // Close when clicking outside
+            PaperProps={{
+              sx: {
+                width: "200px", // Set a fixed width for the dropdown
+                maxHeight: "400px", // Limit height to prevent overflow
+                overflow: "auto", // Enable scrolling if content overflows
+                borderRadius: 2, // Rounded corners
+                boxShadow: "0px 4px 40px rgba(0, 0, 0, 0.1)", // Add a subtle shadow
+                border: "1px solid rgb(223, 222, 222)", // Smooth border color
+              },
+            }}
+            anchorOrigin={{
+              vertical: "bottom", // Position below the icon
+              horizontal: "right", // Align with the right edge of the icon
+            }}
+            transformOrigin={{
+              vertical: "top", // Align the top of the dropdown with the bottom of the icon
+              horizontal: "right", // Align with the right edge of the icon
+            }}
+          >
+            <DialogContent>
+              <LanguageSelector />
+            </DialogContent>
+          </Menu>
+        </Box>
         {/* <Divider orientation="vertical" flexItem /> */}
         {/* admin dashboard */}
 
@@ -1203,8 +1204,23 @@ const Dashboard = (props) => {
   const handleUserProfilePage = () => {
     router.navigate("/profile");
   };
+  const handleListPlotPage = () => {
+    router.navigate("/list-property");
+  };
   const handleUserSupporPage = () => {
     router.navigate("/support");
+  };
+  const aboutUsPage = () => {
+    router.navigate("/about");
+  };
+  const termsConditionPage = () => {
+    router.navigate("/terms-conditions");
+  };
+  const faqsPage = () => {
+    router.navigate("/faqs");
+  };
+  const privacyPolicyPage = () => {
+    router.navigate("/privacy-policy");
   };
 
   useEffect(() => {
@@ -1452,6 +1468,12 @@ const Dashboard = (props) => {
             role={role}
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
+            // handleUserProfilePage={handleUserProfilePage}
+            handleListPlotPage={handleListPlotPage}
+            aboutUsPage={aboutUsPage}
+            termsConditionPage={termsConditionPage}
+            privacyPolicyPage={privacyPolicyPage}
+            faqsPage={faqsPage}
           />
         );
       case "/searchbar":
@@ -1549,6 +1571,12 @@ const Dashboard = (props) => {
             searchInputRef={searchInputRef}
             router={router}
             onSearchInputClick={handleSearchInputClick}
+            // handleUserProfilePage={handleUserProfilePage}
+            handleListPlotPage={handleListPlotPage}
+            aboutUsPage={aboutUsPage}
+            termsConditionPage={termsConditionPage}
+            privacyPolicyPage={privacyPolicyPage}
+            faqsPage={faqsPage}
           />
         );
     }
@@ -1602,6 +1630,7 @@ const Dashboard = (props) => {
                   inputRef={searchInputRef}
                   onContactClick={handleContactClick}
                   onHoursClick={handleHoursClick}
+                  onFindNowClick={handleListPlotPage}
                 />
               ),
 

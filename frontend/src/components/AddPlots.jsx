@@ -194,6 +194,7 @@ const AddPlots = ({
       console.log("Error submitting form:", error);
       alert("An error occurred while submitting the form.");
     }
+    handleCancelButton();
   };
   const handleCancelButton = () => {
     setAddPlots(false);
@@ -488,7 +489,7 @@ const AddPlots = ({
                     }
                     aria-describedby="outlined-weight-helper-text"
                     inputProps={{ "aria-label": "area" }}
-                    placeholder="Area in Gunthas"
+                    placeholder={`area ${selectedAreaUnit}`}
                     onChange={handleChange}
                     name="area"
                   />
@@ -588,7 +589,7 @@ const AddPlots = ({
                     padding: "8px 20px",
                     fontSize: size.formLabel,
                     textTransform: "none",
-                    borderRadius:2
+                    borderRadius: 2,
                   }}
                 >
                   Upload Files
@@ -622,7 +623,7 @@ const AddPlots = ({
                   padding: "8px 20px",
                   fontSize: size.formLabel,
                   textTransform: "none",
-                  borderRadius:2
+                  borderRadius: 2,
                 }}
                 variant="contained"
                 onClick={handleSubmit}
