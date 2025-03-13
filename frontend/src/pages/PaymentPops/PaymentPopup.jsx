@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Box, Paper, Typography, Button, Snackbar, Alert } from "@mui/material";
-import { CurrencyRupee } from "@mui/icons-material";
+import { Box, Paper, Typography, Button, Snackbar, Alert, Modal } from "@mui/material";
+import Confetti from "react-confetti"; // 🎉 Confetti effect
+import Lottie from "react-lottie"; // 🎥 Animated success
 import { colors, fonts, size } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
-import { rzkey } from "../../ConstUrl/Url";
+
+
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   const [openToast, setOpenToast] = useState(false);
-
-  // const handlePayNow = async () => {
-  //   onPayNow(plan); (Call this function inside to add the data to user )
-  //   setOpenToast(true); // Show success toast
-  // };
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const loadRazorpayScript = (src) => {
     return new Promise((resolve) => {
@@ -23,10 +21,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   };
 
   const handlePayNow = async () => {
-    const res = await loadRazorpayScript(
-      "https://checkout.razorpay.com/v1/checkout.js"
-    );
-
+    const res = await loadRazorpayScript("https://checkout.razorpay.com/v1/checkout.js");
     if (!res) {
       alert("Razorpay SDK failed to load. Check your internet connection.");
       return;
@@ -56,22 +51,23 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
           console.log("Payment response from Razorpay:", response);
 
           try {
-            const verifyResponse = await fetch(
-              `${url}/verify-payment`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(response),
-              }
-            );
+            const verifyResponse = await fetch(`${url}/verify-payment`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(response),
+            });
 
             const verifyData = await verifyResponse.json();
             console.log("Verification response:", verifyData);
 
             if (verifyData.success) {
               setOpenToast(true);
+              setShowSuccessModal(true); // 🎉 Show success modal with animation
               onPayNow(plan);
-              onClose();
+              setTimeout(() => {
+                setShowSuccessModal(false);
+                onClose();
+              }, 4000); // Close after animation
             } else {
               alert("Payment verification failed");
             }
@@ -94,10 +90,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       console.error("Payment initiation failed:", error);
       alert("Something went wrong. Please try again later.");
     }
-  };
-
-  const handleCloseToast = () => {
-    setOpenToast(false);
   };
 
   return (
@@ -141,45 +133,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         >
           {plan.name}
         </Typography>
-
-        {/* Plan Details */}
-        {plan.contacts && (
-          <Typography
-            sx={{ fontSize: 20, marginBottom: 2, fontFamily: fonts.poppins }}
-          >
-            Number of Contacts{" "}
-            <Typography
-              component="span"
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                fontSize: 22,
-              }}
-            >
-              {plan.contacts}
-            </Typography>
-          </Typography>
-        )}
-
-        {plan.sponseredHrs && (
-          <Typography
-            sx={{ fontSize: 20, marginBottom: 2, fontFamily: fonts.poppins }}
-          >
-            Sponsored Hours{" "}
-            <Typography
-              component="span"
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                fontSize: 22,
-              }}
-            >
-              {plan.sponseredHrs}
-            </Typography>
-          </Typography>
-        )}
 
         {/* Price */}
         <Typography
@@ -241,17 +194,46 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       <Snackbar
         open={openToast}
         autoHideDuration={3000}
-        onClose={handleCloseToast}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       >
-        <Alert
-          onClose={handleCloseToast}
-          severity="success"
-          sx={{ backgroundColor: "black", color: "white" }} // Change background color to green
-        >
+        <Alert severity="success" sx={{ backgroundColor: "black", color: "white" }}>
           Payment Successful! 🎉
         </Alert>
       </Snackbar>
+
+      {/* Success Modal with Animation */}
+      <Modal open={showSuccessModal} onClose={() => setShowSuccessModal(false)}>
+        <Box
+          sx={{
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: 400,
+            bgcolor: "white",
+            p: 4,
+            borderRadius: 3,
+            boxShadow: 24,
+            textAlign: "center",
+          }}
+        >
+          <Lottie
+            options={{
+              loop: false,
+              autoplay: true,
+              // animationData: successAnimation,
+            }}
+            height={150}
+            width={150}
+          />
+          <Typography sx={{ fontSize: 24, fontWeight: 600, mt: 2 }}>
+            🎉 Plan Purchased Successfully! 🎉
+          </Typography>
+        </Box>
+      </Modal>
+
+      {/* Confetti Effect 🎉 */}
+      {showSuccessModal && <Confetti width={window.innerWidth} height={window.innerHeight} />}
     </Box>
   );
 };

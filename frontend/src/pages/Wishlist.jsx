@@ -25,6 +25,7 @@ import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 import EditPlot from "./EditPlot";
 import Backdrop from "@mui/material/Backdrop";
+import ContactPopup from "../components/ViewDetails";
 
 const Wishlist = ({ userData, setUserData, role }) => {
   console.log("user data for wishlist", userData);
@@ -45,6 +46,8 @@ const Wishlist = ({ userData, setUserData, role }) => {
   const [purchasedPlots, setPurchasedPlots] = useState(null);
   const [page, setPage] = useState("");
   const [sortby, setSortby] = useState("");
+  const [isChange, setIsChange] = useState(false);
+
   console.log("userId:", userId);
 
   useEffect(() => {
@@ -285,6 +288,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       }}
                     />
                   )}
+
                   {plot.sponsoredHoursRemaining > 0 && (
                     <Box
                       sx={{
@@ -545,7 +549,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                             boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                           }}
                         >
-                          <Call sx={{ color: "white", fontSize:size.label }} />
+                          <Call sx={{ color: "white", fontSize: size.label }} />
                           <Typography
                             component="a"
                             href={`tel:${plot.contactNumber}`}
@@ -581,9 +585,19 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       </Button>
                     )}
                   </Box>
+                  
                 </CardContent>
               </Card>
             ))}
+            <ContactPopup
+                    open={openPopup}
+                    onClose={() => {
+                      setIsChange(!isChange);
+                      setOpenPopup(false);
+                      setSelectedPlot(null);
+                    }}
+                    contactNumber={selectedPlot?.contactNumber}
+                  />
         </Box>
       )}
     </Box>

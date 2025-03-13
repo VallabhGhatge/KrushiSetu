@@ -24,6 +24,7 @@ import {
   Dialog,
   DialogContent,
   Divider,
+  Menu,
 } from "@mui/material";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import About from "./About";
@@ -60,6 +61,7 @@ import {
   SearchRounded,
   Contacts,
   AccessTime,
+  Close,
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -150,6 +152,7 @@ function ToolbarActionsSearch({
   const adminEmail = `${admin}`; //set up for admin email
   const [wishlistCount, setWishlistCount] = useState(0);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [anchorEl, setAnchorEl] = React.useState(null); // State to manage dropdown anchor
 
   const placeholders = ["new plots", "what you need...", "something new ?"];
 
@@ -233,12 +236,14 @@ function ToolbarActionsSearch({
     setOpen(true);
   };
 
-  const handleOpenLanguage = () => {
+  const handleOpenLanguage = (event) => {
     setIsOpen(true);
+    setAnchorEl(event.currentTarget);
   };
 
   const handleCloseLanguage = () => {
     setIsOpen(false);
+    setAnchorEl(null);
   };
 
   const handleClose = () => {
@@ -338,29 +343,38 @@ function ToolbarActionsSearch({
             <Tooltip title="Language Selector">
               <GTranslate
                 onClick={handleOpenLanguage}
-                style={{ color: colors.primary_dark }}
+                style={{ color: colors.primary_dark, cursor: "pointer" }}
               />
             </Tooltip>
 
-            <Dialog
-              open={isOpen}
-              onClose={handleCloseLanguage}
-              fullWidth
-              maxWidth={false}
+            {/* Dropdown Menu */}
+            <Menu
+              anchorEl={anchorEl} // Anchor to the GTranslate icon
+              open={Boolean(anchorEl)} // Open when anchorEl is set
+              onClose={handleCloseLanguage} // Close when clicking outside
               PaperProps={{
                 sx: {
-                  width: "50%",
-                  maxWidth: "none",
-                  margin: "auto",
-                  overflow: "hidden",
-                  borderRadius: 5,
+                  width: "200px", // Set a fixed width for the dropdown
+                  maxHeight: "400px", // Limit height to prevent overflow
+                  overflow: "auto", // Enable scrolling if content overflows
+                  borderRadius: 2, // Rounded corners
+                  boxShadow: "0px 4px 40px rgba(0, 0, 0, 0.1)", // Add a subtle shadow
+                  border: "1px solid rgb(223, 222, 222)", // Smooth border color
                 },
               }}
+              anchorOrigin={{
+                vertical: "bottom", // Position below the icon
+                horizontal: "right", // Align with the right edge of the icon
+              }}
+              transformOrigin={{
+                vertical: "top", // Align the top of the dropdown with the bottom of the icon
+                horizontal: "left", // Align with the right edge of the icon
+              }}
             >
-              <DialogContent sx={{ overflow: "hidden" }}>
+              <DialogContent >
                 <LanguageSelector />
               </DialogContent>
-            </Dialog>
+            </Menu>
           </Box>
           {userData?.role == "Buyer" && (
             <>
@@ -458,9 +472,28 @@ function ToolbarActionsSearch({
                   margin: "auto",
                   overflow: "auto", // Enables scroll if content overflows
                   borderRadius: 5,
+                  position: "relative", // Needed for absolute positioning of the close button
                 },
               }}
             >
+              {/* Close Icon Button */}
+              <IconButton
+                aria-label="close"
+                onClick={handleClose} // Close the dialog on click
+                sx={{
+                  position: "absolute", // Position the button absolutely
+                  right: 10, // Distance from the right edge
+                  top: 10, // Distance from the top edge
+                  zIndex: 1, // Ensure it's above other content
+                  color: "gray", // Customize the icon color
+                  "&:hover": {
+                    backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
+                  },
+                }}
+              >
+                <Close />
+              </IconButton>
+
               <Box
                 sx={{
                   display: "flex",
@@ -468,7 +501,6 @@ function ToolbarActionsSearch({
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 5,
-                  marginBottom: 5,
                 }}
               >
                 <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
@@ -477,10 +509,15 @@ function ToolbarActionsSearch({
                     fontFamily: fonts.poppins,
                     fontWeight: 600,
                     fontSize: 30,
-                    color: "black",
+                    color: colors.primary_dark,
                   }}
                 >
-                  SignUp into KrushiSetu
+                  Welcome to KrushiSetu
+                </Typography>
+                <Typography
+                  sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
+                >
+                  Bridge Between Farmers and Exporter
                 </Typography>
               </Box>
 
@@ -661,33 +698,42 @@ function ToolbarActionsSearch({
         }}
       >
         <Box>
-          <Tooltip title="Language Selector">
-            <GTranslate
-              onClick={handleOpenLanguage}
-              style={{ color: colors.primary_dark }}
-            />
-          </Tooltip>
+            <Tooltip title="Language Selector">
+              <GTranslate
+                onClick={handleOpenLanguage}
+                style={{ color: colors.primary_dark, cursor: "pointer" }}
+              />
+            </Tooltip>
 
-          <Dialog
-            open={isOpen}
-            onClose={handleCloseLanguage}
-            fullWidth
-            maxWidth="md" // Set a proper max width
-            PaperProps={{
-              sx: {
-                width: "90%", // Use percentage instead of fixed width
-                maxWidth: "900px", // Set a reasonable max width
-                margin: "auto",
-                overflow: "hidden",
-                borderRadius: 5,
-              },
-            }}
-          >
-            <DialogContent sx={{ overflow: "auto", padding: 3 }}>
-              <LanguageSelector />
-            </DialogContent>
-          </Dialog>
-        </Box>
+            {/* Dropdown Menu */}
+            <Menu
+              anchorEl={anchorEl} // Anchor to the GTranslate icon
+              open={Boolean(anchorEl)} // Open when anchorEl is set
+              onClose={handleCloseLanguage} // Close when clicking outside
+              PaperProps={{
+                sx: {
+                  width: "200px", // Set a fixed width for the dropdown
+                  maxHeight: "400px", // Limit height to prevent overflow
+                  overflow: "auto", // Enable scrolling if content overflows
+                  borderRadius: 2, // Rounded corners
+                  boxShadow: "0px 4px 40px rgba(0, 0, 0, 0.1)", // Add a subtle shadow
+                  border: "1px solid rgb(223, 222, 222)", // Smooth border color
+                },
+              }}
+              anchorOrigin={{
+                vertical: "bottom", // Position below the icon
+                horizontal: "right", // Align with the right edge of the icon
+              }}
+              transformOrigin={{
+                vertical: "top", // Align the top of the dropdown with the bottom of the icon
+                horizontal: "right", // Align with the right edge of the icon
+              }}
+            >
+              <DialogContent >
+                <LanguageSelector />
+              </DialogContent>
+            </Menu>
+          </Box>
         {/* <Divider orientation="vertical" flexItem /> */}
         {/* admin dashboard */}
 
@@ -1181,8 +1227,7 @@ const Dashboard = (props) => {
 
       const identifier = user?.email || user?.phoneNumber;
 
-      if (identifier ===  undefined) {
- 
+      if (identifier === undefined) {
         if (!localStorage.getItem("theme")) {
           localStorage.setItem("theme", "classic");
         }

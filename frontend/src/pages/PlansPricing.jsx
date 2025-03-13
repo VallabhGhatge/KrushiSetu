@@ -7,8 +7,9 @@ import {
   Skeleton,
   DialogContent,
   Dialog,
+  IconButton,
 } from "@mui/material";
-import { CurrencyRupee } from "@mui/icons-material";
+import { Close, CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
 import { colors, fonts, size } from "../ColorFont/color";
 import PurchasedPlans from "./PurchasedPlans";
@@ -138,7 +139,9 @@ const PlansPricing = ({ userData, setUserData }) => {
   };
 
   return (
-    <Box sx={{background:colors.background3, minHeight:'100vh', width:'100%'}}>
+    <Box
+      sx={{ background: colors.background3, minHeight: "100vh", width: "100%" }}
+    >
       {isBuyer && (
         <Box>
           <Box
@@ -146,7 +149,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              padding: '14px',
+              padding: "14px",
             }}
           >
             <Typography
@@ -295,8 +298,8 @@ const PlansPricing = ({ userData, setUserData }) => {
                       backgroundImage: colors.button,
                       borderRadius: 2,
                       fontFamily: fonts.poppins,
-                      padding:'8px 20px',
-                      fontSize:size.formLabel,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
                       textTransform: "none",
                     }}
                     onClick={() => handleChoosePlanBuyer(plan)}
@@ -317,7 +320,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              padding: 5,
+              padding:'14px'
             }}
           >
             <Typography
@@ -468,8 +471,8 @@ const PlansPricing = ({ userData, setUserData }) => {
                       width: "100%",
                       backgroundImage: colors.button,
                       borderRadius: 2,
-                      padding:'8px 20px',
-                      fontSize:size.formLabel,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
                       textTransform: "none",
                     }}
                     onClick={() => handleChoosePlanSeller(plan)}
@@ -507,9 +510,28 @@ const PlansPricing = ({ userData, setUserData }) => {
             margin: "auto",
             overflow: "auto", // Enables scroll if content overflows
             borderRadius: 5,
+            position: "relative", // Needed for absolute positioning of the close button
           },
         }}
       >
+        {/* Close Icon Button */}
+        <IconButton
+          aria-label="close"
+          onClick={handleClose} // Close the dialog on click
+          sx={{
+            position: "absolute", // Position the button absolutely
+            right: 10, // Distance from the right edge
+            top: 10, // Distance from the top edge
+            zIndex: 1, // Ensure it's above other content
+            color: "gray", // Customize the icon color
+            "&:hover": {
+              backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
+            },
+          }}
+        >
+          <Close />
+        </IconButton>
+
         <Box
           sx={{
             display: "flex",
@@ -517,7 +539,6 @@ const PlansPricing = ({ userData, setUserData }) => {
             justifyContent: "center",
             alignItems: "center",
             marginTop: 5,
-            marginBottom: 5,
           }}
         >
           <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
@@ -526,10 +547,15 @@ const PlansPricing = ({ userData, setUserData }) => {
               fontFamily: fonts.poppins,
               fontWeight: 600,
               fontSize: 30,
-              color: "black",
+              color: colors.primary_dark,
             }}
           >
-            SignUp into KrushiSetu
+            Welcome to KrushiSetu
+          </Typography>
+          <Typography
+            sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
+          >
+            Bridge Between Farmers and Exporter
           </Typography>
         </Box>
 

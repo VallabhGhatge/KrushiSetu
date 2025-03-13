@@ -340,7 +340,6 @@ const Profile = () => {
                     value={formData.firstName}
                     onChange={handleInputChange}
                     fullWidth
-                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -351,7 +350,6 @@ const Profile = () => {
                     value={formData.phoneNumber}
                     onChange={handleInputChange}
                     fullWidth
-                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -363,7 +361,6 @@ const Profile = () => {
                     value={formData.age}
                     onChange={handleInputChange}
                     fullWidth
-                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -384,7 +381,6 @@ const Profile = () => {
                     value={formData.lastName}
                     onChange={handleInputChange}
                     fullWidth
-                    // size="small"
                     margin="dense"
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
@@ -395,7 +391,6 @@ const Profile = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     fullWidth
-                    // size="small"
                     margin="dense"
                     disabled={!userDetails.phoneNumber}
                     InputProps={{ style: { borderRadius: "8px" } }}
@@ -421,6 +416,7 @@ const Profile = () => {
                       value={formData.role}
                       onChange={handleInputChange}
                       name="role"
+                      label={t("Role")}
                     >
                       <MenuItem value={"Seller"}>Seller</MenuItem>
                       <MenuItem value={"Buyer"}>Buyer</MenuItem>
