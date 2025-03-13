@@ -313,7 +313,7 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
       select:
-        "category subCategory state taluka village amount photos contactNumber isAvailable sponsoredHurs isOnSale area areaUnit",
+        "category subCategory state taluka village amount photos contactNumber isAvailable sponsoredHoursRemaining isOnSale area areaUnit",
     });
 
     if (!user) {
