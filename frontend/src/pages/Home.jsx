@@ -105,10 +105,6 @@ const Home = ({ role, userData, setUserData }) => {
   const [displaySponsored, setDisplaySponsored] = useState([]);
   const [isChange, setIsChange] = useState(false);
 
-
-
-
-
   useEffect(() => {
     if (role === "Buyer") {
       setIsBuyer(true);
@@ -324,7 +320,8 @@ const Home = ({ role, userData, setUserData }) => {
       {isUpgradePopupOpen && (
         <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
       )}
-      <Box sx={{ background: colors.background3 }}>
+      <Box 
+      sx={{ background: colors.background3 }}>
         {/* Banner section */}
         <Box sx={{ padding: "14px", position: "relative" }}>
           {images.length === 0 ? (
@@ -563,6 +560,7 @@ const Home = ({ role, userData, setUserData }) => {
                             sx={{
                               fontFamily: fonts.poppins,
                               fontSize: size.formLabel,
+                              color: colors.dark,
                             }}
                           >
                             {new Date(plot.createdAt).toLocaleString("en-US", {
@@ -577,7 +575,7 @@ const Home = ({ role, userData, setUserData }) => {
                             sx={{
                               background: plot.isAvailable
                                 ? `${colors.primary}90`
-                                : `${colors.sold}90`,
+                                : `${colors.text}90`,
                               color: "black",
                               fontFamily: fonts.poppins,
                             }}
@@ -596,6 +594,7 @@ const Home = ({ role, userData, setUserData }) => {
                               fontWeight: 500,
                               fontFamily: fonts.poppins,
                               fontSize: size.label,
+                              color: colors.dark,
                             }}
                           >
                             {plot.category.map((category, i) => {
@@ -614,7 +613,7 @@ const Home = ({ role, userData, setUserData }) => {
                               alignItems: "center",
                             }}
                           >
-                            <SubdirectoryArrowRight />
+                            <SubdirectoryArrowRight sx={{color:colors.dark}} />
                             <Typography
                               sx={{
                                 fontFamily: fonts.poppins,
@@ -642,6 +641,7 @@ const Home = ({ role, userData, setUserData }) => {
                               fontFamily: fonts.poppins,
                               fontWeight: 600,
                               fontSize: size.text,
+                              color: colors.dark,
                             }}
                           >
                             Address:
@@ -650,6 +650,7 @@ const Home = ({ role, userData, setUserData }) => {
                             sx={{
                               fontSize: size.formLabel,
                               fontFamily: fonts.poppins,
+                              color: colors.dark,
                             }}
                           >
                             {plot.state || "Unknown State"},{" "}
@@ -682,6 +683,7 @@ const Home = ({ role, userData, setUserData }) => {
                                   fontWeight: 600,
                                   fontFamily: fonts.poppins,
                                   fontSize: size.text,
+                                  color: colors.dark,
                                 }}
                               >
                                 Area:
@@ -690,6 +692,7 @@ const Home = ({ role, userData, setUserData }) => {
                                 sx={{
                                   fontSize: size.formLabel,
                                   fontFamily: fonts.poppins,
+                                  color: colors.dark,
                                 }}
                               >
                                 {plot.area || "N/A"} {plot.areaUnit}
@@ -726,10 +729,11 @@ const Home = ({ role, userData, setUserData }) => {
                                   padding: "8px 20px",
                                   fontSize: size.formLabel,
                                   textTransform: "none",
+                                  color:colors.light
                                 }}
                               >
-                                <VisibilityOff sx={{ fontSize: size.label }} />
-                                you can't view the contact
+                                <VisibilityOff sx={{ fontSize: size.label }} />{" "}
+                                You can't view the contact
                               </Button>
                             ) : userData?.purchasedPlots?.some(
                                 (purchasedPlot) =>
@@ -786,6 +790,7 @@ const Home = ({ role, userData, setUserData }) => {
                                   padding: "8px 20px",
                                   fontSize: size.formLabel,
                                   textTransform: "none",
+                                  color:colors.light
                                 }}
                                 onClick={() => handleGetContact(plot)}
                               >
@@ -798,19 +803,19 @@ const Home = ({ role, userData, setUserData }) => {
                       </Box>
                     </Card>
                   ))}
-                   <ContactPopup
-                    open={openPopup}
-                    onClose={() => {
-                      setIsChange(!isChange);
-                      setOpenPopup(false);
-                      setSelectedPlot(null);
-                    }}
-                    contactNumber={selectedPlot?.contactNumber}
-                  />
+              <ContactPopup
+                open={openPopup}
+                onClose={() => {
+                  setIsChange(!isChange);
+                  setOpenPopup(false);
+                  setSelectedPlot(null);
+                }}
+                contactNumber={selectedPlot?.contactNumber}
+              />
             </Box>
           </Box>
 
-          <Divider sx={{ marginBottom: 5 }} />
+          <Divider sx={{ marginBottom: 5,color:colors.dark }} />
           {/* Key suppot service section */}
           <Box>
             <Box
@@ -858,7 +863,7 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark}}
               >
                 Transport Services
               </Typography>
@@ -880,7 +885,7 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
               >
                 Packaging and Storage
               </Typography>
@@ -902,7 +907,7 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
               >
                 Skilled Labor Services
               </Typography>
@@ -924,7 +929,7 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
               >
                 Market Insights
               </Typography>
@@ -946,7 +951,7 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
               >
                 Training & Education
               </Typography>
@@ -968,14 +973,14 @@ const Home = ({ role, userData, setUserData }) => {
                 />
               </Box>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
               >
                 Equipment and Machinery
               </Typography>
             </Box>
           </Box>
 
-          <Divider />
+          <Divider  sx={{color:colors.dark}}/>
 
           {/* why use krushisetu section */}
           <Box
@@ -1039,6 +1044,7 @@ const Home = ({ role, userData, setUserData }) => {
                   textAlign: "center",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:colors.dark
                 }}
               >
                 We directly connect you to verified <br /> Farmers to save
@@ -1078,6 +1084,8 @@ const Home = ({ role, userData, setUserData }) => {
                   textAlign: "center",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:colors.dark
+
                 }}
               >
                 Easy & free crop listing <br /> process for Farmers
@@ -1116,6 +1124,8 @@ const Home = ({ role, userData, setUserData }) => {
                   textAlign: "center",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:colors.dark
+
                 }}
               >
                 Smart filters makes <br /> it easy
@@ -1154,13 +1164,15 @@ const Home = ({ role, userData, setUserData }) => {
                   textAlign: "center",
                   fontFamily: fonts.poppins,
                   fontSize: size.formLabel,
+                  color:colors.dark
+
                 }}
               >
                 Assistance in creating trade <br /> agreement & paper work
               </Typography>
             </Box>
           </Box>
-          <Divider />
+          <Divider sx={{color:colors.dark}} />
 
           {/* We make different section */}
           <Box
@@ -1212,7 +1224,7 @@ const Home = ({ role, userData, setUserData }) => {
                 {/* 10 Lakhs */}
               </Typography>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label ,color:colors.dark}}
               >
                 Brokerage saved monthly
               </Typography>
@@ -1231,7 +1243,7 @@ const Home = ({ role, userData, setUserData }) => {
                 <CountUp start={0} end={100} duration={3} suffix="+" />
               </Typography>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label ,color:colors.dark}}
               >
                 Customers Connected Monthly
               </Typography>
@@ -1250,7 +1262,7 @@ const Home = ({ role, userData, setUserData }) => {
                 <CountUp start={0} end={50} duration={3} suffix="+" />
               </Typography>
               <Typography
-                sx={{ fontFamily: fonts.poppins, fontSize: size.label }}
+                sx={{ fontFamily: fonts.poppins, fontSize: size.label,color:colors.dark }}
               >
                 New Listings Monthly
               </Typography>
@@ -1385,6 +1397,7 @@ const Home = ({ role, userData, setUserData }) => {
                   fontFamily: fonts.poppins,
                   fontSize: size.subtitle,
                   paddingLeft: 3,
+                  color:colors.dark
                 }}
               >
                 Download our app
@@ -1396,6 +1409,8 @@ const Home = ({ role, userData, setUserData }) => {
                   fontSize: size.formLabel,
                   paddingLeft: 3,
                   marginBottom: 4,
+                  color:colors.dark
+
                 }}
               >
                 Where convenience is at your fingertip
@@ -1446,6 +1461,8 @@ const Home = ({ role, userData, setUserData }) => {
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
                     marginBottom: 1,
+                  color:colors.dark
+
                   }}
                 >
                   Select from thousands of options
@@ -1461,6 +1478,7 @@ const Home = ({ role, userData, setUserData }) => {
                       borderRadius: 2,
                       textTransform: "none", // Prevents uppercase text
                       fontSize: size.formLabel,
+                      color:colors.light
                     }}
                   >
                     Find Now
@@ -1487,6 +1505,8 @@ const Home = ({ role, userData, setUserData }) => {
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
                     marginBottom: 1,
+                  color:colors.dark
+
                   }}
                 >
                   Get the best price for your land
@@ -1501,6 +1521,8 @@ const Home = ({ role, userData, setUserData }) => {
                       fontSize: size.formLabel,
                       borderRadius: 2,
                       textTransform: "none", // Prevents uppercase text
+                      color:colors.light
+
                     }}
                   >
                     Free Posting
@@ -1558,7 +1580,7 @@ const Home = ({ role, userData, setUserData }) => {
               FAQs
             </Typography>
           </Box>
-          <Divider sx={{ margin: 5 }} />
+          <Divider sx={{ margin: 5,color:colors.dark }} />
 
           {/* footer section */}
           <Box
@@ -1626,7 +1648,7 @@ const Home = ({ role, userData, setUserData }) => {
             }}
           >
             <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel }}
+              sx={{ fontFamily: fonts.poppins, fontSize: size.formLabel,color:colors.dark }}
             >
               All Rights Reserved & &#xA9; 2025 KrushiSetu
             </Typography>

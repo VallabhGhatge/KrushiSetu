@@ -29,8 +29,8 @@ export const colors = {
   primary_dark: currentTheme.primary_dark,
   primary_light: currentTheme.primary_light,
   button: currentTheme.button,
-  button1: currentTheme.button1,
-  button2: currentTheme.button2,
+  light: currentTheme.light,
+  dark: currentTheme.dark,
   red: currentTheme.red,
   sold: currentTheme.sold,
 };
