@@ -350,10 +350,6 @@ const plotSchema = new mongoose.Schema(
     subCategory: { type: String },
     area: {
       type: Number,
-      validate: {
-        validator: Number.isInteger,
-        message: "{VALUE} is not an integer value",
-      },
     },
     areaUnit: {
       type: String,

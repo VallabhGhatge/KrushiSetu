@@ -194,6 +194,7 @@ const AddPlots = ({
       console.log("Error submitting form:", error);
       alert("An error occurred while submitting the form.");
     }
+    handleCancelButton();
   };
   const handleCancelButton = () => {
     setAddPlots(false);

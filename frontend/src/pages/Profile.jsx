@@ -669,22 +669,43 @@ const Profile = ({ userData }) => {
 
             {/* Save Button */}
             {isEditing && (
-              <Box sx={{ textAlign: "end", marginTop: 2 }}>
-                <Button
-                  variant="contained"
-                  onClick={handleSubmit}
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    backgroundImage: colors.button,
-                    borderRadius: 2,
-                    padding: "8px 20px",
-                    fontSize: size.formLabel,
-                    textTransform: "none", // Prevents uppercase text
-                  }}
-                >
-                  Save Changes
-                </Button>
-              </Box>
+              <>
+                {" "}
+                <Box sx={{ textAlign: "end", marginTop: 2 }}>
+                  <Button
+                    variant="contained"
+                    onClick={() => {
+                      setIsEditing((prev) => !prev);
+                    }}
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                      borderRadius: 2,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
+                      textTransform: "none", // Prevents uppercase text
+                    }}
+                  >
+                    Cancel
+                  </Button>{" "}
+                </Box>
+                <Box sx={{ textAlign: "end", marginTop: 2 }}>
+                  <Button
+                    variant="contained"
+                    onClick={handleSubmit}
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                      borderRadius: 2,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
+                      textTransform: "none", // Prevents uppercase text
+                    }}
+                  >
+                    Save Changes
+                  </Button>
+                </Box>
+              </>
             )}
           </Box>
         )}
