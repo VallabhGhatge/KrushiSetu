@@ -489,7 +489,7 @@ const AddPlots = ({
                     }
                     aria-describedby="outlined-weight-helper-text"
                     inputProps={{ "aria-label": "area" }}
-                    placeholder={`area in ${selectedAreaUnit}`}
+                    placeholder={`area ${selectedAreaUnit}`}
                     onChange={handleChange}
                     name="area"
                   />

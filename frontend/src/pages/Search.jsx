@@ -1200,7 +1200,7 @@ const Search = ({ userData, keyword, setUserData }) => {
             sx={{
               fontFamily: fonts.poppins,
               fontWeight: 400,
-              color:colors.text,
+              color: colors.text,
               fontSize: "16px",
             }}
           >

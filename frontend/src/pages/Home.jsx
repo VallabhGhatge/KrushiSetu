@@ -105,10 +105,6 @@ const Home = ({ role, userData, setUserData }) => {
   const [displaySponsored, setDisplaySponsored] = useState([]);
   const [isChange, setIsChange] = useState(false);
 
-
-
-
-
   useEffect(() => {
     if (role === "Buyer") {
       setIsBuyer(true);
@@ -122,9 +118,6 @@ const Home = ({ role, userData, setUserData }) => {
     }
   }, [role]);
 
-  const handleButtonClick = (path) => {
-    navigate(path);
-  };
   useEffect(() => {
     const interval = setInterval(() => {
       setPlaceholderIndex((prevIndex) => (prevIndex + 1) % placeholders.length);
@@ -148,10 +141,6 @@ const Home = ({ role, userData, setUserData }) => {
       console.error("Error fetching sponsored plots:", error);
     }
   };
-
-  const sponsoredPlots = plots?.filter(
-    (plot) => plot.sponsoredHoursRemaining > 1
-  );
 
   const Settings = {
     dots: true,
@@ -195,7 +184,6 @@ const Home = ({ role, userData, setUserData }) => {
     }
   };
 
-  const styleHover = {};
   const handleOpen = () => {
     setOpen(true);
   };
@@ -798,15 +786,15 @@ const Home = ({ role, userData, setUserData }) => {
                       </Box>
                     </Card>
                   ))}
-                   <ContactPopup
-                    open={openPopup}
-                    onClose={() => {
-                      setIsChange(!isChange);
-                      setOpenPopup(false);
-                      setSelectedPlot(null);
-                    }}
-                    contactNumber={selectedPlot?.contactNumber}
-                  />
+              <ContactPopup
+                open={openPopup}
+                onClose={() => {
+                  setIsChange(!isChange);
+                  setOpenPopup(false);
+                  setSelectedPlot(null);
+                }}
+                contactNumber={selectedPlot?.contactNumber}
+              />
             </Box>
           </Box>
 

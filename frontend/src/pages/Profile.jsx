@@ -6,22 +6,16 @@ import {
   Paper,
   Box,
   Skeleton,
-  Stack,
   TextField,
-  Modal,
-  Backdrop,
-  Fade,
   Tooltip,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../auth/firebase-config/firebase";
 import { useTranslation } from "react-i18next";
-import EditIcon from "@mui/icons-material/Edit";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
-import EditProfile from "./EditProfile";
-import { Edit, Toys } from "@mui/icons-material";
+import { Edit } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
 
 const Profile = ({ userData }) => {
@@ -29,9 +23,7 @@ const Profile = ({ userData }) => {
   const navigate = useNavigate();
 
   const [userDetails, setUserDetails] = useState(null);
-  const [purchasedPlans, setPurchasedPlans] = useState([]);
   const [showEditModal, setShowEditModal] = useState(false);
-  const [userDataForEdit, setUserDataForEdit] = useState(null);
   const [isModalClosed, setIsModalClosed] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(userData);
@@ -54,17 +46,6 @@ const Profile = ({ userData }) => {
         photoURL: user.photoURL,
       });
     }
-
-    const fetchPurchasedPlans = async () => {
-      try {
-        const response = await fetch(`${url}/api/user-data/${userData?._id}`);
-        const data = await response.json();
-        setPurchasedPlans(data.purchasedPlans);
-      } catch (error) {
-        console.error("Error fetching purchased plans:", error);
-      }
-    };
-    fetchPurchasedPlans();
 
     setIsModalClosed(false);
   }, [userData, isModalClosed, showEditModal]);
