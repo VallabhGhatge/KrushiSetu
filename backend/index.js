@@ -695,13 +695,13 @@ app.get("/api/plots", async (req, res) => {
     // Apply custom sorting if `sortby` is provided
     if (sortby) {
       if (sortby === "area") {
-        sorting = { areaInSquareMeters: 1 };
+        sorting = { sponsoredHoursRemaining: -1, areaInSquareMeters: 1 };
       } else if (sortby === "-area") {
-        sorting = { areaInSquareMeters: -1 };
+        sorting = { sponsoredHoursRemaining: -1, areaInSquareMeters: -1 };
       } else {
-        sorting = { [sortby]: 1 };
+        sorting = { sponsoredHoursRemaining: -1, [sortby]: 1 };
         if (sortby.startsWith("-")) {
-          sorting = { [sortby.slice(1)]: -1 };
+          sorting = { sponsoredHoursRemaining: -1, [sortby.slice(1)]: -1 };
         }
       }
     }

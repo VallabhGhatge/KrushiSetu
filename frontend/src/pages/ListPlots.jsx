@@ -52,6 +52,7 @@ import ContactPopup from "../components/ViewDetails";
 import EditPlot from "./EditPlot";
 import { admin, url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
+import SponsoredHoursPopup from "./SponsoredHoursPopup";
 
 // const ITEM_HEIGHT = 48;
 // const ITEM_PADDING_TOP = 8;
@@ -1688,7 +1689,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
-                        color:colors.dark
+                        color: colors.dark,
                       }}
                     >
                       {/* Posted at :{" "} */}
@@ -1744,7 +1745,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         fontWeight: 500,
                         fontFamily: fonts.poppins,
                         fontSize: size.label,
-                        color:colors.dark
+                        color: colors.dark,
                       }}
                     >
                       {plot.category.map((category, i) => {
@@ -1763,8 +1764,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         alignItems: "center",
                       }}
                     >
-                        
-                        <SubdirectoryArrowRight sx={{color:colors.dark}}/>
+                      <SubdirectoryArrowRight sx={{ color: colors.dark }} />
                       <Typography
                         sx={{
                           fontFamily: fonts.poppins,
@@ -1791,7 +1791,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         fontFamily: fonts.poppins,
                         fontWeight: 600,
                         fontSize: size.text,
-                        color:colors.dark
+                        color: colors.dark,
                       }}
                     >
                       Address:
@@ -1800,7 +1800,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       sx={{
                         fontSize: size.formLabel,
                         fontFamily: fonts.poppins,
-                        color:colors.dark
+                        color: colors.dark,
                       }}
                     >
                       {plot.state || "Unknown State"},{" "}
@@ -1833,7 +1833,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           fontWeight: 600,
                           fontFamily: fonts.poppins,
                           fontSize: size.text,
-                          color:colors.dark
+                          color: colors.dark,
                         }}
                       >
                         Area:
@@ -1842,7 +1842,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           fontSize: size.formLabel,
                           fontFamily: fonts.poppins,
-                          color:colors.dark
+                          color: colors.dark,
                         }}
                       >
                         {plot.area || "N/A"} {plot.areaUnit}
@@ -1960,6 +1960,15 @@ const ListPlots = ({ userData, setUserData }) => {
                                     <Campaign sx={{ fontSize: 20 }} />
                                   </Button>
                                 </Box>
+                                <SponsoredHoursPopup
+                                  open={openSponsoredHoursPopup}
+                                  onClose={() =>
+                                    setOpenSponsoredHoursPopup(false)
+                                  }
+                                  user={userData}
+                                  plot={selectedPlot}
+                                  onUpdateUser={handleUpdateUser}
+                                />
 
                                 <Modal
                                   open={openEditModal}
@@ -2083,7 +2092,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 padding: "8px 20px",
                                 fontSize: size.formLabel,
                                 textTransform: "none",
-                                color:colors.light, 
+                                color: colors.light,
                               }}
                               onClick={() => handleGetContact(plot)}
                             >
