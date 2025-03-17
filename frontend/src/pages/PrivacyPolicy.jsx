@@ -116,6 +116,7 @@ const PrivacyPolicy = () => {
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
                 fontSize: "16px",
+                color:colors.dark
               }}
             >
               {index + 1}. {section.title}

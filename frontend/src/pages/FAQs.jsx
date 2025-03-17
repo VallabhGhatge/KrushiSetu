@@ -118,6 +118,7 @@ const FAQs = () => {
               fontWeight: 600,
               fontSize: "16px",
               padding: "14px",
+              color:colors.dark
             }}
           >
             {faq.question}
@@ -162,6 +163,7 @@ const FAQs = () => {
               fontWeight: 700,
               fontFamily: fonts.poppins,
               fontSize: "16px",
+              color:colors.dark
             }}
           >
             Need More Help?
@@ -169,7 +171,7 @@ const FAQs = () => {
         </Box>
 
         {/* Contact Info */}
-        <Typography sx={{ fontFamily: fonts.poppins, fontSize: "14px" }}>
+        <Typography sx={{ fontFamily: fonts.poppins, fontSize: "14px",color:colors.dark }}>
           Contact us at{" "}
           <a
             href="mailto:krushisetu@gmail.com"
