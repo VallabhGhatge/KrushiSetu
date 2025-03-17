@@ -460,7 +460,7 @@ const Search = ({ userData, keyword, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  const handleSortStatus = (event) => {
+  consttatus = (event) => {
     const {
       target: { value },
     } = event;
