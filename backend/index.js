@@ -12,7 +12,8 @@ const jwt = require("jsonwebtoken");
 const moment = require("moment");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
-
+const sharp = require("sharp");
+const fs = require("fs");
 const { initializeApp } = require("firebase-admin/app");
 require("dotenv").config();
 // Middleware
@@ -499,11 +500,32 @@ const upload = multer({
 // API endpoint to handle form data and file uploads
 app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
   try {
+    // new array to store the compressed image paths
+    const compressedImagePaths = [];
+
+    // compressing images
+    for (const file of req.files) {
+      const compressedImage = await sharp(file.path)
+        .jpeg({
+          quality: 80,
+        })
+        .toBuffer();
+
+      // file path we can change if new directry want
+      const compressedImagePath = file.path;
+      await sharp(compressedImage).toFile(compressedImagePath);
+
+      // storing the iamges in array
+      compressedImagePaths.push(compressedImagePath);
+    }
+
+    // extracting the photos from plot data with the compressed ones
     const plotData = {
       ...req.body,
-      photos: req.files.map((file) => file.path),
+      photos: compressedImagePaths,
       areaUnit: req.body.areaUnit,
     };
+
     let areaInSquareMeters;
     switch (plotData.areaUnit) {
       case "Acre":
@@ -520,6 +542,8 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
     }
 
     plotData.areaInSquareMeters = areaInSquareMeters;
+
+    // Now we can proceed with saving the plot data
     const newPlot = new Plot(plotData);
     await newPlot.save();
 
