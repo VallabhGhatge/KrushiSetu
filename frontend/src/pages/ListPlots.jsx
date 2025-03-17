@@ -1688,6 +1688,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
+                        color:colors.dark
                       }}
                     >
                       {/* Posted at :{" "} */}
@@ -1695,9 +1696,6 @@ const ListPlots = ({ userData, setUserData }) => {
                         year: "numeric",
                         month: "long",
                         day: "numeric",
-                        // hour: "numeric",
-                        // minute: "numeric",
-                        // hour12: true,
                       })}
                     </Typography>
 
@@ -1725,8 +1723,8 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           background: plot?.isAvailable
                             ? `${colors.primary}90`
-                            : `${colors.sold}90`,
-                          color: "black",
+                            : `${colors.text}90`,
+                          color: colors.dark,
                           fontFamily: fonts.poppins,
                           // opacity:'50%'
                         }}
@@ -1746,6 +1744,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         fontWeight: 500,
                         fontFamily: fonts.poppins,
                         fontSize: size.label,
+                        color:colors.dark
                       }}
                     >
                       {plot.category.map((category, i) => {
@@ -1764,7 +1763,8 @@ const ListPlots = ({ userData, setUserData }) => {
                         alignItems: "center",
                       }}
                     >
-                      <SubdirectoryArrowRight />
+                        
+                        <SubdirectoryArrowRight sx={{color:colors.dark}}/>
                       <Typography
                         sx={{
                           fontFamily: fonts.poppins,
@@ -1791,6 +1791,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         fontFamily: fonts.poppins,
                         fontWeight: 600,
                         fontSize: size.text,
+                        color:colors.dark
                       }}
                     >
                       Address:
@@ -1799,6 +1800,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       sx={{
                         fontSize: size.formLabel,
                         fontFamily: fonts.poppins,
+                        color:colors.dark
                       }}
                     >
                       {plot.state || "Unknown State"},{" "}
@@ -1831,6 +1833,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           fontWeight: 600,
                           fontFamily: fonts.poppins,
                           fontSize: size.text,
+                          color:colors.dark
                         }}
                       >
                         Area:
@@ -1839,6 +1842,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           fontSize: size.formLabel,
                           fontFamily: fonts.poppins,
+                          color:colors.dark
                         }}
                       >
                         {plot.area || "N/A"} {plot.areaUnit}
@@ -2079,6 +2083,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 padding: "8px 20px",
                                 fontSize: size.formLabel,
                                 textTransform: "none",
+                                color:colors.light, 
                               }}
                               onClick={() => handleGetContact(plot)}
                             >
@@ -2110,7 +2115,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                   textTransform: "none",
                                 }}
                               >
-                                <Typography>Sold</Typography>
+                                Sold
                               </Box>
                             </Box>
                           )

@@ -232,6 +232,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     sx={{
                       fontSize: 20,
                       fontFamily: fonts.poppins,
+                      color:colors.dark
                     }}
                   >
                     Number of Contacts{" "}
@@ -301,6 +302,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       padding: "8px 20px",
                       fontSize: size.formLabel,
                       textTransform: "none",
+                      color:colors.light
                     }}
                     onClick={() => handleChoosePlanBuyer(plan)}
                   >
@@ -406,6 +408,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       fontSize: 20,
                       fontWeight: 500,
                       fontFamily: fonts.poppins,
+                      color:colors.dark
                     }}
                   >
                     Sponsored Hours:{" "}
@@ -474,6 +477,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       padding: "8px 20px",
                       fontSize: size.formLabel,
                       textTransform: "none",
+                      color:colors.light
                     }}
                     onClick={() => handleChoosePlanSeller(plan)}
                   >
