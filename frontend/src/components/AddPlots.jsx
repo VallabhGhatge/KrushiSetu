@@ -204,7 +204,8 @@ const AddPlots = ({
   };
 
   const handleFileChange = (event) => {
-    setSelectedFiles([...event.target.files]);
+    const files = Array.from(event.target.files);
+    setSelectedFiles((prevFiles) => [...prevFiles, ...files]);
   };
 
   const handleCancelFile = (index) => {
@@ -215,26 +216,39 @@ const AddPlots = ({
   };
 
   const renderUploadedFiles = () => {
-    if (selectedFiles.length === 0) {
-      return null;
-    }
-
-    return (
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-        {selectedFiles.map((file, index) => (
-          <Box key={index} sx={{ display: "flex", alignItems: "center" }}>
-            <Typography sx={{ fontSize: 12 }}>{file.name}</Typography>
-            <IconButton
-              aria-label="delete"
-              onClick={() => handleCancelFile(index)}
-              sx={{ marginLeft: 1 }}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
-          </Box>
-        ))}
+    return selectedFiles.map((file, index) => (
+      <Box
+        key={index}
+        sx={{
+          display: "flex",
+          alignItems: "flex-end",
+          gap: 1,
+          marginTop: 2,
+          padding: 1,
+          border: "1px solid #ccc",
+          borderRadius: 2,
+          position: "relative",
+        }}
+      >
+        <img
+          src={URL.createObjectURL(file)}
+          alt={`uploaded-preview-${index}`}
+          style={{ maxWidth: "150px", maxHeight: "150px" }}
+        />
+        <Typography sx={{fontFamily:fonts.poppins}}>{file.name}</Typography>
+        <IconButton
+          size="small"
+          onClick={() => handleRemoveFile(index)}
+          sx={{ position: "absolute", right: 0, top: 0 }}
+        >
+          <CloseIcon fontSize="small" />
+        </IconButton>
       </Box>
-    );
+    ));
+  };
+
+  const handleRemoveFile = (index) => {
+    setSelectedFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
   };
 
   return (
@@ -385,7 +399,7 @@ const AddPlots = ({
                     fontSize: size.formLabel,
                     fontWeight: 500,
                     marginBottom: "4px",
-                    color: colors.primary_dark,
+                    color: colors.text,
                   }}
                 >
                   Select Crop
@@ -421,7 +435,7 @@ const AddPlots = ({
                       fontSize: size.formLabel,
                       fontWeight: 500,
                       marginBottom: "4px",
-                      color: colors.primary_dark,
+                      color: colors.text,
                     }}
                   >
                     Select Subcategory
@@ -556,10 +570,9 @@ const AddPlots = ({
               display: "flex",
               flexDirection: "row",
               gap: 2,
-              marginBottom: 2,
             }}
           >
-            <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <Box>
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
@@ -587,22 +600,25 @@ const AddPlots = ({
                   sx={{
                     backgroundImage: colors.button,
                     padding: "8px 20px",
-                    fontSize: size.formLabel,
+                    fontSize: "16px",
                     textTransform: "none",
                     borderRadius: 2,
                   }}
                 >
                   Upload Files
-                  <VisuallyHiddenInput
+                  <input
                     type="file"
                     onChange={handleFileChange}
                     multiple
                     accept="image/*"
+                    style={{ display: "none" }}
                   />
                 </Button>
-                {renderUploadedFiles()}
               </Box>
             </Box>
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "row", gap: 2 }}>
+            {renderUploadedFiles()}
           </Box>
 
           <Box
