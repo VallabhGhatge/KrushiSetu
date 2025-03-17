@@ -13,7 +13,6 @@ import {
   Select,
   MenuItem,
   Checkbox,
-  ListItemText,
   Pagination,
   Skeleton,
   FormControlLabel,
@@ -29,14 +28,9 @@ import {
   Dialog,
 } from "@mui/material";
 import ContactPopup from "../components/ViewDetails";
-import SearchIcon from "@mui/icons-material/Search";
-import TuneIcon from "@mui/icons-material/Tune";
-import OutlinedInput from "@mui/material/OutlinedInput";
 import { colors, fonts, size } from "../ColorFont/color";
 
-import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Carousel from "react-material-ui-carousel";
-import { useLocation } from "react-router-dom";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
   Call,
@@ -44,34 +38,17 @@ import {
   Favorite,
   FavoriteBorder,
   GetApp,
-  RestartAlt,
   SubdirectoryArrowRight,
-  SwapVert,
   Tune,
   VisibilityOff,
 } from "@mui/icons-material";
-import EditPlot from "./EditPlot";
-import Backdrop from "@mui/material/Backdrop";
 import { url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
-
-const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
-const ITEM_HEIGHT = 48;
-const ITEM_PADDING_TOP = 8;
-const MenuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250,
-    },
-  },
-};
 
 const Search = ({ userData, keyword, setUserData }) => {
   const userId = userData?._id;
 
   const [plots, setPlots] = useState([]);
-  const location = useLocation();
   const [filterCategory, setFilterCategory] = useState([]);
   const [state, setState] = useState("");
   const [tehsil, setTehsil] = useState("");
@@ -149,12 +126,6 @@ const Search = ({ userData, keyword, setUserData }) => {
     );
   };
   const handleSearch = async () => {
-    // if (keyword.trim() === "") {
-    //   setPlots([]);
-    //   setPageData(null);
-    //   return;
-    // }
-
     const Android12Switch = styled(Switch)(({ theme }) => ({
       padding: 8,
       "& .MuiSwitch-track": {
@@ -343,16 +314,10 @@ const Search = ({ userData, keyword, setUserData }) => {
   };
 
   const handleCancel = () => {
-    setOpen(false); // Assuming 'open' is a state variable controlling the modal visibility
+    setOpen(false);
     handleClearFilter();
   };
   useEffect(() => {
-    // ***********************Local Server***********************
-
-    // fetch(`http://localhost:5000/api/get-categories`)
-
-    // ***********************Live Server***********************
-
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
       .then((data) => {
@@ -1176,9 +1141,9 @@ const Search = ({ userData, keyword, setUserData }) => {
                           width: "100%",
                           borderRadius: 2,
                           fontFamily: fonts.poppins,
-                          padding:'8px 20px',
-                          fontSize:size.formLabel,
-                          textTransform:'none'
+                          padding: "8px 20px",
+                          fontSize: size.formLabel,
+                          textTransform: "none",
                         }}
                         onClick={() => {
                           handleShowResult();
@@ -1481,7 +1446,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     alignItems: "center",
                   }}
                 >
-                    <SubdirectoryArrowRight sx={{color: colors.dark}}/>
+                  <SubdirectoryArrowRight sx={{ color: colors.dark }} />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -1509,7 +1474,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     fontFamily: fonts.poppins,
                     fontSize: size.text,
                     fontWeight: 600,
-                    color: colors.dark
+                    color: colors.dark,
                   }}
                 >
                   Address:
@@ -1519,7 +1484,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                   sx={{
                     fontFamily: fonts.poppins,
                     fontSize: size.formLabel,
-                    color: colors.dark
+                    color: colors.dark,
                   }}
                 >
                   {plot.state || "Unknown State"},{" "}
@@ -1553,7 +1518,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: size.text,
-                        color: colors.dark
+                        color: colors.dark,
                       }}
                     >
                       Area:
@@ -1562,7 +1527,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       sx={{
                         fontFamily: fonts.poppins,
                         fontSize: size.formLabel,
-                        color: colors.dark
+                        color: colors.dark,
                       }}
                     >
                       {plot.area || "N/A"} Ghuntas
@@ -1713,7 +1678,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         padding: "8px 20px",
                         fontSize: size.formLabel,
                         textTransform: "none",
-                        color: colors.light
+                        color: colors.light,
                       }}
                       onClick={() => handleGetContact(plot)}
                     >
@@ -1746,7 +1711,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           // transform: "rotate(-10deg)", // Stamp effect
                           boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                           fontFamily: fonts.poppins,
-                          textTransform:'none'
+                          textTransform: "none",
                         }}
                       >
                         SOLD
