@@ -93,9 +93,6 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [ownPlots, setOwnPlots] = useState(false);
   const [showResultsClicked, setShowResultsClicked] = useState(false);
 
-
-
-
   const ContactModal = ({ open, onClose, contactNumber }) => {
     return (
       <Modal
@@ -218,7 +215,7 @@ const Search = ({ userData, keyword, setUserData }) => {
     openPopup,
     isContactPopClose,
     statusClicked,
-    showResultsClicked
+    showResultsClicked,
   ]);
 
   const handleSort = (event) => {
@@ -351,7 +348,6 @@ const Search = ({ userData, keyword, setUserData }) => {
     setShowResult(true);
     setShowResultsClicked(true);
 
-
     if (selectedCategory && selectedSubCategory) {
       setFilterCategory([selectedCategory]);
       setFilterSubCategory(selectedSubCategory);
@@ -460,7 +456,7 @@ const Search = ({ userData, keyword, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  const  handleSortStatus = (event) => {
+  const handleSortStatus = (event) => {
     const {
       target: { value },
     } = event;
@@ -1125,7 +1121,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                             <Checkbox
                               checked={ownPlots}
                               onChange={() => {
-                                setOwnPlots(true);
+                                setOwnPlots(!ownPlots);
                                 setPage(1);
                               }}
                               color="primary"
@@ -1265,7 +1261,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     navButtonsAlwaysVisible
                     navButtonsProps={{
                       style: {
-                        backgroundColor: colors.background,
+                        backgroundColor: colors.background_light,
                         opacity: "50%",
                         color: colors.primary_dark,
                         padding: 5,
@@ -1423,8 +1419,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                   label={plot?.isAvailable ? "For Sale" : "Sold"}
                   sx={{
                     background: plot?.isAvailable
-                      ? colors.primary
-                      : colors.text,
+                      ? `${colors.primary_light}90`
+                      : `${colors.text}90`,
                     color: colors.dark,
                     fontFamily: fonts.poppins,
                   }}
@@ -1649,7 +1645,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       <Box
                         sx={{
                           textAlign: "center",
-                          backgroundColor: "green",
+                          backgroundColor: colors.primary_light,
                           borderRadius: 2,
                           display: "flex",
                           justifyContent: "center",

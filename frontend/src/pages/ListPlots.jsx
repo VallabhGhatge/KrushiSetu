@@ -1501,7 +1501,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor: colors.background,
+                            backgroundColor: colors.background_light,
                             opacity: "50%",
                             color: colors.primary_dark,
                             padding: 5,
@@ -1723,7 +1723,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         label={plot?.isAvailable ? "For Sale" : "Sold"}
                         sx={{
                           background: plot?.isAvailable
-                            ? `${colors.primary}90`
+                            ? `${colors.primary_light}90`
                             : `${colors.text}90`,
                           color: colors.dark,
                           fontFamily: fonts.poppins,
@@ -1732,6 +1732,8 @@ const ListPlots = ({ userData, setUserData }) => {
                       />
                     )}
                   </Box>
+
+
 
                   <Box
                     sx={{
@@ -1809,6 +1811,7 @@ const ListPlots = ({ userData, setUserData }) => {
                   </Box>
                 </Box>
 
+
                 <CardContent>
                   <Box
                     sx={{
@@ -1817,7 +1820,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       alignItems: "baseline",
                       justifyContent: "space-between",
                       marginBottom: 2,
-                      // gap: 1,
+                      gap: 1,
                     }}
                   >
                     <Box
@@ -2050,7 +2053,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               <Box
                                 sx={{
                                   textAlign: "center",
-                                  backgroundColor: "green",
+                                  backgroundColor: colors.primary_light,
                                   borderRadius: 2,
                                   display: "flex",
                                   justifyContent: "center",

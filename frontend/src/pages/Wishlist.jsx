@@ -239,7 +239,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         navButtonsAlwaysVisible
                         navButtonsProps={{
                           style: {
-                            backgroundColor: colors.background,
+                            backgroundColor: colors.background_light,
                             opacity: "50%",
                             color: colors.primary_dark,
                             padding: 5,
@@ -537,7 +537,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         <Box
                           sx={{
                             textAlign: "center",
-                            backgroundColor: "green",
+                            backgroundColor: colors.primary_light,
                             borderRadius: 2,
                             display: "flex",
                             justifyContent: "center",

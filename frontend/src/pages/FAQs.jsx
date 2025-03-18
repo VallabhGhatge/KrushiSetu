@@ -105,7 +105,7 @@ const FAQs = () => {
             transition: "transform 0.2s ease-in-out",
             "&:hover": {
               transform: "scale(1.02)",
-              backgroundColor: colors.primary_light,
+              backgroundColor: colors.background_light,
             },
           }}
         >

@@ -221,7 +221,8 @@ const AddPlots = ({
         key={index}
         sx={{
           display: "flex",
-          alignItems: "flex-end",
+          flexDirection:'column',
+          alignItems: "center",
           gap: 1,
           marginTop: 2,
           padding: 1,
@@ -233,15 +234,15 @@ const AddPlots = ({
         <img
           src={URL.createObjectURL(file)}
           alt={`uploaded-preview-${index}`}
-          style={{ maxWidth: "150px", maxHeight: "150px" }}
+          style={{ maxWidth: "150px", maxHeight: "150px", borderRadius:2 }}
         />
         <Typography sx={{fontFamily:fonts.poppins}}>{file.name}</Typography>
         <IconButton
           size="small"
           onClick={() => handleRemoveFile(index)}
-          sx={{ position: "absolute", right: 0, top: 0 }}
+          sx={{ position: "absolute", right: 0, top: 0, padding:1 }}
         >
-          <CloseIcon fontSize="small" />
+          <CloseIcon  />
         </IconButton>
       </Box>
     ));

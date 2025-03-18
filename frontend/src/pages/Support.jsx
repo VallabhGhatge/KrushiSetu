@@ -59,7 +59,6 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
-              color:colors.dark
             }}
           >
             Check out our Frequently Asked Questions for quick answers.
@@ -95,7 +94,6 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
-              color:colors.dark
             }}
           >
             Reach out to us at{" "}
@@ -145,7 +143,6 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
-              color:colors.dark
             }}
           >
             Call our support team at{" "}
