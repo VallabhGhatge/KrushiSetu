@@ -93,9 +93,6 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [ownPlots, setOwnPlots] = useState(false);
   const [showResultsClicked, setShowResultsClicked] = useState(false);
 
-
-
-
   const ContactModal = ({ open, onClose, contactNumber }) => {
     return (
       <Modal
@@ -218,7 +215,7 @@ const Search = ({ userData, keyword, setUserData }) => {
     openPopup,
     isContactPopClose,
     statusClicked,
-    showResultsClicked
+    showResultsClicked,
   ]);
 
   const handleSort = (event) => {
@@ -351,7 +348,6 @@ const Search = ({ userData, keyword, setUserData }) => {
     setShowResult(true);
     setShowResultsClicked(true);
 
-
     if (selectedCategory && selectedSubCategory) {
       setFilterCategory([selectedCategory]);
       setFilterSubCategory(selectedSubCategory);
@@ -460,7 +456,7 @@ const Search = ({ userData, keyword, setUserData }) => {
       .catch((error) => console.error(error));
   };
 
-  const  handleSortStatus = (event) => {
+  const handleSortStatus = (event) => {
     const {
       target: { value },
     } = event;
