@@ -19,6 +19,8 @@ import {
   Dialog,
   DialogContent,
   Skeleton,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import {
   Call,
@@ -96,6 +98,8 @@ const Home = ({
 }) => {
   // const searchInputRef = useRef(null);
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const userId = userData?._id;
   const { t } = useTranslation();
@@ -346,7 +350,7 @@ const Home = ({
             <Skeleton
               variant="rectangular"
               width="100%"
-              height={200}
+              height={isMobile ? 150 : 200}
               sx={{ borderRadius: "10px" }}
             />
           ) : (
@@ -383,7 +387,7 @@ const Home = ({
                     alt={image.name}
                     style={{
                       width: "100%",
-                      height: "200px",
+                      height: isMobile ? "150px" : "200px",
                       objectFit: "cover",
                       borderRadius: "10px",
                     }}
@@ -396,12 +400,15 @@ const Home = ({
 
         <>
           {/* Heading*/}
+
           <Box
             sx={{
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              marginTop: 10,
+              marginTop: isMobile ? 5 : 10,
+              textAlign: "center",
+              paddingX: isMobile ? 2 : 0,
             }}
           >
             <motion.div
@@ -412,10 +419,10 @@ const Home = ({
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: 40,
+                  fontSize: isMobile ? 24 : 40,
                   color: colors.primary_dark,
                   fontWeight: 600,
-                  marginBottom: 10,
+                  marginBottom: isMobile ? 5 : 10,
                 }}
               >
                 Bridge between Farmers & Global Market
@@ -904,6 +911,7 @@ const Home = ({
           </Box>
 
           <Divider sx={{ marginBottom: 5, color: colors.dark }} />
+
           {/* Key suppot service section */}
           <Box>
             <Box
@@ -920,473 +928,252 @@ const Home = ({
                   fontSize: 30,
                   fontWeight: 600,
                   color: colors.primary_dark,
+                  textAlign: "center",
                 }}
               >
                 Key Support Services for Businesses
               </Typography>
             </Box>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              margin: 5,
-              justifyContent: "space-between",
-            }}
-          >
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="transport.png"
-                  alt=""
-                  style={{ width: 80, height: 80 }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Transport Services
-              </Typography>
-            </Box>
 
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="pallet.png"
-                  alt=""
-                  style={{ width: 80, height: 80 }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Packaging and Storage
-              </Typography>
-            </Box>
-
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="labourer.png"
-                  alt=""
-                  style={{ width: 80, height: 80 }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Skilled Labor Services
-              </Typography>
-            </Box>
-
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="market.png"
-                  alt=""
-                  style={{ width: 80, height: 80 }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Market Insights
-              </Typography>
-            </Box>
-
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="traning.png"
-                  alt=""
-                  style={{ width: 80, height: 80 }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Training & Education
-              </Typography>
-            </Box>
-
-            <Box>
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "center",
-                  marginBottom: 2,
-                }}
-              >
-                <img
-                  src="harrow.png"
-                  alt=""
-                  style={{ width: 80, height: 80, color: "black" }}
-                />
-              </Box>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Equipment and Machinery
-              </Typography>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: isMobile
+                  ? "repeat(2, 1fr)"
+                  : "repeat(6, 1fr)",
+                alignItems: "center",
+                margin: isMobile ? 2 : 5,
+                gap: isMobile ? 3 : 4, // Adjust spacing
+              }}
+            >
+              {[
+                { img: "transport.png", label: "Transport Services" },
+                { img: "pallet.png", label: "Packaging and Storage" },
+                { img: "labourer.png", label: "Skilled Labor Services" },
+                { img: "market.png", label: "Market Insights" },
+                { img: "traning.png", label: "Training & Education" },
+                { img: "harrow.png", label: "Equipment and Machinery" },
+              ].map((service, index) => (
+                <Box key={index} sx={{ textAlign: "center" }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      marginBottom: 2,
+                    }}
+                  >
+                    <img
+                      src={service.img}
+                      alt=""
+                      style={{ width: 80, height: 80 }}
+                    />
+                  </Box>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      color: colors.dark,
+                    }}
+                  >
+                    {service.label}
+                  </Typography>
+                </Box>
+              ))}
             </Box>
           </Box>
 
           <Divider sx={{ color: colors.dark }} />
 
           {/* why use krushisetu section */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              marginTop: 5,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 30,
-                color: colors.primary_dark,
-                fontWeight: 600,
-              }}
-            >
-              Why Use KrushiSetu
-            </Typography>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              margin: 7,
-            }}
-          >
+          <Box>
+            {/* Title */}
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "column",
+                flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
+                marginTop: 5,
               }}
             >
-              <img
-                src="block.jpg"
-                alt=""
-                style={{
-                  color: colors.primary_dark,
-                  height: 100,
-                  width: 100,
-                  marginBottom: 10,
-                }}
-              />
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
+                  fontSize: 30,
                   color: colors.primary_dark,
-                }}
-              >
-                Avoid Brokers
-              </Typography>
-              <Typography
-                sx={{
+                  fontWeight: 600,
                   textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
                 }}
               >
-                We directly connect you to verified <br /> Farmers to save
-                brokerage
+                Why Use KrushiSetu
               </Typography>
             </Box>
 
+            {/* Content */}
             <Box
               sx={{
-                display: "flex",
-                flexDirection: "column",
+                display: "grid",
+                gridTemplateColumns: isMobile
+                  ? "repeat(2, 1fr)"
+                  : "repeat(4, 1fr)",
                 alignItems: "center",
-                justifyContent: "center",
+                margin: isMobile ? 3 : 7,
+                gap: isMobile ? 4 : 5,
               }}
             >
-              <img
-                src="list.jpg"
-                alt=""
-                style={{
-                  color: colors.primary_dark,
-                  height: 100,
-                  width: 100,
-                  marginBottom: 10,
-                }}
-              />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  color: colors.primary_dark,
-                }}
-              >
-                Free Listing
-              </Typography>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Easy & free crop listing <br /> process for Farmers
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <img
-                src="field.jpg"
-                alt=""
-                style={{
-                  color: colors.primary_dark,
-                  height: 100,
-                  width: 100,
-                  marginBottom: 10,
-                }}
-              />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  color: colors.primary_dark,
-                }}
-              >
-                Shortlist without Visit
-              </Typography>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Smart filters makes <br /> it easy
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <img
-                src="agreement.jpg"
-                alt=""
-                style={{
-                  color: colors.primary_dark,
-                  height: 100,
-                  width: 100,
-                  marginBottom: 10,
-                }}
-              />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  color: colors.primary_dark,
-                }}
-              >
-                Trade Agreement
-              </Typography>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.dark,
-                }}
-              >
-                Assistance in creating trade <br /> agreement & paper work
-              </Typography>
+              {[
+                {
+                  img: "block.jpg",
+                  title: "Avoid Brokers",
+                  desc: "We directly connect you to verified Farmers to save brokerage",
+                },
+                {
+                  img: "list.jpg",
+                  title: "Free Listing",
+                  desc: "Easy & free crop listing process for Farmers",
+                },
+                {
+                  img: "field.jpg",
+                  title: "Shortlist without Visit",
+                  desc: "Smart filters make it easy",
+                },
+                {
+                  img: "agreement.jpg",
+                  title: "Trade Agreement",
+                  desc: "Assistance in creating trade agreement & paperwork",
+                },
+              ].map((item, index) => (
+                <Box
+                  key={index}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
+                  }}
+                >
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    style={{
+                      height: 100,
+                      width: 100,
+                      marginBottom: 10,
+                    }}
+                  />
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.subtitle,
+                      color: colors.primary_dark,
+                      fontWeight: 500,
+                    }}
+                  >
+                    {item.title}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      textAlign: "center",
+                      fontFamily: fonts.poppins,
+                      fontSize: size.formLabel,
+                      color: colors.dark,
+                    }}
+                  >
+                    {item.desc}
+                  </Typography>
+                </Box>
+              ))}
             </Box>
           </Box>
           <Divider sx={{ color: colors.dark }} />
 
           {/* We make different section */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Typography
+          <Box>
+            {/* Title */}
+            <Box
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 30,
-                color: colors.primary_dark,
-                fontWeight: 600,
-                marginTop: 5,
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
               }}
             >
-              We Make a Different
-            </Typography>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-              margin: 7,
-            }}
-          >
-            <Box>
               <Typography
                 sx={{
-                  textAlign: "center",
                   fontFamily: fonts.poppins,
-                  fontSize: 40,
+                  fontSize: 30,
                   color: colors.primary_dark,
                   fontWeight: 600,
+                  marginTop: 5,
+                  textAlign: "center",
                 }}
               >
-                <CountUp
-                  start={0}
-                  end={1000000}
-                  duration={3}
-                  separator=","
-                  prefix="₹"
-                />{" "}
-                {/* 10 Lakhs */}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  color: colors.dark,
-                }}
-              >
-                Brokerage saved monthly
+                We Make a Difference
               </Typography>
             </Box>
 
-            <Box>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: 40,
-                  color: colors.primary_dark,
-                  fontWeight: 600,
-                }}
-              >
-                <CountUp start={0} end={100} duration={3} suffix="+" />
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  color: colors.dark,
-                }}
-              >
-                Customers Connected Monthly
-              </Typography>
-            </Box>
-
-            <Box>
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: fonts.poppins,
-                  fontSize: 40,
-                  color: colors.primary_dark,
-                  fontWeight: 600,
-                }}
-              >
-                <CountUp start={0} end={50} duration={3} suffix="+" />
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.label,
-                  color: colors.dark,
-                }}
-              >
-                New Listings Monthly
-              </Typography>
+            {/* Content */}
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: isMobile
+                  ? "repeat(1, 1fr)"
+                  : "repeat(3, 1fr)",
+                alignItems: "center",
+                justifyContent: "center",
+                margin: isMobile ? 3 : 7,
+                gap: isMobile ? 5 : 7,
+                textAlign: "center",
+              }}
+            >
+              {[
+                {
+                  count: 1000000,
+                  prefix: "₹",
+                  suffix: "",
+                  label: "Brokerage saved monthly",
+                },
+                {
+                  count: 100,
+                  suffix: "+",
+                  label: "Customers Connected Monthly",
+                },
+                {
+                  count: 50,
+                  suffix: "+",
+                  label: "New Listings Monthly",
+                },
+              ].map((item, index) => (
+                <Box key={index}>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: 40,
+                      color: colors.primary_dark,
+                      fontWeight: 600,
+                    }}
+                  >
+                    <CountUp
+                      start={0}
+                      end={item.count}
+                      duration={3}
+                      separator=","
+                      prefix={item.prefix || ""}
+                      suffix={item.suffix || ""}
+                    />
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: size.label,
+                      color: colors.dark,
+                    }}
+                  >
+                    {item.label}
+                  </Typography>
+                </Box>
+              ))}
             </Box>
           </Box>
 
@@ -1484,30 +1271,42 @@ const Home = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row", // ✅ Column on mobile, Row on desktop
               alignItems: "center",
               justifyContent: "center",
-              padding: 10,
-              gap: 15,
+              padding: isMobile ? 5 : 10,
+              gap: isMobile ? 5 : 15,
+              textAlign: isMobile ? "center" : "left",
             }}
           >
+            {/* Image Box */}
             <Box>
               <img
                 src="iphone.jpg"
-                alt=""
-                style={{ width: 400, height: 400 }}
+                alt="Mobile App"
+                style={{
+                  width: isMobile ? 250 : 400,
+                  height: isMobile ? 250 : 400,
+                }}
               />
             </Box>
 
-            <Box>
+            {/* Text Box - Ensures vertical centering in desktop view */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center", // ✅ Vertically align text with image
+                maxWidth: 400, // ✅ Ensures text doesn't stretch too wide
+              }}
+            >
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: size.title,
+                  fontSize: isMobile ? 22 : size.title,
                   fontWeight: 600,
                   color: colors.primary_dark,
-                  marginBottom: 5,
-                  paddingLeft: 3,
+                  marginBottom: 3,
                 }}
               >
                 Find A New Plot On The Go
@@ -1516,9 +1315,9 @@ const Home = ({
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: size.subtitle,
-                  paddingLeft: 3,
+                  fontSize: isMobile ? 16 : size.subtitle,
                   color: colors.dark,
+                  marginBottom: 1,
                 }}
               >
                 Download our app
@@ -1527,22 +1326,23 @@ const Home = ({
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  paddingLeft: 3,
-                  marginBottom: 4,
+                  fontSize: isMobile ? 14 : size.formLabel,
+                  marginBottom: 3,
                   color: colors.dark,
                 }}
               >
                 Where convenience is at your fingertip
               </Typography>
 
+              {/* Play Store Image */}
               <Box>
-                {/* <img src="appstore.jpg" alt="" style={{width:280, height:150}} /> */}
                 <img
-                  className="img2"
                   src="googleplay.png"
-                  alt="logo"
-                  style={{ width: 200, height: 100, paddingLeft: 3 }}
+                  alt="Download App"
+                  style={{
+                    width: isMobile ? 150 : 200,
+                    height: isMobile ? 75 : 100,
+                  }}
                 />
               </Box>
             </Box>
@@ -1552,25 +1352,26 @@ const Home = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row", // ✅ Stack on mobile
               alignItems: "center",
               justifyContent: "center",
               background: colors.background_light,
               padding: 5,
               marginBottom: 4,
-              gap: 40,
+              gap: isMobile ? 5 : 40, // ✅ Adjust spacing
+              textAlign: "center",
             }}
           >
-            {/* If user is a Buyer, show only "Find Plots" */}
+            {/* Buyer Section */}
             {isBuyer && (
-              <Box>
+              <Box sx={{ width: isMobile ? "100%" : "auto" }}>
                 <Typography
                   sx={{
-                    textAlign: "center",
                     fontFamily: fonts.poppins,
-                    fontSize: size.label,
+                    fontSize: isMobile ? 20 : size.label,
                     color: colors.primary_dark,
                     fontWeight: 600,
+                    marginBottom: 1,
                   }}
                 >
                   Find Plots
@@ -1578,9 +1379,9 @@ const Home = ({
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
+                    fontSize: isMobile ? 14 : size.formLabel,
                     color: colors.dark,
+                    marginBottom: 2,
                   }}
                 >
                   Select from thousands of options
@@ -1592,10 +1393,9 @@ const Home = ({
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
                       padding: "8px 20px",
-                      fontSize: size.text,
+                      fontSize: isMobile ? 14 : size.formLabel,
                       borderRadius: 2,
-                      textTransform: "none", // Prevents uppercase text
-                      fontSize: size.formLabel,
+                      textTransform: "none",
                       color: colors.light,
                     }}
                     onClick={handleFindNowClick}
@@ -1606,16 +1406,16 @@ const Home = ({
               </Box>
             )}
 
-            {/* If user is a Seller, show only "Free Posting" */}
+            {/* Seller Section */}
             {isSeller && (
-              <Box>
+              <Box sx={{ width: isMobile ? "100%" : "auto" }}>
                 <Typography
                   sx={{
-                    textAlign: "center",
                     fontFamily: fonts.poppins,
-                    fontSize: size.label,
+                    fontSize: isMobile ? 20 : size.label,
                     color: colors.primary_dark,
                     fontWeight: 600,
+                    marginBottom: 1,
                   }}
                 >
                   List Your Plot
@@ -1623,9 +1423,9 @@ const Home = ({
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    marginBottom: 1,
+                    fontSize: isMobile ? 14 : size.formLabel,
                     color: colors.dark,
+                    marginBottom: 2,
                   }}
                 >
                   Get the best price for your land
@@ -1637,9 +1437,9 @@ const Home = ({
                       fontFamily: fonts.poppins,
                       backgroundImage: colors.button,
                       padding: "8px 20px",
-                      fontSize: size.formLabel,
+                      fontSize: isMobile ? 14 : size.formLabel,
                       borderRadius: 2,
-                      textTransform: "none", // Prevents uppercase text
+                      textTransform: "none",
                       color: colors.light,
                     }}
                     onClick={handleFindNowClick}
@@ -1655,10 +1455,12 @@ const Home = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row", // ✅ Stack on mobile
               alignItems: "center",
               justifyContent: "center",
-              gap: 6,
+              gap: isMobile ? 3 : 6, // ✅ Adjust spacing
+              textAlign: "center",
+              padding: isMobile ? 2 : 0, // ✅ Add padding for better spacing
             }}
           >
             <Typography
@@ -1668,9 +1470,7 @@ const Home = ({
                 color: colors.text,
                 cursor: "pointer",
               }}
-              onClick={() => {
-                aboutUsPage();
-              }}
+              onClick={aboutUsPage}
             >
               About Us
             </Typography>
@@ -1681,9 +1481,7 @@ const Home = ({
                 color: colors.text,
                 cursor: "pointer",
               }}
-              onClick={() => {
-                termsConditionPage();
-              }}
+              onClick={termsConditionPage}
             >
               Terms & Conditions
             </Typography>
@@ -1691,12 +1489,10 @@ const Home = ({
               sx={{
                 fontFamily: fonts.poppins,
                 fontSize: size.label,
-                cursor: "pointer",
                 color: colors.text,
+                cursor: "pointer",
               }}
-              onClick={() => {
-                privacyPolicyPage();
-              }}
+              onClick={privacyPolicyPage}
             >
               Privacy & Policy
             </Typography>
@@ -1707,9 +1503,7 @@ const Home = ({
                 color: colors.text,
                 cursor: "pointer",
               }}
-              onClick={() => {
-                faqsPage();
-              }}
+              onClick={faqsPage}
             >
               FAQs
             </Typography>

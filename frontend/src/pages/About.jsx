@@ -24,7 +24,7 @@ const About = () => {
     <Box
       sx={{
         backgroundColor: colors.background3,
-        padding: { xs: "8px", sm: "14px" }, // Adjust padding for mobile
+        padding:"20px", // Adjust padding for mobile
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -32,11 +32,10 @@ const About = () => {
     >
       <Box
         sx={{
-          textAlign: "center",
-          width: "100%", // Ensure the box takes full width
-          maxWidth: "1200px", // Limit max width for larger screens
+          textAlign: "center"
         }}
       >
+        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600, textAlign:'start', color:colors.primary_dark}}>About Us</Typography>
         {/* Hero Section */}
         <Box
           sx={{

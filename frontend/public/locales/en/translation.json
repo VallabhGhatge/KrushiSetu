@@ -10,10 +10,8 @@
   "verify": "Verify",
   "or": "Or",
 
-  "changeLanguage": "",
 
-  "welcome": "Welcome",
-  "email": "email",
+  "email": "Email",
   "signout": "Sign Out",
 
   "updateDetails": "Update your details",
@@ -51,6 +49,9 @@
   "settings": "Settings",
   "about": "About",
   "support": "Support",
+  "faqs":"FAQs",
+  "terms-conditions":"Terms & Conditions",
+  "privacy-policy":"Privacy Policy",
   "madeWithLove": "© Made with love by Krushi Setu",
   "changeLanguage": "Change Language",
 
