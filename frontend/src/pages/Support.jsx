@@ -5,7 +5,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { colors, fonts, size } from "../ColorFont/color";
 
-const Support = () => {
+const Support = ({ faqsPage }) => {
   return (
     <Box sx={{ margin: "14px" }}>
       <Typography
@@ -36,6 +36,10 @@ const Support = () => {
             flexDirection: "column",
             alignItems: "center",
             backgroundColor: "white",
+            cursor: "pointer",
+          }}
+          onClick={() => {
+            faqsPage();
           }}
         >
           <HelpOutlineIcon
@@ -59,6 +63,7 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
+              color: colors.dark,
             }}
           >
             Check out our Frequently Asked Questions for quick answers.
@@ -74,6 +79,7 @@ const Support = () => {
             flexDirection: "column",
             alignItems: "center",
             backgroundColor: "white",
+            cursor: "pointer",
           }}
         >
           <EmailIcon fontSize="large" sx={{ color: colors.primary_dark }} />
@@ -94,6 +100,7 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
+              color: colors.dark,
             }}
           >
             Reach out to us at{" "}
@@ -123,6 +130,7 @@ const Support = () => {
             flexDirection: "column",
             alignItems: "center",
             backgroundColor: "white",
+            cursor: "pointer",
           }}
         >
           <PhoneIcon fontSize="large" sx={{ color: colors.primary_dark }} />
@@ -143,6 +151,7 @@ const Support = () => {
               marginTop: 1,
               fontFamily: fonts.poppins,
               fontSize: size.formLabel,
+              color: colors.dark,
             }}
           >
             Call our support team at{" "}

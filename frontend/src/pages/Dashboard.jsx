@@ -1555,7 +1555,7 @@ const Dashboard = (props) => {
       case "/about":
         return <About />;
       case "/support":
-        return <Support />;
+        return <Support faqsPage={faqsPage} />;
       case "/terms-conditions":
         return <TermsAndCondition />;
       case "/privacy-policy":
