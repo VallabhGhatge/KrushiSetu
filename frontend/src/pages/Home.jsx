@@ -361,7 +361,7 @@ const Home = ({
               cycleNavigation={true}
               navButtonsProps={{
                 style: {
-                  backgroundColor: colors.background,
+                  backgroundColor: colors.background_light,
                   opacity: "70%",
                   color: colors.primary_dark,
                   padding: 5,
@@ -769,13 +769,13 @@ const Home = ({
                                 <Box
                                   sx={{
                                     textAlign: "center",
-                                    backgroundColor: "green",
-                                    borderRadius: 10,
+                                    backgroundColor: colors.primary_light,
+                                    borderRadius: 2,
                                     display: "flex",
                                     justifyContent: "center",
                                     alignItems: "center",
                                     gap: 1,
-                                    padding: "6px 16px",
+                                    padding: "8px 20px",
                                     width: "100%",
                                     maxWidth: "500px",
                                     boxShadow:
@@ -1391,7 +1391,7 @@ const Home = ({
           </Box>
 
           {/* our customers love us section */}
-          <Box sx={{ background: colors.primary_light, padding: 5 }}>
+          <Box sx={{ background: colors.background_light, padding: 5 }}>
             <Box sx={{ textAlign: "center", marginBottom: 3 }}>
               <Typography
                 sx={{
@@ -1555,7 +1555,7 @@ const Home = ({
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
-              background: colors.primary_light,
+              background: colors.background_light,
               padding: 5,
               marginBottom: 4,
               gap: 40,

@@ -1,452 +1,420 @@
-import * as React from "react";
+import React from "react";
 import {
   Box,
   Typography,
-  Divider,
-  Paper,
+  Container,
+  Grid,
+  Card,
+  CardContent,
+  Button,
+  useTheme,
 } from "@mui/material";
+import {
+  EmojiObjects,
+  ThumbUp,
+  VerifiedUser,
+  LocalShipping,
+  MonetizationOn,
+  FeaturedPlayList,
+} from "@mui/icons-material"; // Material-UI Icons
 import { colors, fonts, size } from "../ColorFont/color";
-import { Flag, Visibility } from "@mui/icons-material";
-
-const data = [
-  {
-    text: "Farmers can list their crops with full details like quantity, location, and harvest time.",
-    image: "file.png", // Replace with actual image path
-  },
-  {
-    text: "Buyers can search for their required product based on location and quantity.",
-    image: "search.png",
-  },
-  {
-    text: "We offer verified contacts, ensuring trust and quality in every transaction.",
-    image: "trust.png",
-  },
-  {
-    text: "Additional services like transportation, packaging, and skilled labor make the trading process seamless.",
-    image: "fair-trade.png",
-  },
-];
-
-const info = [
-  {
-    title: "Direct Connections",
-    text: " No middlemen, ensuring better profits for farmers and better deals for buyers.",
-    image: "connection.png", // Replace with actual image path
-  },
-  {
-    title: "User-Friendly Platform",
-    text: " Easy-to-use website and mobile app for quick registrations and transactions.",
-    image: "friends.png",
-  },
-  {
-    title: "Affordable & Transparent Pricing",
-    text: "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
-    image: "rupees.png",
-  },
-  {
-    title: "Agricultural Growth & Innovation",
-    text: " We empower rural farmers with digital tools and market insights to help them grow their business.",
-    image: "grow.png",
-  },
-];
 
 const About = () => {
   return (
-    <>
-      <Box sx={{ margin: "14px" }}>
-        <Box>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              fontSize: size.title,
-              color: colors.primary_dark,
-              marginBottom: 5,
-            }}
-          >
-            About Us
-          </Typography>
-        </Box>
-
-        <Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              marginBottom: 2,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                fontSize: 30,
-                textAlign: "center",
-              }}
-            >
-              Empowering Farmers, Connecting Buyers, <br /> The Future of
-              Agriculture Starts Here!
-            </Typography>
-          </Box>
-
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                textAlign: "center",
-                fontSize: size.label,
-              }}
-            >
-              Welcome to{" "}
-              <Typography
-                component="span"
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontWeight: 600,
-                  color: colors.primary_dark,
-                  fontSize: size.label,
-                }}
-              >
-                KrushiSetu
-              </Typography>
-              , a revolutionary agritech platform dedicated to bridging the gap
-              between farmers and buyers. We are on a mission to simplify
-              agricultural trade, ensuring that farmers get fair value for their
-              produce while buyers find authentic, high-quality crops directly
-              from the source.
-            </Typography>
-          </Box>
-        </Box>
-        <Divider sx={{ marginTop: 5 }} />
-
+    <Box
+      sx={{
+        backgroundColor: colors.background3,
+        padding: { xs: "8px", sm: "14px" }, // Adjust padding for mobile
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Box
+        sx={{
+          textAlign: "center",
+          width: "100%", // Ensure the box takes full width
+          maxWidth: "1200px", // Limit max width for larger screens
+        }}
+      >
+        {/* Hero Section */}
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 5,
+            color: colors.primary_dark,
+            textAlign: "center",
+            mb: { xs: 4, sm: 8 }, // Adjust margin for mobile
           }}
         >
           <Typography
             sx={{
-              fontFamily: fonts.poppins,
               fontWeight: 600,
-              fontSize: 30,
-              color: colors.primary_dark,
-              marginBottom: 2,
+              fontFamily: fonts.poppins,
+              fontSize: { xs: 28, sm: 40 }, // Adjust font size for mobile
             }}
           >
-            Who we are?
+            Empowering Farmers, Connecting Buyers
           </Typography>
-        </Box>
-
-        <Box>
           <Typography
             sx={{
               fontFamily: fonts.poppins,
-              fontSize: size.label,
+              fontSize: size.subtitle,
+              mt: 1, // Add margin top for spacing
+            }}
+          >
+            The Future of Agriculture Starts Here!
+          </Typography>
+        </Box>
+
+        {/* Who We Are Section */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" }, // Stack vertically on mobile
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: { xs: 4, sm: 10 }, // Adjust gap for mobile
+            mb: { xs: 4, sm: 8 }, // Adjust margin for mobile
+          }}
+        >
+          <Box sx={{ flex: 1, maxWidth: { xs: "100%", sm: "50%" } }}>
+            <Typography
+              sx={{
+                color: colors.primary_dark,
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
+                textAlign: { xs: "center", sm: "start" }, // Center text on mobile
+              }}
+            >
+              Who we are?
+            </Typography>
+            <Typography
+              sx={{
+                color: colors.text,
+                mb: 2,
+                fontFamily: fonts.poppins,
+                fontSize: size.text,
+                textAlign: { xs: "center", sm: "start" }, // Center text on mobile
+              }}
+            >
+              We are a team of passionate individuals with deep roots in the
+              agricultural and technology sectors. Our founder, coming from a
+              farmer’s family, understands the challenges farmers face in
+              selling their crops at the right price. Leveraging technology and
+              digital innovation, we aim to eliminate middlemen and create a
+              direct, transparent, and profitable ecosystem for farmers and
+              buyers.
+            </Typography>
+          </Box>
+          <Box sx={{ flex: 1, maxWidth: { xs: "100%", sm: "50%" } }}>
+            <img
+              src="AU2.jpg" // Replace with your image URL
+              alt="Who We Are"
+              style={{
+                width: "100%",
+                borderRadius: "16px",
+                boxShadow: "1px 1px 10px rgba(0,0,0,0.2)",
+              }}
+            />
+          </Box>
+        </Box>
+
+        {/* What We Do Section */}
+        <Box sx={{ mb: { xs: 4, sm: 8 }, mt: { xs: 4, sm: 8 } }}>
+          <Typography
+            sx={{
+              fontWeight: 600,
+              color: colors.primary_dark,
               textAlign: "center",
+              mb: 4,
+              fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
+              fontFamily: fonts.poppins,
             }}
           >
-            We are a team of passionate individuals with deep roots in the
-            agricultural and technology sectors. Our founder, coming from a
-            farmer’s family, understands the challenges farmers face in selling
-            their crops at the right price. Leveraging technology and digital
-            innovation, we aim to eliminate middlemen and create a direct,
-            transparent, and profitable ecosystem for farmers and buyers.
+            What we Do?
           </Typography>
-        </Box>
-        <Divider sx={{ marginTop: 5 }} />
 
-        <Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: 5,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                fontSize: 30,
-                color: colors.primary_dark,
-              }}
-            >
-              What we do?
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.subtitle,
-                textAlign: "center",
-                marginTop: 2,
-                fontWeight: 600,
-              }}
-            >
-              At{" "}
-              <Typography
-                component="span"
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontWeight: 600,
-                  fontSize: size.subtitle,
-                  color: colors.primary_dark,
-                }}
-              >
-                KrushiSetu
-              </Typography>
-              , we provide a smart, digital marketplace where
-            </Typography>
-          </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: 3,
-            }}
-          >
-            {data.map((item, index) => (
-              <Paper
-                elevation={5}
-                key={index}
-                sx={{
-                  borderRadius: 5,
-                  padding: 1,
-                  marginTop: 5,
-                  width: "90%", // Responsive width
-                  maxWidth: "400px", // Prevents content from stretching too wide
-                  height: "auto", // Adjust height dynamically
-                  minHeight: "35vh", // Ensures proper spacing
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  background: colors.primary_light,
-                  transition: "background 0.3s ease-in-out",
-                  textAlign: "center",
-                  "&:hover": {
-                    background: colors.primary,
-                  },
-                }}
-              >
-                <Box
-                  component="img"
-                  src={item.image}
-                  alt="Feature Image"
+          <Grid container spacing={3} justifyContent="center">
+            {[
+              {
+                icon: <FeaturedPlayList fontSize="large" />,
+                title: "Crop Listings",
+                description:
+                  "Farmers can list their crops with full details like quantity, location, and harvest time.",
+              },
+              {
+                icon: <VerifiedUser fontSize="large" />,
+                title: "Verified Contacts",
+                description:
+                  "We offer verified contacts, ensuring trust and quality in every transaction.",
+              },
+              {
+                icon: <LocalShipping fontSize="large" />,
+                title: "Seamless Services",
+                description:
+                  "Additional services like transportation, packaging, and skilled labor make the trading process seamless.",
+              },
+              {
+                icon: <MonetizationOn fontSize="large" />,
+                title: "Fair Pricing",
+                description:
+                  "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
+              },
+            ].map((item, index) => (
+              <Grid item xs={12} sm={6} md={3} key={index}>
+                <Card
                   sx={{
-                    width: "60px", // Fixed size for consistency
-                    height: "60px",
-                    marginBottom: 2,
-                  }}
-                />
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.text,
-                    textAlign: "center",
-                    fontWeight: 600,
-                    wordWrap: "break-word", // Prevents overflow of long words
-                    paddingX: 2, // Adds horizontal padding for better spacing
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    transition:
+                      "transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out",
+                    backgroundColor: colors.background3,
+                    "&:hover": {
+                      transform: "translateY(-10px)",
+                      boxShadow: "1px 1px 10px gray",
+                    },
                   }}
                 >
-                  {item.text}
-                </Typography>
-              </Paper>
+                  <CardContent
+                    sx={{
+                      flexGrow: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      textAlign: "center",
+                    }}
+                  >
+                    <Box sx={{ color: colors.primary_dark, mb: 2 }}>
+                      {item.icon}
+                    </Box>
+                    <Typography
+                      sx={{
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                        mb: 2,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                      }}
+                    >
+                      {item.title}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: colors.text,
+                        fontSize: size.formLabel,
+                      }}
+                    >
+                      {item.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
             ))}
-          </Box>
+          </Grid>
         </Box>
-        <Divider sx={{ marginTop: 5 }} />
 
-        <Box>
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                fontSize: 30,
-                color: colors.primary_dark,
-                marginTop: 5,
-                textAlign: "center",
-              }}
-            >
-              Why choose KrushiSetu?
-            </Typography>
-          </Box>
-
-          <Box
+        {/* Why Choose KrushiSetu Section */}
+        <Box mb={{ xs: 4, sm: 8 }}>
+          <Typography
+            gutterBottom
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: 5,
+              fontWeight: 600,
+              color: colors.primary_dark,
+              textAlign: "center",
+              mb: 4,
+              fontFamily: fonts.poppins,
+              fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
             }}
           >
-            {info.map((item, index) => (
-              <Paper
-                elevation={5}
-                key={index}
-                sx={{
-                  borderEndStartRadius: 50,
-                  borderTopRightRadius: 50,
-                  padding: 1,
-                  marginTop: 5,
-                  width: "90%", // Make it responsive
-                  maxWidth: "400px", // Prevent overflow on larger screens
-                  height: "auto", // Adjust height dynamically based on content
-                  minHeight: "40vh", // Ensures proper spacing
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  background: colors.primary_light,
-                  transition: "background 0.3s ease-in-out",
-                  "&:hover": {
-                    background: colors.primary,
-                  },
-                }}
-              >
-                <Box
-                  component="img"
-                  src={item.image}
-                  alt="Feature Image"
+            Why Choose KrushiSetu?
+          </Typography>
+          <Grid container spacing={3} justifyContent="center">
+            {[
+              {
+                icon: "🚀",
+                title: "Direct Connections",
+                description:
+                  "No middlemen, ensuring better profits for farmers and better deals for buyers.",
+              },
+              {
+                icon: "📱",
+                title: "User-Friendly Platform",
+                description:
+                  "Easy-to-use website and mobile app for quick registrations and transactions.",
+              },
+              {
+                icon: "💰",
+                title: "Affordable & Transparent Pricing",
+                description:
+                  "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
+              },
+              {
+                icon: "🌱",
+                title: "Agricultural Growth & Innovation",
+                description:
+                  "We empower rural farmers with digital tools and market insights to help them grow their business.",
+              },
+            ].map((item, index) => (
+              <Grid item xs={12} sm={6} md={3} key={index}>
+                <Card
                   sx={{
-                    width: "60px", // Keep the image size fixed
-                    height: "60px",
-                    marginBottom: 2,
-                  }}
-                />
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.text,
-                    fontWeight: 600,
-                    textAlign: "center",
-                    color: colors.primary_dark,
-                    marginBottom: 1,
-                    wordWrap: "break-word", // Ensures long words don't overflow
-                  }}
-                >
-                  {item.title}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    textAlign: "center",
-                    fontWeight: 600,
-                    paddingX: 2, // Adds padding to prevent text from touching edges
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    transition:
+                      "transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out",
+                    backgroundColor: colors.background3,
+                    "&:hover": {
+                      transform: "translateY(-10px)",
+                      boxShadow: "1px 1px 10px gray",
+                    },
                   }}
                 >
-                  {item.text}
-                </Typography>
-              </Paper>
+                  <CardContent
+                    sx={{
+                      flexGrow: 1,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      textAlign: "center",
+                    }}
+                  >
+                    <Typography
+                      variant="h4"
+                      component="h3"
+                      sx={{
+                        mb: 2,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {item.icon}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                        mb: 2,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                      }}
+                    >
+                      {item.title}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: colors.text,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                      }}
+                    >
+                      {item.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
             ))}
-          </Box>
+          </Grid>
         </Box>
 
+        {/* Vision & Mission Section */}
+        <Grid container spacing={{ xs: 3, sm: 6 }} mb={{ xs: 4, sm: 8 }}>
+          <Grid item xs={12} md={6}>
+            <Typography
+              sx={{
+                fontWeight: 600,
+                color: colors.primary_dark,
+                fontFamily: fonts.poppins,
+                fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
+              }}
+            >
+              Our Vision
+            </Typography>
+            <Typography
+              sx={{
+                color: colors.text,
+                fontFamily: fonts.poppins,
+                fontSize: size.text,
+              }}
+            >
+              To digitize and revolutionize Indian agriculture, making it
+              profitable, efficient, and transparent for every farmer and buyer.
+            </Typography>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Typography
+              sx={{
+                fontWeight: 600,
+                color: colors.primary_dark,
+                fontFamily: fonts.poppins,
+                fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
+              }}
+            >
+              Our Mission
+            </Typography>
+            <Typography
+              sx={{
+                color: colors.text,
+                fontFamily: fonts.poppins,
+                fontSize: size.text,
+              }}
+            >
+              To become India’s leading agritech platform, connecting millions
+              of farmers to a wide network of buyers, exporters, and businesses,
+              ensuring fair trade and sustainable growth.
+            </Typography>
+          </Grid>
+        </Grid>
+
+        {/* Call to Action Section */}
         <Box
           sx={{
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            justifyContent: "center",
-            alignItems: "center",
-            borderRadius:5,
-            marginTop:20,
-            gap: 4,
-            padding: 5,
-            minHeight: "50vh",
-            background: "linear-gradient(135deg, #1B5E20, #2E7D32, #388E3C)", // Fresh green gradient
+            color: colors.primary_dark,
+            padding: 2,
+            borderRadius: 2,
+            textAlign: "center",
           }}
         >
-          {[
-            {
-              icon: (
-                <Visibility
-                  sx={{
-                    fontSize: 60,
-                    color: "#76FF03",
-                    textShadow: "0px 0px 10px #76FF03",
-                  }}
-                />
-              ),
-              title: "Our Vision",
-              text: "To digitize and revolutionize Indian agriculture, making it profitable, efficient, and transparent for every farmer and buyer.",
-            },
-            {
-              icon: (
-                <Flag
-                  sx={{
-                    fontSize: 60,
-                    color: "#76FF03",
-                    textShadow: "0px 0px 10px #76FF03",
-                  }}
-                />
-              ),
-              title: "Our Mission",
-              text: "To become India’s leading agritech platform, connecting millions of farmers to a wide network of buyers, exporters, and businesses, ensuring fair trade and sustainable growth.",
-            },
-          ].map((item, index) => (
-            <Paper
-              key={index}
-              elevation={10}
-              sx={{
-                borderRadius: 5,
-                padding: 2,
-                width: { xs: "90%", md: "40%" },
-                height: "40vh", // Fixed height to keep all cards equal
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                textAlign: "center",
-                background: "rgba(255, 255, 255, 0.1)",
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-                boxShadow: "0px 8px 20px rgba(0, 100, 0, 0.3)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                transition: "transform 0.3s ease-in-out, box-shadow 0.3s",
-                overflow: "hidden", // Prevents content from overflowing
-                "&:hover": {
-                  transform: "translateY(-8px)",
-                  boxShadow: "0px 12px 25px rgba(0, 255, 0, 0.4)",
-                },
-              }}
-            >
-              {item.icon}
-              <Typography
-                sx={{ fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title,color:'wheat'}}
-              >
-                {item.title}
-              </Typography>
-              <Typography
-                fontSize="1rem"
-                sx={{
-                  color: "#EEE",
-                  lineHeight: 1.5,
-                  paddingX: 2,
-                  maxWidth: "90%", // Prevents text from stretching out of the card
-                  overflowWrap: "break-word", // Ensures text doesn't overflow
-                }}
-              >
-                {item.text}
-              </Typography>
-            </Paper>
-          ))}
+          <Typography
+            sx={{
+              fontWeight: 600,
+              fontFamily: fonts.poppins,
+              fontSize: { xs: 28, sm: 40 }, // Adjust font size for mobile
+            }}
+          >
+            Join Us in This Revolution!
+          </Typography>
+          <Typography
+            sx={{
+              mb: 4,
+              fontFamily: fonts.poppins,
+              color: colors.text,
+              fontSize: size.text,
+            }}
+          >
+            Be part of a movement that transforms agriculture and empowers
+            farmers with the power of technology. Whether you’re a farmer
+            looking for the best buyers or a business seeking quality produce
+            directly from farms, KrushiSetu is your trusted partner.
+          </Typography>
+          <Button
+            variant="contained"
+            size="large"
+            sx={{
+              backgroundImage: colors.button,
+              fontWeight: 600,
+              padding: "8px 20px",
+              borderRadius: 2,
+              textTransform: "none",
+            }}
+          >
+            Get Started
+          </Button>
         </Box>
       </Box>
-    </>
+    </Box>
   );
 };
 

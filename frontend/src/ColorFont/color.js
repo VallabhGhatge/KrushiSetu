@@ -19,7 +19,7 @@ const storedFontTheme = localStorage.getItem("fontTheme");
 const currentFontTheme = fontThemes[storedFontTheme] || fontThemes.classic;
 
 export const colors = {
-  background: currentTheme.background,
+  background_light: currentTheme.background_light,
   background2: currentTheme.background2,
   background3: currentTheme.background3,
   text: currentTheme.text,
