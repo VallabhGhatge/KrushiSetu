@@ -8,6 +8,8 @@ import {
   DialogContent,
   Dialog,
   IconButton,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { Close, CurrencyRupee } from "@mui/icons-material";
 import SellIcon from "@mui/icons-material/Sell";
@@ -19,6 +21,8 @@ import SignUp from "../auth/SignUp";
 
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [buyerPlans, setBuyerPlans] = useState([]);
   const [sellerPlans, setSellerPlans] = useState([]);
@@ -154,42 +158,49 @@ const PlansPricing = ({ userData, setUserData }) => {
           >
             <Typography
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 35,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: isMobile ? 24 : 35, // Adjust font size based on screen size
                 fontWeight: 600,
                 color: colors.primary_dark,
+                textAlign: "center", // Ensures proper alignment on small screens
+                paddingX: isMobile ? 2 : 0, // Adds padding for better spacing on small screens
               }}
             >
               Pick your perfect plan
             </Typography>
           </Box>
+
           <Box
             sx={{
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
+              textAlign: "center", // Ensures text stays centered on mobile
+              paddingX: isMobile ? 2 : 0, // Adds horizontal padding for small screens
             }}
           >
             <Typography
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.text,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: isMobile ? 16 : 20, // Adjust font size for mobile
                 fontWeight: 500,
-                marginBottom: 4,
-                color: colors.primary_dark,
+                marginBottom: isMobile ? 2 : 4, // Adjust spacing
+                color: colors.text,
+                maxWidth: "90%", // Prevents text from stretching too wide
               }}
             >
               Get started in complete confidence. Our 30-day money-back
               guarantee means it's risk-free.
             </Typography>
           </Box>
+
           <Box
             sx={{
               display: "flex",
-              // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 5,
+              flexWrap: "wrap", // Ensures proper wrapping on smaller screens
+              gap: isMobile ? 2 : 5,
               marginTop: 5,
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row",
               justifyContent: "center",
               alignItems: "center",
             }}
@@ -203,15 +214,16 @@ const PlansPricing = ({ userData, setUserData }) => {
                   flexDirection: "column",
                   borderRadius: 5,
                   border: "1px solid green",
-                  background: colors.background3,
+                  background: theme.palette.background.paper,
                   boxShadow: 10,
-                  width: "30%",
+                  width: isMobile ? "90%" : "30%", // Adjust width for smaller screens
+                  textAlign: "start", // Centers content on mobile
                 }}
               >
                 <Typography
                   sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: 30,
+                    fontFamily: "Poppins, sans-serif",
+                    fontSize: isMobile ? 24 : 30,
                     fontWeight: 600,
                     marginBottom: 3,
                     color: colors.primary_dark,
@@ -225,23 +237,23 @@ const PlansPricing = ({ userData, setUserData }) => {
                     display: "flex",
                     flexDirection: "column",
                     gap: 2,
-                    fontFamily: fonts.poppins,
+                    fontFamily: "Poppins, sans-serif",
                   }}
                 >
                   <Typography
                     sx={{
-                      fontSize: 20,
-                      fontFamily: fonts.poppins,
-                      color:colors.dark
+                      fontSize: isMobile ? 16 : 20,
+                      fontFamily: "Poppins, sans-serif",
+                      color: theme.palette.text.primary,
                     }}
                   >
                     Number of Contacts{" "}
                     <Typography
                       component="span"
                       sx={{
-                        fontFamily: fonts.poppins,
+                        fontFamily: "Poppins, sans-serif",
                         fontWeight: 600,
-                        fontSize: 22,
+                        fontSize: isMobile ? 18 : 22,
                         color: colors.primary_dark,
                       }}
                     >
@@ -254,32 +266,32 @@ const PlansPricing = ({ userData, setUserData }) => {
                     display: "flex",
                     alignItems: "center",
                     flexDirection: "row",
+                    justifyContent: "flex-start",
                   }}
                 >
                   <Typography
                     sx={{
-                      fontSize: 25,
+                      fontSize: isMobile ? 20 : 25,
                       fontWeight: 600,
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
                       gap: 1,
                       marginTop: 1,
-                      fontFamily: fonts.poppins,
+                      fontFamily: "Poppins, sans-serif",
                       color: colors.primary_dark,
                     }}
                   >
                     ₹{plan.discountedPrice}
                     <Typography
                       sx={{
-                        fontFamily: fonts.poppins,
+                        fontFamily: "Poppins, sans-serif",
                         textDecoration: "line-through",
                         color: "gray",
-                        fontSize: size.formLabel,
+                        fontSize: isMobile ? 14 : 16,
                       }}
                     >
                       ₹{plan.originalPrice}
-                      {/* <SellIcon sx={{ width: 15 }} /> */}
                     </Typography>
                   </Typography>
                 </Box>
@@ -289,7 +301,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     flexDirection: "row",
                     justifyContent: "center",
                     alignItems: "center",
-                    marginTop: 5,
+                    marginTop: isMobile ? 3 : 5,
                   }}
                 >
                   <Button
@@ -298,11 +310,11 @@ const PlansPricing = ({ userData, setUserData }) => {
                       width: "100%",
                       backgroundImage: colors.button,
                       borderRadius: 2,
-                      fontFamily: fonts.poppins,
+                      fontFamily: "Poppins, sans-serif",
                       padding: "8px 20px",
-                      fontSize: size.formLabel,
+                      fontSize: isMobile ? 14 : size.formLabel,
                       textTransform: "none",
-                      color:colors.light
+                      color: theme.palette.common.white,
                     }}
                     onClick={() => handleChoosePlanBuyer(plan)}
                   >
@@ -317,177 +329,189 @@ const PlansPricing = ({ userData, setUserData }) => {
 
       {isSeller && (
         <Box>
-          <Box
+        {/* Title */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "14px",
+          }}
+        >
+          <Typography
             sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding:'14px'
+              fontFamily: fonts.poppins,
+              fontSize: isMobile ? 28 : 35,
+              fontWeight: 600,
+              color: colors.primary_dark,
+              textAlign: "center",
             }}
           >
-            <Typography
+            Pick your perfect plan
+          </Typography>
+        </Box>
+  
+        {/* Subtitle */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            textAlign: "center",
+            paddingX: isMobile ? 2 : 0,
+          }}
+        >
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: isMobile ? 13 : 15,
+              fontWeight: 500,
+              marginBottom: 4,
+              color: colors.primary_dark,
+            }}
+          >
+            Get started in complete confidence. Our 30-day money-back guarantee means it's risk-free.
+          </Typography>
+        </Box>
+  
+        {/* Plan Cards */}
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: isMobile ? 2 : 5,
+            marginTop: 5,
+            flexDirection: isMobile ? "column" : "row",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {sellerPlans.map((plan) => (
+            <Paper
+              key={plan._id}
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 35,
-                fontWeight: 600,
-                color: colors.primary_dark,
+                padding: 2,
+                display: "flex",
+                flexDirection: "column",
+                borderRadius: 5,
+                border: "1px solid green",
+                background: colors.background3,
+                boxShadow: 10,
+                width: isMobile ? "90%" : "30%",
+                textAlign:"start",
               }}
             >
-              Pick your perfect plan
-            </Typography>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: 15,
-                fontWeight: 500,
-                marginBottom: 4,
-                color: colors.primary_dark,
-              }}
-            >
-              Get started in complete confidence. Our 30-day money-back
-              guarantee means it's risk-free.
-            </Typography>
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              // gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: 5,
-              marginTop: 5,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {sellerPlans.map((plan) => (
-              <Paper
-                key={plan._id}
+              <Typography
                 sx={{
-                  padding: 2,
+                  fontFamily: fonts.poppins,
+                  fontSize: isMobile ? 24 : 30,
+                  fontWeight: 600,
+                  marginBottom: 3,
+                  color: colors.primary_dark,
+                }}
+              >
+                {plan.name}
+              </Typography>
+  
+              {/* Sponsored Hours */}
+              <Box
+                sx={{
+                  marginBottom: 2,
                   display: "flex",
                   flexDirection: "column",
-                  borderRadius: 5,
-                  border: "1px solid green",
-                  background: colors.background3,
-                  boxShadow: 10,
-                  width: "30%",
-                  // alignItems:'center',
-                  // justifyContent:'center'
+                  gap: 2,
+                  fontFamily: fonts.poppins,
                 }}
               >
                 <Typography
                   sx={{
+                    fontSize: isMobile ? 16 : 20,
+                    fontWeight: 500,
                     fontFamily: fonts.poppins,
-                    fontSize: 30,
+                    color: colors.dark,
+                  }}
+                >
+                  Sponsored Hours:{" "}
+                  <Typography
+                    component="span"
+                    sx={{
+                      color: colors.primary_dark,
+                      fontFamily: fonts.poppins,
+                      fontWeight: 600,
+                      fontSize: isMobile ? 18 : 22,
+                    }}
+                  >
+                    {plan.sponseredHrs}
+                  </Typography>
+                </Typography>
+              </Box>
+  
+              {/* Pricing */}
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexDirection: "row",
+                  justifyContent: "flex-start",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontSize: isMobile ? 20 : 25,
                     fontWeight: 600,
-                    marginBottom: 3,
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 1,
+                    marginTop: 1,
+                    fontFamily: fonts.poppins,
                     color: colors.primary_dark,
                   }}
                 >
-                  {plan.name}
+                  ₹{plan.discountedPrice}
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      textDecoration: "line-through",
+                      color: "gray",
+                      fontSize: isMobile ? 14 : size.formLabel,
+                    }}
+                  >
+                    ₹{plan.originalPrice}
+                  </Typography>
                 </Typography>
-                <Box
+              </Box>
+  
+              {/* Choose Plan Button */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: isMobile ? 3 : 5,
+                }}
+              >
+                <Button
+                  variant="contained"
                   sx={{
-                    marginBottom: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                    fontFamily: fonts.poppins,
+                    width: "100%",
+                    backgroundImage: colors.button,
+                    borderRadius: 2,
+                    padding: "8px 20px",
+                    fontSize: isMobile ? 14 : size.formLabel,
+                    textTransform: "none",
+                    color: colors.light,
                   }}
+                  onClick={() => handleChoosePlanSeller(plan)}
                 >
-                  <Typography
-                    sx={{
-                      fontSize: 20,
-                      fontWeight: 500,
-                      fontFamily: fonts.poppins,
-                      color:colors.dark
-                    }}
-                  >
-                    Sponsored Hours:{" "}
-                    <Typography
-                      component="span"
-                      sx={{
-                        color: colors.primary_dark,
-                        fontFamily: fonts.poppins,
-                        fontWeight: 600,
-                        fontSize: 22,
-                      }}
-                    >
-                      {plan.sponseredHrs}
-                    </Typography>
-                  </Typography>
-                </Box>
-
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexDirection: "row",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: 25,
-                      fontWeight: 600,
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 1,
-                      marginTop: 1,
-                      fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
-                    }}
-                  >
-                    ₹{plan.discountedPrice}
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        textDecoration: "line-through",
-                        color: "gray",
-                        fontSize: size.formLabel,
-                      }}
-                    >
-                      ₹{plan.originalPrice}
-                    </Typography>
-                  </Typography>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    marginTop: 5,
-                  }}
-                >
-                  <Button
-                    variant="contained"
-                    sx={{
-                      width: "100%",
-                      backgroundImage: colors.button,
-                      borderRadius: 2,
-                      padding: "8px 20px",
-                      fontSize: size.formLabel,
-                      textTransform: "none",
-                      color:colors.light
-                    }}
-                    onClick={() => handleChoosePlanSeller(plan)}
-                  >
-                    Choose plan
-                  </Button>
-                </Box>
-              </Paper>
-            ))}
-          </Box>
+                  Choose plan
+                </Button>
+              </Box>
+            </Paper>
+          ))}
         </Box>
+      </Box>
       )}
 
       {isPopupOpen && selectedPlan && (
@@ -537,31 +561,44 @@ const PlansPricing = ({ userData, setUserData }) => {
         </IconButton>
 
         <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-            marginTop: 5,
-          }}
-        >
-          <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              fontSize: 30,
-              color: colors.primary_dark,
-            }}
-          >
-            Welcome to KrushiSetu
-          </Typography>
-          <Typography
-            sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
-          >
-            Bridge Between Farmers and Exporter
-          </Typography>
-        </Box>
+  sx={{
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: isMobile ? 3 : 5,
+    textAlign: "center",
+    padding: isMobile ? "10px" : "20px",
+  }}
+>
+  <img
+    src="KrushiSetu.png"
+    alt="logo"
+    style={{
+      width: isMobile ? 150 : 200, // Adjust size for mobile
+    }}
+  />
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      fontWeight: 600,
+      fontSize: isMobile ? 24 : 30, // Smaller font size on mobile
+      color: colors.primary_dark,
+      marginTop: isMobile ? 1 : 2,
+    }}
+  >
+    Welcome to KrushiSetu
+  </Typography>
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      fontSize: isMobile ? 14 : size.subtitle, // Smaller font size on mobile
+      marginTop: isMobile ? 0.5 : 1,
+    }}
+  >
+    Bridge Between Farmers and Exporters
+  </Typography>
+</Box>
 
         <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
           <SignUp /> {/* Render Signup inside popup */}
