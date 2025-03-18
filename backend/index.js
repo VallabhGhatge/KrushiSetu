@@ -738,7 +738,7 @@ app.get("/api/plots", async (req, res) => {
     // Sort plots by sponsored hours
     if (sortby === "sponsoredHoursRemaining") {
       query.sponsoredHoursRemaining = { $gt: 0 };
-      sorting = { sponsoredHoursRemaining: -1, createdAt: -1 }; // Sort highest sponsored first
+      sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
     }
 
     if (search) {
