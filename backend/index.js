@@ -634,13 +634,18 @@ app.get("/api/display-plots-home", async (req, res) => {
     })
       .sort({ sponsoredHoursRemaining: -1 })
       .limit(3);
-    const recentPlots = await Plot.find()
-      .sort({ createdAt: -1 })
-      .limit(3 - sponsoredPlots.length);
 
-    const plots = [...sponsoredPlots, ...recentPlots];
+    if (sponsoredPlots.length < 3) {
+      const remainingPlots = 3 - sponsoredPlots.length;
+      const recentPlots = await Plot.find()
+        .sort({ createdAt: -1 })
+        .limit(remainingPlots);
 
-    res.status(200).json(plots);
+      const plots = [...sponsoredPlots, ...recentPlots];
+      res.status(200).json(plots);
+    } else {
+      res.status(200).json(sponsoredPlots);
+    }
   } catch (error) {
     res.status(500).json({ message: "Error fetching sponsored plots" });
   }
