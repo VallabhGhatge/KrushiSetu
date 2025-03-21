@@ -1962,7 +1962,7 @@ const ListPlots = ({ userData, setUserData }) => {
                 <SignUp onClose={handleClose} />
               </DialogContent>
             </Dialog>
-            
+
             <ContactPopup
               open={openPopup}
               onClose={() => {
@@ -1973,6 +1973,72 @@ const ListPlots = ({ userData, setUserData }) => {
               contactNumber={selectedPlot?.contactNumber}
             />
           </Box>
+
+          {openSponsoredHoursPopup && (
+            <>
+              <SponsoredHoursPopup
+                open={openSponsoredHoursPopup}
+                onClose={() => setOpenSponsoredHoursPopup(false)}
+                user={userData}
+                plot={selectedPlot}
+                onUpdateUser={handleUpdateUser}
+              />
+            </>
+          )}
+          <Modal open={openEditModal} onClose={handleCloseEditModal}>
+            <Box
+              sx={{
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "60%",
+                background: colors.background3,
+                border: "2px solid #000",
+                boxShadow: 5,
+                p: "14px",
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 2,
+                }}
+              >
+                <Typography sx={{ fontFamily: fonts.poppins }}>
+                  Created At :{" "}
+                  {new Date(plots.createdAt).toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "numeric",
+                    minute: "numeric",
+                    hour12: true,
+                  })}
+                </Typography>
+                <Typography sx={{ fontFamily: fonts.poppins }}>
+                  Updated At :
+                  {new Date(plots.updatedAt).toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "numeric",
+                    minute: "numeric",
+                    hour12: true,
+                  })}
+                </Typography>
+              </Box>
+
+              <EditPlot
+                plot={editPlot}
+                onClose={handleCloseEditModal}
+                onUpdate={handleUpdatePlot}
+              />
+            </Box>
+          </Modal>
 
           {pageData?.pageCount > 1 && (
             <Box
