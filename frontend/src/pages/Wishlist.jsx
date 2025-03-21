@@ -388,6 +388,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                           : `${colors.sold}90`,
                         color: "black",
                         fontFamily: fonts.poppins,
+                        borderRadius:2
                       }}
                     />
                   </Box>

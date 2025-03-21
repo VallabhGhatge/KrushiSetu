@@ -61,6 +61,7 @@ const SignUp = () => {
               fontFamily: fonts.poppins,
               fontWeight: 600,
               fontSize: size.title,
+              textAlign: "center",
             }}
           >
             Are You New User?
@@ -102,6 +103,7 @@ const SignUp = () => {
               fontSize: size.label,
               fontWeight: 600,
               color: "#555",
+              textAlign: "center",
             }}
           >
             Please, Select a Role
@@ -203,20 +205,30 @@ const SignUp = () => {
               disabled={loadingGoogle || !selectedRole}
             >
               <Google sx={{ fontSize: 20 }} />
-              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
-                 {loadingGoogle ? (
-                <CircularProgress size={24} style={{ color: "white" }} />
-              ) : (
-                "Continue with Google"
-              )}
+              <Typography
+                sx={{ textAlign: "center", fontFamily: fonts.poppins }}
+              >
+                {loadingGoogle ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  "Continue with Google"
+                )}
               </Typography>
-             
             </Button>
           </Box>
         </>
       ) : (
         <>
-          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title}}>Login with Google to Continue</Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: size.title,
+              textAlign: "center",
+            }}
+          >
+            Login with Google to Continue
+          </Typography>
           <Box
             sx={{
               display: "flex",
@@ -246,12 +258,14 @@ const SignUp = () => {
               disabled={loadingGoogle}
             >
               <Google sx={{ fontSize: 20 }} />
-              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
-                 {loadingGoogle ? (
-                <CircularProgress size={24} style={{ color: "white" }} />
-              ) : (
-                "Continue with Google"
-              )}
+              <Typography
+                sx={{ textAlign: "center", fontFamily: fonts.poppins }}
+              >
+                {loadingGoogle ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  "Continue with Google"
+                )}
               </Typography>
             </Button>
           </Box>
