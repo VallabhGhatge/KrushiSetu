@@ -309,7 +309,9 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
 // api for purchasedPlots
 app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
-
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    return res.status(400).json({ message: "Invalid user ID" });
+  }
   try {
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
@@ -321,14 +323,33 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const purchasedPlots = user.purchasedPlots
-      .map((entry) => ({
-        ...entry.plotId._doc,
-        purchaseDate: entry.purchaseDate,
-      }))
-      .sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
+    const purchasedPlots = user.purchasedPlots.map((entry) => ({
+      ...entry.plotId._doc,
+      purchaseDate: entry.purchaseDate,
+    }));
 
-    res.status(200).json({ purchasedPlots });
+    // Separate plots with sponsored hours remaining from the rest
+    const sponsoredPlots = purchasedPlots.filter(
+      (plot) => plot.sponsoredHoursRemaining > 0
+    );
+    const nonSponsoredPlots = purchasedPlots.filter(
+      (plot) => plot.sponsoredHoursRemaining === 0
+    );
+
+    // Sort sponsored plots by sponsored hours remaining in descending order
+    sponsoredPlots.sort(
+      (a, b) => b.sponsoredHoursRemaining - a.sponsoredHoursRemaining
+    );
+
+    // Sort non-sponsored plots by purchase date in descending order
+    nonSponsoredPlots.sort(
+      (a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate)
+    );
+
+    // Combine sponsored and non-sponsored plots
+    const result = [...sponsoredPlots, ...nonSponsoredPlots];
+
+    res.status(200).json({ purchasedPlots: result });
   } catch (error) {
     console.error("Error fetching purchasedPlots:", error);
     res.status(500).json({ message: "Error fetching purchasedPlots", error });

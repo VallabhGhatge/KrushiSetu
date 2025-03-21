@@ -388,7 +388,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                           : `${colors.sold}90`,
                         color: "black",
                         fontFamily: fonts.poppins,
-                        borderRadius:2
+                        borderRadius: 2,
                       }}
                     />
                   </Box>
@@ -586,19 +586,18 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       </Button>
                     )}
                   </Box>
-                  
                 </CardContent>
               </Card>
             ))}
-            <ContactPopup
-                    open={openPopup}
-                    onClose={() => {
-                      setIsChange(!isChange);
-                      setOpenPopup(false);
-                      setSelectedPlot(null);
-                    }}
-                    contactNumber={selectedPlot?.contactNumber}
-                  />
+          <ContactPopup
+            open={openPopup}
+            onClose={() => {
+              setIsChange(!isChange);
+              setOpenPopup(false);
+              setSelectedPlot(null);
+            }}
+            contactNumber={selectedPlot?.contactNumber}
+          />
         </Box>
       )}
     </Box>
