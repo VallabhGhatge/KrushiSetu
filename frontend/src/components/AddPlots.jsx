@@ -12,6 +12,7 @@ import {
   Divider,
   ListItemText,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
@@ -64,6 +65,9 @@ const AddPlots = ({
   onFileCancel,
   setIsRender,
 }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
@@ -78,7 +82,6 @@ const AddPlots = ({
   const [taluka, setTaluka] = useState("");
   const [village, setVillage] = useState("");
   const [areaUnit, setAreaUnit] = useState("");
-  const theme = useTheme();
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
   const [selectedAreaUnit, setSelectedAreaUnit] = useState("");
@@ -221,7 +224,7 @@ const AddPlots = ({
         key={index}
         sx={{
           display: "flex",
-          flexDirection:'column',
+          flexDirection: "column",
           alignItems: "center",
           gap: 1,
           marginTop: 2,
@@ -234,15 +237,15 @@ const AddPlots = ({
         <img
           src={URL.createObjectURL(file)}
           alt={`uploaded-preview-${index}`}
-          style={{ maxWidth: "150px", maxHeight: "150px", borderRadius:2 }}
+          style={{ maxWidth: "150px", maxHeight: "150px", borderRadius: 2 }}
         />
-        <Typography sx={{fontFamily:fonts.poppins}}>{file.name}</Typography>
+        <Typography sx={{ fontFamily: fonts.poppins }}>{file.name}</Typography>
         <IconButton
           size="small"
           onClick={() => handleRemoveFile(index)}
-          sx={{ position: "absolute", right: 0, top: 0, padding:1 }}
+          sx={{ position: "absolute", right: 0, top: 0, padding: 1 }}
         >
-          <CloseIcon  />
+          <CloseIcon />
         </IconButton>
       </Box>
     ));
@@ -259,33 +262,40 @@ const AddPlots = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row",
               justifyContent: "space-between",
-              alignItems: "center",
+              alignItems: isMobile ? "flex-start" : "center",
+              gap: isMobile ? 1 : 0,
             }}
           >
             <Typography
               sx={{
                 color: colors.primary_dark,
-                fontSize: size.subtitle,
+                fontSize: isMobile ? size.body : size.subtitle,
                 fontWeight: 600,
-                marginBottom: 1,
+                marginBottom: isMobile ? 0.5 : 1,
+                textAlign: isMobile ? "left" : "inherit",
               }}
             >
               Plot Details
             </Typography>
             <ClearIcon
-              sx={{ color: colors.red }}
+              sx={{
+                color: colors.red,
+                alignSelf: isMobile ? "flex-end" : "center",
+                cursor: "pointer",
+              }}
               onClick={handleCancelButton}
             />
           </Box>
+
           <Divider />
 
           <Box sx={{ marginTop: 2 }}>
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
+                flexDirection: isMobile ? "column" : "row",
                 gap: 2,
                 marginBottom: 2,
               }}
@@ -312,6 +322,7 @@ const AddPlots = ({
                   value={"India"}
                   required
                   disabled
+                  sx={{ width: isMobile ? "100%" : "auto" }}
                 />
               </Box>
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
@@ -338,6 +349,7 @@ const AddPlots = ({
                   onClick={() => {
                     setShowCountry(true);
                   }}
+                  sx={{ width: isMobile ? "100%" : "auto" }}
                 />
               </Box>
               {showCountry && (
@@ -361,14 +373,17 @@ const AddPlots = ({
                     }}
                     placeHolder="Select City"
                     required
+                    sx={{ width: isMobile ? "100%" : "auto" }}
                   />
                 </Box>
               )}
             </Box>
+
+            {/* Village & Crop Selection */}
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
+                flexDirection: isMobile ? "column" : "row",
                 gap: 2,
                 marginBottom: 2,
               }}
@@ -391,6 +406,7 @@ const AddPlots = ({
                   name="village"
                   size="small"
                   required
+                  fullWidth
                 />
               </Box>
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
@@ -405,10 +421,8 @@ const AddPlots = ({
                 >
                   Select Crop
                 </Typography>
-                <FormControl size="small">
+                <FormControl size="small" fullWidth>
                   <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
                     value={selectedCategory}
                     onChange={(event) =>
                       setSelectedCategory(event.target.value)
@@ -441,10 +455,8 @@ const AddPlots = ({
                   >
                     Select Subcategory
                   </Typography>
-                  <FormControl size="small">
+                  <FormControl size="small" fullWidth>
                     <Select
-                      labelId="demo-simple-select-label"
-                      id="demo-simple-select"
                       value={selectedSubCategory}
                       onChange={(event) =>
                         setSelectedSubCategory(event.target.value)
@@ -460,15 +472,17 @@ const AddPlots = ({
                 </Box>
               )}
             </Box>
+
+            {/* Plot Area, Amount, Contact Number */}
             <Box
               sx={{
                 display: "flex",
-                flexDirection: "row",
+                flexDirection: isMobile ? "column" : "row",
                 gap: 2,
                 marginBottom: 2,
               }}
             >
-              {/* Plot Area Box */}
+              {/* Plot Area */}
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
@@ -483,10 +497,8 @@ const AddPlots = ({
                 </Typography>
                 <FormControl variant="outlined" size="small" fullWidth>
                   <OutlinedInput
-                    id="outlined-adornment-weight"
                     endAdornment={
                       <FormControl fullWidth size="small">
-                        {/* <InputLabel>Unit</InputLabel> */}
                         <Select
                           value={selectedAreaUnit}
                           onChange={handleChange}
@@ -502,8 +514,6 @@ const AddPlots = ({
                         </Select>
                       </FormControl>
                     }
-                    aria-describedby="outlined-weight-helper-text"
-                    inputProps={{ "aria-label": "area" }}
                     placeholder={`area ${selectedAreaUnit}`}
                     onChange={handleChange}
                     name="area"
@@ -511,7 +521,7 @@ const AddPlots = ({
                 </FormControl>
               </Box>
 
-              {/* Amount Box */}
+              {/* Amount */}
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
@@ -526,7 +536,6 @@ const AddPlots = ({
                 </Typography>
                 <FormControl size="small" fullWidth>
                   <OutlinedInput
-                    id="outlined-adornment-amount"
                     startAdornment={
                       <InputAdornment
                         position="start"
@@ -541,7 +550,7 @@ const AddPlots = ({
                 </FormControl>
               </Box>
 
-              {/* Contact Number Box */}
+              {/* Contact Number */}
               <Box sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
                 <Typography
                   sx={{
@@ -555,7 +564,6 @@ const AddPlots = ({
                   Contact No
                 </Typography>
                 <TextField
-                  id="outlined-basic"
                   size="small"
                   value={userData.phoneNumber}
                   onChange={handleChange}
@@ -569,7 +577,7 @@ const AddPlots = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row",
               gap: 2,
             }}
           >
@@ -588,7 +596,7 @@ const AddPlots = ({
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
+                  flexDirection: isMobile ? "column" : "row",
                   justifyContent: "center",
                   alignItems: "center",
                   gap: 2,
@@ -600,10 +608,11 @@ const AddPlots = ({
                   startIcon={<CloudUploadIcon />}
                   sx={{
                     backgroundImage: colors.button,
-                    padding: "8px 20px",
-                    fontSize: "16px",
+                    padding: isMobile ? "6px 16px" : "8px 20px",
+                    fontSize: isMobile ? "14px" : "16px",
                     textTransform: "none",
                     borderRadius: 2,
+                    width: isMobile ? "100%" : "auto",
                   }}
                 >
                   Upload Files
@@ -618,27 +627,42 @@ const AddPlots = ({
               </Box>
             </Box>
           </Box>
-          <Box sx={{ display: "flex", flexDirection: "row", gap: 2 }}>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              gap: 2,
+            }}
+          >
             {renderUploadedFiles()}
           </Box>
 
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: isMobile ? "column" : "row",
               gap: 2,
               marginTop: 4,
               marginBottom: 1,
+              justifyContent: "center", // Centers the button properly
+              alignItems: "center",
             }}
           >
-            <Box sx={{ flex: 1 }}></Box>
-            <Box sx={{ flex: 1 }}>
+            {!isMobile && <Box sx={{ flex: 1 }}></Box>}
+
+            <Box
+              sx={{
+                flex: isMobile ? "none" : 1,
+                width: isMobile ? "100%" : "auto",
+              }}
+            >
               <Button
                 sx={{
                   backgroundImage: colors.button,
                   width: "100%",
-                  padding: "8px 20px",
-                  fontSize: size.formLabel,
+                  padding: isMobile ? "6px 16px" : "8px 20px",
+                  fontSize: isMobile ? "14px" : size.formLabel,
                   textTransform: "none",
                   borderRadius: 2,
                 }}
@@ -649,7 +673,7 @@ const AddPlots = ({
               </Button>
             </Box>
 
-            <Box sx={{ flex: 1 }}></Box>
+            {!isMobile && <Box sx={{ flex: 1 }}></Box>}
           </Box>
         </Box>
       </Box>

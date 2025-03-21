@@ -396,7 +396,7 @@ const Profile = () => {
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
-                  {/* <TextField
+                  <TextField
                     label={t("role")}
                     name="role"
                     value={formData.role}
@@ -404,11 +404,11 @@ const Profile = () => {
                     fullWidth
                     // size="small"
                     margin="dense"
-                    // disabled
+                    disabled
                     InputProps={{ style: { borderRadius: "8px" } }}
-                  /> */}
+                  />
                   {/* dropdown for Seller and Buyer role */}
-                  <FormControl sx={{ m: 1, minWidth: 120 }}>
+                  {/* <FormControl sx={{ m: 1, minWidth: 120 }}>
                     <InputLabel id="demo-simple-select-label">Role</InputLabel>
                     <Select
                       labelId="demo-simple-select-label"
@@ -421,7 +421,7 @@ const Profile = () => {
                       <MenuItem value={"Seller"}>Seller</MenuItem>
                       <MenuItem value={"Buyer"}>Buyer</MenuItem>
                     </Select>
-                  </FormControl>
+                  </FormControl> */}
                 </Box>
               </Box>
               <Box sx={{ mt: 2 }}>
@@ -565,306 +565,6 @@ const Profile = () => {
         </Paper>
       </Box>
     </Box>
-
-    // <Box
-    //   sx={{
-    //     display: "flex",
-    //     flexDirection: "row",
-    //     alignItems: "start",
-    //     justifyContent: "space-between",
-    //     margin: 10,
-    //     // backgroundImage: "url(background.jpg)"
-    //   }}
-    // >
-    //   <Box sx={{ margin: 10 }}>
-    //     <Box
-    //       sx={{
-    //         position: "fixed",
-    //         display: "flex",
-    //         flexDirection: "column",
-    //         alignItems: "center",
-    //         // marginTop: 5,
-    //         // justifyContent: "center",
-    //       }}
-    //     >
-    //   <Box>
-    //     <Paper
-    //       elevation={3}
-    //       sx={{
-    //         padding: "24px",
-    //         borderRadius: "12px",
-    //         width: "600px",
-    //       }}
-    //     >
-    //       <Typography
-    //         gutterBottom
-    //         sx={{
-    //           color: colors.primary_dark,
-    //           fontFamily: fonts.poppins,
-    //           fontWeight: 600,
-    //           fontSize: 30,
-    //           display: "flex",
-    //           alignItems: "center",
-    //           justifyContent: "center",
-    //           marginBottom: 4,
-    //         }}
-    //       >
-    //         {t("updateDetails")}
-    //       </Typography>
-
-    //       <Box
-    //         component="form"
-    //         onSubmit={handleFormSubmit}
-    //         sx={{ display: "flex", flexDirection: "column", gap: 4 }}
-    //       >
-    //         {/* Section 1: Personal Details */}
-    //         <Paper sx={{ padding: "14px", borderRadius: 5 }}>
-    //           <Typography
-    //             sx={{
-    //               fontWeight: 600,
-    //               mb: 2,
-    //               fontFamily: fonts.poppins,
-    //               fontSize: size.subtitle,
-    //             }}
-    //           >
-    //             Personal Details
-    //           </Typography>
-
-    //           <Box sx={{ display: "flex", gap: 4 }}>
-    //             {/* Left Column */}
-    //             <Box
-    //               sx={{
-    //                 flex: 1,
-    //                 display: "flex",
-    //                 flexDirection: "column",
-    //                 gap: 3,
-    //               }}
-    //             >
-    //               <TextField
-    //                 label={t("firstname")}
-    //                 name="firstName"
-    //                 value={formData.firstName}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-
-    //               <TextField
-    //                 label={t("phone")}
-    //                 name="phoneNumber"
-    //                 value={formData.phoneNumber}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-
-    //               <TextField
-    //                 label={t("age")}
-    //                 name="age"
-    //                 type="number"
-    //                 value={formData.age}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-    //             </Box>
-
-    //             {/* Right Column */}
-    //             <Box
-    //               sx={{
-    //                 flex: 1,
-    //                 display: "flex",
-    //                 flexDirection: "column",
-    //                 gap: 3,
-    //               }}
-    //             >
-    //               <TextField
-    //                 label={t("lastname")}
-    //                 name="lastName"
-    //                 value={formData.lastName}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-
-    //               <TextField
-    //                 label={t("email")}
-    //                 name="email"
-    //                 value={formData.email}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 disabled={!userDetails.phoneNumber}
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-
-    //               <TextField
-    //                 label={t("role")}
-    //                 name="role"
-    //                 value={formData.role}
-    //                 onChange={handleInputChange}
-    //                 fullWidth
-    //                 // size="small"
-    //                 margin="dense"
-    //                 disabled
-    //                 InputProps={{ style: { borderRadius: "8px" } }}
-    //               />
-    //             </Box>
-    //           </Box>
-
-    //           <Box sx={{ mt: 2 }}>
-    //             <Typography
-    //               component="legend"
-    //               sx={{ fontFamily: fonts.poppins, color: colors.text }}
-    //             >
-    //               {t("gender")}
-    //             </Typography>
-    //             <RadioGroup
-    //               row
-    //               name="gender"
-    //               value={formData.gender}
-    //               onChange={handleInputChange}
-    //             >
-    //               <FormControlLabel
-    //                 value="female"
-    //                 control={<Radio />}
-    //                 label={t("female")}
-    //                 sx={{ color: "gray" }}
-    //               />
-    //               <FormControlLabel
-    //                 value="male"
-    //                 control={<Radio />}
-    //                 label={t("male")}
-    //                 sx={{ color: "gray" }}
-    //               />
-    //             </RadioGroup>
-    //           </Box>
-    //         </Paper>
-
-    //         {/* Section 2: Address Details */}
-    //         <Paper sx={{ padding: "14px", borderRadius: 5 }}>
-    //           <Typography
-    //             sx={{
-    //               fontWeight: 600,
-    //               mb: 2,
-    //               fontFamily: fonts.poppins,
-    //               fontSize: size.subtitle,
-    //             }}
-    //           >
-    //             Address Details
-    //           </Typography>
-
-    //           <Box sx={{ display: "flex", gap: 4 }}>
-    //             {/* Left Column */}
-    //             <Box
-    //               sx={{
-    //                 flex: 1,
-    //                 display: "flex",
-    //                 flexDirection: "column",
-    //                 gap: 3,
-    //               }}
-    //             >
-    //               <CountrySelect
-    //                 onChange={(e) => {
-    //                   setCountryid(e.id);
-    //                   setFormData((prevData) => ({
-    //                     ...prevData,
-    //                     country: e.name,
-    //                   }));
-    //                 }}
-    //                 placeHolder={t("selectCountry")}
-    //                 region={region}
-    //                 defaultValue={{ id: 101, name: "India" }}
-    //                 style={{
-    //                   borderRadius: "4px",
-    //                   fontFamily: "Roboto, sans-serif",
-    //                 }}
-    //                 name="country"
-    //                 value={formData.country}
-    //                 disabled
-    //               />
-
-    //               <CitySelect
-    //                 countryid={countryid}
-    //                 stateid={stateid}
-    //                 onChange={(e) => {
-    //                   setFormData((prevData) => ({
-    //                     ...prevData,
-    //                     tahsil: e.name,
-    //                   }));
-    //                 }}
-    //                 placeHolder={t("selectTahsil")}
-    //                 style={{
-    //                   borderRadius: "4px",
-    //                   fontFamily: "Roboto, sans-serif",
-    //                 }}
-    //                 name="tahsil"
-    //                 value={formData.tahsil}
-    //               />
-    //             </Box>
-
-    //             {/* Right Column */}
-    //             <Box
-    //               sx={{
-    //                 flex: 1,
-    //                 display: "flex",
-    //                 flexDirection: "column",
-    //                 gap: 3,
-    //               }}
-    //             >
-    //               <StateSelect
-    //                 countryid={countryid}
-    //                 onChange={(e) => {
-    //                   setstateid(e.id);
-    //                   setFormData((prevData) => ({
-    //                     ...prevData,
-    //                     state: e.name,
-    //                   }));
-    //                 }}
-    //                 placeHolder={t("selectState")}
-    //                 style={{
-    //                   borderRadius: "4px",
-    //                   fontFamily: "Roboto, sans-serif",
-    //                 }}
-    //                 name="state"
-    //                 value={formData.state}
-    //               />
-    //             </Box>
-    //           </Box>
-    //         </Paper>
-
-    //         {/* Submit Button */}
-    //         <Box sx={{ display: "flex", justifyContent: "center" }}>
-    //           <Button
-    //             variant="contained"
-    //             type="submit"
-    //             sx={{
-    //               backgroundImage: colors.button,
-    //               marginTop: 4,
-    //               color: "white",
-    //               width: "80%",
-    //               maxWidth: "300px",
-    //               fontFamily: fonts.poppins,
-    //               borderRadius: 5,
-    //             }}
-    //             onClick={handleFormSubmit}
-    //           >
-    //             {t("submit")}
-    //           </Button>
-    //         </Box>
-    //       </Box>
-    //     </Paper>
-    //   </Box>
-    // </Box>
   );
 };
 

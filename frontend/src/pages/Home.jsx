@@ -501,10 +501,11 @@ const Home = ({
                               navButtonsAlwaysVisible
                               navButtonsProps={{
                                 style: {
-                                  backgroundColor: colors.background,
-                                  opacity: "30%",
+                                  backgroundColor: colors.background_light,
+                                  opacity: "50%",
                                   color: colors.primary_dark,
-                                  padding: 3,
+                                  padding: 5,
+                                  marginInline: 20,
                                 },
                               }}
                             >
@@ -603,6 +604,7 @@ const Home = ({
                                 : `${colors.text}90`,
                               color: "black",
                               fontFamily: fonts.poppins,
+                              borderRadius:2
                             }}
                           />
                         </Box>
@@ -942,6 +944,7 @@ const Home = ({
                   ? "repeat(2, 1fr)"
                   : "repeat(6, 1fr)",
                 alignItems: "center",
+                justifyContent: "center", // Ensures proper alignment
                 margin: isMobile ? 2 : 5,
                 gap: isMobile ? 3 : 4, // Adjust spacing
               }}
@@ -954,18 +957,28 @@ const Home = ({
                 { img: "traning.png", label: "Training & Education" },
                 { img: "harrow.png", label: "Equipment and Machinery" },
               ].map((service, index) => (
-                <Box key={index} sx={{ textAlign: "center" }}>
+                <Box
+                  key={index}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center", // Ensure everything is centered
+                    textAlign: "center",
+                  }}
+                >
                   <Box
                     sx={{
                       display: "flex",
                       justifyContent: "center",
+                      alignItems: "center",
+                      width: "100%", // Ensure images align properly
                       marginBottom: 2,
                     }}
                   >
                     <img
                       src={service.img}
-                      alt=""
-                      style={{ width: 80, height: 80 }}
+                      alt={service.label}
+                      style={{ width: 80, height: 80, objectFit: "contain" }} // Prevents distortion
                     />
                   </Box>
                   <Typography
@@ -1014,7 +1027,7 @@ const Home = ({
               sx={{
                 display: "grid",
                 gridTemplateColumns: isMobile
-                  ? "repeat(2, 1fr)"
+                  ? "repeat(1, 1fr)"
                   : "repeat(4, 1fr)",
                 alignItems: "center",
                 margin: isMobile ? 3 : 7,

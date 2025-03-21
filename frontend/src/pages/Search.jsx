@@ -26,6 +26,8 @@ import {
   Fade,
   DialogContent,
   Dialog,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import ContactPopup from "../components/ViewDetails";
 import { colors, fonts, size } from "../ColorFont/color";
@@ -47,6 +49,8 @@ import SignUp from "../auth/SignUp";
 
 const Search = ({ userData, keyword, setUserData }) => {
   const userId = userData?._id;
+  const theme = useTheme();
+const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [plots, setPlots] = useState([]);
   const [filterCategory, setFilterCategory] = useState([]);
@@ -554,233 +558,233 @@ const Search = ({ userData, keyword, setUserData }) => {
     );
   };
 
-  if (!pageData) {
-    return (
-      <>
-        <Box sx={{ margin: "14px" }}>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              margin: "14px",
-              gap: 2,
-              marginBottom: 5,
-            }}
-          >
-            <Box>
-              <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-            </Box>
+  // if (!pageData) {
+  //   return (
+  //     <>
+  //       <Box sx={{ margin: "14px" }}>
+  //         <Box
+  //           sx={{
+  //             display: "flex",
+  //             flexDirection: "row",
+  //             alignItems: "center",
+  //             margin: "14px",
+  //             gap: 2,
+  //             marginBottom: 5,
+  //           }}
+  //         >
+  //           <Box>
+  //             <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+  //           </Box>
 
-            <Box>
-              <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-            </Box>
+  //           <Box>
+  //             <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+  //           </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "row" }}>
-              <FormControl size="small" sx={{ width: 200 }}>
-                <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-              </FormControl>
-            </Box>
-            <Box>
-              <Button sx={{ borderRadius: 6 }}>
-                <Skeleton sx={{ width: 80, height: 40 }} />
-              </Button>
-            </Box>
-          </Box>
+  //           <Box sx={{ display: "flex", flexDirection: "row" }}>
+  //             <FormControl size="small" sx={{ width: 200 }}>
+  //               <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
+  //             </FormControl>
+  //           </Box>
+  //           <Box>
+  //             <Button sx={{ borderRadius: 6 }}>
+  //               <Skeleton sx={{ width: 80, height: 40 }} />
+  //             </Button>
+  //           </Box>
+  //         </Box>
 
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: 4,
-            }}
-          >
-            <Card
-              sx={{
-                width: 320,
-                borderRadius: 3,
-                background: colors.background,
-                boxShadow: 1,
-              }}
-            >
-              <Box>
-                <CardContent>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      marginTop: 2,
-                      gap: 1,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-                  </Box>
-                </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                  <Button>
-                    <Skeleton sx={{ width: 100, height: 50 }} />
-                  </Button>
-                </CardActions>
-              </Box>
-            </Card>
+  //         <Box
+  //           sx={{
+  //             display: "flex",
+  //             flexDirection: "row",
+  //             justifyContent: "center",
+  //             alignItems: "center",
+  //             gap: 4,
+  //           }}
+  //         >
+  //           <Card
+  //             sx={{
+  //               width: 320,
+  //               borderRadius: 3,
+  //               background: colors.background,
+  //               boxShadow: 1,
+  //             }}
+  //           >
+  //             <Box>
+  //               <CardContent>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     justifyContent: "space-between",
+  //                     marginBottom: 2,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     marginTop: 2,
+  //                     gap: 1,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+  //                 </Box>
+  //               </CardContent>
+  //               <CardActions
+  //                 disableSpacing
+  //                 sx={{
+  //                   fontWeight: 600,
+  //                   display: "flex",
+  //                   flexDirection: "row",
+  //                   justifyContent: "space-between",
+  //                   borderTop: "0.5px solid gray",
+  //                 }}
+  //               >
+  //                 <Skeleton sx={{ width: 200, height: 100 }} />
+  //                 <Button>
+  //                   <Skeleton sx={{ width: 100, height: 50 }} />
+  //                 </Button>
+  //               </CardActions>
+  //             </Box>
+  //           </Card>
 
-            <Card
-              sx={{
-                width: 320,
-                borderRadius: 3,
-                background: colors.background,
-                boxShadow: 1,
-              }}
-            >
-              <Box>
-                <CardContent>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      marginTop: 2,
-                      gap: 1,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-                  </Box>
-                </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                  <Button>
-                    <Skeleton sx={{ width: 100, height: 50 }} />
-                  </Button>
-                </CardActions>
-              </Box>
-            </Card>
+  //           <Card
+  //             sx={{
+  //               width: 320,
+  //               borderRadius: 3,
+  //               background: colors.background,
+  //               boxShadow: 1,
+  //             }}
+  //           >
+  //             <Box>
+  //               <CardContent>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     justifyContent: "space-between",
+  //                     marginBottom: 2,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     marginTop: 2,
+  //                     gap: 1,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+  //                 </Box>
+  //               </CardContent>
+  //               <CardActions
+  //                 disableSpacing
+  //                 sx={{
+  //                   fontWeight: 600,
+  //                   display: "flex",
+  //                   flexDirection: "row",
+  //                   justifyContent: "space-between",
+  //                   borderTop: "0.5px solid gray",
+  //                 }}
+  //               >
+  //                 <Skeleton sx={{ width: 200, height: 100 }} />
+  //                 <Button>
+  //                   <Skeleton sx={{ width: 100, height: 50 }} />
+  //                 </Button>
+  //               </CardActions>
+  //             </Box>
+  //           </Card>
 
-            <Card
-              sx={{
-                width: 320,
-                borderRadius: 3,
-                background: colors.background,
-                boxShadow: 1,
-              }}
-            >
-              <Box>
-                <CardContent>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      marginBottom: 2,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "row",
-                      alignItems: "center",
-                      marginTop: 2,
-                      gap: 1,
-                    }}
-                  >
-                    <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-                  </Box>
-                </CardContent>
-                <CardActions
-                  disableSpacing
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                    borderTop: "0.5px solid gray",
-                  }}
-                >
-                  <Skeleton sx={{ width: 200, height: 100 }} />
-                  <Button>
-                    <Skeleton sx={{ width: 100, height: 50 }} />
-                  </Button>
-                </CardActions>
-              </Box>
-            </Card>
-          </Box>
-        </Box>
-      </>
-    );
-  }
+  //           <Card
+  //             sx={{
+  //               width: 320,
+  //               borderRadius: 3,
+  //               background: colors.background,
+  //               boxShadow: 1,
+  //             }}
+  //           >
+  //             <Box>
+  //               <CardContent>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     justifyContent: "space-between",
+  //                     marginBottom: 2,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
+  //                 </Box>
+  //                 <Box
+  //                   sx={{
+  //                     display: "flex",
+  //                     flexDirection: "row",
+  //                     alignItems: "center",
+  //                     marginTop: 2,
+  //                     gap: 1,
+  //                   }}
+  //                 >
+  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
+  //                 </Box>
+  //               </CardContent>
+  //               <CardActions
+  //                 disableSpacing
+  //                 sx={{
+  //                   fontWeight: 600,
+  //                   display: "flex",
+  //                   flexDirection: "row",
+  //                   justifyContent: "space-between",
+  //                   borderTop: "0.5px solid gray",
+  //                 }}
+  //               >
+  //                 <Skeleton sx={{ width: 200, height: 100 }} />
+  //                 <Button>
+  //                   <Skeleton sx={{ width: 100, height: 50 }} />
+  //                 </Button>
+  //               </CardActions>
+  //             </Box>
+  //           </Card>
+  //         </Box>
+  //       </Box>
+  //     </>
+  //   );
+  // }
 
   return (
     <Box sx={{ background: colors.background3 }}>
@@ -1189,7 +1193,7 @@ const Search = ({ userData, keyword, setUserData }) => {
           </Grid>
         </Box>
       </Box>
-      {plots.length === 0 && (
+      {navigator.onLine && plots.length === 0 && (
         <Box
           sx={{
             display: "flex",
@@ -1239,41 +1243,94 @@ const Search = ({ userData, keyword, setUserData }) => {
           marginTop: 0,
         }}
       >
-        {plots.map((plot, index) => (
-          <Card
-            key={index}
-            sx={{
-              width: "30%",
-              borderRadius: "30px",
-              background: colors.background,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              border: "1px solid rgba(128, 128, 128, 0.5)", // Light gray with transparency
-            }}
-          >
-            <Box sx={{ position: "relative" }}>
-              {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
-                plot.photos.length > 1 ? (
-                  <Carousel
-                    autoPlay={false}
-                    indicators={false}
-                    navButtonsAlwaysVisible
-                    navButtonsProps={{
-                      style: {
-                        backgroundColor: colors.background_light,
-                        opacity: "50%",
-                        color: colors.primary_dark,
-                        padding: 5,
-                        marginInline: 20,
-                      },
-                    }}
-                  >
-                    {plot.photos.map((photo, idx) => (
+        {plots.length === 0
+          ? // Skeleton for 3 placeholder cards
+            Array.from({ length: 6 }).map((_, index) => (
+              <Card
+                key={index}
+                sx={{
+                  width: "30%",
+                  borderRadius: "30px",
+                  background: colors.background,
+                  border: "1px solid rgba(128, 128, 128, 0.5)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                {/* Skeleton for Image */}
+                <Skeleton
+                  variant="rectangular"
+                  width="100%"
+                  height={200}
+                  sx={{ borderRadius: "30px", margin: "14px" }}
+                />
+
+                {/* Skeleton for Content */}
+                <CardContent>
+                  <Skeleton variant="text" width="60%" height={30} />
+                  <Skeleton variant="text" width="40%" height={20} />
+                  <Skeleton variant="text" width="50%" height={20} />
+                  <Skeleton variant="text" width="70%" height={20} />
+                  <Skeleton
+                    variant="rectangular"
+                    width="100%"
+                    height={40}
+                    sx={{ borderRadius: 2, marginTop: 2 }}
+                  />
+                </CardContent>
+              </Card>
+            ))
+          : // Actual cards
+            plots.map((plot, index) => (
+              <Card
+                key={index}
+                sx={{
+                  width: "30%",
+                  borderRadius: "30px",
+                  background: colors.background,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  border: "1px solid rgba(128, 128, 128, 0.5)",
+                }}
+              >
+                <Box sx={{ position: "relative" }}>
+                  {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                    plot.photos.length > 1 ? (
+                      <Carousel
+                        autoPlay={false}
+                        indicators={false}
+                        navButtonsAlwaysVisible
+                        navButtonsProps={{
+                          style: {
+                            backgroundColor: colors.background_light,
+                            opacity: "50%",
+                            color: colors.primary_dark,
+                            padding: 5,
+                            marginInline: 20,
+                          },
+                        }}
+                      >
+                        {plot.photos.map((photo, idx) => (
+                          <img
+                            key={idx}
+                            src={`${url}/${photo}`}
+                            alt={`Plot ${index} - Image ${idx}`}
+                            style={{
+                              width: "100%",
+                              height: "200px",
+                              objectFit: "cover",
+                              borderRadius: "30px",
+                              padding: "16px",
+                            }}
+                          />
+                        ))}
+                      </Carousel>
+                    ) : (
                       <img
-                        key={idx}
-                        src={`${url}/${photo}`}
-                        alt={`Plot ${index} - Image ${idx}`}
+                        src={`${url}/${plot.photos[0]}`}
+                        alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
                           height: "200px",
@@ -1282,254 +1339,176 @@ const Search = ({ userData, keyword, setUserData }) => {
                           padding: "16px",
                         }}
                       />
-                    ))}
-                  </Carousel>
-                ) : (
-                  <img
-                    src={`${url}/${plot.photos[0]}`}
-                    alt={`Plot ${index} - Image`}
-                    style={{
-                      width: "100%",
-                      height: "200px",
-                      objectFit: "cover",
-                      borderRadius: "30px",
-                      padding: "16px",
-                    }}
-                  />
-                )
-              ) : (
-                <img
-                  src="default/default.png"
-                  alt="Default Placeholder"
-                  style={{
-                    width: "100%",
-                    height: "200px",
-                    objectFit: "cover",
-                    borderRadius: "30px",
-                    padding: "16px",
-                  }}
-                />
-              )}
-
-              {plot.sponsoredHoursRemaining > 0 && (
-                <Box
-                  sx={{
-                    position: "absolute",
-                    zIndex: 10,
-                    top: 85,
-                    left: -25, // Adjust left position for the corner
-                    background: "linear-gradient(to left,#FFD700,#FFD700)",
-                    fontFamily: fonts.poppins,
-                    color: "black",
-                    padding: "6px 42px",
-                    transform: "rotate(-45deg)", // Rotate for ribbon effect
-                    transformOrigin: "0 0",
-                    fontWeight: "bold",
-                    fontSize: "12px", // Adjust font size to fit within the ribbon
-                  }}
-                >
-                  SPONSORED
-                </Box>
-              )}
-
-              <Box
-                sx={{
-                  position: "absolute",
-                  zIndex: 10,
-                  top: 15,
-                  right: 15,
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  padding: 1,
-                }}
-              >
-                {isBuyer && (
-                  <Button
-                    onClick={() => handleWishlist(plot._id)}
-                    sx={{
-                      minWidth: 0,
-                      padding: 0.5,
-                      background: "white",
-                      borderRadius: 3,
-                      opacity: "90%",
-                    }}
-                  >
-                    {wishlist?.includes(plot._id) ? (
-                      <Favorite sx={{ color: "#C91A1A", fontSize: 25 }} /> // Red if plot is in wishlist
-                    ) : (
-                      <FavoriteBorder sx={{ color: "black", fontSize: 25 }} /> // Green if plot is not in wishlist
-                    )}
-                  </Button>
-                )}
-              </Box>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  paddingInline: "14px",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    color: colors.dark,
-                  }}
-                >
-                  {/* Posted at :{" "} */}
-                  {new Date(plot.createdAt).toLocaleString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </Typography>
-
-                {/* {isSeller ? (
-                <FormControlLabel
-                  control={
-                    <Android12Switch
-                      onChange={() =>
-                        handleActivePlot(plot._id, plot?.isAvailable)
-                      }
-                      checked={plot?.isAvailable}
+                    )
+                  ) : (
+                    <img
+                      src="default/default.png"
+                      alt="Default Placeholder"
+                      style={{
+                        width: "100%",
+                        height: "200px",
+                        objectFit: "cover",
+                        borderRadius: "30px",
+                        padding: "16px",
+                      }}
                     />
-                  }
-                  label={plot?.isAvailable ? "For Sale" : "Sold"}
-                  sx={{ color: "white", fontFamily: fonts.poppins }}
-                />
-              ) : (
-                <Chip
-                  size="small"
-                  label={plot?.isAvailable ? "For Sale" : "Sold"}
-                  sx={{
-                    background: plot?.isAvailable
-                      ? colors.primary
-                      : colors.sold,
-                    color: "black",
-                    fontFamily: fonts.poppins,
-                  }}
-                />
-              )} */}
-                <Chip
-                  size="small"
-                  label={plot?.isAvailable ? "For Sale" : "Sold"}
-                  sx={{
-                    background: plot?.isAvailable
-                      ? `${colors.primary_light}90`
-                      : `${colors.text}90`,
-                    color: colors.dark,
-                    fontFamily: fonts.poppins,
-                  }}
-                />
-              </Box>
+                  )}
 
-              <Box
-                sx={{ marginBottom: 2, marginTop: 2, paddingInline: "14px" }}
-              >
-                <Typography
-                  sx={{
-                    fontWeight: 500,
-                    fontFamily: fonts.poppins,
-                    fontSize: size.label,
-                    color: colors.dark,
-                  }}
-                >
-                  {plot.category.map((category, i) => {
-                    return (
-                      <>
-                        {category}
-                        {i < plot.category.length - 1 && ", "}{" "}
-                      </>
-                    );
-                  })}
-                </Typography>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <SubdirectoryArrowRight sx={{ color: colors.dark }} />
-                  <Typography
+                  {plot.sponsoredHoursRemaining > 0 && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        zIndex: 10,
+                        top: 85,
+                        left: -25,
+                        background: "linear-gradient(to left,#FFD700,#FFD700)",
+                        fontFamily: fonts.poppins,
+                        color: "black",
+                        padding: "6px 42px",
+                        transform: "rotate(-45deg)",
+                        transformOrigin: "0 0",
+                        fontWeight: "bold",
+                        fontSize: "12px",
+                      }}
+                    >
+                      SPONSORED
+                    </Box>
+                  )}
+
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
-                      fontWeight: 600,
-                      color: colors.primary_dark,
+                      position: "absolute",
+                      zIndex: 10,
+                      top: 15,
+                      right: 15,
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      padding: 1,
                     }}
                   >
-                    {plot.subCategory}
-                  </Typography>
-                </Box>
-              </Box>
+                    {isBuyer && (
+                      <Button
+                        onClick={() => handleWishlist(plot._id)}
+                        sx={{
+                          minWidth: 0,
+                          padding: 0.5,
+                          background: "white",
+                          borderRadius: 3,
+                          opacity: "90%",
+                        }}
+                      >
+                        {wishlist?.includes(plot._id) ? (
+                          <Favorite sx={{ color: "#C91A1A", fontSize: 25 }} />
+                        ) : (
+                          <FavoriteBorder
+                            sx={{ color: "black", fontSize: 25 }}
+                          />
+                        )}
+                      </Button>
+                    )}
+                  </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "baseline",
-                  gap: 1,
-                  paddingInline: "14px",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.text,
-                    fontWeight: 600,
-                    color: colors.dark,
-                  }}
-                >
-                  Address:
-                </Typography>
-
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    color: colors.dark,
-                  }}
-                >
-                  {plot.state || "Unknown State"},{" "}
-                  {plot.taluka || "Unknown Taluka"}
-                </Typography>
-              </Box>
-            </Box>
-
-            <Box>
-              <CardContent>
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: 2,
-                    gap: 1,
-                  }}
-                >
                   <Box
                     sx={{
                       display: "flex",
                       flexDirection: "row",
+                      justifyContent: "space-between",
                       alignItems: "center",
-                      gap: 1,
+                      paddingInline: "14px",
                     }}
                   >
                     <Typography
                       sx={{
-                        fontWeight: 600,
                         fontFamily: fonts.poppins,
-                        fontSize: size.text,
+                        fontSize: size.formLabel,
                         color: colors.dark,
                       }}
                     >
-                      Area:
+                      {new Date(plot.createdAt).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </Typography>
+
+                    <Chip
+                      size="small"
+                      label={plot?.isAvailable ? "For Sale" : "Sold"}
+                      sx={{
+                        background: plot?.isAvailable
+                          ? `${colors.primary_light}90`
+                          : `${colors.text}90`,
+                        color: colors.dark,
+                        fontFamily: fonts.poppins,
+                        borderRadius:2
+                      }}
+                    />
+                  </Box>
+
+                  <Box
+                    sx={{
+                      marginBottom: 2,
+                      marginTop: 2,
+                      paddingInline: "14px",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontWeight: 500,
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        color: colors.dark,
+                      }}
+                    >
+                      {plot.category.map((category, i) => {
+                        return (
+                          <>
+                            {category}
+                            {i < plot.category.length - 1 && ", "}{" "}
+                          </>
+                        );
+                      })}
+                    </Typography>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <SubdirectoryArrowRight sx={{ color: colors.dark }} />
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: size.subtitle,
+                          fontWeight: 600,
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        {plot.subCategory}
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "row",
+                      alignItems: "baseline",
+                      gap: 1,
+                      paddingInline: "14px",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.text,
+                        fontWeight: 600,
+                        color: colors.dark,
+                      }}
+                    >
+                      Address:
                     </Typography>
                     <Typography
                       sx={{
@@ -1538,266 +1517,264 @@ const Search = ({ userData, keyword, setUserData }) => {
                         color: colors.dark,
                       }}
                     >
-                      {plot.area || "N/A"} Ghuntas
-                    </Typography>
-                  </Box>
-
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        color: colors.primary_dark,
-                        fontWeight: 600,
-                        fontSize: size.title,
-                      }}
-                    >
-                      ₹{plot.amount || "N/A"}
+                      {plot.state || "Unknown State"},{" "}
+                      {plot.taluka || "Unknown Taluka"}
                     </Typography>
                   </Box>
                 </Box>
 
-                <Box
-                  sx={{
-                    fontWeight: 600,
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  {/* Conditional Rendering */}
-                  {/* {userData?.role == "Seller" ? (
-                  <>
-                    <Typography>{plot.contactNumber}</Typography>
-                    <Box>
-                      <Button onClick={() => handleEditPlot(plot)}>Edit</Button>
-                      <Modal
-                        open={openEditModal}
-                        onClose={handleCloseEditModal}
-                        aria-labelledby="modal-modal-title"
-                        aria-describedby="modal-modal-description"
-                        slots={{ backdrop: Backdrop }}
-                      >
-                        <Box
-                          sx={{
-                            position: "absolute",
-                            top: "50%",
-                            left: "50%",
-                            transform: "translate(-50%, -50%)",
-                            width: 400,
-                            bgcolor: "background.paper",
-                            border: "2px solid #000",
-                            boxShadow: 24,
-                            p: 4,
-                          }}
-                        >
-                          <EditPlot
-                            plot={editPlot}
-                            onClose={handleCloseEditModal}
-                            onUpdate={handleUpdatePlot}
-                          />
-                        </Box>
-                      </Modal>
-                    </Box>
-                  </>
-                ) : userData?.purchasedPlots?.includes(plot._id) ? (
-                  <Typography>
-                    {plot.contactNumber || "no phone number"}
-                  </Typography>
-                ) : (
-                  <Buttonsearch any non existing term then it shows Broken UI
-                    variant="contained"
-                    sx={{
-                      backgroundImage: colors.button,
-                      width: "100%",
-                      borderRadius: 5,
-                    }}
-                    onClick={() => handleGetContact(plot)}
-                  >
-                    Get Contact
-                  </Button>
-                )} */}
-                  {userData?.role == "Seller" ? (
-                    <Button
-                      variant="contained"
-                      sx={{
-                        backgroundImage: colors.button,
-                        width: "100%",
-                        borderRadius: 2,
-                        fontFamily: fonts.poppins,
-                        padding: "8px 20px",
-                        fontSize: size.formLabel,
-                        textTransform: "none", // Prevents uppercase text
-                      }}
-                    >
-                      <VisibilityOff sx={{ fontSize: size.label }} />
-                      you can't view the contact
-                    </Button>
-                  ) : userData?.purchasedPlots?.some(
-                      (purchasedPlot) => purchasedPlot.plotId === plot._id
-                    ) ? (
+                <Box>
+                  <CardContent>
                     <Box
                       sx={{
-                        width: "100%", // Makes it full width
                         display: "flex",
-                        justifyContent: "center", // Centers horizontally
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: 2,
+                        gap: 1,
                       }}
                     >
                       <Box
                         sx={{
-                          textAlign: "center",
-                          backgroundColor: colors.primary_light,
-                          borderRadius: 2,
                           display: "flex",
-                          justifyContent: "center",
+                          flexDirection: "row",
                           alignItems: "center",
                           gap: 1,
-                          padding: "8px 20px",
-                          width: "100%", // Ensures it takes full available width
-                          maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
-                          boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
                         }}
                       >
-                        <Call sx={{ color: "white" }} />
                         <Typography
-                          component="a"
-                          href={`tel:${plot.contactNumber}`}
                           sx={{
-                            fontFamily: fonts.poppins,
                             fontWeight: 600,
+                            fontFamily: fonts.poppins,
                             fontSize: size.text,
-                            color: "white",
-                            textDecoration: "none", // Removes underline
-                            cursor: "pointer", // Indicates it's clickable
+                            color: colors.dark,
                           }}
                         >
-                          {plot.contactNumber || "No phone number"}
+                          Area:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.formLabel,
+                            color: colors.dark,
+                          }}
+                        >
+                          {plot.area || "N/A"} Ghuntas
+                        </Typography>
+                      </Box>
+
+                      <Box>
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            color: colors.primary_dark,
+                            fontWeight: 600,
+                            fontSize: size.title,
+                          }}
+                        >
+                          ₹{plot.amount || "N/A"}
                         </Typography>
                       </Box>
                     </Box>
-                  ) : plot?.isAvailable ? (
-                    <Button
-                      variant="contained"
-                      sx={{
-                        backgroundImage: colors.button,
-                        width: "100%",
-                        borderRadius: 2,
-                        fontFamily: fonts.poppins,
-                        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
-                        padding: "8px 20px",
-                        fontSize: size.formLabel,
-                        textTransform: "none",
-                        color: colors.light,
-                      }}
-                      onClick={() => handleGetContact(plot)}
-                    >
-                      <GetApp sx={{ fontSize: size.label }} />
-                      Get Contact
-                    </Button>
-                  ) : (
+
                     <Box
                       sx={{
-                        width: "100%",
+                        fontWeight: 600,
                         display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        margin: "0 auto", // Centers the box
+                        flexDirection: "row",
+                        justifyContent: "space-between",
                       }}
                     >
-                      <Box
-                        sx={{
-                          display: "inline-block",
-                          width: "100%", // Takes full width of parent (80% of the screen)
-                          textAlign: "center",
-                          padding: "8px 20px",
-                          backgroundColor: "#D32F2F", // Red for urgency
-                          color: "white",
-                          fontWeight: "bold",
-                          fontSize: "16px",
-                          textTransform: "uppercase",
-                          // border: "3px solid white",
-                          borderRadius: 2,
-                          // transform: "rotate(-10deg)", // Stamp effect
-                          boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Realistic depth
-                          fontFamily: fonts.poppins,
-                          textTransform: "none",
-                        }}
-                      >
-                        SOLD
-                      </Box>
+                      {userData?.role === "Seller" ? (
+                        <Button
+                          variant="contained"
+                          sx={{
+                            backgroundImage: colors.button,
+                            width: "100%",
+                            borderRadius: 2,
+                            fontFamily: fonts.poppins,
+                            padding: "8px 20px",
+                            fontSize: size.formLabel,
+                            textTransform: "none",
+                          }}
+                        >
+                          <VisibilityOff sx={{ fontSize: size.label }} />
+                          You can't view the contact
+                        </Button>
+                      ) : userData?.purchasedPlots?.some(
+                          (purchasedPlot) => purchasedPlot.plotId === plot._id
+                        ) ? (
+                        <Box
+                          sx={{
+                            width: "100%",
+                            display: "flex",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              textAlign: "center",
+                              backgroundColor: colors.primary_light,
+                              borderRadius: 2,
+                              display: "flex",
+                              justifyContent: "center",
+                              alignItems: "center",
+                              gap: 1,
+                              padding: "8px 20px",
+                              width: "100%",
+                              maxWidth: "500px",
+                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                            }}
+                          >
+                            <Call sx={{ color: "white" }} />
+                            <Typography
+                              component="a"
+                              href={`tel:${plot.contactNumber}`}
+                              sx={{
+                                fontFamily: fonts.poppins,
+                                fontWeight: 600,
+                                fontSize: size.text,
+                                color: "white",
+                                textDecoration: "none",
+                                cursor: "pointer",
+                              }}
+                            >
+                              {plot.contactNumber || "No phone number"}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      ) : plot?.isAvailable ? (
+                        <Button
+                          variant="contained"
+                          sx={{
+                            backgroundImage: colors.button,
+                            width: "100%",
+                            borderRadius: 2,
+                            fontFamily: fonts.poppins,
+                            padding: "8px 20px",
+                            fontSize: size.formLabel,
+                            textTransform: "none",
+                          }}
+                          onClick={() => handleGetContact(plot)}
+                        >
+                          <GetApp sx={{ fontSize: size.label }} />
+                          Get Contact
+                        </Button>
+                      ) : (
+                        <Box
+                          sx={{
+                            width: "100%",
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            margin: "0 auto",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              display: "inline-block",
+                              width: "100%",
+                              textAlign: "center",
+                              padding: "8px 20px",
+                              backgroundColor: "#D32F2F",
+                              color: "white",
+                              fontWeight: "bold",
+                              fontSize: "16px",
+                              textTransform: "uppercase",
+                              borderRadius: 2,
+                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                              fontFamily: fonts.poppins,
+                              textTransform: "none",
+                            }}
+                          >
+                            SOLD
+                          </Box>
+                        </Box>
+                      )}
                     </Box>
-                  )}
+                  </CardContent>
                 </Box>
-              </CardContent>
-            </Box>
-          </Card>
-        ))}
-        <Dialog
-          open={openLogin}
-          onClose={handleCloseLogin}
-          fullWidth
-          maxWidth={false}
-          PaperProps={{
-            sx: {
-              width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
-              maxWidth: "600px", // Limits width on larger screens
-              height: "auto", // Auto height adjustment
-              maxHeight: "90vh", // Prevent overflow on tall screens
-              margin: "auto",
-              overflow: "auto", // Enables scroll if content overflows
-              borderRadius: 5,
-            },
-          }}
-        >
-          {/* Close Icon Button */}
-          <IconButton
-            aria-label="close"
-            onClick={handleCloseLogin} // Close the dialog on click
-            sx={{
-              position: "absolute", // Position the button absolutely
-              right: 10, // Distance from the right edge
-              top: 10, // Distance from the top edge
-              zIndex: 1, // Ensure it's above other content
-              color: "gray", // Customize the icon color
-              "&:hover": {
-                backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
-              },
-            }}
-          >
-            <Close />
-          </IconButton>
+              </Card>
+            ))}
+       <Dialog
+  open={openLogin}
+  onClose={handleCloseLogin}
+  fullWidth
+  maxWidth="md"
+  PaperProps={{
+    sx: {
+      width: isMobile ? "90%" : "50%", // Adjust width based on screen size
+      maxWidth: isMobile ? "100%" : "600px", // Ensure a maximum width
+      height: "auto",
+      maxHeight: "90vh",
+      margin: "auto",
+      overflow: "auto",
+      borderRadius: isMobile ? 3 : 5, // Slightly smaller border radius on mobile
+      padding: isMobile ? 2 : 4, // Adjust padding for spacing
+    },
+  }}
+>
+  {/* Close Icon Button */}
+  <IconButton
+    aria-label="close"
+    onClick={handleCloseLogin}
+    sx={{
+      position: "absolute",
+      right: isMobile ? 5 : 10,
+      top: isMobile ? 5 : 10,
+      zIndex: 1,
+      color: "gray",
+      "&:hover": {
+        backgroundColor: "rgba(0, 0, 0, 0.04)",
+      },
+    }}
+  >
+    <Close />
+  </IconButton>
 
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: 5,
-            }}
-          >
-            <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: 600,
-                fontSize: 30,
-                color: colors.primary_dark,
-              }}
-            >
-              Welcome to KrushiSetu
-            </Typography>
-            <Typography
-              sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
-            >
-              Bridge Between Farmers and Exporter
-            </Typography>
-          </Box>
+  {/* Logo and Welcome Message */}
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: isMobile ? 3 : 5,
+    }}
+  >
+    <img
+      src="KrushiSetu.png"
+      alt="logo"
+      style={{ width: isMobile ? 150 : 200 }} // Scale image size for mobile
+    />
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontWeight: 600,
+        fontSize: isMobile ? 24 : 30,
+        color: colors.primary_dark,
+        textAlign: "center", // Center align for better mobile UI
+      }}
+    >
+      Welcome to KrushiSetu
+    </Typography>
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontSize: isMobile ? 14 : size.subtitle,
+        textAlign: "center",
+      }}
+    >
+      Bridge Between Farmers and Exporters
+    </Typography>
+  </Box>
 
-          <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
-            <SignUp onClose={handleCloseLogin} />{" "}
-            {/* Render Signup inside popup */}
-          </DialogContent>
-        </Dialog>
+  {/* Signup Form */}
+  <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh", padding: isMobile ? 2 : 3 }}>
+    <SignUp onClose={handleCloseLogin} />
+  </DialogContent>
+</Dialog>;
 
         <ContactPopup
           open={openPopup}
