@@ -309,7 +309,9 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
 // api for purchasedPlots
 app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
-
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    return res.status(400).json({ message: "Invalid user ID" });
+  }
   try {
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
