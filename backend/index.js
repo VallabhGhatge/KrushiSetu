@@ -165,6 +165,10 @@ const userSchema = new mongoose.Schema({
   freePlan: { type: mongoose.Schema.Types.ObjectId, ref: "FreePlan" },
   theme: { type: String, default: "classic" },
   fontTheme: { type: String, default: "classic" },
+  profilePicture: {
+    type: String,
+    // default: "default.png",
+  },
 });
 
 const User = mongoose.model("User", userSchema);
@@ -921,6 +925,33 @@ app.put("/api/users/update-profile/:id", async (req, res) => {
     res.status(500).json({ message: "Error updating user profile", error });
   }
 });
+// Update profile picture API
+app.put(
+  "/api/users/:id/profile-picture",
+  upload.single("profilePicture"),
+  async (req, res) => {
+    const { id } = req.params;
+
+    try {
+      const user = await User.findById(id);
+      if (!user) {
+        return res.status(404).json({ message: "User   not found" });
+      }
+
+      user.profilePicture = req.file.path;
+      await user.save();
+
+      res
+        .status(200)
+        .json({ message: "Profile picture updated successfully", user });
+    } catch (error) {
+      console.error(error);
+      res
+        .status(500)
+        .json({ message: "Error updating profile picture", error });
+    }
+  }
+);
 
 // API to get user details by userId
 app.get("/api/users/get-user-by-id/:id", async (req, res) => {
@@ -1018,7 +1049,7 @@ app.get("/api/users/seller", async (req, res) => {
     res.status(200).json(sellers);
   } catch (error) {
     console.error("Error fetching sellers:", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1029,7 +1060,7 @@ app.get("/api/users/buyer", async (req, res) => {
     res.status(200).json(buyers);
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1242,7 +1273,7 @@ app.post("/api/buy-plan", async (req, res) => {
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // Seller Plan Schema
@@ -1325,7 +1356,7 @@ app.post("/api/buy-seller-plan", async (req, res) => {
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1336,7 +1367,7 @@ app.get("/api/get-seller-plans", async (req, res) => {
     const plans = await PlansSeller.find().sort("discountedPrice");
     res.status(200).json(plans);
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1363,7 +1394,7 @@ app.put("/api/update-seller-plans/:id", async (req, res) => {
       return res.status(404).json({ message: "Plan not found" });
     res.status(200).json(updatedPlan);
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1375,7 +1406,7 @@ app.delete("/api/delete-seller-plans/:id", async (req, res) => {
       return res.status(404).json({ message: "Plan not found" });
     res.status(200).json({ message: "Plan deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1407,7 +1438,7 @@ app.get("/api/users/:userId/plan-purchase-history", async (req, res) => {
     res.status(200).json({ planPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // schema for storing purchase date
@@ -1437,7 +1468,7 @@ app.get("/api/users/:userId/buyer-plan-purchase-history", async (req, res) => {
     res.status(200).json({ buyerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // API endpoint to fetch seller plan purchase history for a user
@@ -1467,7 +1498,7 @@ app.get("/api/users/:userId/seller-plan-purchase-history", async (req, res) => {
     res.status(200).json({ sellerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1493,7 +1524,7 @@ app.get("/api/users/:userId/purchased-plans", async (req, res) => {
     res.status(200).json({ purchasedPlans });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1620,7 +1651,7 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
     res.status(200).json({ message: "Sponsored hours assigned successfully" });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1698,7 +1729,7 @@ app.get("/api/get-sponsor-hours", async (req, res) => {
     res.status(200).json({ sponsoredHoursRemaining });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1735,7 +1766,7 @@ app.get("/api/users/:userId/purchased-seller-plans", async (req, res) => {
     res.status(200).json({ purchasedSellerPlans });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1978,7 +2009,7 @@ app.post("/verify-payment", (req, res) => {
     console.error("Error verifying payment:", error);
     res.status(500).json({
       success: false,
-      message: "Internal Server Error",
+      message: error,
       error: error.message,
     });
   }
