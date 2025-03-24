@@ -9,6 +9,7 @@ import {
   Modal,
   Snackbar,
   Alert,
+  Pagination,
 } from "@mui/material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { useParams } from "react-router-dom";
@@ -30,6 +31,8 @@ import ContactPopup from "../components/ViewDetails";
 const Wishlist = ({ userData, setUserData, role }) => {
   console.log("user data for wishlist", userData);
   const userId = userData?._id;
+  const [pageData, setPageData] = useState(null);
+
   const [wishlistPlots, setWishlistPlots] = useState({});
   const [plots, setPlots] = useState([]);
   const [openEditModal, setOpenEditModal] = useState(false);
@@ -44,7 +47,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
   const [toastMessage, setToastMessage] = useState("");
   const [isContactPopClose, setIsContactPopClose] = useState(false);
   const [purchasedPlots, setPurchasedPlots] = useState(null);
-  const [page, setPage] = useState("");
+  const [page, setPage] = useState(1);
   const [sortby, setSortby] = useState("");
   const [isChange, setIsChange] = useState(false);
 
@@ -53,17 +56,18 @@ const Wishlist = ({ userData, setUserData, role }) => {
   useEffect(() => {
     console.log("Before", userId);
     if (userId) {
-      fetch(`${url}/api/wishlist/${userId}`)
+      fetch(`${url}/api/wishlist/${userId}?page=${page}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("Wishlist data:", data);
           console.log("Data type:", typeof data);
           console.log("Data keys:", Object.keys(data));
           setWishlistPlots(data);
+          setPageData(data);
         })
         .catch((error) => console.error("Error fetching wishlist:", error));
     }
-  }, [userId, isModalClosed, openPopup]);
+  }, [userId, isModalClosed, openPopup, page]);
 
   useEffect(() => {
     console.log("Wishlist plots state:", wishlistPlots);
@@ -160,7 +164,9 @@ const Wishlist = ({ userData, setUserData, role }) => {
   useEffect(() => {
     fetch(`${url}/api/plots?disabled=false`)
       .then((response) => response.json())
-      .then((data) => setPlots(data.paginatedPlots))
+      .then((data) => {
+        setPlots(data.paginatedPlots);
+      })
       .catch((error) => console.error(error));
   }, [userData]);
 
@@ -181,7 +187,11 @@ const Wishlist = ({ userData, setUserData, role }) => {
         );
     }
   };
+  const handleChange = (event, value) => {
+    setPage(value);
 
+    // console.log("Page changed", value);
+  };
   return (
     <Box sx={{ margin: "14px" }}>
       <Typography
@@ -597,6 +607,25 @@ const Wishlist = ({ userData, setUserData, role }) => {
               setSelectedPlot(null);
             }}
             contactNumber={selectedPlot?.contactNumber}
+          />
+        </Box>
+      )}
+      {pageData?.pageCount > 1 && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            margin: 4,
+          }}
+        >
+          <Pagination
+            count={pageData?.pageCount}
+            variant="outlined"
+            shape="rounded"
+            onChange={handleChange}
+            page={page}
           />
         </Box>
       )}
