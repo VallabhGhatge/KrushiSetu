@@ -1278,7 +1278,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     sx={{
                       width: "30%",
                       borderRadius: "30px",
-                      background: colors.background,
+                      background: colors.background3,
                       border: "1px solid rgba(128, 128, 128, 0.5)",
                       display: "flex",
                       flexDirection: "column",
@@ -1992,54 +1992,74 @@ const ListPlots = ({ userData, setUserData }) => {
                 top: "50%",
                 left: "50%",
                 transform: "translate(-50%, -50%)",
-                width: "60%",
-                background: colors.background3,
-                border: "2px solid #000",
-                boxShadow: 5,
-                p: "14px",
+                width: "80%", // Reduced from 60%
+                maxWidth: 800, // Reduced from 800
+                backgroundColor: colors.background3,
+                border: "1px solid #e0e0e0",
+                borderRadius: "12px",
+                p: 2, // Reduced padding from p:3
+                outline: "none",
               }}
             >
+              {/* Compact Header with timestamps */}
               <Box
                 sx={{
                   display: "flex",
-                  flexDirection: "row",
+                  flexDirection: { xs: "column", sm: "row" },
                   justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 2,
+                  alignItems: { xs: "flex-start", sm: "center" },
+                  gap: 0.5, // Reduced gap
+                  marginBottom: 2, // Reduced from 3
+                  paddingBottom: 1, // Reduced from 2
+                  borderBottom: "1px solid #f0f0f0",
                 }}
               >
-                <Typography sx={{ fontFamily: fonts.poppins }}>
-                  Created At :{" "}
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: "0.8125rem", // Slightly smaller (13px)
+                    color: "#555",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  <strong>Created:</strong>{" "}
                   {new Date(plots.createdAt).toLocaleString("en-US", {
                     year: "numeric",
-                    month: "long",
+                    month: "short",
                     day: "numeric",
-                    hour: "numeric",
-                    minute: "numeric",
-                    hour12: true,
+                    hour: "2-digit",
+                    minute: "2-digit",
                   })}
                 </Typography>
-                <Typography sx={{ fontFamily: fonts.poppins }}>
-                  Updated At :
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: "0.8125rem", // Slightly smaller (13px)
+                    color: "#555",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  <strong>Updated:</strong>{" "}
                   {new Date(plots.updatedAt).toLocaleString("en-US", {
                     year: "numeric",
-                    month: "long",
+                    month: "short",
                     day: "numeric",
-                    hour: "numeric",
-                    minute: "numeric",
-                    hour12: true,
+                    hour: "2-digit",
+                    minute: "2-digit",
                   })}
                 </Typography>
               </Box>
 
-              <EditPlot
-                plot={editPlot}
-                onClose={handleCloseEditModal}
-                onUpdate={handleUpdatePlot}
-              />
+              {/* Edit Plot Component - Make sure EditPlot component also has compact styling */}
+              <Box sx={{ maxHeight: "60vh", overflowY: "auto" }}>
+                <EditPlot
+                  plot={editPlot}
+                  onClose={handleCloseEditModal}
+                  onUpdate={handleUpdatePlot}
+                />
+              </Box>
             </Box>
           </Modal>
-
           {pageData?.pageCount > 1 && (
             <Box
               sx={{

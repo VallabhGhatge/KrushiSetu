@@ -4,7 +4,7 @@ import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
-import { SubdirectoryArrowRight } from "@mui/icons-material";
+import { Call, SubdirectoryArrowRight } from "@mui/icons-material";
 
 const ViewedPlots = ({ userData }) => {
   console.log("user data for purchasedPlots", userData);
@@ -76,8 +76,11 @@ const ViewedPlots = ({ userData }) => {
               sx={{
                 width: "30%",
                 borderRadius: "30px",
-                background: colors.background,
-                boxShadow: 10,
+                background: colors.background3,
+                border: "1px solid rgba(128, 128, 128, 0.5)",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
               }}
             >
               <Box sx={{ position: "relative" }}>
@@ -89,9 +92,11 @@ const ViewedPlots = ({ userData }) => {
                       navButtonsAlwaysVisible
                       navButtonsProps={{
                         style: {
-                          backgroundColor: colors.background,
-                          opacity: "30%",
+                          backgroundColor: colors.background_light,
+                          opacity: "50%",
                           color: colors.primary_dark,
+                          padding: 5,
+                          marginInline: 20,
                         },
                       }}
                     >
@@ -170,10 +175,10 @@ const ViewedPlots = ({ userData }) => {
                     })}
                   </Typography>
                 </Box>
-              </Box>
 
-              <CardContent>
-                <Box sx={{ marginBottom: "14px" }}>
+                <Box
+                  sx={{ marginBottom: 2, paddingInline: "14px", marginTop: 2 }}
+                >
                   <Typography
                     sx={{
                       fontWeight: 500,
@@ -217,6 +222,7 @@ const ViewedPlots = ({ userData }) => {
                     flexDirection: "row",
                     alignItems: "baseline",
                     gap: 1,
+                    paddingInline: "14px",
                   }}
                 >
                   <Typography
@@ -238,14 +244,16 @@ const ViewedPlots = ({ userData }) => {
                     {plot.taluka || "Unknown Taluka"}
                   </Typography>
                 </Box>
+              </Box>
 
+              <CardContent>
                 <Box
                   sx={{
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "baseline",
                     justifyContent: "space-between",
-                    marginTop: 2,
+                    marginBottom: 1,
                     gap: 1,
                   }}
                 >
@@ -287,34 +295,51 @@ const ViewedPlots = ({ userData }) => {
                     ₹{plot.amount || "N/A"}
                   </Typography>
                 </Box>
-              </CardContent>
 
-              <Box sx={{ padding: "14px" }}>
                 <Box
                   sx={{
-                    textAlign: "center",
-                    backgroundColor: "green",
-                    borderRadius: 10,
+                    width: "100%",
                     display: "flex",
                     justifyContent: "center",
-                    alignItems: "center",
-                    padding: "6px 16px",
-                    width: "100%", // Ensures it takes full available width
-                    maxWidth: "500px", // Optional: Prevents it from being too wide on large screens
                   }}
                 >
-                  <Typography
+                  <Box
                     sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.text,
-                      fontWeight: 600,
-                      color: "white",
+                      textAlign: "center",
+                      backgroundColor: colors.primary_light,
+                      borderRadius: 2,
+                      display: "flex",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      gap: 1,
+                      padding: "8px 20px",
+                      width: "100%",
+                      maxWidth: "500px",
+                      boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
                     }}
                   >
-                    {plot.contactNumber}
-                  </Typography>
+                    <Call
+                      sx={{
+                        color: "white",
+                        fontSize: size.label,
+                      }}
+                    />
+                    <Typography
+                      component="a"
+                      href={`tel:${plot.contactNumber}`}
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontWeight: 600,
+                        color: "white",
+                        textDecoration: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {plot.contactNumber || "No phone number"}
+                    </Typography>
+                  </Box>
                 </Box>
-              </Box>
+              </CardContent>
             </Card>
           ))}
         </Box>
