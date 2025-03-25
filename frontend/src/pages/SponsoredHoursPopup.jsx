@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  IconButton,
 } from "@mui/material";
 import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -19,6 +20,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { colors, fonts, size } from "../ColorFont/color";
+import { Close } from "@mui/icons-material";
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
   const [startDate, setStartDate] = useState(new Date());
@@ -75,70 +77,98 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog
+    open={open}
+    onClose={onClose}
+    maxWidth="sm"
+    fullWidth
+    PaperProps={{
+      sx: { borderRadius: 4 }, // Adjust the value for desired roundness
+    }}
+  >
+    <DialogTitle sx={{ padding: "14px", position: "relative" }}>
       <Typography
         sx={{
           fontWeight: 600,
           fontFamily: fonts.poppins,
           fontSize: size.title,
           color: colors.primary_dark,
-          padding: "14px",
         }}
       >
         Sponsor Hours
       </Typography>
-      <DialogContent dividers sx={{ padding: "14px" }}>
-        <form onSubmit={handleSubmit}>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Hours"
-                type="number"
-                value={hours}
-                onChange={(event) => setHours(event.target.value)}
-                variant="outlined"
-              />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <DatePicker
-                  label="Select Date"
-                  value={date}
-                  onChange={(newDate) => setDate(newDate)}
-                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
-                  slotProps={{ textField: { fullWidth: true } }}
-                />
-              </LocalizationProvider>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <TimePicker
-                  label="Select Time"
-                  value={time}
-                  onChange={(newTime) => setTime(newTime)}
-                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
-                  slotProps={{ textField: { fullWidth: true } }}
-                />
-              </LocalizationProvider>
-            </Grid>
-            {error && (
-              <Grid item xs={12}>
-                <Typography color="error">{error}</Typography>
-              </Grid>
-            )}
+      <IconButton
+        onClick={onClose}
+        sx={{
+          position: "absolute",
+          right: 8,
+          top: 8,
+          color: (theme) => theme.palette.grey[500],
+        }}
+      >
+        <Close />
+      </IconButton>
+    </DialogTitle>
+    <DialogContent dividers sx={{ padding: "14px" }}>
+      <form onSubmit={handleSubmit}>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              label="Hours"
+              type="number"
+              value={hours}
+              onChange={(event) => setHours(event.target.value)}
+              variant="outlined"
+            />
           </Grid>
-        </form>
-      </DialogContent>
-      <DialogActions sx={{ padding: "16px" }}>
-        <Button onClick={onClose} color="secondary">
-          Cancel
-        </Button>
-        <Button variant="contained" onClick={handleSubmit} color="primary">
-          Submit
-        </Button>
-      </DialogActions>
-    </Dialog>
+          <Grid item xs={12} sm={6}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                label="Select Date"
+                value={date}
+                onChange={(newDate) => setDate(newDate)}
+                PopperProps={{ disablePortal: true }}
+                slotProps={{ textField: { fullWidth: true } }}
+              />
+            </LocalizationProvider>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <TimePicker
+                label="Select Time"
+                value={time}
+                onChange={(newTime) => setTime(newTime)}
+                PopperProps={{ disablePortal: true }}
+                slotProps={{ textField: { fullWidth: true } }}
+              />
+            </LocalizationProvider>
+          </Grid>
+          {error && (
+            <Grid item xs={12}>
+              <Typography color="error">{error}</Typography>
+            </Grid>
+          )}
+        </Grid>
+      </form>
+    </DialogContent>
+    <DialogActions sx={{ padding: "16px" }}>
+      <Button
+        variant="contained"
+        onClick={handleSubmit}
+        sx={{
+          fontFamily: fonts.poppins,
+          backgroundImage: colors.button,
+          padding: "8px 20px",
+          borderRadius: 2,
+          textTransform: "none",
+        }}
+      >
+        Submit
+      </Button>
+    </DialogActions>
+  </Dialog>
+  
   );
 };
 
