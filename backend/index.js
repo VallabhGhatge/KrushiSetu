@@ -217,7 +217,7 @@ app.get("/api/wishlist/count/:userId", async (req, res) => {
 app.get("/api/wishlist/:userId", async (req, res) => {
   const { userId } = req.params;
   const { page = 1, sortby } = req.query;
-  const limit = 9;
+  const limit = 6;
   const intPage = parseInt(page) || 1;
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
@@ -249,7 +249,9 @@ app.get("/api/wishlist/:userId", async (req, res) => {
       .skip(startIndex) // Pagination
       .limit(limit);
 
-    const totalPlot = await Plot.countDocuments(query);
+    // const totalPlot = await Plot.countDocuments(query);
+    const totalPlot = user.wishlist.length;
+    console.log(totalPlot);
 
     // Response structure
     const result = {
@@ -258,7 +260,6 @@ app.get("/api/wishlist/:userId", async (req, res) => {
       pageCount: Math.ceil(totalPlot / limit),
       paginatedPlots: plots,
     };
-
     if (endIndex < totalPlot) {
       result.next = { page: intPage + 1 };
     }
@@ -267,6 +268,7 @@ app.get("/api/wishlist/:userId", async (req, res) => {
     }
 
     res.status(200).json(result);
+    console.log(result);
   } catch (error) {
     res.status(500).json({ message: "Error fetching wishlist", error });
   }
@@ -313,10 +315,16 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
 // api for purchasedPlots
 app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
+  const { page = 1 } = req.query;
+  const limit = 6;
+  const intPage = parseInt(page) || 1;
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     return res.status(400).json({ message: "Invalid user ID" });
   }
   try {
+    // Find user and populate purchased plots
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
       select:
@@ -324,25 +332,21 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
     });
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User   not found" });
     }
 
-    const purchasedPlots = user.purchasedPlots.map((entry) => ({
-      ...entry.plotId._doc,
-      purchaseDate: entry.purchaseDate,
-    }));
-
     // Separate plots with sponsored hours remaining from the rest
-    const sponsoredPlots = purchasedPlots.filter(
-      (plot) => plot.sponsoredHoursRemaining > 0
+    const sponsoredPlots = user.purchasedPlots.filter(
+      (plot) => plot.plotId.sponsoredHoursRemaining > 0
     );
-    const nonSponsoredPlots = purchasedPlots.filter(
-      (plot) => plot.sponsoredHoursRemaining === 0
+    const nonSponsoredPlots = user.purchasedPlots.filter(
+      (plot) => plot.plotId.sponsoredHoursRemaining === 0
     );
 
     // Sort sponsored plots by sponsored hours remaining in descending order
     sponsoredPlots.sort(
-      (a, b) => b.sponsoredHoursRemaining - a.sponsoredHoursRemaining
+      (a, b) =>
+        b.plotId.sponsoredHoursRemaining - a.plotId.sponsoredHoursRemaining
     );
 
     // Sort non-sponsored plots by purchase date in descending order
@@ -351,15 +355,36 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
     );
 
     // Combine sponsored and non-sponsored plots
-    const result = [...sponsoredPlots, ...nonSponsoredPlots];
+    const resultPlots = [...sponsoredPlots, ...nonSponsoredPlots];
 
-    res.status(200).json({ purchasedPlots: result });
+    // Paginate the plots
+    const paginatedPlots = resultPlots.slice(startIndex, endIndex);
+
+    // Response structure
+    const result = {
+      totalPlot: resultPlots.length,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(resultPlots.length / limit),
+      paginatedPlots: paginatedPlots.map((entry) => ({
+        ...entry.plotId._doc,
+        purchaseDate: entry.purchaseDate,
+      })),
+    };
+
+    if (endIndex < resultPlots.length) {
+      result.next = { page: intPage + 1 };
+    }
+
+    if (startIndex > 0) {
+      result.prev = { page: intPage - 1 };
+    }
+
+    res.status(200).json(result);
   } catch (error) {
     console.error("Error fetching purchasedPlots:", error);
     res.status(500).json({ message: "Error fetching purchasedPlots", error });
   }
 });
-
 // api to display purchased plans purchasedPlans
 const purchasedBySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },

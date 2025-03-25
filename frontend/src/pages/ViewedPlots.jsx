@@ -23,17 +23,18 @@ const ViewedPlots = ({ userData }) => {
 
   useEffect(() => {
     if (userId) {
-      fetch(`${url}/api/purchasedPlots/${userId}`)
+      fetch(`${url}/api/purchasedPlots/${userId}?page=${page}`)
         .then((response) => response.json())
         .then((data) => {
           console.log("purchasedPlots data:", data);
-          setWishlistPlots(data.purchasedPlots || []);
+          setWishlistPlots(data.paginatedPlots || []);
+          setPageData(data);
         })
         .catch((error) =>
           console.error("Error fetching purchasedPlots:", error)
         );
     }
-  }, [userId]);
+  }, [userId, page]);
 
   return (
     <Box sx={{ margin: "14px" }}>
@@ -318,23 +319,25 @@ const ViewedPlots = ({ userData }) => {
           ))}
         </Box>
       )}
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "center",
-          alignItems: "center",
-          margin: 4,
-        }}
-      >
-        <Pagination
-          count={pageData?.pageCount}
-          variant="outlined"
-          shape="rounded"
-          onChange={handleChange}
-          page={page}
-        />
-      </Box>
+      {pageData && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "center",
+            alignItems: "center",
+            margin: 4,
+          }}
+        >
+          <Pagination
+            count={pageData.pageCount}
+            variant="outlined"
+            shape="rounded"
+            onChange={handleChange}
+            page={page}
+          />
+        </Box>
+      )}
     </Box>
   );
 };
