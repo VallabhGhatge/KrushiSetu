@@ -6,6 +6,8 @@ import {
   AccordionSummary,
   AccordionDetails,
   Paper,
+  useTheme,
+  useMediaQuery
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
@@ -15,6 +17,8 @@ import { useTranslation } from "react-i18next";
 
 const FAQs = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const faqs = [
     {
@@ -44,15 +48,15 @@ const FAQs = () => {
   ];
 
   return (
-    <Box sx={{ margin: "14px" }}>
+    <Box sx={{ margin: isMobile ? "8px" : "14px" }}>
       {/* Title */}
       <Typography
         sx={{
           fontFamily: fonts.poppins,
           fontWeight: 700,
-          fontSize: size.title,
+          fontSize: isMobile ? size.subtitle : size.title,
           color: colors.primary_dark,
-          mb: 4,
+          mb: isMobile ? 2 : 4,
           textAlign: "center",
         }}
       >
@@ -63,8 +67,8 @@ const FAQs = () => {
         sx={{
           maxWidth: "1200px",
           mx: "auto",
-          p: 3,
-          borderRadius: 3,
+          p: isMobile ? 2 : 3,
+          borderRadius: isMobile ? 2 : 3,
         }}
       >
         {/* Header Section */}
@@ -73,14 +77,18 @@ const FAQs = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            mb: 3,
+            mb: isMobile ? 2 : 3,
           }}
         >
-          <QuestionAnswerIcon sx={{ mr: 1, color: colors.primary_dark }} />
+          <QuestionAnswerIcon sx={{ 
+            mr: 1, 
+            color: colors.primary_dark,
+            fontSize: isMobile ? 24 : 30
+          }} />
           <Typography
             sx={{
               fontFamily: fonts.poppins,
-              fontSize: "20px",
+              fontSize: isMobile ? size.formLabel : "20px",
               fontWeight: 700,
               color: colors.primary_dark,
             }}
@@ -94,40 +102,54 @@ const FAQs = () => {
           <Accordion
             key={index}
             sx={{
-              mb: 2,
-              borderRadius: "10px",
+              mb: isMobile ? 1.5 : 2,
+              borderRadius: isMobile ? "8px" : "10px",
               overflow: "hidden",
-              borderLeft: `6px solid ${colors.primary_dark}`,
+              borderLeft: isMobile ? `4px solid ${colors.primary_dark}` : `6px solid ${colors.primary_dark}`,
               backgroundColor: "#fff",
-              transition: "transform 0.2s ease-in-out",
+              transition: isMobile ? "none" : "transform 0.2s ease-in-out",
               "&:hover": {
-                transform: "scale(1.02)",
+                transform: isMobile ? "none" : "scale(1.02)",
                 backgroundColor: colors.background_light,
               },
             }}
           >
             <AccordionSummary
               expandIcon={
-                <ExpandMoreIcon sx={{ color: colors.primary_dark }} />
+                <ExpandMoreIcon sx={{ 
+                  color: colors.primary_dark,
+                  fontSize: isMobile ? 20 : 24
+                }} />
               }
               aria-controls={`panel${index}-content`}
               id={`panel${index}-header`}
               sx={{
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                fontSize: "16px",
-                padding: "14px",
+                fontSize: isMobile ? size.smallLabel : "16px",
+                padding: isMobile ? "8px 12px" : "14px",
                 color: colors.dark,
+                minHeight: isMobile ? "48px" : "64px",
+                "& .MuiAccordionSummary-content": {
+                  margin: isMobile ? "8px 0" : "12px 0",
+                }
               }}
             >
               {faq.question}
             </AccordionSummary>
-            <AccordionDetails sx={{ backgroundColor: "#fff", p: 2 }}>
+            <AccordionDetails 
+              sx={{ 
+                backgroundColor: "#fff", 
+                p: isMobile ? 1.5 : 2,
+                pt: isMobile ? 0 : 2
+              }}
+            >
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
-                  fontSize: "14px",
+                  fontSize: isMobile ? "12px" : "14px",
                   color: colors.text,
+                  lineHeight: 1.5,
                 }}
               >
                 {faq.answer}
@@ -139,13 +161,13 @@ const FAQs = () => {
         {/* Contact Support Section */}
         <Box
           sx={{
-            mt: 5,
-            p: 3,
+            mt: isMobile ? 3 : 5,
+            p: isMobile ? 2 : 3,
             backgroundColor: "#fff",
             border: `1px solid ${colors.primary_dark}`,
-            borderRadius: 4,
+            borderRadius: isMobile ? 2 : 4,
             textAlign: "center",
-            boxShadow: "0px 2px 10px rgba(0,0,0,0.1)",
+            boxShadow: "0px 2px 8px rgba(0,0,0,0.1)",
           }}
         >
           <Box
@@ -156,12 +178,11 @@ const FAQs = () => {
               mb: 1,
             }}
           >
-            {/* <ContactSupportIcon sx={{ mr: 1 }} /> */}
             <Typography
               sx={{
                 fontWeight: 700,
                 fontFamily: fonts.poppins,
-                fontSize: "16px",
+                fontSize: isMobile ? size.smallLabel : "16px",
                 color: colors.dark,
               }}
             >
@@ -173,11 +194,12 @@ const FAQs = () => {
           <Typography
             sx={{
               fontFamily: fonts.poppins,
-              fontSize: "14px",
+              fontSize: isMobile ? "12px" : "14px",
               color: colors.dark,
+              lineHeight: 1.5,
             }}
           >
-            {t("contactUs")} {" "}
+            {t("contactUs")}{" "}
             <a
               href="mailto:krushisetu@gmail.com"
               style={{
@@ -185,13 +207,14 @@ const FAQs = () => {
                 textDecoration: "none",
                 fontWeight: "bold",
                 transition: "color 0.3s ease-in-out",
+                fontSize: isMobile ? "12px" : "14px",
               }}
               onMouseOver={(e) => (e.target.style.color = "#000000")}
               onMouseOut={(e) => (e.target.style.color = colors.primary_dark)}
             >
               krushisetu@gmail.com
             </a>{" "}
-             {t("orCall")} {" "}
+            {t("orCall")}{" "}
             <a
               href="tel:+917040180680"
               style={{
@@ -199,6 +222,7 @@ const FAQs = () => {
                 textDecoration: "none",
                 fontWeight: "bold",
                 transition: "color 0.3s ease-in-out",
+                fontSize: isMobile ? "12px" : "14px",
               }}
               onMouseOver={(e) => (e.target.style.color = "#000000")}
               onMouseOut={(e) => (e.target.style.color = colors.primary_dark)}
