@@ -72,15 +72,15 @@ const PurchasedPlans = ({ userData }) => {
           <Typography
             sx={{
               mb: 3, // Adjusted spacing for a cleaner look
-              fontFamily: "Poppins, sans-serif",
+              fontFamily: fonts.poppins,
               fontWeight: 700, // Slightly lighter than before for elegance
-              fontSize: "18px", // Increased for better readability
+              fontSize:size.text, // Increased for better readability
               color: "#fff",
               textTransform: "capitalize",
               letterSpacing: "1px",
-              padding: "12px 24px", // More natural padding
-              background: "linear-gradient(135deg, #4c67ff 0%, #8b53ff 100%)", // Softer transition for a premium look
-              borderRadius: "20px", // Rounded but not excessive
+              padding: "10px 20px", // More natural padding
+              backgroundImage: colors.button, // Softer transition for a premium look
+              borderRadius: 2, // Rounded but not excessive
               boxShadow: "0 8px 20px rgba(0, 0, 0, 0.1)", // Subtle but effective
               display: "inline-flex", // Ensures alignment and flexibility
               alignItems: "center", // Centers the text properly
@@ -88,11 +88,6 @@ const PurchasedPlans = ({ userData }) => {
               maxWidth: "fit-content",
               textAlign: "center",
               transition: "all 0.3s ease-in-out",
-              "&:hover": {
-                transform: "translateY(-2px)", // Slight lift instead of zoom
-                background: "linear-gradient(135deg, #8b53ff 0%, #4c67ff 100%)", // Reversed gradient for a sleek effect
-                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.15)", // Slightly deeper shadow
-              },
             }}
           >
             Number of Contacts Remaining: {userData.noOfContacts}

@@ -63,6 +63,7 @@ import {
   Contacts,
   AccessTime,
   Close,
+  SpeakerNotes,
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -158,7 +159,7 @@ function ToolbarActionsSearch({
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [anchorEl, setAnchorEl] = React.useState(null); // State to manage dropdown anchor
 
-  const placeholders = ["new plots", "what you need...", "something new ?"];
+  const placeholders = [t("newPlot"), t("whatNeed"), t("new")];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -297,7 +298,7 @@ function ToolbarActionsSearch({
               setKeyword(e.target.value);
             }}
             inputRef={inputRef}
-            placeholder="Search here..." // Placeholder text for the search bar
+            placeholder={t("searchHere")} // Placeholder text for the search bar
             slotProps={{
               input: {
                 endAdornment: (
@@ -525,7 +526,7 @@ function ToolbarActionsSearch({
                     marginTop: isMobile ? 1 : 2,
                   }}
                 >
-                  Welcome to KrushiSetu
+                  {t("t&cWelcome")}
                 </Typography>
                 <Typography
                   sx={{
@@ -534,7 +535,7 @@ function ToolbarActionsSearch({
                     marginTop: isMobile ? 0.5 : 1,
                   }}
                 >
-                  Bridge Between Farmers and Exporters
+                  {t("home-title")}
                 </Typography>
               </Box>
 
@@ -595,7 +596,7 @@ function ToolbarActionsSearch({
               onContactClick();
             }}
           >
-            No.of Contacts:
+            {t("contacts")}:
           </Typography>
           <Typography
             sx={{
@@ -634,7 +635,7 @@ function ToolbarActionsSearch({
               onHoursClick();
             }}
           >
-            No.of Hours:
+            {t("hours")}:
           </Typography>
           <Typography
             sx={{
@@ -664,7 +665,7 @@ function ToolbarActionsSearch({
           setKeyword(e.target.value);
         }}
         inputRef={inputRef}
-        placeholder={`Search for ${placeholders[placeholderIndex]}`} // Dynamic placeholder
+        placeholder={`${t("searchFor")} ${placeholders[placeholderIndex]}`}// Dynamic placeholder
         slotProps={{
           input: {
             endAdornment: (
@@ -945,7 +946,7 @@ function ToolbarActionsSearch({
                       userProfilePage();
                     }}
                   >
-                    Profile
+                    {t("profile")}
                   </Typography>
                 </Box>
       
@@ -968,7 +969,7 @@ function ToolbarActionsSearch({
                       userSupporPage();
                     }}
                   >
-                    Support
+                    {t("support")}
                   </Typography>
                 </Box>
               </Box>
@@ -1362,29 +1363,29 @@ const Dashboard = (props) => {
       ? [
           {
             segment: "list-buyers",
-            title: t("listBuyers"),
-            icon: <LocalMallRounded />,
+            title: "Buyers List",
+            icon: <SpeakerNotes/>,
           },
           {
             segment: "list-sellers",
-            title: t("listSellers"),
-            icon: <StorefrontRounded />,
+            title: "Sellers List",
+            icon: <SpeakerNotes/>,
           },
 
           {
             segment: "list-all-plots",
-            title: t("list-all-plots"),
+            title: "List of Plots",
             icon: <FeaturedPlayListRounded />,
           },
           {
             segment: "manage-crops",
-            title: t("manageCrops"),
+            title: "Manage Crops",
             icon: <CropRounded />,
           },
 
           {
             segment: "manage-plans",
-            title: t("managePlans"),
+            title: "Manage Plans",
             icon: <CardMembershipRounded />,
           },
 
@@ -1404,7 +1405,7 @@ const Dashboard = (props) => {
                 },
                 {
                   segment: "buyed-plans-seller",
-                  title: "Buyed Plans",
+                  title: t("buyedPlans"),
                   icon: <ShoppingBagRounded />,
                 },
               ]
@@ -1430,12 +1431,12 @@ const Dashboard = (props) => {
                 },
                 {
                   segment: "viewed-plots/:userId",
-                  title: "Viewed Plots",
+                  title: t("viewedPlots"),
                   icon: <PageviewRounded />,
                 },
                 {
                   segment: "buyed-plans",
-                  title: "Buyed Plans",
+                  title: t("buyedPlans"),
                   icon: <ShoppingBagRounded />,
                 },
               ]
@@ -1443,17 +1444,17 @@ const Dashboard = (props) => {
 
           {
             segment: "terms-conditions",
-            title: "Terms & Condiions",
+            title: t("t&c"),
             icon: <GavelRounded />,
           },
           {
             segment: "privacy-policy",
-            title: "Privacy Policy",
+            title: t("p&p"),
             icon: <ShieldRounded />,
           },
           {
             segment: "faqs",
-            title: "FAQs",
+            title: t("faqs"),
             icon: <QuizRounded />,
           },
           {
@@ -1463,7 +1464,7 @@ const Dashboard = (props) => {
           },
           {
             segment: "about",
-            title: t("about"),
+            title: t("aboutUs"),
             icon: <InfoRounded />,
           },
           {

@@ -18,13 +18,14 @@ import {
   FeaturedPlayList,
 } from "@mui/icons-material"; // Material-UI Icons
 import { colors, fonts, size } from "../ColorFont/color";
+import { t } from "i18next";
 
 const About = () => {
   return (
     <Box
       sx={{
         backgroundColor: colors.background3,
-        padding:"20px", // Adjust padding for mobile
+        padding: "20px", // Adjust padding for mobile
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -32,10 +33,20 @@ const About = () => {
     >
       <Box
         sx={{
-          textAlign: "center"
+          textAlign: "center",
         }}
       >
-        <Typography sx={{fontFamily:fonts.poppins, fontSize:size.title, fontWeight:600, textAlign:'start', color:colors.primary_dark}}>About Us</Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            fontWeight: 600,
+            textAlign: "start",
+            color: colors.primary_dark,
+          }}
+        >
+          {t("aboutTitle")}
+        </Typography>
         {/* Hero Section */}
         <Box
           sx={{
@@ -51,7 +62,7 @@ const About = () => {
               fontSize: { xs: 28, sm: 40 }, // Adjust font size for mobile
             }}
           >
-            Empowering Farmers, Connecting Buyers
+          {t("aboutTitle1")}
           </Typography>
           <Typography
             sx={{
@@ -60,7 +71,8 @@ const About = () => {
               mt: 1, // Add margin top for spacing
             }}
           >
-            The Future of Agriculture Starts Here!
+          {t("aboutSubTitle")}
+            
           </Typography>
         </Box>
 
@@ -85,7 +97,8 @@ const About = () => {
                 textAlign: { xs: "center", sm: "start" }, // Center text on mobile
               }}
             >
-              Who we are?
+          {t("aboutTitle2")}
+              
             </Typography>
             <Typography
               sx={{
@@ -96,13 +109,7 @@ const About = () => {
                 textAlign: { xs: "center", sm: "start" }, // Center text on mobile
               }}
             >
-              We are a team of passionate individuals with deep roots in the
-              agricultural and technology sectors. Our founder, coming from a
-              farmer’s family, understands the challenges farmers face in
-              selling their crops at the right price. Leveraging technology and
-              digital innovation, we aim to eliminate middlemen and create a
-              direct, transparent, and profitable ecosystem for farmers and
-              buyers.
+             {t("aboutDesc1")}
             </Typography>
           </Box>
           <Box sx={{ flex: 1, maxWidth: { xs: "100%", sm: "50%" } }}>
@@ -130,34 +137,34 @@ const About = () => {
               fontFamily: fonts.poppins,
             }}
           >
-            What we Do?
+          {t("aboutTitle2")}
+            
           </Typography>
 
           <Grid container spacing={3} justifyContent="center">
             {[
               {
                 icon: <FeaturedPlayList fontSize="large" />,
-                title: "Crop Listings",
-                description:
-                  "Farmers can list their crops with full details like quantity, location, and harvest time.",
+                title: t("whatPoint1"),
+                description:t("aboutDesc2")
               },
               {
                 icon: <VerifiedUser fontSize="large" />,
-                title: "Verified Contacts",
-                description:
-                  "We offer verified contacts, ensuring trust and quality in every transaction.",
+                title: t("whatPoint2"),
+                description:t("aboutDesc3")
+
               },
               {
                 icon: <LocalShipping fontSize="large" />,
-                title: "Seamless Services",
-                description:
-                  "Additional services like transportation, packaging, and skilled labor make the trading process seamless.",
+                title: t("whatPoint3"),
+                description:t("aboutDesc4")
+
               },
               {
                 icon: <MonetizationOn fontSize="large" />,
-                title: "Fair Pricing",
-                description:
-                  "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
+                title: t("whatPoint4"),
+                description:t("aboutDesc5")
+
               },
             ].map((item, index) => (
               <Grid item xs={12} sm={6} md={3} key={index}>
@@ -227,33 +234,32 @@ const About = () => {
               fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
             }}
           >
-            Why Choose KrushiSetu?
+            {t("aboutTitle4")}
           </Typography>
           <Grid container spacing={3} justifyContent="center">
             {[
               {
                 icon: "🚀",
-                title: "Direct Connections",
-                description:
-                  "No middlemen, ensuring better profits for farmers and better deals for buyers.",
+                title: t("whyPoint1"),
+                description:t("aboutDesc6")              
               },
               {
                 icon: "📱",
-                title: "User-Friendly Platform",
-                description:
-                  "Easy-to-use website and mobile app for quick registrations and transactions.",
+                title: t("whyPoint2"),
+                description:t("aboutDesc7")              
+
               },
               {
                 icon: "💰",
-                title: "Affordable & Transparent Pricing",
-                description:
-                  "Farmers list for free, and buyers get direct contacts with simple subscription plans.",
+                title: t("whyPoint3"),
+                description:t("aboutDesc8")              
+
               },
               {
                 icon: "🌱",
-                title: "Agricultural Growth & Innovation",
-                description:
-                  "We empower rural farmers with digital tools and market insights to help them grow their business.",
+                title: t("whyPoint4"),
+                description:t("aboutDesc9")              
+
               },
             ].map((item, index) => (
               <Grid item xs={12} sm={6} md={3} key={index}>
@@ -329,7 +335,7 @@ const About = () => {
                 fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
               }}
             >
-              Our Vision
+              {t("vision")}
             </Typography>
             <Typography
               sx={{
@@ -338,8 +344,7 @@ const About = () => {
                 fontSize: size.text,
               }}
             >
-              To digitize and revolutionize Indian agriculture, making it
-              profitable, efficient, and transparent for every farmer and buyer.
+              {t("visionDesc")}
             </Typography>
           </Grid>
           <Grid item xs={12} md={6}>
@@ -351,7 +356,7 @@ const About = () => {
                 fontSize: { xs: 24, sm: 30 }, // Adjust font size for mobile
               }}
             >
-              Our Mission
+              {t("mission")}
             </Typography>
             <Typography
               sx={{
@@ -360,9 +365,7 @@ const About = () => {
                 fontSize: size.text,
               }}
             >
-              To become India’s leading agritech platform, connecting millions
-              of farmers to a wide network of buyers, exporters, and businesses,
-              ensuring fair trade and sustainable growth.
+              {t("missionDesc")}
             </Typography>
           </Grid>
         </Grid>
@@ -383,7 +386,7 @@ const About = () => {
               fontSize: { xs: 28, sm: 40 }, // Adjust font size for mobile
             }}
           >
-            Join Us in This Revolution!
+            {t("join")}
           </Typography>
           <Typography
             sx={{
@@ -393,10 +396,7 @@ const About = () => {
               fontSize: size.text,
             }}
           >
-            Be part of a movement that transforms agriculture and empowers
-            farmers with the power of technology. Whether you’re a farmer
-            looking for the best buyers or a business seeking quality produce
-            directly from farms, KrushiSetu is your trusted partner.
+           {t("joinDesc")}
           </Typography>
           <Button
             variant="contained"
@@ -409,7 +409,7 @@ const About = () => {
               textTransform: "none",
             }}
           >
-            Get Started
+            {t("getStarted")}
           </Button>
         </Box>
       </Box>

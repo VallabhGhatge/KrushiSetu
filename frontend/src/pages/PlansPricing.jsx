@@ -18,6 +18,7 @@ import PurchasedPlans from "./PurchasedPlans";
 import PaymentPopup from "./PaymentPops/PaymentPopup";
 import { url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
+import { t } from "i18next";
 
 const PlansPricing = ({ userData, setUserData }) => {
   const role = userData?.role;
@@ -166,7 +167,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                 paddingX: isMobile ? 2 : 0,
               }}
             >
-              Pick your perfect plan
+              {t("planTitle")}
             </Typography>
           </Box>
 
@@ -189,8 +190,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                 maxWidth: "90%",
               }}
             >
-              Get started in complete confidence. Our 30-day money-back
-              guarantee means it's risk-free.
+              {t("subTitle")}
             </Typography>
           </Box>
 
@@ -336,7 +336,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                         color: theme.palette.text.primary,
                       }}
                     >
-                      Number of Contacts{" "}
+                      {t("contacts")}:{" "}
                       <Typography
                         component="span"
                         sx={{
@@ -407,7 +407,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       }}
                       onClick={() => handleChoosePlanBuyer(plan)}
                     >
-                      Choose plan
+                      {t("choose")}
                     </Button>
                   </Box>
                 </Paper>
@@ -437,7 +437,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                 textAlign: "center",
               }}
             >
-              Pick your perfect plan
+              {t("planTitle")}
             </Typography>
           </Box>
 
@@ -453,15 +453,15 @@ const PlansPricing = ({ userData, setUserData }) => {
           >
             <Typography
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: isMobile ? 13 : 15,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: isMobile ? 16 : 20,
                 fontWeight: 500,
-                marginBottom: 4,
-                color: colors.primary_dark,
+                marginBottom: isMobile ? 2 : 4,
+                color: colors.text,
+                maxWidth: "90%",
               }}
             >
-              Get started in complete confidence. Our 30-day money-back
-              guarantee means it's risk-free.
+             {t("subTitle")}
             </Typography>
           </Box>
 
@@ -611,7 +611,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                         color: colors.dark,
                       }}
                     >
-                      Sponsored Hours:{" "}
+                      {t("hours")}:{" "}
                       <Typography
                         component="span"
                         sx={{
@@ -685,7 +685,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                       }}
                       onClick={() => handleChoosePlanSeller(plan)}
                     >
-                      Choose plan
+                      {t("choose")}
                     </Button>
                   </Box>
                 </Paper>

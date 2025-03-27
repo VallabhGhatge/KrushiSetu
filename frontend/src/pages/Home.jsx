@@ -425,7 +425,7 @@ const Home = ({
                   marginBottom: isMobile ? 5 : 10,
                 }}
               >
-                Bridge between Farmers & Global Market
+                {t("home-title")}
               </Typography>
             </motion.div>
           </Box>
@@ -597,14 +597,14 @@ const Home = ({
                           </Typography>
                           <Chip
                             size="small"
-                            label={plot.isAvailable ? "For Sale" : "Sold"}
+                            label={plot.isAvailable ? t("forSale") : t("sold")}
                             sx={{
                               background: plot.isAvailable
                                 ? `${colors.primary}90`
                                 : `${colors.text}90`,
                               color: "black",
                               fontFamily: fonts.poppins,
-                              borderRadius:2
+                              borderRadius: 2,
                             }}
                           />
                         </Box>
@@ -673,7 +673,7 @@ const Home = ({
                               color: colors.dark,
                             }}
                           >
-                            Address:
+                            {t("address")}:
                           </Typography>
                           <Typography
                             sx={{
@@ -715,7 +715,7 @@ const Home = ({
                                   color: colors.dark,
                                 }}
                               >
-                                Area:
+                                {t("area")}:
                               </Typography>
                               <Typography
                                 sx={{
@@ -823,8 +823,8 @@ const Home = ({
                                 }}
                                 onClick={() => handleGetContact(plot)}
                               >
-                                <GetApp sx={{ fontSize: size.label }} /> Get
-                                Contact
+                                <GetApp sx={{ fontSize: size.label }} />
+                                {t("getContact")}
                               </Button>
                             )}
                           </Box>
@@ -933,7 +933,7 @@ const Home = ({
                   textAlign: "center",
                 }}
               >
-                Key Support Services for Businesses
+                {t("home-title1")}
               </Typography>
             </Box>
 
@@ -950,12 +950,12 @@ const Home = ({
               }}
             >
               {[
-                { img: "transport.png", label: "Transport Services" },
-                { img: "pallet.png", label: "Packaging and Storage" },
-                { img: "labourer.png", label: "Skilled Labor Services" },
-                { img: "market.png", label: "Market Insights" },
-                { img: "traning.png", label: "Training & Education" },
-                { img: "harrow.png", label: "Equipment and Machinery" },
+                { img: "transport.png", label: t("service1") },
+                { img: "pallet.png", label: t("service2") },
+                { img: "labourer.png", label: t("service3") },
+                { img: "market.png", label: t("service4") },
+                { img: "traning.png", label: t("service5") },
+                { img: "harrow.png", label: t("service6") },
               ].map((service, index) => (
                 <Box
                   key={index}
@@ -1018,7 +1018,7 @@ const Home = ({
                   textAlign: "center",
                 }}
               >
-                Why Use KrushiSetu
+                {t("home-title2")}
               </Typography>
             </Box>
 
@@ -1037,23 +1037,23 @@ const Home = ({
               {[
                 {
                   img: "block.jpg",
-                  title: "Avoid Brokers",
-                  desc: "We directly connect you to verified Farmers to save brokerage",
+                  title: t("reason1"),
+                  desc: t("desc1"),
                 },
                 {
                   img: "list.jpg",
-                  title: "Free Listing",
-                  desc: "Easy & free crop listing process for Farmers",
+                  title: t("reason2"),
+                  desc: t("desc2"),
                 },
                 {
                   img: "field.jpg",
-                  title: "Shortlist without Visit",
-                  desc: "Smart filters make it easy",
+                  title: t("reason3"),
+                  desc: t("desc3"),
                 },
                 {
                   img: "agreement.jpg",
-                  title: "Trade Agreement",
-                  desc: "Assistance in creating trade agreement & paperwork",
+                  title:t("reason4"),
+                  desc: t("desc4"),
                 },
               ].map((item, index) => (
                 <Box
@@ -1122,7 +1122,7 @@ const Home = ({
                   textAlign: "center",
                 }}
               >
-                We Make a Difference
+                {t("home-title3")}
               </Typography>
             </Box>
 
@@ -1145,17 +1145,17 @@ const Home = ({
                   count: 1000000,
                   prefix: "₹",
                   suffix: "",
-                  label: "Brokerage saved monthly",
+                  label: t("count1Desc"),
                 },
                 {
                   count: 100,
                   suffix: "+",
-                  label: "Customers Connected Monthly",
+                  label: t("count2Desc"),
                 },
                 {
                   count: 50,
                   suffix: "+",
-                  label: "New Listings Monthly",
+                  label: t("count3Desc"),
                 },
               ].map((item, index) => (
                 <Box key={index}>
@@ -1201,7 +1201,7 @@ const Home = ({
                   color: colors.primary_dark,
                 }}
               >
-                Our Customers Love Us
+                {t("home-title4")}
               </Typography>
             </Box>
             <Slider {...Settings}>
@@ -1322,7 +1322,7 @@ const Home = ({
                   marginBottom: 3,
                 }}
               >
-                Find A New Plot On The Go
+                {t("app1")}
               </Typography>
 
               <Typography
@@ -1333,7 +1333,7 @@ const Home = ({
                   marginBottom: 1,
                 }}
               >
-                Download our app
+                {t("app2")}
               </Typography>
 
               <Typography
@@ -1344,8 +1344,8 @@ const Home = ({
                   color: colors.dark,
                 }}
               >
-                Where convenience is at your fingertip
-              </Typography>
+                {t("app3")}
+                </Typography>
 
               {/* Play Store Image */}
               <Box>
@@ -1387,7 +1387,7 @@ const Home = ({
                     marginBottom: 1,
                   }}
                 >
-                  Find Plots
+                  {t("findPlots")}
                 </Typography>
                 <Typography
                   sx={{
@@ -1397,7 +1397,7 @@ const Home = ({
                     marginBottom: 2,
                   }}
                 >
-                  Select from thousands of options
+                  {t("plotsDesc1")}
                 </Typography>
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
                   <Button
@@ -1413,7 +1413,7 @@ const Home = ({
                     }}
                     onClick={handleFindNowClick}
                   >
-                    Find Now
+                    {t("findNow")}
                   </Button>
                 </Box>
               </Box>
@@ -1431,7 +1431,7 @@ const Home = ({
                     marginBottom: 1,
                   }}
                 >
-                  List Your Plot
+                  {t("listYourPlot")}
                 </Typography>
                 <Typography
                   sx={{
@@ -1441,7 +1441,7 @@ const Home = ({
                     marginBottom: 2,
                   }}
                 >
-                  Get the best price for your land
+                  {t("plotsDesc2")}
                 </Typography>
                 <Box sx={{ display: "flex", justifyContent: "center" }}>
                   <Button
@@ -1457,7 +1457,7 @@ const Home = ({
                     }}
                     onClick={handleFindNowClick}
                   >
-                    Free Posting
+                    {t("freePosting")}
                   </Button>
                 </Box>
               </Box>
@@ -1485,7 +1485,7 @@ const Home = ({
               }}
               onClick={aboutUsPage}
             >
-              About Us
+              {t("aboutUs")}
             </Typography>
             <Typography
               sx={{
@@ -1496,7 +1496,7 @@ const Home = ({
               }}
               onClick={termsConditionPage}
             >
-              Terms & Conditions
+              {t("termsConditions")}
             </Typography>
             <Typography
               sx={{
@@ -1507,7 +1507,7 @@ const Home = ({
               }}
               onClick={privacyPolicyPage}
             >
-              Privacy & Policy
+              {t("privacyPolicy")}
             </Typography>
             <Typography
               sx={{
@@ -1518,7 +1518,7 @@ const Home = ({
               }}
               onClick={faqsPage}
             >
-              FAQs
+              {t("faqs")}
             </Typography>
           </Box>
           <Divider sx={{ margin: 5, color: colors.dark }} />
@@ -1595,7 +1595,7 @@ const Home = ({
                 color: colors.dark,
               }}
             >
-              All Rights Reserved & &#xA9; 2025 KrushiSetu
+              {t("footer")}
             </Typography>
           </Box>
         </>
