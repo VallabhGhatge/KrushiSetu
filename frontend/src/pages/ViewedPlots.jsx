@@ -76,7 +76,6 @@ const ViewedPlots = ({ userData }) => {
               sx={{
                 width: "30%",
                 borderRadius: "30px",
-                background: colors.background3,
                 border: "1px solid rgba(128, 128, 128, 0.5)",
                 display: "flex",
                 flexDirection: "column",

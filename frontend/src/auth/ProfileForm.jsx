@@ -15,6 +15,8 @@ import {
   MenuItem,
   Card,
   CardContent,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { signOut } from "firebase/auth";
@@ -60,6 +62,11 @@ const profileStyles = {
 };
 
 const Profile = () => {
+
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [region, setRegion] = useState("");
@@ -177,23 +184,24 @@ const Profile = () => {
     <Box
       sx={{
         display: "flex",
-        flexDirection: { xs: "column", md: "row" },
-        alignItems: "flex-start", // Changed from "center" to "flex-start" for better alignment
+        flexDirection: isMobile ? "column" : "row", // Use isMobile instead of breakpoints
+        alignItems: isMobile ? "center" : "flex-start",
         justifyContent: "center",
-        marginTop: 5,
-        gap: { xs: 4, md: 20 },
-        marginBottom: 5,
-        padding: 2,
-        maxWidth: 1200, // Add a max-width to the container
-        margin: "0 auto", // Center the container
+        marginTop: isMobile ? 3 : 5,
+        gap: isMobile ? 4 : 20,
+        marginBottom: isMobile ? 3 : 5,
+        padding: isMobile ? 1 : 2,
+        maxWidth: 1200,
+        margin: "0 auto",
         width: "100%",
       }}
     >
       <Box
         sx={{
-          width: { xs: "100%", md: 350 }, // Fixed width on desktop
-          position: { md: "sticky" }, // Optional: make it sticky if content is long
-          top: 100, // Optional: sticky position offset
+          width: isMobile ? "100%" : 350,
+          position: isMobile ? "static" : "sticky",
+          top: isMobile ? 0 : 100,
+          mb: isMobile ? 2 : 0,
         }}
       >
         {/* Left Profile Card */}
@@ -202,9 +210,9 @@ const Profile = () => {
             width: "100%",
             maxWidth: 350,
             borderRadius: "20px",
-            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.1)",
-            padding: "20px",
-            backgroundColor: colors.background,
+            boxShadow: isMobile ? "0 5px 15px rgba(0, 0, 0, 0.1)" : "0 10px 30px rgba(0, 0, 0, 0.1)",
+            padding: isMobile ? "15px" : "20px",
+            backgroundColor: colors.background3,
             textAlign: "center",
             transition: "transform 0.3s ease, box-shadow 0.3s ease",
             "&:hover": {
@@ -302,18 +310,19 @@ const Profile = () => {
       {/* Right Form Section */}
       <Box
         sx={{
-          flex: 1, // Takes remaining space
-          minWidth: 0, // Prevents overflow
+          flex: 1,
+          minWidth: 0,
           width: "100%",
+          px: isMobile ? 1 : 0, 
         }}
       >
         <Paper
           elevation={5}
           sx={{
-            padding: "14px",
-            borderRadius: 5,
-            width: "100%",
-            maxWidth: 800,
+            padding: isMobile ? "10px" : "14px",
+        borderRadius: isMobile ? 3 : 5, // Slightly smaller radius on mobile
+        width: "100%",
+        maxWidth: isMobile ? "100%" : 800, 
           }}
         >
           <Box>
@@ -323,11 +332,11 @@ const Profile = () => {
                 color: colors.primary_dark,
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                fontSize: 30,
+                fontSize: isMobile ? 24 : 30, // Smaller font on mobile
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                marginBottom: 4,
+                marginBottom: isMobile ? 2 : 4,
               }}
             >
               {t("updateDetails")}
@@ -337,10 +346,11 @@ const Profile = () => {
           <Box
             component="form"
             onSubmit={handleFormSubmit}
-            sx={{ display: "flex", flexDirection: "column", gap: 3 }}
+            sx={{ display: "flex", flexDirection: "column",  gap: isMobile ? 2 : 3,  }}
           >
             {/* Personal Details Section */}
-            <Paper sx={{ padding: "20px", borderRadius: 3 }}>
+            <Paper sx={{   padding: isMobile ? "15px" : "20px",
+          borderRadius: isMobile ? 2 : 3, }}>
               <Typography
                 sx={{
                   fontWeight: 600,
@@ -585,20 +595,20 @@ const Profile = () => {
             </Paper>
 
             {/* Submit Button */}
-            <Box sx={{ display: "flex", justifyContent: "center", mt: 3 }}>
+            <Box sx={{ display: "flex", justifyContent: "center",  mt: isMobile ? 2 : 3,}}>
               <Button
                 variant="contained"
                 type="submit"
                 sx={{
                   backgroundImage: colors.button,
                   color: "white",
-                  width: { xs: "100%", sm: "80%" },
+                  width: isMobile ? "100%" : "80%",
                   maxWidth: 300,
                   fontFamily: fonts.poppins,
                   borderRadius: 2,
-                  padding: "10px 20px",
+                  padding: isMobile ? "8px 16px" : "10px 20px",
                   textTransform: "none",
-                  fontSize: size.formLabel,
+                  fontSize: isMobile ? size.smallLabel : size.formLabel,
                   "&:hover": {
                     opacity: 0.9,
                   },
