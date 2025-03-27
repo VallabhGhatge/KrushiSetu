@@ -55,6 +55,7 @@ import EditPlot from "./EditPlot";
 import { admin, url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
+import { useTranslation } from "react-i18next";
 
 // const ITEM_HEIGHT = 48;
 // const ITEM_PADDING_TOP = 8;
@@ -106,6 +107,7 @@ const ListPlots = ({ userData, setUserData }) => {
   const email = userData?.email;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const { t } = useTranslation();
 
   // const URI = "${url}";
 
@@ -813,7 +815,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             },
                           }}
                         >
-                          ✖ Cancel
+                          ✖ {t("cancel")}
                         </Typography>
                         <Typography
                           onClick={handleClearFilter}
@@ -828,126 +830,12 @@ const ListPlots = ({ userData, setUserData }) => {
                             },
                           }}
                         >
-                          🔄 Reset
+                          🔄 {t("reset")}
                         </Typography>
                       </Box>
 
                       <Divider sx={{ mb: 2, marginTop: -2 }} />
 
-                      {/* Filter Section Grid Layout */}
-                      {/* <Box
-                        sx={{
-                          display: "grid",
-                          gridTemplateColumns: "1fr 1fr",
-                          gap: 3,
-                        }}
-                      >
-                         <FormControl size="small" fullWidth>
-                          <Typography
-                            sx={{
-                              fontWeight: 500,
-                              color: colors.text,
-                              mb: 1,
-                              fontFamily: fonts.poppins,
-                            }}
-                          >
-                            State
-                          </Typography>
-                          <StateSelect
-                            countryid={countryid}
-                            onChange={(e) => {
-                              setState(e.name);
-                              setstateid(e.id);
-                              setPage(1);
-                            }}
-                            onClick={() => setDisplayCity(true)}
-                            placeHolder="Select State"
-                            required
-                          />
-                        </FormControl>
-
-                         {displayCity && (
-                          <FormControl size="small" fullWidth>
-                            <Typography
-                              sx={{
-                                fontWeight: 500,
-                                color: colors.text,
-                                mb: 1,
-                                fontFamily: fonts.poppins,
-                              }}
-                            >
-                              Taluka
-                            </Typography>
-                            <CitySelect
-                              countryid={countryid}
-                              stateid={stateid}
-                              onChange={(e) => {
-                                setTehsil(e.name);
-                                setPage(1);
-                              }}
-                              placeHolder="Select City"
-                              required
-                            />
-                          </FormControl>
-                        )}
-
-                         <FormControl size="small" fullWidth>
-                          <Typography
-                            sx={{
-                              fontWeight: 500,
-                              color: colors.text,
-                              mb: 1,
-                              fontFamily: fonts.poppins,
-                            }}
-                          >
-                            Category
-                          </Typography>
-                          <Select
-                            value={selectedCategory}
-                            onChange={(event) =>
-                              setSelectedCategory(event.target.value)
-                            }
-                            onClick={() => setDisplayCat(true)}
-                          >
-                            {categories.map((category) => (
-                              <MenuItem
-                                key={category._id}
-                                value={category.categoryType}
-                              >
-                                {category.categoryType}
-                              </MenuItem>
-                            ))}
-                          </Select>
-                        </FormControl>
-
-                         {displayCat && (
-                          <FormControl size="small" fullWidth>
-                            <Typography
-                              sx={{
-                                fontWeight: 500,
-                                color: colors.text,
-                                mb: 1,
-                                fontFamily: fonts.poppins,
-                              }}
-                            >
-                              Sub Category
-                            </Typography>
-                            <Select
-                              value={selectedSubCategory}
-                              onChange={(event) =>
-                                setSelectedSubCategory(event.target.value)
-                              }
-                            >
-                              {subCategories.map((subcategory) => (
-                                <MenuItem key={subcategory} value={subcategory}>
-                                  {subcategory}
-                                </MenuItem>
-                              ))}
-                            </Select>
-                          </FormControl>
-                        )}
-                      </Box> */}
-                      {/* Filter Section Grid Layout */}
                       <Box
                         sx={{
                           display: "grid",
@@ -965,7 +853,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               fontFamily: fonts.poppins,
                             }}
                           >
-                            State
+                            {t("state")}
                           </Typography>
                           <StateSelect
                             countryid={countryid}
@@ -975,7 +863,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               setPage(1);
                             }}
                             onClick={() => setDisplayCity(true)}
-                            placeHolder="Select State"
+                            placeHolder={t("selectState")}
                             required
                           />
                         </FormControl>
@@ -990,7 +878,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               fontFamily: fonts.poppins,
                             }}
                           >
-                            Taluka
+                            {t("tahsil")}
                           </Typography>
 
                           {stateid ? (
@@ -1001,14 +889,14 @@ const ListPlots = ({ userData, setUserData }) => {
                                 setTehsil(e.name);
                                 setPage(1);
                               }}
-                              placeHolder="Select City"
+                              placeHolder={t("selectTahsil")}
                               required
                             />
                           ) : (
                             <TextField
                               size="small"
                               fullWidth
-                              placeholder="Select State First"
+                              placeholder={t("selectStateFirst")}
                               disabled
                             />
                           )}
@@ -1024,7 +912,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               fontFamily: fonts.poppins,
                             }}
                           >
-                            Category
+                            {t("category")}
                           </Typography>
                           <Select
                             value={selectedCategory}
@@ -1033,7 +921,21 @@ const ListPlots = ({ userData, setUserData }) => {
                               setSelectedSubCategory(""); // Reset subcategory when category changes
                             }}
                             onClick={() => setDisplayCat(true)}
+                            displayEmpty // This allows the placeholder to show when empty
+                            renderValue={(selected) => {
+                              if (!selected) {
+                                return (
+                                  <span style={{ color: "#a8a8a8" }}>
+                                    {t("selectCategory")}
+                                  </span>
+                                );
+                              }
+                              return selected;
+                            }}
                           >
+                            <MenuItem disabled value="">
+                              <em>{t("selectCategory")}</em>
+                            </MenuItem>
                             {categories.map((category) => (
                               <MenuItem
                                 key={category._id}
@@ -1055,7 +957,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               fontFamily: fonts.poppins,
                             }}
                           >
-                            Sub Category
+                            {t("subCategory")}
                           </Typography>
                           <Select
                             value={selectedSubCategory}
@@ -1063,7 +965,29 @@ const ListPlots = ({ userData, setUserData }) => {
                               setSelectedSubCategory(event.target.value)
                             }
                             disabled={!selectedCategory} // Disable until a category is selected
+                            displayEmpty
+                            renderValue={(selected) => {
+                              if (!selected) {
+                                return (
+                                  <span
+                                    style={{
+                                      color: !selectedCategory
+                                        ? "#e0e0e0"
+                                        : "#a8a8a8",
+                                    }}
+                                  >
+                                    {!selectedCategory
+                                      ? t("noSubCategory")
+                                      : t("selectSubCategory")}
+                                  </span>
+                                );
+                              }
+                              return selected;
+                            }}
                           >
+                            <MenuItem disabled value="">
+                              <em>{t("selectSubCategory")}</em>
+                            </MenuItem>
                             {subCategories.map((subcategory) => (
                               <MenuItem key={subcategory} value={subcategory}>
                                 {subcategory}
@@ -1072,61 +996,110 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Select>
                         </FormControl>
                       </Box>
+                      <Grid container spacing={3}>
+                        {/* Status Filter - 50% width */}
+                        <Grid item xs={12} sm={6}>
+                          <FormControl
+                            size="small"
+                            fullWidth
+                            sx={{ marginTop: 3 }}
+                          >
+                            <Typography
+                              sx={{
+                                fontWeight: 500,
+                                color: colors.text,
+                                mb: 1,
+                                fontFamily: fonts.poppins,
+                              }}
+                            >
+                              {t("status")}
+                            </Typography>
+                            <Select
+                              value={filterStatus}
+                              onChange={handleSortStatus}
+                              displayEmpty
+                              renderValue={(selected) => {
+                                if (!selected) {
+                                  return (
+                                    <span style={{ color: "#a8a8a8" }}>
+                                      {t("selectStatus")}
+                                    </span>
+                                  );
+                                }
+                                return selected === "sold"
+                                  ? "Sold"
+                                  : selected === "unsold"
+                                    ? "Unsold"
+                                    : "All";
+                              }}
+                            >
+                              <MenuItem disabled value="">
+                                <em>{t("selectStatus")}</em>
+                              </MenuItem>
+                              <MenuItem value="">{t("all")}</MenuItem>
+                              <MenuItem value="sold">{t("sold")}</MenuItem>
+                              <MenuItem value="unsold">{t("forSale")}</MenuItem>
+                            </Select>
+                          </FormControl>
+                        </Grid>
 
-                      <FormControl size="small" fullWidth>
-                        <Typography
-                          sx={{
-                            fontWeight: 500,
-                            color: colors.text,
-                            mb: 1,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          Status
-                        </Typography>
-                        <Select
-                          value={filterStatus}
-                          // onChange={(event) =>
-                          //   setFilterStatus(event.target.value)
-                          // }
-                          onChange={handleSortStatus}
-                        >
-                          <MenuItem value="">All</MenuItem>
-                          <MenuItem value="sold">Sold</MenuItem>
-                          <MenuItem value="unsold">Unsold</MenuItem>
-                        </Select>
-                      </FormControl>
-
-                      {/* Sort By Section */}
-                      <Box sx={{ mt: 3 }}>
-                        <Typography
-                          sx={{
-                            fontWeight: 500,
-                            color: colors.text,
-                            mb: 1,
-                            fontFamily: fonts.poppins,
-                          }}
-                        >
-                          Sort By
-                        </Typography>
-                        <FormControl size="small" fullWidth>
-                          <Select value={sortBy} onChange={handleSort}>
-                            <MenuItem value={""}>Default</MenuItem>
-                            <MenuItem value={"area"}>
-                              📏 Area: Low To High
-                            </MenuItem>
-                            <MenuItem value={"-area"}>
-                              📏 Area: High To Low
-                            </MenuItem>
-                            <MenuItem value={"amount"}>
-                              💰 Amount: Low To High
-                            </MenuItem>
-                            <MenuItem value={"-amount"}>
-                              💰 Amount: High To Low
-                            </MenuItem>
-                          </Select>
-                        </FormControl>
-                      </Box>
+                        {/* Sort By - 50% width */}
+                        <Grid item xs={12} sm={6}>
+                          <Typography
+                            sx={{
+                              fontWeight: 500,
+                              color: colors.text,
+                              mb: 1,
+                              fontFamily: fonts.poppins,
+                              marginTop: 3,
+                            }}
+                          >
+                            {t("sortBy")}
+                          </Typography>
+                          <FormControl size="small" fullWidth>
+                            <Select
+                              value={sortBy}
+                              onChange={handleSort}
+                              displayEmpty
+                              renderValue={(selected) => {
+                                if (!selected) {
+                                  return (
+                                    <span style={{ color: "#a8a8a8" }}>
+                                      {t("sortBy")}
+                                    </span>
+                                  );
+                                }
+                                return selected === "area"
+                                  ? "📏 Area: Low To High"
+                                  : selected === "-area"
+                                    ? "📏 Area: High To Low"
+                                    : selected === "amount"
+                                      ? "💰 Amount: Low To High"
+                                      : selected === "-amount"
+                                        ? "💰 Amount: High To Low"
+                                        : "Default";
+                              }}
+                            >
+                              <MenuItem disabled value="">
+                                <em>{t("{soryBy")}</em>
+                              </MenuItem>
+                              <MenuItem value={""}>{t("default")}</MenuItem>
+                              <MenuItem value={"area"}>
+                                📏 {t("sortArea1")}
+                              </MenuItem>
+                              <MenuItem value={"-area"}>
+                                📏 {t("sortArea2")}
+                              </MenuItem>
+                              <MenuItem value={"amount"}>
+                                💰 {t("sortAmount1")}
+                              </MenuItem>
+                              <MenuItem value={"-amount"}>
+                                💰 {t("sortAmount2")}
+                              </MenuItem>
+                            </Select>
+                          </FormControl>
+                        </Grid>
+                      </Grid>
 
                       {/* Show Results Button */}
                       <Box
@@ -1152,7 +1125,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             setOpen(false);
                           }}
                         >
-                          Show Results
+                          {t("showResult")}
                         </Button>
                       </Box>
                     </Paper>
@@ -1217,7 +1190,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       cursor: "pointer",
                     }}
                   >
-                    Filter
+                    {t("filter")}
                   </Typography>
                 </Box>
               </Grid>
@@ -1507,7 +1480,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 checked={plot?.isAvailable}
                               />
                             }
-                            label={plot?.isAvailable ? "For Sale" : "Sold"}
+                            label={plot?.isAvailable ? t("forSale") : t("sold")}
                             sx={{
                               color: "black",
                               fontFamily: fonts.poppins,
@@ -1517,7 +1490,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         ) : (
                           <Chip
                             size="small"
-                            label={plot?.isAvailable ? "For Sale" : "Sold"}
+                            label={plot?.isAvailable ? t("forSale") : t("sold")}
                             sx={{
                               background: plot?.isAvailable
                                 ? `${colors.primary_light}90`
@@ -1592,7 +1565,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             color: colors.dark,
                           }}
                         >
-                          Address:
+                          {t("address")}:
                         </Typography>
                         <Typography
                           sx={{
@@ -1634,7 +1607,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               color: colors.dark,
                             }}
                           >
-                            Area:
+                            {t("area")}:
                           </Typography>
                           <Typography
                             sx={{
@@ -1839,8 +1812,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 }}
                                 onClick={() => handleGetContact(plot)}
                               >
-                                <GetApp sx={{ fontSize: size.label }} /> Get
-                                Contact
+                                <GetApp sx={{ fontSize: size.label }} />{t("getContact")}
                               </Button>
                             ) : (
                               <Box
@@ -1868,7 +1840,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                     textTransform: "none",
                                   }}
                                 >
-                                  Sold
+                                  {t("sold")}
                                 </Box>
                               </Box>
                             )}

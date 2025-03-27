@@ -31,7 +31,7 @@ import {
 } from "@mui/material";
 import ContactPopup from "../components/ViewDetails";
 import { colors, fonts, size } from "../ColorFont/color";
-
+import { useTranslation } from "react-i18next";
 import Carousel from "react-material-ui-carousel";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
@@ -50,7 +50,8 @@ import SignUp from "../auth/SignUp";
 const Search = ({ userData, keyword, setUserData }) => {
   const userId = userData?._id;
   const theme = useTheme();
-const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const { t } = useTranslation();
 
   const [plots, setPlots] = useState([]);
   const [filterCategory, setFilterCategory] = useState([]);
@@ -874,7 +875,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                           },
                         }}
                       >
-                        ✖ Cancel
+                        ✖ {t("cancel")}
                       </Typography>
                       <Typography
                         onClick={handleClearFilter}
@@ -889,7 +890,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                           },
                         }}
                       >
-                        🔄 Reset
+                        🔄 {t("reset")}
                       </Typography>
                     </Box>
 
@@ -913,7 +914,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          State
+                          {t("state")}
                         </Typography>
                         <StateSelect
                           countryid={countryid}
@@ -923,7 +924,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             setPage(1);
                           }}
                           onClick={() => setDisplayCity(true)}
-                          placeHolder="Select State"
+                          placeHolder={t("selectState")}
                           required
                         />
                       </FormControl>
@@ -938,7 +939,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          Taluka
+                          {t("tahsil")}
                         </Typography>
 
                         {stateid ? (
@@ -949,14 +950,14 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                               setTehsil(e.name);
                               setPage(1);
                             }}
-                            placeHolder="Select City"
+                            placeHolder={t("selectTahsil")}
                             required
                           />
                         ) : (
                           <TextField
                             size="small"
                             fullWidth
-                            placeholder="Select State First"
+                            placeholder={t("selectStateFirst")}
                             disabled
                           />
                         )}
@@ -972,7 +973,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          Category
+                          {t("category")}
                         </Typography>
                         <Select
                           value={selectedCategory}
@@ -986,7 +987,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                         >
                           {/* Placeholder */}
                           <MenuItem value="" disabled>
-                            Select a Category
+                            {t("selectCategory")}
                           </MenuItem>
 
                           {/* Dynamic Category List */}
@@ -1003,7 +1004,6 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
                       {/* Sub Category */}
                       <FormControl size="small" fullWidth>
-                        {/* Label for Select Dropdown */}
                         <Typography
                           sx={{
                             fontWeight: 500,
@@ -1012,40 +1012,44 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          Sub Category
+                          {t("subCategory")}
                         </Typography>
-
                         <Select
                           value={selectedSubCategory}
                           onChange={(event) =>
                             setSelectedSubCategory(event.target.value)
                           }
-                          displayEmpty // Ensures the placeholder appears when no selection is made
-                          disabled={!selectedCategory} // Disable dropdown if no category is selected
-                          sx={{
-                            color: selectedSubCategory ? "inherit" : "gray", // Placeholder color
+                          disabled={!selectedCategory} // Disable until a category is selected
+                          displayEmpty
+                          renderValue={(selected) => {
+                            if (!selected) {
+                              return (
+                                <span
+                                  style={{
+                                    color: !selectedCategory
+                                      ? "#e0e0e0"
+                                      : "#a8a8a8",
+                                  }}
+                                >
+                                  {!selectedCategory
+                                    ? t("noSubCategory")
+                                    : t("selectSubCategory")}
+                                </span>
+                              );
+                            }
+                            return selected;
                           }}
                         >
-                          {/* Placeholder */}
-                          <MenuItem value="" disabled>
-                            Select a Subcategory
+                          <MenuItem disabled value="">
+                            <em>{t("selectSubCategory")}</em>
                           </MenuItem>
-
-                          {/* Dynamic Subcategory List */}
-                          {subCategories.length > 0 ? (
-                            subCategories.map((subcategory) => (
-                              <MenuItem key={subcategory} value={subcategory}>
-                                {subcategory}
-                              </MenuItem>
-                            ))
-                          ) : (
-                            <MenuItem value="" disabled>
-                              No Subcategories Available
+                          {subCategories.map((subcategory) => (
+                            <MenuItem key={subcategory} value={subcategory}>
+                              {subcategory}
                             </MenuItem>
-                          )}
+                          ))}
                         </Select>
                       </FormControl>
-
                       <FormControl size="small" fullWidth>
                         <Typography
                           sx={{
@@ -1055,7 +1059,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          Status
+                          {t("status")}
                         </Typography>
                         <Select
                           value={filterStatus}
@@ -1065,13 +1069,13 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                         >
                           {/* Placeholder */}
                           <MenuItem value="" disabled>
-                            Select Status
+                            {t("selectStatus")}
                           </MenuItem>
 
                           {/* Status Options */}
-                          <MenuItem value="all">All</MenuItem>
-                          <MenuItem value="sold">Sold</MenuItem>
-                          <MenuItem value="unsold">Unsold</MenuItem>
+                          <MenuItem value="all">{t("all")}</MenuItem>
+                          <MenuItem value="sold">{t("sold")}</MenuItem>
+                          <MenuItem value="unsold">{t("forSale")}</MenuItem>
                         </Select>
                       </FormControl>
 
@@ -1085,7 +1089,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             fontFamily: fonts.poppins,
                           }}
                         >
-                          Sort By
+                          {t("sortBy")}
                         </Typography>
                         <FormControl size="small" fullWidth>
                           <Select
@@ -1096,21 +1100,21 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                           >
                             {/* Placeholder */}
                             <MenuItem value="" disabled>
-                              Sort By
+                              {t("sortBy")}
                             </MenuItem>
 
                             {/* Sorting Options */}
                             <MenuItem value={"area"}>
-                              📏 Area: Low To High
+                              📏 {t("sortArea1")}
                             </MenuItem>
                             <MenuItem value={"-area"}>
-                              📏 Area: High To Low
+                              📏 {t("sortArea2")}
                             </MenuItem>
                             <MenuItem value={"amount"}>
-                              💰 Amount: Low To High
+                              💰 {t("sortAmount1")}
                             </MenuItem>
                             <MenuItem value={"-amount"}>
-                              💰 Amount: High To Low
+                              💰 {t("sortAmount2")}
                             </MenuItem>
                           </Select>
                         </FormControl>
@@ -1131,7 +1135,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                               color="primary"
                             />
                           }
-                          label="View my Plots only"
+                          label={t("myPlots")}
                         />
                       </Box>
                     )}
@@ -1162,7 +1166,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                           setOpen(false);
                         }}
                       >
-                        Show Results
+                        {t("showResult")}
                       </Button>
                     </Box>
                   </Paper>
@@ -1186,7 +1190,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                     cursor: "pointer",
                   }}
                 >
-                  Filter
+                  {t("filter")}
                 </Typography>
               </Box>
             </Grid>
@@ -1434,14 +1438,14 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
                     <Chip
                       size="small"
-                      label={plot?.isAvailable ? "For Sale" : "Sold"}
+                      label={plot?.isAvailable ? t("forSale") : t("sold")}
                       sx={{
                         background: plot?.isAvailable
                           ? `${colors.primary_light}90`
                           : `${colors.text}90`,
                         color: colors.dark,
                         fontFamily: fonts.poppins,
-                        borderRadius:2
+                        borderRadius: 2,
                       }}
                     />
                   </Box>
@@ -1508,7 +1512,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                         color: colors.dark,
                       }}
                     >
-                      Address:
+                      {t("address")}:
                     </Typography>
                     <Typography
                       sx={{
@@ -1551,7 +1555,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                             color: colors.dark,
                           }}
                         >
-                          Area:
+                          {t("area")}:
                         </Typography>
                         <Typography
                           sx={{
@@ -1659,7 +1663,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                           onClick={() => handleGetContact(plot)}
                         >
                           <GetApp sx={{ fontSize: size.label }} />
-                          Get Contact
+                          {t("getContact")}
                         </Button>
                       ) : (
                         <Box
@@ -1688,7 +1692,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                               textTransform: "none",
                             }}
                           >
-                            SOLD
+                            {t("sold")}
                           </Box>
                         </Box>
                       )}
@@ -1697,84 +1701,90 @@ const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
                 </Box>
               </Card>
             ))}
-       <Dialog
-  open={openLogin}
-  onClose={handleCloseLogin}
-  fullWidth
-  maxWidth="md"
-  PaperProps={{
-    sx: {
-      width: isMobile ? "90%" : "50%", // Adjust width based on screen size
-      maxWidth: isMobile ? "100%" : "600px", // Ensure a maximum width
-      height: "auto",
-      maxHeight: "90vh",
-      margin: "auto",
-      overflow: "auto",
-      borderRadius: isMobile ? 3 : 5, // Slightly smaller border radius on mobile
-      padding: isMobile ? 2 : 4, // Adjust padding for spacing
-    },
-  }}
->
-  {/* Close Icon Button */}
-  <IconButton
-    aria-label="close"
-    onClick={handleCloseLogin}
-    sx={{
-      position: "absolute",
-      right: isMobile ? 5 : 10,
-      top: isMobile ? 5 : 10,
-      zIndex: 1,
-      color: "gray",
-      "&:hover": {
-        backgroundColor: "rgba(0, 0, 0, 0.04)",
-      },
-    }}
-  >
-    <Close />
-  </IconButton>
+        <Dialog
+          open={openLogin}
+          onClose={handleCloseLogin}
+          fullWidth
+          maxWidth="md"
+          PaperProps={{
+            sx: {
+              width: isMobile ? "90%" : "50%", // Adjust width based on screen size
+              maxWidth: isMobile ? "100%" : "600px", // Ensure a maximum width
+              height: "auto",
+              maxHeight: "90vh",
+              margin: "auto",
+              overflow: "auto",
+              borderRadius: isMobile ? 3 : 5, // Slightly smaller border radius on mobile
+              padding: isMobile ? 2 : 4, // Adjust padding for spacing
+            },
+          }}
+        >
+          {/* Close Icon Button */}
+          <IconButton
+            aria-label="close"
+            onClick={handleCloseLogin}
+            sx={{
+              position: "absolute",
+              right: isMobile ? 5 : 10,
+              top: isMobile ? 5 : 10,
+              zIndex: 1,
+              color: "gray",
+              "&:hover": {
+                backgroundColor: "rgba(0, 0, 0, 0.04)",
+              },
+            }}
+          >
+            <Close />
+          </IconButton>
 
-  {/* Logo and Welcome Message */}
-  <Box
-    sx={{
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      alignItems: "center",
-      marginTop: isMobile ? 3 : 5,
-    }}
-  >
-    <img
-      src="KrushiSetu.png"
-      alt="logo"
-      style={{ width: isMobile ? 150 : 200 }} // Scale image size for mobile
-    />
-    <Typography
-      sx={{
-        fontFamily: fonts.poppins,
-        fontWeight: 600,
-        fontSize: isMobile ? 24 : 30,
-        color: colors.primary_dark,
-        textAlign: "center", // Center align for better mobile UI
-      }}
-    >
-      Welcome to KrushiSetu
-    </Typography>
-    <Typography
-      sx={{
-        fontFamily: fonts.poppins,
-        fontSize: isMobile ? 14 : size.subtitle,
-        textAlign: "center",
-      }}
-    >
-      Bridge Between Farmers and Exporters
-    </Typography>
-  </Box>
+          {/* Logo and Welcome Message */}
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              marginTop: isMobile ? 3 : 5,
+            }}
+          >
+            <img
+              src="KrushiSetu.png"
+              alt="logo"
+              style={{ width: isMobile ? 150 : 200 }} // Scale image size for mobile
+            />
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                fontSize: isMobile ? 24 : 30,
+                color: colors.primary_dark,
+                textAlign: "center", // Center align for better mobile UI
+              }}
+            >
+              Welcome to KrushiSetu
+            </Typography>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: isMobile ? 14 : size.subtitle,
+                textAlign: "center",
+              }}
+            >
+              Bridge Between Farmers and Exporters
+            </Typography>
+          </Box>
 
-  {/* Signup Form */}
-  <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh", padding: isMobile ? 2 : 3 }}>
-    <SignUp onClose={handleCloseLogin} />
-  </DialogContent>
-</Dialog>;
+          {/* Signup Form */}
+          <DialogContent
+            sx={{
+              overflowY: "auto",
+              maxHeight: "70vh",
+              padding: isMobile ? 2 : 3,
+            }}
+          >
+            <SignUp onClose={handleCloseLogin} />
+          </DialogContent>
+        </Dialog>
 
         <ContactPopup
           open={openPopup}

@@ -8,56 +8,54 @@ import LockIcon from "@mui/icons-material/Lock";
 import UpdateIcon from "@mui/icons-material/Update";
 import { Divide } from "lucide-react";
 import { colors, fonts, size } from "../ColorFont/color";
+import { useTranslation } from "react-i18next";
+
 const TermsAndConditions = () => {
+  const { t } = useTranslation();
+
   const terms = [
     {
       icon: (
         <DescriptionIcon sx={{ fontSize: 30, color: colors.primary_dark }} />
       ),
-      title: "Definitions",
-      content: `"Platform" refers to our website and mobile application. "We", "Us", "Our" refers to Krushisetu. "User" refers to farmers, buyers, and any individual using our services.`,
+      title: t("t&cPoint1"),
+      content: t("t&cDesc1"),
     },
     {
       icon: <GavelIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Services Provided",
-      content:
-        "We provide a platform for farmers to list their agricultural products and for buyers to connect with them. We do not directly sell or buy any products.",
+      title: t("t&cPoint2"),
+      content: t("t&cDesc2"),
     },
     {
       icon: (
         <AccountCircleIcon sx={{ fontSize: 30, color: colors.primary_dark }} />
       ),
-      title: "User Responsibilities",
-      content:
-        "Users must provide accurate information during registration. Any fraudulent activity will result in suspension. Buyers must respect the privacy of farmers and not misuse contact details.",
+      title: t("t&cPoint3"),
+      content: t("t&cDesc3"),
     },
     {
       icon: <PaymentIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Payment & Subscription",
-      content:
-        "Buyers are charged ₹1000 for 10 farmer contacts after the free trial. Payments are non-refundable.",
+      title: t("t&cPoint4"),
+      content: t("t&cDesc4"),
     },
     {
       icon: <WarningIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Limitation of Liability",
-      content:
-        "We act as an intermediary and are not responsible for the quality, pricing, or delivery of agricultural products.",
+      title: t("t&cPoint5"),
+      content: t("t&cDesc5"),
     },
     {
       icon: <LockIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Account Termination",
-      content:
-        "We reserve the right to suspend or terminate accounts violating our policies.",
+      title: t("t&cPoint6"),
+      content: t("t&cDesc6"),
     },
     {
       icon: <UpdateIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Changes to Terms",
-      content:
-        "We may update these terms, and users will be notified accordingly.",
+      title: t("t&cPoint7"),
+      content: t("t&cDesc7"),
     },
   ];
   return (
-    <Box sx={{margin:'14px'}}>
+    <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
           fontFamily: fonts.poppins,
@@ -65,10 +63,10 @@ const TermsAndConditions = () => {
           fontSize: size.title,
           color: colors.primary_dark,
           mb: 4,
-          textAlign:'center'
+          textAlign: "center",
         }}
       >
-        Terms & Conditions
+        {t("t&cTitle")}
       </Typography>
 
       <Box sx={{ maxWidth: "1200px", mx: "auto", p: 3, borderRadius: 3 }}>
@@ -79,19 +77,13 @@ const TermsAndConditions = () => {
           sx={{
             fontFamily: fonts.poppins,
             fontWeight: 600,
-            fontSize:size.subtitle,
+            fontSize: size.subtitle,
             textAlign: "center",
             color: colors.primary_dark,
             mb: 2,
           }}
         >
-          Welcome to{" "}
-          <Typography
-            component="span"
-            sx={{ color: colors.primary_dark, fontWeight: 700 , fontSize:size.subtitle, fontFamily:fonts.poppins}}
-          >
-            KrushiSetu
-          </Typography>
+          {t("t&cWelcome")}
         </Typography>
         <Typography
           sx={{
@@ -102,8 +94,7 @@ const TermsAndConditions = () => {
             mb: 3,
           }}
         >
-          By accessing or using our platform, you agree to abide by the
-          following terms and conditions.
+          {t("t&cDesc")}
         </Typography>
 
         {/* Terms & Conditions Sections */}
@@ -131,7 +122,7 @@ const TermsAndConditions = () => {
                   fontFamily: fonts.poppins,
                   fontWeight: 600,
                   fontSize: "16px",
-                  color:colors.dark
+                  color: colors.dark,
                 }}
               >
                 {index + 1}. {term.title}
@@ -159,7 +150,7 @@ const TermsAndConditions = () => {
             color: colors.text,
           }}
         >
-          © 2024 Krushisetu. All rights reserved.
+          {t("footer")}
         </Typography>
       </Box>
     </Box>

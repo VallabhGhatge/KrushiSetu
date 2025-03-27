@@ -4,8 +4,11 @@ import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { colors, fonts, size } from "../ColorFont/color";
+import { useTranslation } from "react-i18next";
 
 const Support = ({ faqsPage }) => {
+    const { t } = useTranslation();
+  
   return (
     <Box sx={{ margin: "14px" }}>
       <Typography
@@ -17,7 +20,7 @@ const Support = ({ faqsPage }) => {
           marginBottom: 5,
         }}
       >
-        Support Center
+        {t("supportTitle")}
       </Typography>
 
       <Box
@@ -66,7 +69,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-            Check out our Frequently Asked Questions for quick answers.
+           {t("checkFAQs")}
           </Typography>
         </Paper>
 
@@ -92,7 +95,7 @@ const Support = ({ faqsPage }) => {
               color: colors.primary_dark,
             }}
           >
-            Email Support
+            {t("emailSupport")}
           </Typography>
           <Typography
             sx={{
@@ -103,7 +106,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-            Reach out to us at{" "}
+            {t("reachUs")} {" "}
             <a
               href="mailto:support@krushisetu.com"
               style={{
@@ -117,7 +120,7 @@ const Support = ({ faqsPage }) => {
             >
               support@krushisetu.com
             </a>{" "}
-            for assistance.
+            {t("for")}
           </Typography>
         </Paper>
 
@@ -143,7 +146,7 @@ const Support = ({ faqsPage }) => {
               color: colors.primary_dark,
             }}
           >
-            Call Us
+            {t("callUs")}
           </Typography>
           <Typography
             sx={{
@@ -154,7 +157,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-            Call our support team at{" "}
+            {t("supportTeam")} {" "}
             <a
               href="tel:+911234567890"
               style={{
@@ -168,7 +171,7 @@ const Support = ({ faqsPage }) => {
             >
               +91 7040180680
             </a>{" "}
-            during business hours.
+            {t("during")}
           </Typography>
         </Paper>
       </Box>
