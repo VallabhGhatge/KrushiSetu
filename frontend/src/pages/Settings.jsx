@@ -348,9 +348,9 @@ const Settings = ({ isUserID, userData }) => {
             variant="contained"
             sx={{
               backgroundColor: getPrimaryColor(),
-              padding: isMobile ? "8px 20px" : "10px 30px",
+              padding: isMobile ? "6px 20px" : "10px 30px",
               fontSize: isMobile ? "0.9rem" : "1rem",
-              borderRadius: "30px",
+              borderRadius: 2,
               boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
               transition: "transform 0.3s, box-shadow 0.3s",
               fontFamily: fonts.poppins,
@@ -359,6 +359,7 @@ const Settings = ({ isUserID, userData }) => {
                 boxShadow: "0px 3px 8px rgba(0, 0, 0, 0.15)",
                 backgroundColor: getPrimaryColor(),
               },
+              textTransform:"none"
             }}
             onClick={handleApplyChanges}
           >
