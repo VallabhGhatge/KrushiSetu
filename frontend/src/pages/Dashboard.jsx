@@ -276,6 +276,50 @@ function ToolbarActionsSearch({
           gap: 1,
         }}
       >
+        <Tooltip title="Search" enterDelay={1000}>
+          <div>
+            {/* <IconButton
+              type="button"
+              aria-label="search"
+              sx={{
+                display: { xs: "inline", md: "none" },
+              }}
+            >
+              <SearchIcon />
+            </IconButton> */}
+            <TextField
+              // label={t("search")}
+              variant="outlined"
+              size="small"
+              color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
+              value={keyword}
+              onClick={() => {
+                onSearchInputClick();
+              }}
+              autoFocus={isAutoFocusSearchOn}
+              onChange={(e) => {
+                onSearchInputClick();
+                setKeyword(e.target.value);
+              }}
+              inputRef={inputRef}
+              placeholder={t("searchHere")} // Placeholder text for the search bar
+              sx={{
+                width: "100px",
+                display: { xs: "block", md: "none" },
+              }} // Adjust the width here
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <IconButton type="button" aria-label="search" size="small">
+                      <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
+                      {/* Color of the search icon */}
+                    </IconButton>
+                  ),
+                },
+              }}
+            />
+          </div>
+        </Tooltip>
         <Box
           sx={{
             display: "flex",
@@ -566,15 +610,46 @@ function ToolbarActionsSearch({
     >
       <Tooltip title="Search" enterDelay={1000}>
         <div>
-          <IconButton
-            type="button"
-            aria-label="search"
-            sx={{
-              display: { xs: "inline", md: "none" },
+          {/* <IconButton
+              type="button"
+              aria-label="search"
+              sx={{
+                display: { xs: "inline", md: "none" },
+              }}
+            >
+              <SearchIcon />
+            </IconButton> */}
+          <TextField
+            // label={t("search")}
+            variant="outlined"
+            size="small"
+            color="success" // Using the MUI 'success' color variant, or you can manually set it to #01AA4F
+            value={keyword}
+            onClick={() => {
+              onSearchInputClick();
             }}
-          >
-            <SearchIcon />
-          </IconButton>
+            autoFocus={isAutoFocusSearchOn}
+            onChange={(e) => {
+              onSearchInputClick();
+              setKeyword(e.target.value);
+            }}
+            inputRef={inputRef}
+            placeholder={t("searchHere")} // Placeholder text for the search bar
+            sx={{
+              width: "80px",
+              display: { xs: "block", md: "none" },
+            }} // Adjust the width here
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <IconButton type="button" aria-label="search" size="small">
+                    <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
+                    {/* Color of the search icon */}
+                  </IconButton>
+                ),
+              },
+            }}
+          />
         </div>
       </Tooltip>
 
