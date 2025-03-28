@@ -142,8 +142,8 @@ function ToolbarActionsSearch({
 }) {
   const inputRef = React.useRef(null);
   const searchInputRef = React.useRef(inputRef);
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -419,38 +419,44 @@ function ToolbarActionsSearch({
           )}
           <Divider orientation="vertical" flexItem />
 
-          <Box>
-            <Tooltip title="Plans">
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Tooltip title={isMobile ? "Upgrade Plans" : "Plans"}>
               <Button
-                onClick={() => {
-                  onUpgradePlansClick();
-                }}
+                onClick={onUpgradePlansClick}
                 variant="contained"
                 sx={{
                   backgroundImage: colors.button,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 1, // Ensures spacing between text and image
                   fontFamily: fonts.poppins,
                   borderRadius: 2,
-                  padding: "6px 12px",
-                  fontSize: size.text,
+                  padding: isMobile ? "6px" : "6px 12px",
+                  fontSize: isMobile ? 0 : size.text, // Hide text by setting font size to 0
                   textTransform: "none",
+                  minWidth: "unset",
                 }}
               >
-                {t("upgrade")}
-                <img
-                  src="crown.png"
-                  alt="logo"
-                  height={"20px"}
-                  width={"20px"}
-                />
+                {isMobile ? (
+                  <img
+                    src="crown.png"
+                    alt="Upgrade"
+                    height="20px"
+                    width="20px"
+                  />
+                ) : (
+                  <>
+                    {t("upgrade")}
+                    <img src="crown.png" alt="" height="20px" width="20px" />
+                  </>
+                )}
               </Button>
             </Tooltip>
-            <Divider orientation="vertical" flexItem />
-          </Box>
 
+            {!isMobile && (
+              <Divider orientation="vertical" flexItem sx={{ ml: 1 }} />
+            )}
+          </Box>
           <Box>
             <Typography
               sx={{
@@ -572,82 +578,89 @@ function ToolbarActionsSearch({
         </div>
       </Tooltip>
 
-      {userDataMongoDb?.role === "Buyer" && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            padding: "6px 12px",
-            borderRadius: 2,
-            backgroundColor: "#ffffff",
-            border: `1px solid ${colors.primary_dark}`,
-          }}
-        >
-          <Contacts sx={{ color: colors.primary_dark, fontSize: 20 }} />
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: "#333",
-              fontWeight: 500,
-            }}
-            onClick={() => {
-              onContactClick();
-            }}
-          >
-            {t("contacts")}:
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              fontWeight: "bold",
-              color: colors.primary_dark,
-              cursor: "pointer",
-            }}
-          >
-            {userDataMongoDb?.noOfContacts || 0}
-          </Typography>
-        </Box>
-      )}
-      {userDataMongoDb?.role === "Seller" && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            padding: "6px 12px",
-            borderRadius: 2,
-            backgroundColor: "#ffffff",
-            border: `1px solid ${colors.primary_dark}`,
-          }}
-        >
-          <AccessTime sx={{ color: colors.primary_dark, fontSize: 20 }} />
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              color: "black",
-              cursor: "pointer",
-            }}
-            onClick={() => {
-              onHoursClick();
-            }}
-          >
-            {t("hours")}:
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: size.label,
-              fontWeight: "bold",
-              color: colors.primary_dark,
-            }}
-          >
-            {userDataMongoDb?.sponseredHours || 0}
-          </Typography>
-        </Box>
+      {!isMobile && (
+        <>
+          {userDataMongoDb?.role === "Buyer" && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                padding: "6px 12px",
+                borderRadius: 2,
+                backgroundColor: "#ffffff",
+                border: `1px solid ${colors.primary_dark}`,
+              }}
+            >
+              <Contacts sx={{ color: colors.primary_dark, fontSize: 20 }} />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.label,
+                  color: "#333",
+                  fontWeight: 500,
+                  whiteSpace: "nowrap",
+                }}
+                onClick={() => {
+                  onContactClick();
+                }}
+              >
+                {t("contacts")}:
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.label,
+                  fontWeight: "bold",
+                  color: colors.primary_dark,
+                  cursor: "pointer",
+                }}
+              >
+                {userDataMongoDb?.noOfContacts || 0}
+              </Typography>
+            </Box>
+          )}
+
+          {userDataMongoDb?.role === "Seller" && (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                padding: "6px 12px",
+                borderRadius: 2,
+                backgroundColor: "#ffffff",
+                border: `1px solid ${colors.primary_dark}`,
+              }}
+            >
+              <AccessTime sx={{ color: colors.primary_dark, fontSize: 20 }} />
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.label,
+                  color: "black",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+                onClick={() => {
+                  onHoursClick();
+                }}
+              >
+                {t("hours")}:
+              </Typography>
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: size.label,
+                  fontWeight: "bold",
+                  color: colors.primary_dark,
+                }}
+              >
+                {userDataMongoDb?.sponseredHours || 0}
+              </Typography>
+            </Box>
+          )}
+        </>
       )}
 
       <TextField
@@ -665,7 +678,7 @@ function ToolbarActionsSearch({
           setKeyword(e.target.value);
         }}
         inputRef={inputRef}
-        placeholder={`${t("searchFor")} ${placeholders[placeholderIndex]}`}// Dynamic placeholder
+        placeholder={`${t("searchFor")} ${placeholders[placeholderIndex]}`} // Dynamic placeholder
         slotProps={{
           input: {
             endAdornment: (
@@ -799,26 +812,33 @@ function ToolbarActionsSearch({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 1, // Ensures spacing between text and image
                   fontFamily: fonts.poppins,
                   borderRadius: 2,
-                  padding: "6px 12px",
-                  fontSize: size.text,
-                  textTransform: "none", // Optional: Prevents uppercase text in MUI Button
+                  padding: isMobile ? "4px" : "6px 12px",
+                  fontSize: isMobile ? 0 : size.text, // Hide text on mobile
+                  textTransform: "none",
+                  minWidth: "unset", // Allow button to be square on mobile
                 }}
                 onClick={onUpgradePlansClick}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 0.5, // Space between text and image
-                  }}
-                >
-                  {t("upgrade")}
-                  <img src="crown.png" alt="logo" height="20px" width="20px" />
-                </Box>
+                {isMobile ? (
+                  <img
+                    src="crown.png"
+                    alt="Upgrade"
+                    height="20px"
+                    width="20px"
+                  />
+                ) : (
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                    {t("upgrade")}
+                    <img
+                      src="crown.png"
+                      alt="logo"
+                      height="20px"
+                      width="20px"
+                    />
+                  </Box>
+                )}
               </Button>
             </Tooltip>
             <Divider orientation="vertical" flexItem />
@@ -826,243 +846,282 @@ function ToolbarActionsSearch({
         )}
 
         {userDetails && (
-        <PopupState variant="popover" popupId="demo-popup-popover">
-        {(popupState) => (
-          <>
-            <Tooltip title="Profile">
-              <Avatar
-                src={userDetails.photoURL}
-                sx={{
-                  width: 40,
-                  height: 40,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  cursor: "pointer",
-                }}
-                {...bindTrigger(popupState)}
-              >
-                {userDetails.username.charAt(0).toUpperCase()}
-              </Avatar>
-            </Tooltip>
-            <Popover
-              {...bindPopover(popupState)}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "center",
-              }}
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "center",
-              }}
-              sx={{
-                "& .MuiPaper-root": { // Target the Paper component inside Popover
-                  border: `1px solid ${colors.primary_dark}`, // Add border
-                  borderRadius: 3, // Add border radius
-                  overflow: "hidden", // Ensure content respects the border radius
-                },
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  padding: 3,
-                  background: colors.background3,
-                }}
-              >
-                <Avatar
-                  src={userDetails?.photoURL}
-                  sx={{
-                    width: 40,
-                    height: 40,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: 1,
-                  }}
-                >
-                  {userDetails?.username.charAt(0).toUpperCase()}
-                </Avatar>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    color: colors.primary_dark,
-                    fontWeight: 600,
-                  }}
-                >
-                  {userDetails?.username}
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: 13,
-                    color: colors.primary_dark,
-                  }}
-                >
-                  {userDetails?.email}
-                </Typography>
-      
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: size.formLabel,
-                    color: colors.primary_dark,
-                  }}
-                >
-                  {userDetails?.role}
-                </Typography>
-              </Box>
-              <Divider />
-      
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "flex-start",
-                  padding: 3,
-                  gap: 2.5,
-                  background: colors.background3,
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <AccountCircle sx={{ color: colors.primary_dark }} />
-                  <Typography
+          <PopupState variant="popover" popupId="demo-popup-popover">
+            {(popupState) => (
+              <>
+                <Tooltip title="Profile">
+                  <Avatar
+                    src={userDetails.photoURL}
                     sx={{
-                      fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
-                      "&:hover": { cursor: "pointer" },
-                    }}
-                    onClick={() => {
-                      userProfilePage();
-                    }}
-                  >
-                    {t("profile")}
-                  </Typography>
-                </Box>
-      
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <SupportAgent sx={{ color: colors.primary_dark }} />
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      color: colors.primary_dark,
-                      "&:hover": { cursor: "pointer" },
-                    }}
-                    onClick={() => {
-                      userSupporPage();
-                    }}
-                  >
-                    {t("support")}
-                  </Typography>
-                </Box>
-              </Box>
-              <Divider />
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "flex-start",
-                  background: colors.background3,
-                  paddingLeft: 3,
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignItems: "center",
-                  }}
-                >
-                  <Moving sx={{ color: colors.primary_dark }} />
-                  <Button
-                    sx={{
-                      color: colors.primary_dark,
-                      fontFamily: fonts.poppins,
-                      fontSize: 16,
+                      width: isMobile ? 36 : 40,
+                      height: isMobile ? 36 : 40,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      gap: 1,
-                      "&:hover": { cursor: "pointer" },
-                      textTransform: "none",
+                      cursor: "pointer",
+                      bgcolor: isMobile ? colors.primary_light : undefined, // Different background on mobile
+                      color: isMobile ? colors.primary_dark : undefined, // Different text color on mobile
+                      fontSize: isMobile ? "1.1rem" : "1.25rem",
+                      transition: "all 0.3s ease", // Smooth size transition
+                      "&:hover": {
+                        transform: isMobile ? "scale(1.05)" : "scale(1.1)",
+                      },
                     }}
-                    onClick={onUpgradePlansClick}
+                    {...bindTrigger(popupState)}
+                  >
+                    {isMobile && !userDetails.photoURL
+                      ? userDetails.username.substring(0, 2).toUpperCase() // Show 2 letters on mobile
+                      : userDetails.username.charAt(0).toUpperCase()}
+                  </Avatar>
+                </Tooltip>
+                <Popover
+                  {...bindPopover(popupState)}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: isMobile ? "left" : "center", // Adjust anchor position on mobile
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: isMobile ? "left" : "center",
+                  }}
+                  sx={{
+                    "& .MuiPaper-root": {
+                      border: `1px solid ${colors.primary_dark}`,
+                      borderRadius: 3,
+                      overflow: "hidden",
+                      width: isMobile ? "50vw" : undefined, // Constrain width on mobile
+                      maxWidth: isMobile ? "300px" : undefined, // Max width for mobile
+                    },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      alignItems: "center",
+                      padding: isMobile ? 2 : 3,
+                      background: colors.background3,
+                    }}
+                  >
+                    <Avatar
+                      src={userDetails?.photoURL}
+                      sx={{
+                        width: isMobile ? 32 : 40,
+                        height: isMobile ? 32 : 40,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginBottom: 1,
+                      }}
+                    >
+                      {userDetails?.username.charAt(0).toUpperCase()}
+                    </Avatar>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        color: colors.primary_dark,
+                        fontWeight: 600,
+                        fontSize: isMobile ? size.smallText : size.text,
+                      }}
+                    >
+                      {userDetails?.username}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: isMobile ? 11 : 13,
+                        color: colors.primary_dark,
+                        textAlign: "center",
+                        wordBreak: "break-word", // Prevent long emails from overflowing
+                      }}
+                    >
+                      {userDetails?.email}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: isMobile ? size.smallText : size.formLabel,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {userDetails?.role}
+                    </Typography>
+                  </Box>
+                  <Divider />
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      padding: isMobile ? 2 : 3,
+                      gap: isMobile ? 1.5 : 2.5,
+                      background: colors.background3,
+                    }}
                   >
                     <Box
                       sx={{
                         display: "flex",
+                        flexDirection: "row",
                         alignItems: "center",
-                        justifyContent: "center",
-                        gap: 0.5,
-                        paddingTop: 1,
-                        paddingBottom: 1,
+                        gap: 1,
                       }}
                     >
-                      {t("upgrade")}
-                      <img
-                        src="crown.png"
-                        alt="logo"
-                        height="20px"
-                        width="20px"
+                      <AccountCircle
+                        sx={{
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? "20px" : "24px",
+                        }}
                       />
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? size.smallText : size.text,
+                          "&:hover": { cursor: "pointer" },
+                        }}
+                        onClick={() => {
+                          userProfilePage();
+                        }}
+                      >
+                        {t("profile")}
+                      </Typography>
                     </Box>
-                  </Button>
-                </Box>
-              </Box>
-              <Divider />
-      
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "flex-start",
-                  background: colors.background3,
-                  paddingLeft: 2,
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "row",
-                    justifyContent: "flex-start",
-                    alignItems: "center",
-                    padding: 1,
-                  }}
-                >
-                  <Logout sx={{ color: colors.primary_dark }} />
-                  <Button
-                    onClick={handleSignOut}
+
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <SupportAgent
+                        sx={{
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? "20px" : "24px",
+                        }}
+                      />
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? size.smallText : size.text,
+                          "&:hover": { cursor: "pointer" },
+                        }}
+                        onClick={() => {
+                          userSupporPage();
+                        }}
+                      >
+                        {t("support")}
+                      </Typography>
+                    </Box>
+                  </Box>
+                  <Divider />
+                  <Box
                     sx={{
-                      color: colors.primary_dark,
-                      fontFamily: fonts.poppins,
-                      fontSize: 16,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background3,
+                      paddingLeft: isMobile ? 1 : 3,
                     }}
                   >
-                    {t("signout")}
-                  </Button>
-                </Box>
-              </Box>
-            </Popover>
-          </>
-        )}
-      </PopupState>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Moving
+                        sx={{
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? "20px" : "24px",
+                        }}
+                      />
+                      <Button
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? 14 : 16,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 1,
+                          "&:hover": { cursor: "pointer" },
+                          textTransform: "none",
+                          padding: isMobile ? "4px 8px" : undefined,
+                        }}
+                        onClick={onUpgradePlansClick}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 0.5,
+                            paddingTop: isMobile ? 0.5 : 1,
+                            paddingBottom: isMobile ? 0.5 : 1,
+                          }}
+                        >
+                          {t("upgrade")}
+                          <img
+                            src="crown.png"
+                            alt="logo"
+                            height={isMobile ? "16px" : "20px"}
+                            width={isMobile ? "16px" : "20px"}
+                          />
+                        </Box>
+                      </Button>
+                    </Box>
+                  </Box>
+                  <Divider />
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-start",
+                      background: colors.background3,
+                      paddingLeft: isMobile ? 1 : 2,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "row",
+                        justifyContent: "flex-start",
+                        alignItems: "center",
+                        padding: 1,
+                      }}
+                    >
+                      <Logout
+                        sx={{
+                          color: colors.primary_dark,
+                          fontSize: isMobile ? "20px" : "24px",
+                        }}
+                      />
+                      <Button
+                        onClick={handleSignOut}
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? 14 : 16,
+                          padding: isMobile ? "4px 8px" : undefined,
+                          textTransform: "none",
+                        }}
+                      >
+                        {t("signout")}
+                      </Button>
+                    </Box>
+                  </Box>
+                </Popover>
+              </>
+            )}
+          </PopupState>
         )}
 
         {!userDetails && (
@@ -1160,6 +1219,8 @@ const Dashboard = (props) => {
   const { window } = props;
   const { t } = useTranslation();
   const location = useLocation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const router = useDemoRouter("/home");
   const activePage = useActivePage();
@@ -1364,12 +1425,12 @@ const Dashboard = (props) => {
           {
             segment: "list-buyers",
             title: "Buyers List",
-            icon: <SpeakerNotes/>,
+            icon: <SpeakerNotes />,
           },
           {
             segment: "list-sellers",
             title: "Sellers List",
-            icon: <SpeakerNotes/>,
+            icon: <SpeakerNotes />,
           },
 
           {
@@ -1618,24 +1679,15 @@ const Dashboard = (props) => {
           branding={{
             logo: (
               <img
-                src="pomegranate.png"
+                src="KrushiSetu.png"
                 alt="logo"
-                width={"40px"}
-                height={"80px"}
+                fontSize="100px"
+                style={{
+                  objectFit: "contain",
+                }}
               />
             ),
-            title: (
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontWeight: 600,
-                  fontSize: size.title,
-                  color: colors.primary_dark,
-                }}
-              >
-                {t("krushiSetu")}
-              </Typography>
-            ),
+            title: <Typography></Typography>,
           }}
         >
           <DashboardLayout

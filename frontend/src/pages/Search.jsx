@@ -834,23 +834,26 @@ const Search = ({ userData, keyword, setUserData }) => {
             <Popper
               sx={{
                 zIndex: 1300,
-                width: "700px",
+                width: isMobile ? "90vw" : "700px", // Responsive width
+                maxWidth: "80vw", // Ensure it doesn't overflow on mobile
               }}
               open={open}
               anchorEl={anchorEl}
-              placement={placement}
+              placement={isMobile ? "bottom" : placement} // Adjust placement for mobile
               transition
             >
               {({ TransitionProps }) => (
                 <Fade {...TransitionProps} timeout={300}>
                   <Paper
-                    elevation={10}
+                    elevation={isMobile ? 5 : 10} // Less elevation on mobile
                     sx={{
-                      borderRadius: "20px",
+                      borderRadius: isMobile ? "12px" : "20px", // Smaller radius on mobile
                       backgroundColor: "#ffffff",
                       boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
-                      p: "14px",
+                      p: isMobile ? "10px" : "14px", // Less padding on mobile
                       width: "100%",
+                      maxHeight: isMobile ? "80vh" : "none", // Limit height on mobile
+                      overflowY: isMobile ? "auto" : "visible", // Scrollable on mobile
                     }}
                   >
                     {/* Header: Cancel & Reset */}
@@ -859,7 +862,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
-                        mb: 3,
+                        mb: isMobile ? 2 : 3, // Smaller margin on mobile
                       }}
                     >
                       <Typography
@@ -869,6 +872,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           fontWeight: 600,
                           color: "#FF4D4D",
                           transition: "all 0.3s",
+                          fontSize: isMobile ? "0.875rem" : "1rem", // Smaller text on mobile
                           "&:hover": {
                             color: "#D32F2F",
                             transform: "scale(1.05)",
@@ -884,6 +888,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           fontWeight: 600,
                           color: "#1976D2",
                           transition: "all 0.3s",
+                          fontSize: isMobile ? "0.875rem" : "1rem", // Smaller text on mobile
                           "&:hover": {
                             color: "#1565C0",
                             transform: "scale(1.05)",
@@ -894,24 +899,33 @@ const Search = ({ userData, keyword, setUserData }) => {
                       </Typography>
                     </Box>
 
-                    <Divider sx={{ mb: 2, marginTop: -2 }} />
+                    <Divider
+                      sx={{
+                        mb: isMobile ? 1 : 2,
+                        marginTop: isMobile ? -1 : -2,
+                      }}
+                    />
 
                     {/* Filter Section Grid Layout */}
                     <Box
                       sx={{
                         display: "grid",
-                        gridTemplateColumns: "1fr 1fr",
-                        gap: 3,
+                        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", // Single column on mobile
+                        gap: isMobile ? 2 : 3, // Smaller gap on mobile
                       }}
                     >
                       {/* State Selection */}
-                      <FormControl size="small" fullWidth>
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem", // Smaller text on mobile
                           }}
                         >
                           {t("state")}
@@ -926,22 +940,31 @@ const Search = ({ userData, keyword, setUserData }) => {
                           onClick={() => setDisplayCity(true)}
                           placeHolder={t("selectState")}
                           required
+                          sx={{
+                            "& .MuiSelect-select": {
+                              fontSize: isMobile ? "0.875rem" : "1rem",
+                              padding: isMobile ? "8px 12px" : "10px 14px",
+                            },
+                          }}
                         />
                       </FormControl>
 
-                      {/* Taluka (CitySelect) - Disabled Until State is Selected */}
-                      <FormControl size="small" fullWidth>
+                      {/* Taluka (CitySelect) */}
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem",
                           }}
                         >
                           {t("tahsil")}
                         </Typography>
-
                         {stateid ? (
                           <CitySelect
                             countryid={countryid}
@@ -952,49 +975,72 @@ const Search = ({ userData, keyword, setUserData }) => {
                             }}
                             placeHolder={t("selectTahsil")}
                             required
+                            sx={{
+                              "& .MuiSelect-select": {
+                                fontSize: isMobile ? "0.875rem" : "1rem",
+                                padding: isMobile ? "8px 12px" : "10px 14px",
+                              },
+                            }}
                           />
                         ) : (
                           <TextField
-                            size="small"
+                            size={isMobile ? "small" : "small"}
                             fullWidth
                             placeholder={t("selectStateFirst")}
                             disabled
+                            InputProps={{
+                              style: {
+                                fontSize: isMobile ? "0.875rem" : "1rem",
+                              },
+                            }}
                           />
                         )}
                       </FormControl>
 
                       {/* Category */}
-                      <FormControl size="small" fullWidth>
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem",
                           }}
                         >
                           {t("category")}
                         </Typography>
                         <Select
                           value={selectedCategory}
-                          displayEmpty // This makes the placeholder visible when no value is selected
+                          displayEmpty
                           onChange={(event) => {
                             setSelectedCategory(event.target.value);
-                            setSelectedSubCategory(""); // Reset subcategory when category changes
+                            setSelectedSubCategory("");
                           }}
                           onClick={() => setDisplayCat(true)}
-                          sx={{ color: selectedCategory ? "inherit" : "gray" }} // Change color when placeholder is active
+                          sx={{
+                            "& .MuiSelect-select": {
+                              fontSize: isMobile ? "0.875rem" : "1rem",
+                              padding: isMobile ? "8px 12px" : "10px 14px",
+                            },
+                            color: selectedCategory ? "inherit" : "gray",
+                          }}
                         >
-                          {/* Placeholder */}
-                          <MenuItem value="" disabled>
+                          <MenuItem
+                            value=""
+                            disabled
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
                             {t("selectCategory")}
                           </MenuItem>
-
-                          {/* Dynamic Category List */}
                           {categories.map((category) => (
                             <MenuItem
                               key={category._id}
                               value={category.categoryType}
+                              sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
                             >
                               {category.categoryType}
                             </MenuItem>
@@ -1003,13 +1049,17 @@ const Search = ({ userData, keyword, setUserData }) => {
                       </FormControl>
 
                       {/* Sub Category */}
-                      <FormControl size="small" fullWidth>
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem",
                           }}
                         >
                           {t("subCategory")}
@@ -1019,8 +1069,14 @@ const Search = ({ userData, keyword, setUserData }) => {
                           onChange={(event) =>
                             setSelectedSubCategory(event.target.value)
                           }
-                          disabled={!selectedCategory} // Disable until a category is selected
+                          disabled={!selectedCategory}
                           displayEmpty
+                          sx={{
+                            "& .MuiSelect-select": {
+                              fontSize: isMobile ? "0.875rem" : "1rem",
+                              padding: isMobile ? "8px 12px" : "10px 14px",
+                            },
+                          }}
                           renderValue={(selected) => {
                             if (!selected) {
                               return (
@@ -1029,6 +1085,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                                     color: !selectedCategory
                                       ? "#e0e0e0"
                                       : "#a8a8a8",
+                                    fontSize: isMobile ? "0.875rem" : "1rem",
                                   }}
                                 >
                                   {!selectedCategory
@@ -1040,90 +1097,147 @@ const Search = ({ userData, keyword, setUserData }) => {
                             return selected;
                           }}
                         >
-                          <MenuItem disabled value="">
+                          <MenuItem
+                            disabled
+                            value=""
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
                             <em>{t("selectSubCategory")}</em>
                           </MenuItem>
                           {subCategories.map((subcategory) => (
-                            <MenuItem key={subcategory} value={subcategory}>
+                            <MenuItem
+                              key={subcategory}
+                              value={subcategory}
+                              sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                            >
                               {subcategory}
                             </MenuItem>
                           ))}
                         </Select>
                       </FormControl>
-                      <FormControl size="small" fullWidth>
+
+                      {/* Status */}
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem",
                           }}
                         >
                           {t("status")}
                         </Typography>
                         <Select
                           value={filterStatus}
-                          displayEmpty // Ensures the placeholder is shown when no value is selected
+                          displayEmpty
                           onChange={handleSortStatus}
-                          sx={{ color: filterStatus ? "inherit" : "gray" }} // Gray color for placeholder
+                          sx={{
+                            "& .MuiSelect-select": {
+                              fontSize: isMobile ? "0.875rem" : "1rem",
+                              padding: isMobile ? "8px 12px" : "10px 14px",
+                            },
+                            color: filterStatus ? "inherit" : "gray",
+                          }}
                         >
-                          {/* Placeholder */}
-                          <MenuItem value="" disabled>
+                          <MenuItem
+                            value=""
+                            disabled
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
                             {t("selectStatus")}
                           </MenuItem>
-
-                          {/* Status Options */}
-                          <MenuItem value="all">{t("all")}</MenuItem>
-                          <MenuItem value="sold">{t("sold")}</MenuItem>
-                          <MenuItem value="unsold">{t("forSale")}</MenuItem>
+                          <MenuItem
+                            value="all"
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            {t("all")}
+                          </MenuItem>
+                          <MenuItem
+                            value="sold"
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            {t("sold")}
+                          </MenuItem>
+                          <MenuItem
+                            value="unsold"
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            {t("forSale")}
+                          </MenuItem>
                         </Select>
                       </FormControl>
 
                       {/* Sort By Section */}
-                      <Box>
+                      <FormControl
+                        size={isMobile ? "small" : "medium"}
+                        fullWidth
+                      >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             color: colors.text,
                             mb: 1,
                             fontFamily: fonts.poppins,
+                            fontSize: isMobile ? "0.875rem" : "1rem",
                           }}
                         >
                           {t("sortBy")}
                         </Typography>
-                        <FormControl size="small" fullWidth>
-                          <Select
-                            value={sortBy}
-                            onChange={handleSort}
-                            displayEmpty // Ensures the placeholder is shown when no value is selected
-                            sx={{ color: sortBy ? "inherit" : "gray" }} // Gray color for placeholder
+                        <Select
+                          value={sortBy}
+                          onChange={handleSort}
+                          displayEmpty
+                          sx={{
+                            "& .MuiSelect-select": {
+                              fontSize: isMobile ? "0.875rem" : "1rem",
+                              padding: isMobile ? "8px 12px" : "10px 14px",
+                            },
+                            color: sortBy ? "inherit" : "gray",
+                          }}
+                        >
+                          <MenuItem
+                            value=""
+                            disabled
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
                           >
-                            {/* Placeholder */}
-                            <MenuItem value="" disabled>
-                              {t("sortBy")}
-                            </MenuItem>
-
-                            {/* Sorting Options */}
-                            <MenuItem value={"area"}>
-                              📏 {t("sortArea1")}
-                            </MenuItem>
-                            <MenuItem value={"-area"}>
-                              📏 {t("sortArea2")}
-                            </MenuItem>
-                            <MenuItem value={"amount"}>
-                              💰 {t("sortAmount1")}
-                            </MenuItem>
-                            <MenuItem value={"-amount"}>
-                              💰 {t("sortAmount2")}
-                            </MenuItem>
-                          </Select>
-                        </FormControl>
-                      </Box>
+                            {t("sortBy")}
+                          </MenuItem>
+                          <MenuItem
+                            value={"area"}
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            📏 {t("sortArea1")}
+                          </MenuItem>
+                          <MenuItem
+                            value={"-area"}
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            📏 {t("sortArea2")}
+                          </MenuItem>
+                          <MenuItem
+                            value={"amount"}
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            💰 {t("sortAmount1")}
+                          </MenuItem>
+                          <MenuItem
+                            value={"-amount"}
+                            sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                          >
+                            💰 {t("sortAmount2")}
+                          </MenuItem>
+                        </Select>
+                      </FormControl>
                     </Box>
-                    {/* select option where he can sort his plots */}
-                    {/* check box to set some data */}
+
+                    {/* Seller-specific checkbox */}
                     {userData?.role == "Seller" && (
-                      <Box sx={{ mt: 2 }}>
+                      <Box sx={{ mt: isMobile ? 1 : 2 }}>
                         <FormControlLabel
                           control={
                             <Checkbox
@@ -1133,9 +1247,16 @@ const Search = ({ userData, keyword, setUserData }) => {
                                 setPage(1);
                               }}
                               color="primary"
+                              size={isMobile ? "small" : "medium"}
                             />
                           }
-                          label={t("myPlots")}
+                          label={
+                            <Typography
+                              sx={{ fontSize: isMobile ? "0.875rem" : "1rem" }}
+                            >
+                              {t("myPlots")}
+                            </Typography>
+                          }
                         />
                       </Box>
                     )}
@@ -1145,20 +1266,20 @@ const Search = ({ userData, keyword, setUserData }) => {
                       sx={{
                         display: "flex",
                         justifyContent: "center",
-                        mt: 4,
+                        mt: isMobile ? 2 : 4, // Smaller margin on mobile
                       }}
                     >
                       <Button
                         variant="contained"
-                        size="large"
+                        size={isMobile ? "medium" : "large"}
                         sx={{
                           fontWeight: 600,
                           backgroundImage: colors.button,
                           width: "100%",
                           borderRadius: 2,
                           fontFamily: fonts.poppins,
-                          padding: "8px 20px",
-                          fontSize: size.formLabel,
+                          padding: isMobile ? "6px 16px" : "8px 20px",
+                          fontSize: isMobile ? "0.875rem" : size.formLabel,
                           textTransform: "none",
                         }}
                         onClick={() => {
@@ -1248,39 +1369,59 @@ const Search = ({ userData, keyword, setUserData }) => {
         }}
       >
         {plots.length === 0
-          ? // Skeleton for 3 placeholder cards
-            Array.from({ length: 6 }).map((_, index) => (
+          ? // Skeleton for placeholder cards
+            Array.from({ length: isMobile ? 2 : 6 }).map((_, index) => (
               <Card
                 key={index}
                 sx={{
-                  width: "30%",
-                  borderRadius: "30px",
+                  width: isMobile ? "100%" : "30%",
+                  borderRadius: isMobile ? "20px" : "30px",
                   background: colors.background,
                   border: "1px solid rgba(128, 128, 128, 0.5)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
+                  mb: isMobile ? 2 : 0,
                 }}
               >
                 {/* Skeleton for Image */}
                 <Skeleton
                   variant="rectangular"
                   width="100%"
-                  height={200}
-                  sx={{ borderRadius: "30px", margin: "14px" }}
+                  height={isMobile ? 150 : 200}
+                  sx={{
+                    borderRadius: isMobile ? "20px" : "30px",
+                    margin: isMobile ? "10px" : "14px",
+                  }}
                 />
 
                 {/* Skeleton for Content */}
-                <CardContent>
-                  <Skeleton variant="text" width="60%" height={30} />
-                  <Skeleton variant="text" width="40%" height={20} />
-                  <Skeleton variant="text" width="50%" height={20} />
-                  <Skeleton variant="text" width="70%" height={20} />
+                <CardContent sx={{ p: isMobile ? "10px" : "16px" }}>
+                  <Skeleton
+                    variant="text"
+                    width="60%"
+                    height={isMobile ? 24 : 30}
+                  />
+                  <Skeleton
+                    variant="text"
+                    width="40%"
+                    height={isMobile ? 16 : 20}
+                    sx={{ mt: 1 }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    width="50%"
+                    height={isMobile ? 16 : 20}
+                    sx={{ mt: 1 }}
+                  />
                   <Skeleton
                     variant="rectangular"
                     width="100%"
-                    height={40}
-                    sx={{ borderRadius: 2, marginTop: 2 }}
+                    height={isMobile ? 32 : 40}
+                    sx={{
+                      borderRadius: 2,
+                      mt: isMobile ? 1.5 : 2,
+                    }}
                   />
                 </CardContent>
               </Card>
@@ -1290,13 +1431,14 @@ const Search = ({ userData, keyword, setUserData }) => {
               <Card
                 key={index}
                 sx={{
-                  width: "30%",
-                  borderRadius: "30px",
+                  width: isMobile ? "100%" : "30%",
+                  borderRadius: isMobile ? "20px" : "30px",
                   background: colors.background,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   border: "1px solid rgba(128, 128, 128, 0.5)",
+                  mb: isMobile ? 2 : 0,
                 }}
               >
                 <Box sx={{ position: "relative" }}>
@@ -1311,8 +1453,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                             backgroundColor: colors.background_light,
                             opacity: "50%",
                             color: colors.primary_dark,
-                            padding: 5,
-                            marginInline: 20,
+                            padding: isMobile ? 3 : 5,
+                            marginInline: isMobile ? 10 : 20,
                           },
                         }}
                       >
@@ -1323,10 +1465,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
-                              height: "200px",
+                              height: isMobile ? "150px" : "200px",
                               objectFit: "cover",
-                              borderRadius: "30px",
-                              padding: "16px",
+                              borderRadius: isMobile ? "20px" : "30px",
+                              padding: isMobile ? "10px" : "16px",
                             }}
                           />
                         ))}
@@ -1337,10 +1479,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
-                          height: "200px",
+                          height: isMobile ? "150px" : "200px",
                           objectFit: "cover",
-                          borderRadius: "30px",
-                          padding: "16px",
+                          borderRadius: isMobile ? "20px" : "30px",
+                          padding: isMobile ? "10px" : "16px",
                         }}
                       />
                     )
@@ -1350,10 +1492,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
-                        height: "200px",
+                        height: isMobile ? "150px" : "200px",
                         objectFit: "cover",
-                        borderRadius: "30px",
-                        padding: "16px",
+                        borderRadius: isMobile ? "20px" : "30px",
+                        padding: isMobile ? "10px" : "16px",
                       }}
                     />
                   )}
@@ -1363,16 +1505,16 @@ const Search = ({ userData, keyword, setUserData }) => {
                       sx={{
                         position: "absolute",
                         zIndex: 10,
-                        top: 85,
-                        left: -25,
+                        top: isMobile ? 60 : 85,
+                        left: isMobile ? -20 : -25,
                         background: "linear-gradient(to left,#FFD700,#FFD700)",
                         fontFamily: fonts.poppins,
                         color: "black",
-                        padding: "6px 42px",
+                        padding: isMobile ? "4px 30px" : "6px 42px",
                         transform: "rotate(-45deg)",
                         transformOrigin: "0 0",
                         fontWeight: "bold",
-                        fontSize: "12px",
+                        fontSize: isMobile ? "10px" : "12px",
                       }}
                     >
                       SPONSORED
@@ -1383,12 +1525,12 @@ const Search = ({ userData, keyword, setUserData }) => {
                     sx={{
                       position: "absolute",
                       zIndex: 10,
-                      top: 15,
-                      right: 15,
+                      top: isMobile ? 10 : 15,
+                      right: isMobile ? 10 : 15,
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      padding: 1,
+                      padding: 0.5,
                     }}
                   >
                     {isBuyer && (
@@ -1403,10 +1545,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                         }}
                       >
                         {wishlist?.includes(plot._id) ? (
-                          <Favorite sx={{ color: "#C91A1A", fontSize: 25 }} />
+                          <Favorite
+                            sx={{
+                              color: "#C91A1A",
+                              fontSize: isMobile ? 20 : 25,
+                            }}
+                          />
                         ) : (
                           <FavoriteBorder
-                            sx={{ color: "black", fontSize: 25 }}
+                            sx={{
+                              color: "black",
+                              fontSize: isMobile ? 20 : 25,
+                            }}
                           />
                         )}
                       </Button>
@@ -1419,31 +1569,32 @@ const Search = ({ userData, keyword, setUserData }) => {
                       flexDirection: "row",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      paddingInline: "14px",
+                      paddingInline: isMobile ? "10px" : "14px",
+                      mt: isMobile ? 1 : 0,
                     }}
                   >
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: isMobile ? "0.75rem" : size.formLabel,
                         color: colors.dark,
                       }}
                     >
                       {new Date(plot.createdAt).toLocaleString("en-US", {
                         year: "numeric",
-                        month: "long",
+                        month: "short",
                         day: "numeric",
                       })}
                     </Typography>
 
                     <Chip
                       size="small"
-                      label={plot?.isAvailable ? t("forSale") : t("sold")}
+                      label={plot.isAvailable ? t("forSale") : t("sold")}
                       sx={{
-                        background: plot?.isAvailable
-                          ? `${colors.primary_light}90`
+                        background: plot.isAvailable
+                          ? `${colors.primary}90`
                           : `${colors.text}90`,
-                        color: colors.dark,
+                        color: "black",
                         fontFamily: fonts.poppins,
                         borderRadius: 2,
                       }}
@@ -1452,16 +1603,16 @@ const Search = ({ userData, keyword, setUserData }) => {
 
                   <Box
                     sx={{
-                      marginBottom: 2,
-                      marginTop: 2,
-                      paddingInline: "14px",
+                      marginBottom: isMobile ? 1 : 2,
+                      marginTop: isMobile ? 1 : 2,
+                      paddingInline: isMobile ? "10px" : "14px",
                     }}
                   >
                     <Typography
                       sx={{
                         fontWeight: 500,
                         fontFamily: fonts.poppins,
-                        fontSize: size.label,
+                        fontSize: isMobile ? "0.875rem" : size.label,
                         color: colors.dark,
                       }}
                     >
@@ -1479,13 +1630,19 @@ const Search = ({ userData, keyword, setUserData }) => {
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
+                        mt: isMobile ? 0.5 : 1,
                       }}
                     >
-                      <SubdirectoryArrowRight sx={{ color: colors.dark }} />
+                      <SubdirectoryArrowRight
+                        sx={{
+                          color: colors.dark,
+                          fontSize: isMobile ? "1rem" : "1.25rem",
+                        }}
+                      />
                       <Typography
                         sx={{
                           fontFamily: fonts.poppins,
-                          fontSize: size.subtitle,
+                          fontSize: isMobile ? "0.875rem" : size.subtitle,
                           fontWeight: 600,
                           color: colors.primary_dark,
                         }}
@@ -1498,16 +1655,16 @@ const Search = ({ userData, keyword, setUserData }) => {
                   <Box
                     sx={{
                       display: "flex",
-                      flexDirection: "row",
-                      alignItems: "baseline",
-                      gap: 1,
-                      paddingInline: "14px",
+                      flexDirection: isMobile ? "column" : "row",
+                      alignItems: isMobile ? "flex-start" : "baseline",
+                      gap: isMobile ? 0.5 : 1,
+                      paddingInline: isMobile ? "10px" : "14px",
                     }}
                   >
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.text,
+                        fontSize: isMobile ? "0.875rem" : size.text,
                         fontWeight: 600,
                         color: colors.dark,
                       }}
@@ -1517,7 +1674,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: size.formLabel,
+                        fontSize: isMobile ? "0.75rem" : size.formLabel,
                         color: colors.dark,
                       }}
                     >
@@ -1528,14 +1685,14 @@ const Search = ({ userData, keyword, setUserData }) => {
                 </Box>
 
                 <Box>
-                  <CardContent>
+                  <CardContent sx={{ p: isMobile ? "10px" : "16px" }}>
                     <Box
                       sx={{
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        marginBottom: 2,
+                        marginBottom: isMobile ? 1 : 2,
                         gap: 1,
                       }}
                     >
@@ -1551,7 +1708,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           sx={{
                             fontWeight: 600,
                             fontFamily: fonts.poppins,
-                            fontSize: size.text,
+                            fontSize: isMobile ? "0.875rem" : size.text,
                             color: colors.dark,
                           }}
                         >
@@ -1560,7 +1717,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         <Typography
                           sx={{
                             fontFamily: fonts.poppins,
-                            fontSize: size.formLabel,
+                            fontSize: isMobile ? "0.75rem" : size.formLabel,
                             color: colors.dark,
                           }}
                         >
@@ -1574,7 +1731,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                             fontFamily: fonts.poppins,
                             color: colors.primary_dark,
                             fontWeight: 600,
-                            fontSize: size.title,
+                            fontSize: isMobile ? "1rem" : size.title,
                           }}
                         >
                           ₹{plot.amount || "N/A"}
@@ -1598,13 +1755,20 @@ const Search = ({ userData, keyword, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: "8px 20px",
-                            fontSize: size.formLabel,
+                            padding: isMobile ? "6px 12px" : "8px 20px",
+                            fontSize: isMobile ? "0.75rem" : size.formLabel,
                             textTransform: "none",
                           }}
                         >
-                          <VisibilityOff sx={{ fontSize: size.label }} />
-                          You can't view the contact
+                          <VisibilityOff
+                            sx={{
+                              fontSize: isMobile ? "0.875rem" : size.label,
+                              mr: 0.5,
+                            }}
+                          />
+                          {isMobile
+                            ? "No Contact"
+                            : "You can't view the contact"}
                         </Button>
                       ) : userData?.purchasedPlots?.some(
                           (purchasedPlot) => purchasedPlot.plotId === plot._id
@@ -1625,20 +1789,25 @@ const Search = ({ userData, keyword, setUserData }) => {
                               justifyContent: "center",
                               alignItems: "center",
                               gap: 1,
-                              padding: "8px 20px",
+                              padding: isMobile ? "6px 12px" : "8px 20px",
                               width: "100%",
                               maxWidth: "500px",
                               boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
                             }}
                           >
-                            <Call sx={{ color: "white" }} />
+                            <Call
+                              sx={{
+                                color: "white",
+                                fontSize: isMobile ? "0.875rem" : "1rem",
+                              }}
+                            />
                             <Typography
                               component="a"
                               href={`tel:${plot.contactNumber}`}
                               sx={{
                                 fontFamily: fonts.poppins,
                                 fontWeight: 600,
-                                fontSize: size.text,
+                                fontSize: isMobile ? "0.75rem" : size.text,
                                 color: "white",
                                 textDecoration: "none",
                                 cursor: "pointer",
@@ -1656,14 +1825,19 @@ const Search = ({ userData, keyword, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: "8px 20px",
-                            fontSize: size.formLabel,
+                            padding: isMobile ? "6px 12px" : "8px 20px",
+                            fontSize: isMobile ? "0.75rem" : size.formLabel,
                             textTransform: "none",
                           }}
                           onClick={() => handleGetContact(plot)}
                         >
-                          <GetApp sx={{ fontSize: size.label }} />
-                          {t("getContact")}
+                          <GetApp
+                            sx={{
+                              fontSize: isMobile ? "0.875rem" : size.label,
+                              mr: 0.5,
+                            }}
+                          />
+                          {isMobile ? "Contact" : t("getContact")}
                         </Button>
                       ) : (
                         <Box
@@ -1680,12 +1854,11 @@ const Search = ({ userData, keyword, setUserData }) => {
                               display: "inline-block",
                               width: "100%",
                               textAlign: "center",
-                              padding: "8px 20px",
+                              padding: isMobile ? "6px 12px" : "8px 20px",
                               backgroundColor: "#D32F2F",
                               color: "white",
                               fontWeight: "bold",
-                              fontSize: "16px",
-                              textTransform: "uppercase",
+                              fontSize: isMobile ? "0.75rem" : "1rem",
                               borderRadius: 2,
                               boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
                               fontFamily: fonts.poppins,
@@ -1804,15 +1977,35 @@ const Search = ({ userData, keyword, setUserData }) => {
             flexDirection: "row",
             justifyContent: "center",
             alignItems: "center",
-            margin: 4,
+            margin: isMobile ? 2 : 4, // Smaller margin on mobile
           }}
         >
           <Pagination
             count={pageData?.pageCount}
-            variant="outlined"
+            variant={isMobile ? "text" : "outlined"} // More compact on mobile
             shape="rounded"
             onChange={handleChange}
             page={page}
+            size={isMobile ? "small" : "medium"} // Smaller buttons on mobile
+            sx={{
+              "& .MuiPaginationItem-root": {
+                fontSize: isMobile ? "0.75rem" : "0.875rem", // Smaller text on mobile
+                minWidth: isMobile ? 32 : 40, // Smaller buttons on mobile
+                height: isMobile ? 32 : 40,
+                margin: isMobile ? "0 2px" : "0 4px", // Tighter spacing on mobile
+              },
+              "& .MuiPaginationItem-page.Mui-selected": {
+                backgroundColor: colors.primary,
+                color: "#fff",
+                "&:hover": {
+                  backgroundColor: colors.primary_dark,
+                },
+              },
+            }}
+            showFirstButton={!isMobile} // Hide first/last buttons on mobile
+            showLastButton={!isMobile}
+            siblingCount={isMobile ? 0 : 1} // Show fewer page numbers on mobile
+            boundaryCount={isMobile ? 1 : 2} // Show fewer boundary items on mobile
           />
         </Box>
       )}

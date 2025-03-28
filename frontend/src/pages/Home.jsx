@@ -46,6 +46,8 @@ import ContactPopup from "../components/ViewDetails";
 import { useNavigate } from "react-router-dom";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import SignUp from "../auth/SignUp";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 const testimonials = [
   {
@@ -442,8 +444,56 @@ const Home = ({
                 marginBottom: 10,
               }}
             >
-              {displaySponsored.length === 0
-                ? // Skeleton for 3 placeholder cards
+              {displaySponsored.length === 0 ? (
+                // Skeleton loading state
+                isMobile ? (
+                  // Mobile skeleton slider
+                  <Slider
+                    sx={{
+                      width: "100%",
+                      "& .slick-slide": {
+                        padding: "0 10px",
+                      },
+                    }}
+                    dots={true}
+                    infinite={true}
+                    speed={500}
+                    slidesToShow={1}
+                    slidesToScroll={1}
+                  >
+                    {Array.from({ length: 3 }).map((_, index) => (
+                      <div key={index}>
+                        <Card
+                          sx={{
+                            width: "100%",
+                            borderRadius: "20px",
+                            border: "1px solid rgba(128, 128, 128, 0.5)",
+                          }}
+                        >
+                          <Skeleton
+                            variant="rectangular"
+                            width="100%"
+                            height={180}
+                            sx={{ borderRadius: "20px", margin: "10px" }}
+                          />
+                          <CardContent sx={{ padding: "10px" }}>
+                            <Skeleton variant="text" width="60%" height={24} />
+                            <Skeleton variant="text" width="40%" height={18} />
+                            <Skeleton variant="text" width="50%" height={18} />
+                            <Skeleton variant="text" width="70%" height={18} />
+                            <Skeleton
+                              variant="rectangular"
+                              width="100%"
+                              height={36}
+                              sx={{ borderRadius: 2, marginTop: 1 }}
+                            />
+                          </CardContent>
+                        </Card>
+                      </div>
+                    ))}
+                  </Slider>
+                ) : (
+                  // Desktop skeleton grid
                   Array.from({ length: 3 }).map((_, index) => (
                     <Card
                       key={index}
@@ -452,9 +502,6 @@ const Home = ({
                         borderRadius: "30px",
                         background: colors.background,
                         border: "1px solid rgba(128, 128, 128, 0.5)",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
                       }}
                     >
                       <Skeleton
@@ -477,70 +524,440 @@ const Home = ({
                       </CardContent>
                     </Card>
                   ))
-                : // Actual sponsored cards
-                  displaySponsored.slice(0, 3).map((plot, index) => (
-                    <Card
-                      key={index}
-                      sx={{
-                        width: "30%",
-                        borderRadius: "30px",
-                        background: colors.background,
-                        border: "1px solid rgba(128, 128, 128, 0.5)",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <Box sx={{ position: "relative" }}>
-                        {Array.isArray(plot.photos) &&
-                        plot.photos.length > 0 ? (
-                          plot.photos.length > 1 ? (
-                            <Carousel
-                              autoPlay={false}
-                              indicators={false}
-                              navButtonsAlwaysVisible
-                              navButtonsProps={{
-                                style: {
-                                  backgroundColor: colors.background_light,
-                                  opacity: "50%",
-                                  color: colors.primary_dark,
-                                  padding: 5,
-                                  marginInline: 20,
-                                },
-                              }}
-                            >
-                              {plot.photos.map((photo, idx) => (
+                )
+              ) : isMobile ? (
+                // Mobile view - Slider for actual cards
+
+                <Box sx={{ width: "100%", padding: "0 10px" }}>
+                  <Slider
+                    dots={true}
+                    infinite={true}
+                    speed={500}
+                    slidesToShow={1}
+                    slidesToScroll={1}
+                    arrows={true}
+                    adaptiveHeight={true}
+                  >
+                    {displaySponsored.slice(0, 3).map((plot, index) => (
+                      <Box key={index} sx={{ padding: "0 5px" }}>
+                        <Card
+                          sx={{
+                            width: "100%",
+                            borderRadius: "20px",
+                            background: colors.background,
+                            border: "1px solid rgba(128, 128, 128, 0.5)",
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <Box sx={{ position: "relative" }}>
+                            {Array.isArray(plot.photos) &&
+                            plot.photos.length > 0 ? (
+                              plot.photos.length > 1 ? (
+                                <Carousel
+                                  autoPlay={false}
+                                  indicators={false}
+                                  navButtonsAlwaysVisible
+                                  navButtonsProps={{
+                                    style: {
+                                      backgroundColor: colors.background_light,
+                                      opacity: "50%",
+                                      color: colors.primary_dark,
+                                      padding: 5,
+                                      marginInline: 10,
+                                    },
+                                  }}
+                                >
+                                  {plot.photos.map((photo, idx) => (
+                                    <img
+                                      key={idx}
+                                      src={`${url}/${photo}`}
+                                      alt={`Plot ${index} - Image ${idx}`}
+                                      style={{
+                                        width: "100%",
+                                        height: "180px",
+                                        objectFit: "cover",
+                                        borderRadius: "20px",
+                                        padding: "10px",
+                                      }}
+                                    />
+                                  ))}
+                                </Carousel>
+                              ) : (
                                 <img
-                                  key={idx}
-                                  src={`${url}/${photo}`}
-                                  alt={`Plot ${index} - Image ${idx}`}
+                                  src={`${url}/${plot.photos[0]}`}
+                                  alt={`Plot ${index} - Image`}
                                   style={{
                                     width: "100%",
-                                    height: "200px",
+                                    height: "180px",
                                     objectFit: "cover",
-                                    borderRadius: "30px",
-                                    padding: "14px",
+                                    borderRadius: "20px",
+                                    padding: "10px",
                                   }}
                                 />
-                              ))}
-                            </Carousel>
-                          ) : (
-                            <img
-                              src={`${url}/${plot.photos[0]}`}
-                              alt={`Plot ${index} - Image`}
-                              style={{
-                                width: "100%",
-                                height: "200px",
-                                objectFit: "cover",
-                                borderRadius: "30px",
-                                padding: "14px",
+                              )
+                            ) : (
+                              <img
+                                src="default/default.png"
+                                alt="Default Placeholder"
+                                style={{
+                                  width: "100%",
+                                  height: "180px",
+                                  objectFit: "cover",
+                                  borderRadius: "20px",
+                                  padding: "10px",
+                                }}
+                              />
+                            )}
+
+                            {plot.sponsoredHoursRemaining > 0 && (
+                              <Box
+                                sx={{
+                                  position: "absolute",
+                                  zIndex: 10,
+                                  top: 70,
+                                  left: -20,
+                                  background:
+                                    "linear-gradient(to left,#FFD700,#FFD700)",
+                                  fontFamily: fonts.poppins,
+                                  color: "black",
+                                  padding: "4px 30px",
+                                  transform: "rotate(-45deg)",
+                                  transformOrigin: "0 0",
+                                  fontWeight: "bold",
+                                  fontSize: "10px",
+                                }}
+                              >
+                                SPONSORED
+                              </Box>
+                            )}
+
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                paddingInline: "10px",
                               }}
-                            />
-                          )
+                            >
+                              <Typography
+                                sx={{
+                                  fontFamily: fonts.poppins,
+                                  fontSize: "12px",
+                                  color: colors.dark,
+                                }}
+                              >
+                                {new Date(plot.createdAt).toLocaleString(
+                                  "en-US",
+                                  {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric",
+                                  }
+                                )}
+                              </Typography>
+                              <Chip
+                                size="small"
+                                label={
+                                  plot.isAvailable ? t("forSale") : t("sold")
+                                }
+                                sx={{
+                                  background: plot.isAvailable
+                                    ? `${colors.primary}90`
+                                    : `${colors.text}90`,
+                                  color: "black",
+                                  fontFamily: fonts.poppins,
+                                  borderRadius: 2,
+                                  fontSize: "10px",
+                                }}
+                              />
+                            </Box>
+
+                            <Box
+                              sx={{
+                                marginBottom: 1,
+                                marginTop: 1,
+                                paddingInline: "10px",
+                              }}
+                            >
+                              <Typography
+                                sx={{
+                                  fontWeight: 500,
+                                  fontFamily: fonts.poppins,
+                                  fontSize: "14px",
+                                  color: colors.dark,
+                                }}
+                              >
+                                {plot.category.map((category, i) => {
+                                  return (
+                                    <>
+                                      {category}
+                                      {i < plot.category.length - 1 &&
+                                        ", "}{" "}
+                                    </>
+                                  );
+                                })}
+                              </Typography>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "center",
+                                }}
+                              >
+                                <SubdirectoryArrowRight
+                                  sx={{ color: colors.dark }}
+                                />
+                                <Typography
+                                  sx={{
+                                    fontFamily: fonts.poppins,
+                                    fontSize: "13px",
+                                    fontWeight: 600,
+                                    color: colors.primary_dark,
+                                  }}
+                                >
+                                  {plot.subCategory}
+                                </Typography>
+                              </Box>
+                            </Box>
+
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "row",
+                                alignItems: "baseline",
+                                gap: 1,
+                                paddingInline: "10px",
+                              }}
+                            >
+                              <Typography
+                                sx={{
+                                  fontFamily: fonts.poppins,
+                                  fontWeight: 600,
+                                  fontSize: "12px",
+                                  color: colors.dark,
+                                }}
+                              >
+                                {t("address")}:
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  fontSize: "12px",
+                                  fontFamily: fonts.poppins,
+                                  color: colors.dark,
+                                }}
+                              >
+                                {plot.state || "Unknown State"},{" "}
+                                {plot.taluka || "Unknown Taluka"}
+                              </Typography>
+                            </Box>
+                          </Box>
+
+                          <Box>
+                            <CardContent sx={{ padding: "10px" }}>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  alignItems: "baseline",
+                                  justifyContent: "space-between",
+                                  marginBottom: 1,
+                                }}
+                              >
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: 1,
+                                  }}
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontWeight: 600,
+                                      fontFamily: fonts.poppins,
+                                      fontSize: "12px",
+                                      color: colors.dark,
+                                    }}
+                                  >
+                                    {t("area")}:
+                                  </Typography>
+                                  <Typography
+                                    sx={{
+                                      fontSize: "12px",
+                                      fontFamily: fonts.poppins,
+                                      color: colors.dark,
+                                    }}
+                                  >
+                                    {plot.area || "N/A"} {plot.areaUnit}
+                                  </Typography>
+                                </Box>
+                                <Typography
+                                  sx={{
+                                    fontFamily: fonts.poppins,
+                                    fontWeight: 600,
+                                    fontSize: "16px",
+                                    color: colors.primary_dark,
+                                  }}
+                                >
+                                  ₹{plot.amount || "N/A"}
+                                </Typography>
+                              </Box>
+
+                              <Box
+                                sx={{
+                                  fontWeight: 600,
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  justifyContent: "space-between",
+                                }}
+                              >
+                                {userData?.role === "Seller" ? (
+                                  <Button
+                                    variant="contained"
+                                    sx={{
+                                      backgroundImage: colors.button,
+                                      width: "100%",
+                                      borderRadius: 2,
+                                      fontFamily: fonts.poppins,
+                                      padding: "6px 10px",
+                                      fontSize: "12px",
+                                      textTransform: "none",
+                                      color: colors.light,
+                                    }}
+                                  >
+                                    <VisibilityOff sx={{ fontSize: "12px" }} />{" "}
+                                    You can't view the contact
+                                  </Button>
+                                ) : userData?.purchasedPlots?.some(
+                                    (purchasedPlot) =>
+                                      purchasedPlot.plotId === plot._id
+                                  ) ? (
+                                  <Box
+                                    sx={{
+                                      width: "100%",
+                                      display: "flex",
+                                      justifyContent: "center",
+                                    }}
+                                  >
+                                    <Box
+                                      sx={{
+                                        textAlign: "center",
+                                        backgroundColor: colors.primary_light,
+                                        borderRadius: 2,
+                                        display: "flex",
+                                        justifyContent: "center",
+                                        alignItems: "center",
+                                        gap: 1,
+                                        padding: "6px 10px",
+                                        width: "100%",
+                                        maxWidth: "500px",
+                                        boxShadow:
+                                          "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                                      }}
+                                    >
+                                      <Call
+                                        sx={{
+                                          color: "white",
+                                          fontSize: "14px",
+                                        }}
+                                      />
+                                      <Typography
+                                        component="a"
+                                        href={`tel:${plot.contactNumber}`}
+                                        sx={{
+                                          fontFamily: fonts.poppins,
+                                          fontWeight: 600,
+                                          fontSize: "12px",
+                                          color: "white",
+                                          textDecoration: "none",
+                                          cursor: "pointer",
+                                        }}
+                                      >
+                                        {plot.contactNumber ||
+                                          "No phone number"}
+                                      </Typography>
+                                    </Box>
+                                  </Box>
+                                ) : (
+                                  <Button
+                                    variant="contained"
+                                    sx={{
+                                      backgroundImage: colors.button,
+                                      width: "100%",
+                                      borderRadius: 2,
+                                      fontFamily: fonts.poppins,
+                                      padding: "6px 10px",
+                                      fontSize: "12px",
+                                      textTransform: "none",
+                                      color: colors.light,
+                                    }}
+                                    onClick={() => handleGetContact(plot)}
+                                  >
+                                    <GetApp sx={{ fontSize: "12px" }} />
+                                    {t("getContact")}
+                                  </Button>
+                                )}
+                              </Box>
+                            </CardContent>
+                          </Box>
+                        </Card>
+                      </Box>
+                    ))}
+                  </Slider>
+                </Box>
+              ) : (
+                displaySponsored.slice(0, 3).map((plot, index) => (
+                  <Card
+                    key={index}
+                    sx={{
+                      width: "30%",
+                      borderRadius: "30px",
+                      background: colors.background,
+                      border: "1px solid rgba(128, 128, 128, 0.5)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Box sx={{ position: "relative" }}>
+                      {Array.isArray(plot.photos) && plot.photos.length > 0 ? (
+                        plot.photos.length > 1 ? (
+                          <Carousel
+                            autoPlay={false}
+                            indicators={false}
+                            navButtonsAlwaysVisible
+                            navButtonsProps={{
+                              style: {
+                                backgroundColor: colors.background_light,
+                                opacity: "50%",
+                                color: colors.primary_dark,
+                                padding: 5,
+                                marginInline: 20,
+                              },
+                            }}
+                          >
+                            {plot.photos.map((photo, idx) => (
+                              <img
+                                key={idx}
+                                src={`${url}/${photo}`}
+                                alt={`Plot ${index} - Image ${idx}`}
+                                style={{
+                                  width: "100%",
+                                  height: "200px",
+                                  objectFit: "cover",
+                                  borderRadius: "30px",
+                                  padding: "14px",
+                                }}
+                              />
+                            ))}
+                          </Carousel>
                         ) : (
                           <img
-                            src="default/default.png"
-                            alt="Default Placeholder"
+                            src={`${url}/${plot.photos[0]}`}
+                            alt={`Plot ${index} - Image`}
                             style={{
                               width: "100%",
                               height: "200px",
@@ -549,289 +966,302 @@ const Home = ({
                               padding: "14px",
                             }}
                           />
-                        )}
+                        )
+                      ) : (
+                        <img
+                          src="default/default.png"
+                          alt="Default Placeholder"
+                          style={{
+                            width: "100%",
+                            height: "200px",
+                            objectFit: "cover",
+                            borderRadius: "30px",
+                            padding: "14px",
+                          }}
+                        />
+                      )}
 
-                        {plot.sponsoredHoursRemaining > 0 && (
-                          <Box
-                            sx={{
-                              position: "absolute",
-                              zIndex: 10,
-                              top: 80,
-                              left: -25,
-                              background:
-                                "linear-gradient(to left,#FFD700,#FFD700)",
-                              fontFamily: fonts.poppins,
-                              color: "black",
-                              padding: "5px 40px",
-                              transform: "rotate(-45deg)",
-                              transformOrigin: "0 0",
-                              fontWeight: "bold",
-                              fontSize: "12px",
-                            }}
-                          >
-                            SPONSORED
-                          </Box>
-                        )}
+                      {plot.sponsoredHoursRemaining > 0 && (
+                        <Box
+                          sx={{
+                            position: "absolute",
+                            zIndex: 10,
+                            top: 80,
+                            left: -25,
+                            background:
+                              "linear-gradient(to left,#FFD700,#FFD700)",
+                            fontFamily: fonts.poppins,
+                            color: "black",
+                            padding: "5px 40px",
+                            transform: "rotate(-45deg)",
+                            transformOrigin: "0 0",
+                            fontWeight: "bold",
+                            fontSize: "12px",
+                          }}
+                        >
+                          SPONSORED
+                        </Box>
+                      )}
 
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          paddingInline: "14px",
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontFamily: fonts.poppins,
+                            fontSize: size.formLabel,
+                            color: colors.dark,
+                          }}
+                        >
+                          {new Date(plot.createdAt).toLocaleString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })}
+                        </Typography>
+                        <Chip
+                          size="small"
+                          label={plot.isAvailable ? t("forSale") : t("sold")}
+                          sx={{
+                            background: plot.isAvailable
+                              ? `${colors.primary}90`
+                              : `${colors.text}90`,
+                            color: "black",
+                            fontFamily: fonts.poppins,
+                            borderRadius: 2,
+                          }}
+                        />
+                      </Box>
+
+                      <Box
+                        sx={{
+                          marginBottom: 2,
+                          marginTop: 2,
+                          paddingInline: "14px",
+                        }}
+                      >
+                        <Typography
+                          sx={{
+                            fontWeight: 500,
+                            fontFamily: fonts.poppins,
+                            fontSize: size.label,
+                            color: colors.dark,
+                          }}
+                        >
+                          {plot.category.map((category, i) => {
+                            return (
+                              <>
+                                {category}
+                                {i < plot.category.length - 1 && ", "}{" "}
+                              </>
+                            );
+                          })}
+                        </Typography>
                         <Box
                           sx={{
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
-                            justifyContent: "space-between",
-                            paddingInline: "14px",
                           }}
                         >
+                          <SubdirectoryArrowRight sx={{ color: colors.dark }} />
                           <Typography
                             sx={{
                               fontFamily: fonts.poppins,
-                              fontSize: size.formLabel,
-                              color: colors.dark,
+                              fontSize: size.subtitle,
+                              fontWeight: 600,
+                              color: colors.primary_dark,
                             }}
                           >
-                            {new Date(plot.createdAt).toLocaleString("en-US", {
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            })}
+                            {plot.subCategory}
                           </Typography>
-                          <Chip
-                            size="small"
-                            label={plot.isAvailable ? t("forSale") : t("sold")}
-                            sx={{
-                              background: plot.isAvailable
-                                ? `${colors.primary}90`
-                                : `${colors.text}90`,
-                              color: "black",
-                              fontFamily: fonts.poppins,
-                              borderRadius: 2,
-                            }}
-                          />
                         </Box>
+                      </Box>
 
-                        <Box
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "baseline",
+                          gap: 1,
+                          paddingInline: "14px",
+                        }}
+                      >
+                        <Typography
                           sx={{
-                            marginBottom: 2,
-                            marginTop: 2,
-                            paddingInline: "14px",
+                            fontFamily: fonts.poppins,
+                            fontWeight: 600,
+                            fontSize: size.text,
+                            color: colors.dark,
                           }}
                         >
-                          <Typography
-                            sx={{
-                              fontWeight: 500,
-                              fontFamily: fonts.poppins,
-                              fontSize: size.label,
-                              color: colors.dark,
-                            }}
-                          >
-                            {plot.category.map((category, i) => {
-                              return (
-                                <>
-                                  {category}
-                                  {i < plot.category.length - 1 && ", "}{" "}
-                                </>
-                              );
-                            })}
-                          </Typography>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexDirection: "row",
-                              alignItems: "center",
-                            }}
-                          >
-                            <SubdirectoryArrowRight
-                              sx={{ color: colors.dark }}
-                            />
-                            <Typography
-                              sx={{
-                                fontFamily: fonts.poppins,
-                                fontSize: size.subtitle,
-                                fontWeight: 600,
-                                color: colors.primary_dark,
-                              }}
-                            >
-                              {plot.subCategory}
-                            </Typography>
-                          </Box>
-                        </Box>
+                          {t("address")}:
+                        </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: size.formLabel,
+                            fontFamily: fonts.poppins,
+                            color: colors.dark,
+                          }}
+                        >
+                          {plot.state || "Unknown State"},{" "}
+                          {plot.taluka || "Unknown Taluka"}
+                        </Typography>
+                      </Box>
+                    </Box>
 
+                    <Box>
+                      <CardContent>
                         <Box
                           sx={{
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "baseline",
-                            gap: 1,
-                            paddingInline: "14px",
+                            justifyContent: "space-between",
+                            marginBottom: 2,
                           }}
                         >
-                          <Typography
-                            sx={{
-                              fontFamily: fonts.poppins,
-                              fontWeight: 600,
-                              fontSize: size.text,
-                              color: colors.dark,
-                            }}
-                          >
-                            {t("address")}:
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: size.formLabel,
-                              fontFamily: fonts.poppins,
-                              color: colors.dark,
-                            }}
-                          >
-                            {plot.state || "Unknown State"},{" "}
-                            {plot.taluka || "Unknown Taluka"}
-                          </Typography>
-                        </Box>
-                      </Box>
-
-                      <Box>
-                        <CardContent>
                           <Box
                             sx={{
                               display: "flex",
                               flexDirection: "row",
-                              alignItems: "baseline",
-                              justifyContent: "space-between",
-                              marginBottom: 2,
+                              alignItems: "center",
+                              gap: 1,
                             }}
                           >
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "row",
-                                alignItems: "center",
-                                gap: 1,
-                              }}
-                            >
-                              <Typography
-                                sx={{
-                                  fontWeight: 600,
-                                  fontFamily: fonts.poppins,
-                                  fontSize: size.text,
-                                  color: colors.dark,
-                                }}
-                              >
-                                {t("area")}:
-                              </Typography>
-                              <Typography
-                                sx={{
-                                  fontSize: size.formLabel,
-                                  fontFamily: fonts.poppins,
-                                  color: colors.dark,
-                                }}
-                              >
-                                {plot.area || "N/A"} {plot.areaUnit}
-                              </Typography>
-                            </Box>
                             <Typography
                               sx={{
-                                fontFamily: fonts.poppins,
                                 fontWeight: 600,
-                                fontSize: size.title,
-                                color: colors.primary_dark,
+                                fontFamily: fonts.poppins,
+                                fontSize: size.text,
+                                color: colors.dark,
                               }}
                             >
-                              ₹{plot.amount || "N/A"}
+                              {t("area")}:
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: size.formLabel,
+                                fontFamily: fonts.poppins,
+                                color: colors.dark,
+                              }}
+                            >
+                              {plot.area || "N/A"} {plot.areaUnit}
                             </Typography>
                           </Box>
-
-                          <Box
+                          <Typography
                             sx={{
+                              fontFamily: fonts.poppins,
                               fontWeight: 600,
-                              display: "flex",
-                              flexDirection: "row",
-                              justifyContent: "space-between",
+                              fontSize: size.title,
+                              color: colors.primary_dark,
                             }}
                           >
-                            {userData?.role === "Seller" ? (
-                              <Button
-                                variant="contained"
-                                sx={{
-                                  backgroundImage: colors.button,
-                                  width: "100%",
-                                  borderRadius: 2,
-                                  fontFamily: fonts.poppins,
-                                  padding: "8px 20px",
-                                  fontSize: size.formLabel,
-                                  textTransform: "none",
-                                  color: colors.light,
-                                }}
-                              >
-                                <VisibilityOff sx={{ fontSize: size.label }} />{" "}
-                                You can't view the contact
-                              </Button>
-                            ) : userData?.purchasedPlots?.some(
-                                (purchasedPlot) =>
-                                  purchasedPlot.plotId === plot._id
-                              ) ? (
+                            ₹{plot.amount || "N/A"}
+                          </Typography>
+                        </Box>
+
+                        <Box
+                          sx={{
+                            fontWeight: 600,
+                            display: "flex",
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          {userData?.role === "Seller" ? (
+                            <Button
+                              variant="contained"
+                              sx={{
+                                backgroundImage: colors.button,
+                                width: "100%",
+                                borderRadius: 2,
+                                fontFamily: fonts.poppins,
+                                padding: "8px 20px",
+                                fontSize: size.formLabel,
+                                textTransform: "none",
+                                color: colors.light,
+                              }}
+                            >
+                              <VisibilityOff sx={{ fontSize: size.label }} />{" "}
+                              You can't view the contact
+                            </Button>
+                          ) : userData?.purchasedPlots?.some(
+                              (purchasedPlot) =>
+                                purchasedPlot.plotId === plot._id
+                            ) ? (
+                            <Box
+                              sx={{
+                                width: "100%",
+                                display: "flex",
+                                justifyContent: "center",
+                              }}
+                            >
                               <Box
                                 sx={{
-                                  width: "100%",
+                                  textAlign: "center",
+                                  backgroundColor: colors.primary_light,
+                                  borderRadius: 2,
                                   display: "flex",
                                   justifyContent: "center",
+                                  alignItems: "center",
+                                  gap: 1,
+                                  padding: "8px 20px",
+                                  width: "100%",
+                                  maxWidth: "500px",
+                                  boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
                                 }}
                               >
-                                <Box
+                                <Call sx={{ color: "white" }} />
+                                <Typography
+                                  component="a"
+                                  href={`tel:${plot.contactNumber}`}
                                   sx={{
-                                    textAlign: "center",
-                                    backgroundColor: colors.primary_light,
-                                    borderRadius: 2,
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    alignItems: "center",
-                                    gap: 1,
-                                    padding: "8px 20px",
-                                    width: "100%",
-                                    maxWidth: "500px",
-                                    boxShadow:
-                                      "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                                    fontFamily: fonts.poppins,
+                                    fontWeight: 600,
+                                    fontSize: size.text,
+                                    color: "white",
+                                    textDecoration: "none",
+                                    cursor: "pointer",
                                   }}
                                 >
-                                  <Call sx={{ color: "white" }} />
-                                  <Typography
-                                    component="a"
-                                    href={`tel:${plot.contactNumber}`}
-                                    sx={{
-                                      fontFamily: fonts.poppins,
-                                      fontWeight: 600,
-                                      fontSize: size.text,
-                                      color: "white",
-                                      textDecoration: "none",
-                                      cursor: "pointer",
-                                    }}
-                                  >
-                                    {plot.contactNumber || "No phone number"}
-                                  </Typography>
-                                </Box>
+                                  {plot.contactNumber || "No phone number"}
+                                </Typography>
                               </Box>
-                            ) : (
-                              <Button
-                                variant="contained"
-                                sx={{
-                                  backgroundImage: colors.button,
-                                  width: "100%",
-                                  borderRadius: 2,
-                                  fontFamily: fonts.poppins,
-                                  padding: "8px 20px",
-                                  fontSize: size.formLabel,
-                                  textTransform: "none",
-                                  color: colors.light,
-                                }}
-                                onClick={() => handleGetContact(plot)}
-                              >
-                                <GetApp sx={{ fontSize: size.label }} />
-                                {t("getContact")}
-                              </Button>
-                            )}
-                          </Box>
-                        </CardContent>
-                      </Box>
-                    </Card>
-                  ))}
+                            </Box>
+                          ) : (
+                            <Button
+                              variant="contained"
+                              sx={{
+                                backgroundImage: colors.button,
+                                width: "100%",
+                                borderRadius: 2,
+                                fontFamily: fonts.poppins,
+                                padding: "8px 20px",
+                                fontSize: size.formLabel,
+                                textTransform: "none",
+                                color: colors.light,
+                              }}
+                              onClick={() => handleGetContact(plot)}
+                            >
+                              <GetApp sx={{ fontSize: size.label }} />
+                              {t("getContact")}
+                            </Button>
+                          )}
+                        </Box>
+                      </CardContent>
+                    </Box>
+                  </Card>
+                ))
+              )}
+
+              {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
                 open={openLogin}
                 onClose={handleCloseLogin}
@@ -839,12 +1269,12 @@ const Home = ({
                 maxWidth={false}
                 PaperProps={{
                   sx: {
-                    width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
-                    maxWidth: "600px", // Limits width on larger screens
-                    height: "auto", // Auto height adjustment
-                    maxHeight: "90vh", // Prevent overflow on tall screens
+                    width: { xs: "90%", sm: "70%", md: "50%" },
+                    maxWidth: "600px",
+                    height: "auto",
+                    maxHeight: "90vh",
                     margin: "auto",
-                    overflow: "auto", // Enables scroll if content overflows
+                    overflow: "auto",
                     borderRadius: 5,
                   },
                 }}
@@ -1052,7 +1482,7 @@ const Home = ({
                 },
                 {
                   img: "agreement.jpg",
-                  title:t("reason4"),
+                  title: t("reason4"),
                   desc: t("desc4"),
                 },
               ].map((item, index) => (
@@ -1345,7 +1775,7 @@ const Home = ({
                 }}
               >
                 {t("app3")}
-                </Typography>
+              </Typography>
 
               {/* Play Store Image */}
               <Box>

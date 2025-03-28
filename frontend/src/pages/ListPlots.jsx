@@ -774,11 +774,12 @@ const ListPlots = ({ userData, setUserData }) => {
               <Popper
                 sx={{
                   zIndex: 1300,
-                  width: "700px",
+                  width: isMobile ? "90vw" : "700px",
+                  maxWidth: isMobile ? "400px" : "none",
                 }}
                 open={open}
                 anchorEl={anchorEl}
-                placement={placement}
+                placement={isMobile ? "bottom" : placement}
                 transition
               >
                 {({ TransitionProps }) => (
@@ -789,7 +790,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         borderRadius: "20px",
                         backgroundColor: "#ffffff",
                         boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
-                        p: "14px",
+                        p: isMobile ? "10px" : "14px",
                         width: "100%",
                       }}
                     >
@@ -799,7 +800,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
-                          mb: 3,
+                          mb: isMobile ? 2 : 3,
                         }}
                       >
                         <Typography
@@ -809,6 +810,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             fontWeight: 600,
                             color: "#FF4D4D",
                             transition: "all 0.3s",
+                            fontSize: isMobile ? "0.9rem" : "1rem",
                             "&:hover": {
                               color: "#D32F2F",
                               transform: "scale(1.05)",
@@ -824,6 +826,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             fontWeight: 600,
                             color: "#1976D2",
                             transition: "all 0.3s",
+                            fontSize: isMobile ? "0.9rem" : "1rem",
                             "&:hover": {
                               color: "#1565C0",
                               transform: "scale(1.05)",
@@ -834,23 +837,27 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                       </Box>
 
-                      <Divider sx={{ mb: 2, marginTop: -2 }} />
+                      <Divider sx={{ mb: 2, marginTop: isMobile ? -1 : -2 }} />
 
                       <Box
                         sx={{
                           display: "grid",
-                          gridTemplateColumns: "1fr 1fr",
-                          gap: 3,
+                          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+                          gap: isMobile ? 2 : 3,
                         }}
                       >
                         {/* State Selection */}
-                        <FormControl size="small" fullWidth>
+                        <FormControl
+                          size={isMobile ? "small" : "small"}
+                          fullWidth
+                        >
                           <Typography
                             sx={{
                               fontWeight: 500,
                               color: colors.text,
                               mb: 1,
                               fontFamily: fonts.poppins,
+                              fontSize: isMobile ? "0.9rem" : "1rem",
                             }}
                           >
                             {t("state")}
@@ -869,13 +876,17 @@ const ListPlots = ({ userData, setUserData }) => {
                         </FormControl>
 
                         {/* Taluka (CitySelect) - Disabled Until State is Selected */}
-                        <FormControl size="small" fullWidth>
+                        <FormControl
+                          size={isMobile ? "small" : "small"}
+                          fullWidth
+                        >
                           <Typography
                             sx={{
                               fontWeight: 500,
                               color: colors.text,
                               mb: 1,
                               fontFamily: fonts.poppins,
+                              fontSize: isMobile ? "0.9rem" : "1rem",
                             }}
                           >
                             {t("tahsil")}
@@ -894,7 +905,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             />
                           ) : (
                             <TextField
-                              size="small"
+                              size={isMobile ? "small" : "small"}
                               fullWidth
                               placeholder={t("selectStateFirst")}
                               disabled
@@ -903,29 +914,39 @@ const ListPlots = ({ userData, setUserData }) => {
                         </FormControl>
 
                         {/* Category */}
-                        <FormControl size="small" fullWidth>
+                        <FormControl
+                          size={isMobile ? "small" : "small"}
+                          fullWidth
+                        >
                           <Typography
                             sx={{
                               fontWeight: 500,
                               color: colors.text,
                               mb: 1,
                               fontFamily: fonts.poppins,
+                              fontSize: isMobile ? "0.9rem" : "1rem",
                             }}
                           >
                             {t("category")}
                           </Typography>
                           <Select
+                            size={isMobile ? "small" : "small"}
                             value={selectedCategory}
                             onChange={(event) => {
                               setSelectedCategory(event.target.value);
                               setSelectedSubCategory(""); // Reset subcategory when category changes
                             }}
                             onClick={() => setDisplayCat(true)}
-                            displayEmpty // This allows the placeholder to show when empty
+                            displayEmpty
                             renderValue={(selected) => {
                               if (!selected) {
                                 return (
-                                  <span style={{ color: "#a8a8a8" }}>
+                                  <span
+                                    style={{
+                                      color: "#a8a8a8",
+                                      fontSize: isMobile ? "0.9rem" : "1rem",
+                                    }}
+                                  >
                                     {t("selectCategory")}
                                   </span>
                                 );
@@ -934,12 +955,19 @@ const ListPlots = ({ userData, setUserData }) => {
                             }}
                           >
                             <MenuItem disabled value="">
-                              <em>{t("selectCategory")}</em>
+                              <em
+                                style={{
+                                  fontSize: isMobile ? "0.9rem" : "1rem",
+                                }}
+                              >
+                                {t("selectCategory")}
+                              </em>
                             </MenuItem>
                             {categories.map((category) => (
                               <MenuItem
                                 key={category._id}
                                 value={category.categoryType}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
                               >
                                 {category.categoryType}
                               </MenuItem>
@@ -948,23 +976,28 @@ const ListPlots = ({ userData, setUserData }) => {
                         </FormControl>
 
                         {/* Sub Category */}
-                        <FormControl size="small" fullWidth>
+                        <FormControl
+                          size={isMobile ? "small" : "small"}
+                          fullWidth
+                        >
                           <Typography
                             sx={{
                               fontWeight: 500,
                               color: colors.text,
                               mb: 1,
                               fontFamily: fonts.poppins,
+                              fontSize: isMobile ? "0.9rem" : "1rem",
                             }}
                           >
                             {t("subCategory")}
                           </Typography>
                           <Select
+                            size={isMobile ? "small" : "small"}
                             value={selectedSubCategory}
                             onChange={(event) =>
                               setSelectedSubCategory(event.target.value)
                             }
-                            disabled={!selectedCategory} // Disable until a category is selected
+                            disabled={!selectedCategory}
                             displayEmpty
                             renderValue={(selected) => {
                               if (!selected) {
@@ -974,6 +1007,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                       color: !selectedCategory
                                         ? "#e0e0e0"
                                         : "#a8a8a8",
+                                      fontSize: isMobile ? "0.9rem" : "1rem",
                                     }}
                                   >
                                     {!selectedCategory
@@ -986,23 +1020,34 @@ const ListPlots = ({ userData, setUserData }) => {
                             }}
                           >
                             <MenuItem disabled value="">
-                              <em>{t("selectSubCategory")}</em>
+                              <em
+                                style={{
+                                  fontSize: isMobile ? "0.9rem" : "1rem",
+                                }}
+                              >
+                                {t("selectSubCategory")}
+                              </em>
                             </MenuItem>
                             {subCategories.map((subcategory) => (
-                              <MenuItem key={subcategory} value={subcategory}>
+                              <MenuItem
+                                key={subcategory}
+                                value={subcategory}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 {subcategory}
                               </MenuItem>
                             ))}
                           </Select>
                         </FormControl>
                       </Box>
-                      <Grid container spacing={3}>
-                        {/* Status Filter - 50% width */}
+
+                      <Grid container spacing={isMobile ? 1 : 3}>
+                        {/* Status Filter */}
                         <Grid item xs={12} sm={6}>
                           <FormControl
-                            size="small"
+                            size={isMobile ? "small" : "small"}
                             fullWidth
-                            sx={{ marginTop: 3 }}
+                            sx={{ marginTop: isMobile ? 2 : 3 }}
                           >
                             <Typography
                               sx={{
@@ -1010,18 +1055,25 @@ const ListPlots = ({ userData, setUserData }) => {
                                 color: colors.text,
                                 mb: 1,
                                 fontFamily: fonts.poppins,
+                                fontSize: isMobile ? "0.9rem" : "1rem",
                               }}
                             >
                               {t("status")}
                             </Typography>
                             <Select
+                              size={isMobile ? "small" : "small"}
                               value={filterStatus}
                               onChange={handleSortStatus}
                               displayEmpty
                               renderValue={(selected) => {
                                 if (!selected) {
                                   return (
-                                    <span style={{ color: "#a8a8a8" }}>
+                                    <span
+                                      style={{
+                                        color: "#a8a8a8",
+                                        fontSize: isMobile ? "0.9rem" : "1rem",
+                                      }}
+                                    >
                                       {t("selectStatus")}
                                     </span>
                                   );
@@ -1033,17 +1085,36 @@ const ListPlots = ({ userData, setUserData }) => {
                                     : "All";
                               }}
                             >
-                              <MenuItem disabled value="">
+                              <MenuItem
+                                disabled
+                                value=""
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 <em>{t("selectStatus")}</em>
                               </MenuItem>
-                              <MenuItem value="">{t("all")}</MenuItem>
-                              <MenuItem value="sold">{t("sold")}</MenuItem>
-                              <MenuItem value="unsold">{t("forSale")}</MenuItem>
+                              <MenuItem
+                                value=""
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
+                                {t("all")}
+                              </MenuItem>
+                              <MenuItem
+                                value="sold"
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
+                                {t("sold")}
+                              </MenuItem>
+                              <MenuItem
+                                value="unsold"
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
+                                {t("forSale")}
+                              </MenuItem>
                             </Select>
                           </FormControl>
                         </Grid>
 
-                        {/* Sort By - 50% width */}
+                        {/* Sort By */}
                         <Grid item xs={12} sm={6}>
                           <Typography
                             sx={{
@@ -1051,20 +1122,30 @@ const ListPlots = ({ userData, setUserData }) => {
                               color: colors.text,
                               mb: 1,
                               fontFamily: fonts.poppins,
-                              marginTop: 3,
+                              marginTop: isMobile ? 2 : 3,
+                              fontSize: isMobile ? "0.9rem" : "1rem",
                             }}
                           >
                             {t("sortBy")}
                           </Typography>
-                          <FormControl size="small" fullWidth>
+                          <FormControl
+                            size={isMobile ? "small" : "small"}
+                            fullWidth
+                          >
                             <Select
+                              size={isMobile ? "small" : "small"}
                               value={sortBy}
                               onChange={handleSort}
                               displayEmpty
                               renderValue={(selected) => {
                                 if (!selected) {
                                   return (
-                                    <span style={{ color: "#a8a8a8" }}>
+                                    <span
+                                      style={{
+                                        color: "#a8a8a8",
+                                        fontSize: isMobile ? "0.9rem" : "1rem",
+                                      }}
+                                    >
                                       {t("sortBy")}
                                     </span>
                                   );
@@ -1080,20 +1161,41 @@ const ListPlots = ({ userData, setUserData }) => {
                                         : "Default";
                               }}
                             >
-                              <MenuItem disabled value="">
-                                <em>{t("{soryBy")}</em>
+                              <MenuItem
+                                disabled
+                                value=""
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
+                                <em>{t("sortBy")}</em>
                               </MenuItem>
-                              <MenuItem value={""}>{t("default")}</MenuItem>
-                              <MenuItem value={"area"}>
+                              <MenuItem
+                                value={""}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
+                                {t("default")}
+                              </MenuItem>
+                              <MenuItem
+                                value={"area"}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 📏 {t("sortArea1")}
                               </MenuItem>
-                              <MenuItem value={"-area"}>
+                              <MenuItem
+                                value={"-area"}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 📏 {t("sortArea2")}
                               </MenuItem>
-                              <MenuItem value={"amount"}>
+                              <MenuItem
+                                value={"amount"}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 💰 {t("sortAmount1")}
                               </MenuItem>
-                              <MenuItem value={"-amount"}>
+                              <MenuItem
+                                value={"-amount"}
+                                sx={{ fontSize: isMobile ? "0.9rem" : "1rem" }}
+                              >
                                 💰 {t("sortAmount2")}
                               </MenuItem>
                             </Select>
@@ -1106,7 +1208,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           display: "flex",
                           justifyContent: "center",
-                          mt: 4,
+                          mt: isMobile ? 3 : 4,
                         }}
                       >
                         <Button
@@ -1116,8 +1218,8 @@ const ListPlots = ({ userData, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: "8px 20px",
-                            fontSize: size.formLabel,
+                            padding: isMobile ? "6px 16px" : "8px 20px",
+                            fontSize: isMobile ? "0.9rem" : size.formLabel,
                             textTransform: "none",
                           }}
                           onClick={() => {
@@ -1207,39 +1309,60 @@ const ListPlots = ({ userData, setUserData }) => {
             }}
           >
             {plots.length === 0
-              ? // Skeleton for 3 placeholder cards
+              ? // Skeleton for placeholder cards
                 Array.from({ length: 6 }).map((_, index) => (
                   <Card
                     key={index}
                     sx={{
-                      width: "30%",
+                      width: isMobile ? "100%" : "30%",
+                      minWidth: isMobile ? "none" : "300px",
                       borderRadius: "30px",
                       background: colors.background,
                       border: "1px solid rgba(128, 128, 128, 0.5)",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
+                      marginBottom: isMobile ? 2 : 0,
                     }}
                   >
                     {/* Skeleton for Image */}
                     <Skeleton
                       variant="rectangular"
                       width="100%"
-                      height={200}
-                      sx={{ borderRadius: "30px", margin: "14px" }}
+                      height={isMobile ? 150 : 200}
+                      sx={{
+                        borderRadius: "30px",
+                        margin: isMobile ? "10px" : "14px",
+                      }}
                     />
 
                     {/* Skeleton for Content */}
                     <CardContent>
-                      <Skeleton variant="text" width="60%" height={30} />
-                      <Skeleton variant="text" width="40%" height={20} />
-                      <Skeleton variant="text" width="50%" height={20} />
-                      <Skeleton variant="text" width="70%" height={20} />
+                      <Skeleton
+                        variant="text"
+                        width="60%"
+                        height={isMobile ? 25 : 30}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="40%"
+                        height={isMobile ? 18 : 20}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="50%"
+                        height={isMobile ? 18 : 20}
+                      />
+                      <Skeleton
+                        variant="text"
+                        width="70%"
+                        height={isMobile ? 18 : 20}
+                      />
                       <Skeleton
                         variant="rectangular"
                         width="100%"
-                        height={40}
-                        sx={{ borderRadius: 2, marginTop: 2 }}
+                        height={isMobile ? 35 : 40}
+                        sx={{ borderRadius: 2, marginTop: isMobile ? 1 : 2 }}
                       />
                     </CardContent>
                   </Card>
@@ -1249,13 +1372,15 @@ const ListPlots = ({ userData, setUserData }) => {
                   <Card
                     key={index}
                     sx={{
-                      width: "30%",
+                      width: isMobile ? "100%" : "30%",
+                      minWidth: isMobile ? "none" : "300px",
                       borderRadius: "30px",
                       background: colors.background3,
                       border: "1px solid rgba(128, 128, 128, 0.5)",
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
+                      marginBottom: isMobile ? 2 : 0,
                     }}
                   >
                     <Box sx={{ position: "relative" }}>
@@ -1264,14 +1389,14 @@ const ListPlots = ({ userData, setUserData }) => {
                           <Carousel
                             autoPlay={false}
                             indicators={false}
-                            navButtonsAlwaysVisible
+                            navButtonsAlwaysVisible={!isMobile}
                             navButtonsProps={{
                               style: {
                                 backgroundColor: colors.background_light,
                                 opacity: "50%",
                                 color: colors.primary_dark,
                                 padding: 5,
-                                marginInline: 20,
+                                marginInline: isMobile ? 5 : 20,
                               },
                             }}
                           >
@@ -1282,10 +1407,10 @@ const ListPlots = ({ userData, setUserData }) => {
                                 alt={`Plot ${index} - Image ${idx}`}
                                 style={{
                                   width: "100%",
-                                  height: "200px",
+                                  height: isMobile ? "150px" : "200px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
-                                  padding: "14px",
+                                  padding: isMobile ? "10px" : "14px",
                                 }}
                               />
                             ))}
@@ -1296,10 +1421,10 @@ const ListPlots = ({ userData, setUserData }) => {
                             alt={`Plot ${index} - Image`}
                             style={{
                               width: "100%",
-                              height: "200px",
+                              height: isMobile ? "150px" : "200px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: "14px",
+                              padding: isMobile ? "10px" : "14px",
                             }}
                           />
                         )
@@ -1309,10 +1434,10 @@ const ListPlots = ({ userData, setUserData }) => {
                           alt="Default Placeholder"
                           style={{
                             width: "100%",
-                            height: "200px",
+                            height: isMobile ? "150px" : "200px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: "14px",
+                            padding: isMobile ? "10px" : "14px",
                           }}
                         />
                       )}
@@ -1322,12 +1447,12 @@ const ListPlots = ({ userData, setUserData }) => {
                           sx={{
                             position: "absolute",
                             zIndex: 10,
-                            top: 15,
-                            right: 15,
+                            top: isMobile ? 10 : 15,
+                            right: isMobile ? 10 : 15,
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
-                            padding: 1,
+                            padding: 0.5,
                           }}
                         >
                           <Edit
@@ -1338,6 +1463,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               borderRadius: 2,
                               opacity: "90%",
                               cursor: "pointer",
+                              fontSize: isMobile ? "1rem" : "1.2rem",
                             }}
                             onClick={() => handleEditPlot(plot)}
                           />
@@ -1355,14 +1481,16 @@ const ListPlots = ({ userData, setUserData }) => {
                             background: "red",
                             color: "white",
                             fontFamily: "Arial, sans-serif",
-                            padding: "10px 30px",
+                            padding: isMobile ? "5px 15px" : "10px 30px",
                             fontWeight: "bold",
-                            fontSize: "20px",
+                            fontSize: isMobile ? "14px" : "20px",
                             textTransform: "uppercase",
                             border: "3px solid white",
                             boxShadow: "5px 5px 100px rgba(0, 0, 0, 0.5)",
                             display: "inline-block",
                             whiteSpace: "nowrap",
+                            width: isMobile ? "90%" : "auto",
+                            textAlign: "center",
                           }}
                         >
                           Plot Disabled by Admin
@@ -1374,17 +1502,17 @@ const ListPlots = ({ userData, setUserData }) => {
                           sx={{
                             position: "absolute",
                             zIndex: 10,
-                            top: 85,
+                            top: isMobile ? 70 : 85,
                             left: -25,
                             background:
                               "linear-gradient(to left,#FFD700,#FFD700)",
                             fontFamily: fonts.poppins,
                             color: "black",
-                            padding: "6px 42px",
+                            padding: isMobile ? "4px 30px" : "6px 42px",
                             transform: "rotate(-45deg)",
                             transformOrigin: "0 0",
                             fontWeight: "bold",
-                            fontSize: "12px",
+                            fontSize: isMobile ? "10px" : "12px",
                           }}
                         >
                           SPONSORED
@@ -1395,12 +1523,16 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           position: "absolute",
                           zIndex: 10,
-                          top: 15,
-                          right: 15,
+                          top: isMobile ? 10 : 15,
+                          right: isMobile
+                            ? userData?.role === "Seller"
+                              ? 40
+                              : 10
+                            : 15,
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "center",
-                          padding: 1,
+                          padding: 0.5,
                         }}
                       >
                         {isBuyer && plot?.isAvailable && (
@@ -1415,36 +1547,29 @@ const ListPlots = ({ userData, setUserData }) => {
                             }}
                             sx={{
                               minWidth: 0,
-                              padding: 0.5,
+                              padding: 0.4,
                               background: "white",
                               borderRadius: 2,
                               opacity: "90%",
                             }}
                           >
                             {wishlist?.includes(plot._id) ? (
-                              <Favorite sx={{ color: "#C91A1A" }} />
+                              <Favorite
+                                sx={{
+                                  color: "#C91A1A",
+                                  fontSize: isMobile ? "1rem" : "1.2rem",
+                                }}
+                              />
                             ) : (
-                              <FavoriteBorder sx={{ color: "black" }} />
+                              <FavoriteBorder
+                                sx={{
+                                  color: "black",
+                                  fontSize: isMobile ? "1rem" : "1.2rem",
+                                }}
+                              />
                             )}
                           </Button>
                         )}
-                        <Snackbar
-                          open={openToast}
-                          autoHideDuration={3000}
-                          onClose={() => setOpenToast(false)}
-                          anchorOrigin={{
-                            vertical: "bottom",
-                            horizontal: "right",
-                          }}
-                        >
-                          <Alert
-                            onClose={() => setOpenToast(false)}
-                            severity="success"
-                            sx={{ backgroundColor: "black", color: "white" }}
-                          >
-                            {toastMessage}
-                          </Alert>
-                        </Snackbar>
                       </Box>
 
                       <Box
@@ -1453,13 +1578,16 @@ const ListPlots = ({ userData, setUserData }) => {
                           flexDirection: "row",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          paddingInline: "14px",
+                          paddingInline: isMobile ? "10px" : "14px",
+                          marginTop: isMobile ? 1 : 0,
                         }}
                       >
                         <Typography
                           sx={{
                             fontFamily: fonts.poppins,
-                            fontSize: size.formLabel,
+                            fontSize: isMobile
+                              ? size.formLabelMobile
+                              : size.formLabel,
                             color: colors.dark,
                           }}
                         >
@@ -1478,18 +1606,21 @@ const ListPlots = ({ userData, setUserData }) => {
                                   handleActivePlot(plot._id, plot?.isAvailable)
                                 }
                                 checked={plot?.isAvailable}
+                                size={isMobile ? "small" : "medium"}
                               />
                             }
                             label={plot?.isAvailable ? t("forSale") : t("sold")}
                             sx={{
                               color: "black",
                               fontFamily: fonts.poppins,
-                              fontSize: size.formLabel,
+                              fontSize: isMobile
+                                ? size.formLabelMobile
+                                : size.formLabel,
                             }}
                           />
                         ) : (
                           <Chip
-                            size="small"
+                            size={isMobile ? "small" : "small"}
                             label={plot?.isAvailable ? t("forSale") : t("sold")}
                             sx={{
                               background: plot?.isAvailable
@@ -1505,16 +1636,16 @@ const ListPlots = ({ userData, setUserData }) => {
 
                       <Box
                         sx={{
-                          marginBottom: 2,
-                          marginTop: 2,
-                          paddingInline: "14px",
+                          marginBottom: isMobile ? 1 : 2,
+                          marginTop: isMobile ? 1 : 2,
+                          paddingInline: isMobile ? "10px" : "14px",
                         }}
                       >
                         <Typography
                           sx={{
                             fontWeight: 500,
                             fontFamily: fonts.poppins,
-                            fontSize: size.label,
+                            fontSize: isMobile ? size.labelMobile : size.label,
                             color: colors.dark,
                           }}
                         >
@@ -1534,11 +1665,18 @@ const ListPlots = ({ userData, setUserData }) => {
                             alignItems: "center",
                           }}
                         >
-                          <SubdirectoryArrowRight sx={{ color: colors.dark }} />
+                          <SubdirectoryArrowRight
+                            sx={{
+                              color: colors.dark,
+                              fontSize: isMobile ? "1rem" : "1.2rem",
+                            }}
+                          />
                           <Typography
                             sx={{
                               fontFamily: fonts.poppins,
-                              fontSize: size.subtitle,
+                              fontSize: isMobile
+                                ? size.subtitleMobile
+                                : size.subtitle,
                               fontWeight: 600,
                               color: colors.primary_dark,
                             }}
@@ -1554,14 +1692,14 @@ const ListPlots = ({ userData, setUserData }) => {
                           flexDirection: "row",
                           alignItems: "baseline",
                           gap: 1,
-                          paddingInline: "14px",
+                          paddingInline: isMobile ? "10px" : "14px",
                         }}
                       >
                         <Typography
                           sx={{
                             fontFamily: fonts.poppins,
                             fontWeight: 600,
-                            fontSize: size.text,
+                            fontSize: isMobile ? size.textMobile : size.text,
                             color: colors.dark,
                           }}
                         >
@@ -1569,7 +1707,9 @@ const ListPlots = ({ userData, setUserData }) => {
                         </Typography>
                         <Typography
                           sx={{
-                            fontSize: size.formLabel,
+                            fontSize: isMobile
+                              ? size.formLabelMobile
+                              : size.formLabel,
                             fontFamily: fonts.poppins,
                             color: colors.dark,
                           }}
@@ -1603,7 +1743,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             sx={{
                               fontWeight: 600,
                               fontFamily: fonts.poppins,
-                              fontSize: size.text,
+                              fontSize: isMobile ? size.textMobile : size.text,
                               color: colors.dark,
                             }}
                           >
@@ -1611,7 +1751,9 @@ const ListPlots = ({ userData, setUserData }) => {
                           </Typography>
                           <Typography
                             sx={{
-                              fontSize: size.formLabel,
+                              fontSize: isMobile
+                                ? size.formLabelMobile
+                                : size.formLabel,
                               fontFamily: fonts.poppins,
                               color: colors.dark,
                             }}
@@ -1623,7 +1765,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           sx={{
                             fontFamily: fonts.poppins,
                             fontWeight: 600,
-                            fontSize: size.title,
+                            fontSize: isMobile ? size.titleMobile : size.title,
                             color: colors.primary_dark,
                           }}
                         >
@@ -1647,13 +1789,16 @@ const ListPlots = ({ userData, setUserData }) => {
                                   handleDisable(plot._id, !plot.isDisabled)
                                 }
                                 checked={!plot.isDisabled}
+                                size={isMobile ? "small" : "medium"}
                               />
                             }
                             label={plot.isDisabled ? "Disabled" : "Enabled"}
                             sx={{
                               color: "black",
                               fontFamily: fonts.poppins,
-                              fontSize: size.formLabel,
+                              fontSize: isMobile
+                                ? size.formLabelMobile
+                                : size.formLabel,
                             }}
                           />
                         ) : (
@@ -1661,28 +1806,30 @@ const ListPlots = ({ userData, setUserData }) => {
                             {userData?.role === "Seller" ? (
                               <Box
                                 sx={{
-                                  width: "100%", // Ensure the Box takes the full width of the card
-                                  boxSizing: "border-box", // Include padding and borders in the width
+                                  width: "100%",
+                                  boxSizing: "border-box",
                                 }}
                               >
                                 {/* Sponsored Hours Remaining */}
-                                <Box sx={{ marginBottom: 2 }}>
+                                <Box sx={{ marginBottom: isMobile ? 1 : 2 }}>
                                   <Typography
                                     sx={{
                                       fontFamily: fonts.poppins,
-                                      fontSize: size.formLabel,
+                                      fontSize: isMobile
+                                        ? size.formLabelMobile
+                                        : size.formLabel,
                                       background: colors.background_light,
                                       padding: "4px 6px",
                                       borderRadius: 2,
                                     }}
                                   >
-                                    Sponsored Hours Remaining:{" "}
+                                    Sponsored Hours:{" "}
                                     <strong>
                                       {plot.sponsoredHoursRemaining > 0
                                         ? plotTimers[plot._id] ||
                                           plot.sponsoredHoursRemaining
                                         : 0}{" "}
-                                      Hours
+                                      Hrs
                                     </strong>
                                   </Typography>
                                 </Box>
@@ -1691,11 +1838,11 @@ const ListPlots = ({ userData, setUserData }) => {
                                 <Box
                                   sx={{
                                     display: "flex",
-                                    flexDirection: { xs: "column", sm: "row" }, // Stack vertically on small screens, row on larger screens
+                                    flexDirection: isMobile ? "column" : "row",
                                     alignItems: "center",
                                     justifyContent: "space-between",
                                     width: "100%",
-                                    gap: 2,
+                                    gap: isMobile ? 1 : 2,
                                   }}
                                 >
                                   {/* Contact Number Box */}
@@ -1706,17 +1853,22 @@ const ListPlots = ({ userData, setUserData }) => {
                                       display: "flex",
                                       alignItems: "center",
                                       justifyContent: "center",
-                                      padding: "8px 50px", // Adjust padding
+                                      padding: isMobile
+                                        ? "6px 10px"
+                                        : "8px 50px",
                                       boxShadow:
                                         "0px 2px 10px rgba(0, 0, 0, 0.3)",
                                       flex: 1,
                                       color: "white",
                                       fontFamily: fonts.poppins,
-                                      width: { xs: "100%", sm: "auto" }, // Full width on small screens
-                                      boxSizing: "border-box", // Include padding in the width
-                                      overflow: "hidden", // Prevent content from overflowing
-                                      textOverflow: "ellipsis", // Add ellipsis if text overflows
-                                      whiteSpace: "nowrap", // Prevent text from wrapping
+                                      width: isMobile ? "100%" : "auto",
+                                      boxSizing: "border-box",
+                                      overflow: "hidden",
+                                      textOverflow: "ellipsis",
+                                      whiteSpace: "nowrap",
+                                      fontSize: isMobile
+                                        ? size.formLabelMobile
+                                        : size.formLabel,
                                     }}
                                   >
                                     {plot.contactNumber}
@@ -1737,14 +1889,21 @@ const ListPlots = ({ userData, setUserData }) => {
                                       textTransform: "none",
                                       gap: 0.5,
                                       borderRadius: 2,
-                                      padding: "8px 16px", // Adjust padding
+                                      padding: isMobile
+                                        ? "6px 10px"
+                                        : "8px 16px",
                                       flex: 1,
-                                      width: { xs: "100%", sm: "auto" }, // Full width on small screens
-                                      boxSizing: "border-box", // Include padding in the width
+                                      width: isMobile ? "100%" : "auto",
+                                      boxSizing: "border-box",
+                                      fontSize: isMobile
+                                        ? size.formLabelMobile
+                                        : size.formLabel,
                                     }}
                                   >
                                     Sponsor
-                                    <Campaign sx={{ fontSize: 20 }} />
+                                    <Campaign
+                                      sx={{ fontSize: isMobile ? 16 : 20 }}
+                                    />
                                   </Button>
                                 </Box>
                               </Box>
@@ -1778,7 +1937,9 @@ const ListPlots = ({ userData, setUserData }) => {
                                   <Call
                                     sx={{
                                       color: "white",
-                                      fontSize: size.label,
+                                      fontSize: isMobile
+                                        ? size.label
+                                        : size.label,
                                     }}
                                   />
                                   <Typography
@@ -1790,6 +1951,9 @@ const ListPlots = ({ userData, setUserData }) => {
                                       color: "white",
                                       textDecoration: "none",
                                       cursor: "pointer",
+                                      fontSize: isMobile
+                                        ? size.text
+                                        : size.text,
                                     }}
                                   >
                                     {plot.contactNumber || "No phone number"}
@@ -1805,14 +1969,24 @@ const ListPlots = ({ userData, setUserData }) => {
                                   borderRadius: 2,
                                   fontFamily: fonts.poppins,
                                   boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
-                                  padding: "8px 20px",
-                                  fontSize: size.formLabel,
+                                  padding: isMobile ? "6px 10px" : "8px 20px",
+                                  fontSize: isMobile
+                                    ? size.formLabel
+                                    : size.formLabel,
                                   textTransform: "none",
                                   color: colors.light,
                                 }}
                                 onClick={() => handleGetContact(plot)}
                               >
-                                <GetApp sx={{ fontSize: size.label }} />{t("getContact")}
+                                <GetApp
+                                  sx={{
+                                    fontSize: isMobile
+                                      ? size.labelMobile
+                                      : size.label,
+                                    marginRight: isMobile ? "4px" : "8px",
+                                  }}
+                                />
+                                {t("getContact")}
                               </Button>
                             ) : (
                               <Box
@@ -1829,10 +2003,12 @@ const ListPlots = ({ userData, setUserData }) => {
                                     display: "inline-block",
                                     width: "100%",
                                     textAlign: "center",
-                                    padding: "8px 20px",
+                                    padding: isMobile ? "6px 10px" : "8px 20px",
                                     backgroundColor: "#D32F2F",
                                     color: "white",
-                                    fontSize: size.text,
+                                    fontSize: isMobile
+                                      ? size.textMobile
+                                      : size.text,
                                     borderRadius: 2,
                                     boxShadow:
                                       "0px 4px 10px rgba(0, 0, 0, 0.3)",
@@ -2039,15 +2215,25 @@ const ListPlots = ({ userData, setUserData }) => {
                 flexDirection: "row",
                 justifyContent: "center",
                 alignItems: "center",
-                margin: 4,
+                margin: isMobile ? 2 : 4,
+                "& .MuiPaginationItem-root": {
+                  fontSize: isMobile ? "0.75rem" : "0.875rem",
+                  minWidth: isMobile ? 32 : 40,
+                  height: isMobile ? 32 : 40,
+                },
+                "& .MuiPagination-ul": {
+                  flexWrap: "nowrap",
+                },
               }}
             >
               <Pagination
                 count={pageData?.pageCount}
-                variant="outlined"
+                variant={isMobile ? "text" : "outlined"}
                 shape="rounded"
                 onChange={handleChange}
                 page={page}
+                siblingCount={isMobile ? 0 : 1}
+                boundaryCount={isMobile ? 1 : 2}
               />
             </Box>
           )}
