@@ -37,6 +37,16 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
       return;
     }
 
+    // Ensure date and time are selected
+    if (!date || !time) {
+      setError("Please select both date and time.");
+      return;
+    }
+
+    // Format the date and time
+    const formattedDate = date.format("YYYY-MM-DD"); // Use dayjs or moment for formatting
+    const formattedTime = time.format("HH:mm");
+
     // Update user database with new sponsored hours
     fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
@@ -57,11 +67,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
             userId: user._id,
             plotId: plot._id,
             sponsoredHours: hours,
-            startDate: startDate.toISOString().split("T")[0],
-            startTime: startDate.toLocaleTimeString("en-GB", {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
+            startDate: formattedDate,
+            startTime: formattedTime,
           }),
         })
           .then((response) => response.json())
@@ -71,104 +78,101 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
           .catch((error) => console.error(error));
 
         onClose();
-        // setUserData(user.data)
       })
       .catch((error) => console.error(error));
   };
-
   return (
     <Dialog
-    open={open}
-    onClose={onClose}
-    maxWidth="sm"
-    fullWidth
-    PaperProps={{
-      sx: { borderRadius: 4 }, // Adjust the value for desired roundness
-    }}
-  >
-    <DialogTitle sx={{ padding: "14px", position: "relative" }}>
-      <Typography
-        sx={{
-          fontWeight: 600,
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          color: colors.primary_dark,
-        }}
-      >
-        Sponsor Hours
-      </Typography>
-      <IconButton
-        onClick={onClose}
-        sx={{
-          position: "absolute",
-          right: 8,
-          top: 8,
-          color: (theme) => theme.palette.grey[500],
-        }}
-      >
-        <Close />
-      </IconButton>
-    </DialogTitle>
-    <DialogContent dividers sx={{ padding: "14px" }}>
-      <form onSubmit={handleSubmit}>
-        <Grid container spacing={2}>
-          <Grid item xs={12}>
-            <TextField
-              fullWidth
-              label="Hours"
-              type="number"
-              value={hours}
-              onChange={(event) => setHours(event.target.value)}
-              variant="outlined"
-            />
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <DatePicker
-                label="Select Date"
-                value={date}
-                onChange={(newDate) => setDate(newDate)}
-                PopperProps={{ disablePortal: true }}
-                slotProps={{ textField: { fullWidth: true } }}
-              />
-            </LocalizationProvider>
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <TimePicker
-                label="Select Time"
-                value={time}
-                onChange={(newTime) => setTime(newTime)}
-                PopperProps={{ disablePortal: true }}
-                slotProps={{ textField: { fullWidth: true } }}
-              />
-            </LocalizationProvider>
-          </Grid>
-          {error && (
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      PaperProps={{
+        sx: { borderRadius: 4 }, // Adjust the value for desired roundness
+      }}
+    >
+      <DialogTitle sx={{ padding: "14px", position: "relative" }}>
+        <Typography
+          sx={{
+            fontWeight: 600,
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            color: colors.primary_dark,
+          }}
+        >
+          Sponsor Hours
+        </Typography>
+        <IconButton
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <Close />
+        </IconButton>
+      </DialogTitle>
+      <DialogContent dividers sx={{ padding: "14px" }}>
+        <form onSubmit={handleSubmit}>
+          <Grid container spacing={2}>
             <Grid item xs={12}>
-              <Typography color="error">{error}</Typography>
+              <TextField
+                fullWidth
+                label="Hours"
+                type="number"
+                value={hours}
+                onChange={(event) => setHours(event.target.value)}
+                variant="outlined"
+              />
             </Grid>
-          )}
-        </Grid>
-      </form>
-    </DialogContent>
-    <DialogActions sx={{ padding: "16px" }}>
-      <Button
-        variant="contained"
-        onClick={handleSubmit}
-        sx={{
-          fontFamily: fonts.poppins,
-          backgroundImage: colors.button,
-          padding: "8px 20px",
-          borderRadius: 2,
-          textTransform: "none",
-        }}
-      >
-        Submit
-      </Button>
-    </DialogActions>
-  </Dialog>
-  
+            <Grid item xs={12} sm={6}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DatePicker
+                  label="Select Date"
+                  value={date}
+                  onChange={(newDate) => setDate(newDate)}
+                  PopperProps={{ disablePortal: true }}
+                  slotProps={{ textField: { fullWidth: true } }}
+                />
+              </LocalizationProvider>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <TimePicker
+                  label="Select Time"
+                  value={time}
+                  onChange={(newTime) => setTime(newTime)}
+                  PopperProps={{ disablePortal: true }}
+                  slotProps={{ textField: { fullWidth: true } }}
+                />
+              </LocalizationProvider>
+            </Grid>
+            {error && (
+              <Grid item xs={12}>
+                <Typography color="error">{error}</Typography>
+              </Grid>
+            )}
+          </Grid>
+        </form>
+      </DialogContent>
+      <DialogActions sx={{ padding: "16px" }}>
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          sx={{
+            fontFamily: fonts.poppins,
+            backgroundImage: colors.button,
+            padding: "8px 20px",
+            borderRadius: 2,
+            textTransform: "none",
+          }}
+        >
+          Submit
+        </Button>
+      </DialogActions>
+    </Dialog>
   );
 };
 
