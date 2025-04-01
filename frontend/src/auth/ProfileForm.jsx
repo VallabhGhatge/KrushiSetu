@@ -62,10 +62,8 @@ const profileStyles = {
 };
 
 const Profile = () => {
-
-
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -149,7 +147,6 @@ const Profile = () => {
           state: "",
           tahsil: "",
           age: "",
-          // role:"",
           role: location.state?.role, //Nikhil - why u are updating role?
           email: userDetails?.email || "",
           phoneNumber: userDetails?.phoneNumber || "",
@@ -210,7 +207,9 @@ const Profile = () => {
             width: "100%",
             maxWidth: 350,
             borderRadius: "20px",
-            boxShadow: isMobile ? "0 5px 15px rgba(0, 0, 0, 0.1)" : "0 10px 30px rgba(0, 0, 0, 0.1)",
+            boxShadow: isMobile
+              ? "0 5px 15px rgba(0, 0, 0, 0.1)"
+              : "0 10px 30px rgba(0, 0, 0, 0.1)",
             padding: isMobile ? "15px" : "20px",
             backgroundColor: colors.background3,
             textAlign: "center",
@@ -313,16 +312,16 @@ const Profile = () => {
           flex: 1,
           minWidth: 0,
           width: "100%",
-          px: isMobile ? 1 : 0, 
+          px: isMobile ? 1 : 0,
         }}
       >
         <Paper
           elevation={5}
           sx={{
             padding: isMobile ? "10px" : "14px",
-        borderRadius: isMobile ? 3 : 5, // Slightly smaller radius on mobile
-        width: "100%",
-        maxWidth: isMobile ? "100%" : 800, 
+            borderRadius: isMobile ? 3 : 5, // Slightly smaller radius on mobile
+            width: "100%",
+            maxWidth: isMobile ? "100%" : 800,
           }}
         >
           <Box>
@@ -346,11 +345,19 @@ const Profile = () => {
           <Box
             component="form"
             onSubmit={handleFormSubmit}
-            sx={{ display: "flex", flexDirection: "column",  gap: isMobile ? 2 : 3,  }}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: isMobile ? 2 : 3,
+            }}
           >
             {/* Personal Details Section */}
-            <Paper sx={{   padding: isMobile ? "15px" : "20px",
-          borderRadius: isMobile ? 2 : 3, }}>
+            <Paper
+              sx={{
+                padding: isMobile ? "15px" : "20px",
+                borderRadius: isMobile ? 2 : 3,
+              }}
+            >
               <Typography
                 sx={{
                   fontWeight: 600,
@@ -441,16 +448,19 @@ const Profile = () => {
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
-                  <TextField
-                    label={t("role")}
-                    name="role"
-                    value={formData.role}
-                    onChange={handleInputChange}
-                    fullWidth
-                    margin="dense"
-                    disabled
-                    InputProps={{ style: { borderRadius: "8px" } }}
-                  />
+                  <FormControl fullWidth margin="dense">
+                    <InputLabel id="role-label">{t("role")}</InputLabel>
+                    <Select
+                      labelId="role-label"
+                      name="role"
+                      value={formData.role}
+                      onChange={handleInputChange}
+                      sx={{ borderRadius: "8px" }}
+                    >
+                      <MenuItem value="Seller">{t("seller")}</MenuItem>
+                      <MenuItem value="Buyer">{t("buyer")}</MenuItem>
+                    </Select>
+                  </FormControl>
                 </Box>
               </Box>
 
@@ -595,7 +605,13 @@ const Profile = () => {
             </Paper>
 
             {/* Submit Button */}
-            <Box sx={{ display: "flex", justifyContent: "center",  mt: isMobile ? 2 : 3,}}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                mt: isMobile ? 2 : 3,
+              }}
+            >
               <Button
                 variant="contained"
                 type="submit"
