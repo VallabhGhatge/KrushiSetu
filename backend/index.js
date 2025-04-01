@@ -1632,8 +1632,6 @@ app.post("/api/view-plot-details", async (req, res) => {
 
 // api for sponsered plots
 
-const moment = require("moment-timezone");
-
 app.post("/api/assign-sponsor-hours", async (req, res) => {
   const { userId, plotId, sponsoredHours, startDate, startTime } = req.body;
 
