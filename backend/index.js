@@ -1635,8 +1635,12 @@ app.post("/api/view-plot-details", async (req, res) => {
 app.post("/api/assign-sponsor-hours", async (req, res) => {
   const { userId, plotId, sponsoredHours, startDate, startTime } = req.body;
 
-  // Use moment to create a new date object
-  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
+  // Use moment to create a new date object and convert to IST
+  const startDateTime = moment.tz(
+    `${startDate} ${startTime}`,
+    "YYYY-MM-DD HH:mm",
+    "Asia/Kolkata"
+  );
 
   // Check if the date is valid
   if (!startDateTime.isValid()) {
@@ -1649,7 +1653,7 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
   try {
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
     const plot = await Plot.findById(plotId);
