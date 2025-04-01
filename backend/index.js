@@ -1695,6 +1695,19 @@ async function reduceSponsoredHours(plotId) {
 
     const now = new Date();
 
+    // Check if the current date is equal to the expiry date
+    if (
+      now.toISOString().split("T")[0] ===
+      plot.sponsoredHoursExpiresAt.toISOString().split("T")[0]
+    ) {
+      plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
+      await plot.save();
+      console.log(
+        `Sponsored hours for plot ${plotId} have expired. Remaining hours set to 0.`
+      );
+      return;
+    }
+
     // Check if the current time is within the scheduled period
     if (
       now >= plot.sponsoredHoursStartAt &&
