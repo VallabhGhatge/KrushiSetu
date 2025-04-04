@@ -18,16 +18,8 @@ const fs = require("fs");
 const { initializeApp } = require("firebase-admin/app");
 require("dotenv").config();
 // Middleware
-// Configure CORS for all routes
-app.use(cors({
-  origin: 'https://krushisetu.com',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  credentials: true
-}));
+app.use(cors());
 
-// Handle preflight requests for all routes
-app.options('*', cors());
 app.use(bodyParser.json());
 
 // ++++++++++++++++++++++ SETTING UP JWT ++++++++++++++++++++++
