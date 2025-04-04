@@ -199,7 +199,11 @@ const ListBuyers = (userData) => {
     try {
       const response = await fetch(`${url}/api/users/${selectedBuyer._id}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Methods": "PUT",
+          "Access-Control-Allow-Origin": "https://krushisetu.com",
+        },
         body: JSON.stringify({ noOfContacts: parseInt(newNoOfContacts) }),
       });
       if (response.ok) {
@@ -348,22 +352,26 @@ const ListBuyers = (userData) => {
                       <TableCell>
                         <Box sx={{ display: "flex", gap: 1 }}>
                           <Tooltip title="Edit">
-                          <Edit
-                            onClick={() => handleEditBuyer(buyer)}
-                            sx={{ color: colors.primary_dark }}
-                          />
+                            <Edit
+                              onClick={() => handleEditBuyer(buyer)}
+                              sx={{ color: colors.primary_dark }}
+                            />
                           </Tooltip>
                           <Tooltip title="Purchased Plot">
-                          <Visibility
-                            onClick={() => handleViewPurchasedPlots(buyer._id)}
-                            sx={{ color: colors.primary_dark }}
-                          />
+                            <Visibility
+                              onClick={() =>
+                                handleViewPurchasedPlots(buyer._id)
+                              }
+                              sx={{ color: colors.primary_dark }}
+                            />
                           </Tooltip>
-                          <Tooltip title="Purchased Plan"> 
-                          <CardMembership
-                            onClick={() => handleViewPurchasedPlans(buyer._id)}
-                            sx={{ color: colors.primary_dark }}
-                          />
+                          <Tooltip title="Purchased Plan">
+                            <CardMembership
+                              onClick={() =>
+                                handleViewPurchasedPlans(buyer._id)
+                              }
+                              sx={{ color: colors.primary_dark }}
+                            />
                           </Tooltip>
                         </Box>
                       </TableCell>

@@ -102,7 +102,11 @@ const ManageDashboard = () => {
     // Update the image in the backend
     fetch(`${url}/api/update-banner-image/${id}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Methods": "PUT",
+        "Access-Control-Allow-Origin": "https://krushisetu.com",
+      },
       body: JSON.stringify({ image: updatedImage }),
     })
       .then((response) => response.json())
@@ -177,7 +181,7 @@ const ManageDashboard = () => {
             display: "flex",
             alignItems: "center",
             width: isMobile ? "100%" : "auto",
-            textTransform:"none"
+            textTransform: "none",
           }}
         >
           <Upload sx={{ marginRight: 1, fontSize: "1.2rem" }} />
@@ -246,7 +250,7 @@ const ManageDashboard = () => {
                   onClick={() => handleDeleteImage(image._id)}
                   sx={{
                     color: "white",
-                    background:colors.primary,
+                    background: colors.primary,
                     "&:hover": { background: colors.primary_dark },
                   }}
                 >

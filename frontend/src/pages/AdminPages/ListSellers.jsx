@@ -47,6 +47,8 @@ const ListSellers = () => {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
+          "Access-Control-Allow-Methods": "PUT",
+          "Access-Control-Allow-Origin": "https://krushisetu.com",
         },
         body: JSON.stringify({
           sponseredHours: hrs,
@@ -246,124 +248,127 @@ const ListSellers = () => {
               flexWrap: "wrap",
             }}
           >
-            <TableContainer component={Paper} elevation={2} sx={{borderRadius:4}}>
-               <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Profile
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Name
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Email
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Contact
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Address
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    No Of Hours
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.label,
-                      fontWeight: 600,
-                    }}
-                  >
-                    Actions
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {sellers.map((seller, index) => (
-                  <TableRow key={index}>
-                    <TableCell>
-                      <Avatar />
+            <TableContainer
+              component={Paper}
+              elevation={2}
+              sx={{ borderRadius: 4 }}
+            >
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Profile
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {seller.firstName} {seller.lastName}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Name
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {seller.email}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Email
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {seller.phoneNumber}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Contact
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {seller.state}, {seller.country}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Address
                     </TableCell>
-                    <TableCell sx={{ fontFamily: fonts.poppins }}>
-                      {seller.sponseredHours}
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      No Of Hours
                     </TableCell>
-                    <TableCell>
-                      <Box sx={{ display: "flex", gap: 1 }}>
-                        <Tooltip title='Edit'>
-                        <Edit
-                          sx={{ color: colors.primary_dark }}
-                          onClick={() => handleEditHrsClick(seller._id)}
-                        />
-                        </Tooltip>
-                        <Tooltip title='Added Plots'>
-                        <Visibility
-                          sx={{ color: colors.primary_dark }}
-                          onClick={() => handleViewPlots(seller._id)}
-                        />
-                        </Tooltip>
-                        <Tooltip title='Plan History'>
-                        <History
-                          sx={{ color: colors.primary_dark }}
-                          onClick={() => handleViewPlansHistory(seller._id)}
-                        />
-                        </Tooltip>
-                      </Box>
+                    <TableCell
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: size.label,
+                        fontWeight: 600,
+                      }}
+                    >
+                      Actions
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHead>
+                <TableBody>
+                  {sellers.map((seller, index) => (
+                    <TableRow key={index}>
+                      <TableCell>
+                        <Avatar />
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {seller.firstName} {seller.lastName}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {seller.email}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {seller.phoneNumber}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {seller.state}, {seller.country}
+                      </TableCell>
+                      <TableCell sx={{ fontFamily: fonts.poppins }}>
+                        {seller.sponseredHours}
+                      </TableCell>
+                      <TableCell>
+                        <Box sx={{ display: "flex", gap: 1 }}>
+                          <Tooltip title="Edit">
+                            <Edit
+                              sx={{ color: colors.primary_dark }}
+                              onClick={() => handleEditHrsClick(seller._id)}
+                            />
+                          </Tooltip>
+                          <Tooltip title="Added Plots">
+                            <Visibility
+                              sx={{ color: colors.primary_dark }}
+                              onClick={() => handleViewPlots(seller._id)}
+                            />
+                          </Tooltip>
+                          <Tooltip title="Plan History">
+                            <History
+                              sx={{ color: colors.primary_dark }}
+                              onClick={() => handleViewPlansHistory(seller._id)}
+                            />
+                          </Tooltip>
+                        </Box>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </TableContainer>
-           
           </Box>
         ) : (
           <Typography sx={{ fontFamily: fonts.poppins }}>

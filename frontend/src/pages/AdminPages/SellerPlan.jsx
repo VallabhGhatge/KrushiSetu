@@ -27,9 +27,8 @@ import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
 
 const SellerPlan = () => {
-
   const theme = useTheme();
-const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const [plans, setPlans] = useState([]);
   const [editingPlan, setEditingPlan] = useState(null);
@@ -105,6 +104,8 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
+            "Access-Control-Allow-Methods": "PUT",
+            "Access-Control-Allow-Origin": "https://krushisetu.com",
           },
           body: JSON.stringify(editingPlan),
         }
@@ -311,287 +312,291 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
     <Box sx={{ margin: "14px" }}>
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: isMobile ? "column" : "row",
-        justifyContent: "space-between",
-        alignItems: isMobile ? "flex-start" : "center",
-        marginBottom: 5,
-        gap: isMobile ? 2 : 0,
-      }}
-    >
-      <Typography
+      <Box
         sx={{
-          fontFamily: fonts.poppins,
-          fontWeight: 600,
-          fontSize: isMobile ? size.mobileTitle : size.title,
-          color: colors.primary_dark,
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          justifyContent: "space-between",
+          alignItems: isMobile ? "flex-start" : "center",
+          marginBottom: 5,
+          gap: isMobile ? 2 : 0,
         }}
       >
-        Manage Plans For Seller
-      </Typography>
-  
-      <Button
-        variant="contained"
-        onClick={handleClickOpen}
-        sx={{ 
-          fontFamily: fonts.poppins, 
-          backgroundImage: colors.button,
-          width: isMobile ? "100%" : "auto"
-        }}
-      >
-        Add New Plan
-      </Button>
-    </Box>
-  
-    <Box>
-      <Dialog
-        open={isOpen}
-        onClose={() => setIsOpen(false)}
-        maxWidth="sm"
-        fullWidth
-        PaperProps={{
-          sx: {
-            borderRadius: 3,
-            padding: isMobile ? 2 : 3,
-            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
-          },
-        }}
-      >
-        <DialogTitle
+        <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: isMobile ? size.mobileSubtitle : size.subtitle,
+            fontWeight: 600,
+            fontSize: isMobile ? size.mobileTitle : size.title,
             color: colors.primary_dark,
-            textAlign: "center",
-            marginBottom: 2,
           }}
         >
-          Edit Plan
-        </DialogTitle>
-  
-        {editingPlan && (
-          <DialogContent>
-            <Grid container spacing={2}>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size="small"
-                  label="Plan Name"
-                  name="name"
-                  value={editingPlan.name}
-                  onChange={handleEditChange}
-                  fullWidth
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size="small"
-                  label="Original Price"
-                  name="originalPrice"
-                  value={editingPlan.originalPrice}
-                  onChange={handleEditChange}
-                  fullWidth
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size="small"
-                  label="Discounted Price"
-                  name="discountedPrice"
-                  value={editingPlan.discountedPrice}
-                  onChange={handleEditChange}
-                  fullWidth
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <TextField
-                  size="small"
-                  label="No of Hours"
-                  name="sponseredHrs"
-                  value={editingPlan.sponseredHrs}
-                  onChange={handleEditChange}
-                  fullWidth
-                />
-              </Grid>
-            </Grid>
-          </DialogContent>
-        )}
-  
-        <DialogActions sx={{ 
-          justifyContent: "flex-end",
-          flexDirection: isMobile ? "column" : "row",
-          gap: isMobile ? 1 : 0
-        }}>
-          <Button
-            variant="contained"
-            onClick={() => {
-              handleSave();
-              setIsOpen(false);
-            }}
-            endIcon={<CachedIcon />}
-            sx={{
-              fontFamily: fonts.poppins,
-              backgroundImage: colors.button,
-              width: isMobile ? "100%" : "auto"
-            }}
-          >
-            Update
-          </Button>
-          <Button
-            onClick={() => setIsOpen(false)}
-            sx={{
-              fontFamily: fonts.poppins,
-              color: colors.primary_dark,
-              width: isMobile ? "100%" : "auto"
-            }}
-          >
-            Cancel
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </Box>
-  
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: isMobile ? "column" : "row",
-        alignItems: "center",
-        justifyContent: "center",
-        marginBottom: 5,
-        gap: isMobile ? 2 : 5,
-      }}
-    >
-      {plans.map((plan) => (
-        <Paper
-          elevation={4}
+          Manage Plans For Seller
+        </Typography>
+
+        <Button
+          variant="contained"
+          onClick={handleClickOpen}
           sx={{
-            padding: "14px",
-            width: isMobile ? "100%" : "30%",
-            borderRadius: 5,
-            border: "1px solid green",
-            marginBottom: isMobile ? 2 : 0,
+            fontFamily: fonts.poppins,
+            backgroundImage: colors.button,
+            width: isMobile ? "100%" : "auto",
           }}
         >
-          <Box key={plan._id}>
-            <Box
+          Add New Plan
+        </Button>
+      </Box>
+
+      <Box>
+        <Dialog
+          open={isOpen}
+          onClose={() => setIsOpen(false)}
+          maxWidth="sm"
+          fullWidth
+          PaperProps={{
+            sx: {
+              borderRadius: 3,
+              padding: isMobile ? 2 : 3,
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.2)",
+            },
+          }}
+        >
+          <DialogTitle
+            sx={{
+              fontFamily: fonts.poppins,
+              fontSize: isMobile ? size.mobileSubtitle : size.subtitle,
+              color: colors.primary_dark,
+              textAlign: "center",
+              marginBottom: 2,
+            }}
+          >
+            Edit Plan
+          </DialogTitle>
+
+          {editingPlan && (
+            <DialogContent>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    size="small"
+                    label="Plan Name"
+                    name="name"
+                    value={editingPlan.name}
+                    onChange={handleEditChange}
+                    fullWidth
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    size="small"
+                    label="Original Price"
+                    name="originalPrice"
+                    value={editingPlan.originalPrice}
+                    onChange={handleEditChange}
+                    fullWidth
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    size="small"
+                    label="Discounted Price"
+                    name="discountedPrice"
+                    value={editingPlan.discountedPrice}
+                    onChange={handleEditChange}
+                    fullWidth
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    size="small"
+                    label="No of Hours"
+                    name="sponseredHrs"
+                    value={editingPlan.sponseredHrs}
+                    onChange={handleEditChange}
+                    fullWidth
+                  />
+                </Grid>
+              </Grid>
+            </DialogContent>
+          )}
+
+          <DialogActions
+            sx={{
+              justifyContent: "flex-end",
+              flexDirection: isMobile ? "column" : "row",
+              gap: isMobile ? 1 : 0,
+            }}
+          >
+            <Button
+              variant="contained"
+              onClick={() => {
+                handleSave();
+                setIsOpen(false);
+              }}
+              endIcon={<CachedIcon />}
               sx={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
+                fontFamily: fonts.poppins,
+                backgroundImage: colors.button,
+                width: isMobile ? "100%" : "auto",
               }}
             >
-              <Typography
+              Update
+            </Button>
+            <Button
+              onClick={() => setIsOpen(false)}
+              sx={{
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+                width: isMobile ? "100%" : "auto",
+              }}
+            >
+              Cancel
+            </Button>
+          </DialogActions>
+        </Dialog>
+      </Box>
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: "center",
+          justifyContent: "center",
+          marginBottom: 5,
+          gap: isMobile ? 2 : 5,
+        }}
+      >
+        {plans.map((plan) => (
+          <Paper
+            elevation={4}
+            sx={{
+              padding: "14px",
+              width: isMobile ? "100%" : "30%",
+              borderRadius: 5,
+              border: "1px solid green",
+              marginBottom: isMobile ? 2 : 0,
+            }}
+          >
+            <Box key={plan._id}>
+              <Box
                 sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: isMobile ? size.mobileTitle : size.title,
-                  fontWeight: 600,
-                  color: colors.primary_dark,
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
                 }}
               >
-                {plan.name}
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <Box sx={{ marginTop: 3 }}>
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: size.label,
-                    marginBottom: 1,
-                  }}
-                >
-                  No of Sponsered Hours:{" "}
-                  <Typography
-                    component="span"
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: isMobile ? size.mobileSubtitle : size.subtitle,
-                      fontWeight: 600,
-                      color: colors.primary_dark,
-                    }}
-                  >
-                    {plan.sponseredHrs}
-                  </Typography>
-                </Typography>
-              </Box>
-              <Box sx={{ marginTop: 2 }}>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontSize: isMobile ? 20 : 25,
-                    marginBottom: 1,
-                    marginTop: 2,
+                    fontSize: isMobile ? size.mobileTitle : size.title,
                     fontWeight: 600,
                     color: colors.primary_dark,
                   }}
                 >
-                  ₹{plan.discountedPrice}{" "}
+                  {plan.name}
+                </Typography>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
+                <Box sx={{ marginTop: 3 }}>
                   <Typography
-                    component="span"
                     sx={{
-                      textDecoration: "line-through",
-                      color: "gray",
                       fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
+                      fontSize: size.label,
                       marginBottom: 1,
                     }}
                   >
-                    ₹{plan.originalPrice}
+                    No of Sponsered Hours:{" "}
+                    <Typography
+                      component="span"
+                      sx={{
+                        fontFamily: fonts.poppins,
+                        fontSize: isMobile
+                          ? size.mobileSubtitle
+                          : size.subtitle,
+                        fontWeight: 600,
+                        color: colors.primary_dark,
+                      }}
+                    >
+                      {plan.sponseredHrs}
+                    </Typography>
                   </Typography>
-                </Typography>
+                </Box>
+                <Box sx={{ marginTop: 2 }}>
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: isMobile ? 20 : 25,
+                      marginBottom: 1,
+                      marginTop: 2,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                    }}
+                  >
+                    ₹{plan.discountedPrice}{" "}
+                    <Typography
+                      component="span"
+                      sx={{
+                        textDecoration: "line-through",
+                        color: "gray",
+                        fontFamily: fonts.poppins,
+                        fontSize: size.formLabel,
+                        marginBottom: 1,
+                      }}
+                    >
+                      ₹{plan.originalPrice}
+                    </Typography>
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  justifyContent: "flex-end",
+                  alignItems: "center",
+                  gap: 1,
+                  marginTop: 4,
+                }}
+              >
+                <Button
+                  variant="contained"
+                  sx={{
+                    backgroundImage: colors.button,
+                    width: isMobile ? "100%" : "100%",
+                    borderRadius: 5,
+                    display: "flex",
+                    flexDirection: "row",
+                    gap: 1,
+                  }}
+                  onClick={() => handleEdit(plan)}
+                >
+                  <EditIcon />
+                  <Typography>Edit</Typography>
+                </Button>
+
+                <Button
+                  variant="contained"
+                  sx={{
+                    backgroundImage: colors.button,
+                    borderRadius: isMobile ? 5 : 10,
+                    width: isMobile ? "100%" : "auto",
+                  }}
+                  onClick={() => handleDelete(plan._id)}
+                >
+                  <DeleteIcon />
+                </Button>
               </Box>
             </Box>
-  
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                gap: 1,
-                marginTop: 4,
-              }}
-            >
-              <Button
-                variant="contained"
-                sx={{
-                  backgroundImage: colors.button,
-                  width: isMobile ? "100%" : "100%",
-                  borderRadius: 5,
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: 1,
-                }}
-                onClick={() => handleEdit(plan)}
-              >
-                <EditIcon />
-                <Typography>Edit</Typography>
-              </Button>
-  
-              <Button
-                variant="contained"
-                sx={{ 
-                  backgroundImage: colors.button, 
-                  borderRadius: isMobile ? 5 : 10,
-                  width: isMobile ? "100%" : "auto"
-                }}
-                onClick={() => handleDelete(plan._id)}
-              >
-                <DeleteIcon />
-              </Button>
-            </Box>
-          </Box>
-        </Paper>
-      ))}
+          </Paper>
+        ))}
+      </Box>
     </Box>
-  </Box>
   );
 };
 

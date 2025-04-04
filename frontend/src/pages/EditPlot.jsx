@@ -101,6 +101,11 @@ const EditPlot = ({ plot, onClose }) => {
 
         {
           method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Methods": "PUT",
+            "Access-Control-Allow-Origin": "https://krushisetu.com",
+          },
           body: formData,
         }
       );

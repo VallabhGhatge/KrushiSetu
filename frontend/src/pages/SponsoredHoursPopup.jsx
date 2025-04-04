@@ -50,7 +50,11 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
     // Update user database with new sponsored hours
     fetch(`${url}/api/users/edit-hrs/` + user._id, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Methods": "PUT",
+        "Access-Control-Allow-Origin": "https://krushisetu.com",
+      },
       body: JSON.stringify({ sponseredHours: user.sponseredHours - hours }),
     })
       .then((response) => response.json())
