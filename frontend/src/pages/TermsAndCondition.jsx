@@ -1,4 +1,4 @@
-import { Box, Typography, Paper, Divider } from "@mui/material";
+import { Box, Typography, Paper, Divider, useTheme, useMediaQuery } from "@mui/material";
 import GavelIcon from "@mui/icons-material/Gavel";
 import DescriptionIcon from "@mui/icons-material/Description";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -6,104 +6,101 @@ import PaymentIcon from "@mui/icons-material/Payment";
 import WarningIcon from "@mui/icons-material/Warning";
 import LockIcon from "@mui/icons-material/Lock";
 import UpdateIcon from "@mui/icons-material/Update";
-import { Divide } from "lucide-react";
 import { colors, fonts, size } from "../ColorFont/color";
+import { useTranslation } from "react-i18next";
+
 const TermsAndConditions = () => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   const terms = [
     {
       icon: (
-        <DescriptionIcon sx={{ fontSize: 30, color: colors.primary_dark }} />
+        <DescriptionIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />
       ),
-      title: "Definitions",
-      content: `"Platform" refers to our website and mobile application. "We", "Us", "Our" refers to Krushisetu. "User" refers to farmers, buyers, and any individual using our services.`,
+      title: t("t&cPoint1"),
+      content: t("t&cDesc1"),
     },
     {
-      icon: <GavelIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Services Provided",
-      content:
-        "We provide a platform for farmers to list their agricultural products and for buyers to connect with them. We do not directly sell or buy any products.",
+      icon: <GavelIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      title: t("t&cPoint2"),
+      content: t("t&cDesc2"),
     },
     {
       icon: (
-        <AccountCircleIcon sx={{ fontSize: 30, color: colors.primary_dark }} />
+        <AccountCircleIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />
       ),
-      title: "User Responsibilities",
-      content:
-        "Users must provide accurate information during registration. Any fraudulent activity will result in suspension. Buyers must respect the privacy of farmers and not misuse contact details.",
+      title: t("t&cPoint3"),
+      content: t("t&cDesc3"),
     },
     {
-      icon: <PaymentIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Payment & Subscription",
-      content:
-        "Buyers are charged ₹1000 for 10 farmer contacts after the free trial. Payments are non-refundable.",
+      icon: <PaymentIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      title: t("t&cPoint4"),
+      content: t("t&cDesc4"),
     },
     {
-      icon: <WarningIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Limitation of Liability",
-      content:
-        "We act as an intermediary and are not responsible for the quality, pricing, or delivery of agricultural products.",
+      icon: <WarningIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      title: t("t&cPoint5"),
+      content: t("t&cDesc5"),
     },
     {
-      icon: <LockIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Account Termination",
-      content:
-        "We reserve the right to suspend or terminate accounts violating our policies.",
+      icon: <LockIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      title: t("t&cPoint6"),
+      content: t("t&cDesc6"),
     },
     {
-      icon: <UpdateIcon sx={{ fontSize: 30, color: colors.primary_dark }} />,
-      title: "Changes to Terms",
-      content:
-        "We may update these terms, and users will be notified accordingly.",
+      icon: <UpdateIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      title: t("t&cPoint7"),
+      content: t("t&cDesc7"),
     },
   ];
+
   return (
-    <Box sx={{margin:'14px'}}>
+    <Box sx={{ margin: isMobile ? "8px" : "14px" }}>
       <Typography
         sx={{
           fontFamily: fonts.poppins,
           fontWeight: 700,
-          fontSize: size.title,
+          fontSize: isMobile ? size.subtitle : size.title,
           color: colors.primary_dark,
-          mb: 4,
-          textAlign:'center'
+          mb: isMobile ? 2 : 4,
+          textAlign: "center",
         }}
       >
-        Terms & Conditions
+        {t("t&cTitle")}
       </Typography>
 
-      <Box sx={{ maxWidth: "1200px", mx: "auto", p: 3, borderRadius: 3 }}>
-        {/* Title Section */}
-
+      <Box sx={{ 
+        maxWidth: "1200px", 
+        mx: "auto", 
+        p: isMobile ? 1 : 3, 
+        borderRadius: isMobile ? 2 : 3 
+      }}>
         {/* Intro Section */}
         <Typography
           sx={{
             fontFamily: fonts.poppins,
             fontWeight: 600,
-            fontSize:size.subtitle,
+            fontSize: isMobile ? size.formLabel : size.subtitle,
             textAlign: "center",
             color: colors.primary_dark,
-            mb: 2,
+            mb: isMobile ? 1 : 2,
           }}
         >
-          Welcome to{" "}
-          <Typography
-            component="span"
-            sx={{ color: colors.primary_dark, fontWeight: 700 , fontSize:size.subtitle, fontFamily:fonts.poppins}}
-          >
-            KrushiSetu
-          </Typography>
+          {t("t&cWelcome")}
         </Typography>
         <Typography
           sx={{
             fontFamily: fonts.poppins,
-            fontSize: "14px",
+            fontSize: isMobile ? "12px" : "14px",
             textAlign: "center",
             color: colors.text,
-            mb: 3,
+            mb: isMobile ? 2 : 3,
+            px: isMobile ? 1 : 0,
           }}
         >
-          By accessing or using our platform, you agree to abide by the
-          following terms and conditions.
+          {t("t&cDesc")}
         </Typography>
 
         {/* Terms & Conditions Sections */}
@@ -111,27 +108,38 @@ const TermsAndConditions = () => {
           <Box
             key={index}
             sx={{
-              p: 3,
-              borderRadius: 3,
-              mb: 3,
+              p: isMobile ? 2 : 3,
+              borderRadius: isMobile ? 2 : 3,
+              mb: isMobile ? 2 : 3,
               backgroundColor: "#fff",
-              borderLeft: `6px solid ${colors.primary_dark}`,
-              boxShadow: "0px 2px 8px rgba(0,0,0,0.1)",
+              borderLeft: `4px solid ${colors.primary_dark}`,
+              boxShadow: "0px 1px 4px rgba(0,0,0,0.1)",
               transition: "transform 0.2s ease-in-out",
               "&:hover": {
-                transform: "scale(1.02)",
+                transform: isMobile ? "none" : "scale(1.02)",
                 backgroundColor: colors.background_light,
               },
             }}
           >
-            <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-              <Box sx={{ mr: 2, color: colors.primary_dark }}>{term.icon}</Box>
+            <Box sx={{ 
+              display: "flex", 
+              alignItems: "flex-start", 
+              mb: isMobile ? 0.5 : 1 
+            }}>
+              <Box sx={{ 
+                mr: isMobile ? 1 : 2, 
+                mt: isMobile ? 0.5 : 0,
+                color: colors.primary_dark 
+              }}>
+                {term.icon}
+              </Box>
               <Typography
                 sx={{
                   fontFamily: fonts.poppins,
                   fontWeight: 600,
-                  fontSize: "16px",
-                  color:colors.dark
+                  fontSize: isMobile ? size.smallLabel : "16px",
+                  color: colors.dark,
+                  lineHeight: 1.3,
                 }}
               >
                 {index + 1}. {term.title}
@@ -140,8 +148,10 @@ const TermsAndConditions = () => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontSize: "14px",
+                fontSize: isMobile ? "12px" : "14px",
                 color: colors.text,
+                pl: isMobile ? "28px" : "38px",
+                lineHeight: 1.5,
               }}
             >
               {term.content}
@@ -150,16 +160,17 @@ const TermsAndConditions = () => {
         ))}
 
         {/* Footer Section */}
-        <Divider sx={{ marginY: 3 }} />
+        <Divider sx={{ marginY: isMobile ? 2 : 3 }} />
         <Typography
           sx={{
             textAlign: "center",
             fontFamily: fonts.poppins,
-            fontSize: "14px",
+            fontSize: isMobile ? "12px" : "14px",
             color: colors.text,
+            px: isMobile ? 1 : 0,
           }}
         >
-          © 2024 Krushisetu. All rights reserved.
+          {t("footer")}
         </Typography>
       </Box>
     </Box>

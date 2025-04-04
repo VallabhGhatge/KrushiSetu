@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, useMediaQuery, useTheme } from "@mui/material";
 import React from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -30,6 +30,8 @@ function a11yProps(index) {
 }
 
 const ManagePlans = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -37,26 +39,36 @@ const ManagePlans = () => {
   };
   return (
     <Box sx={{ width: "100%" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: "divider",
+          overflowX: isMobile ? "auto" : "visible",
+        }}
+      >
         <Tabs
           value={value}
           onChange={handleChange}
-          aria-label="basic tabs example"
+          aria-label="plan tabs"
+          variant={isMobile ? "scrollable" : "standard"}
+          scrollButtons={isMobile ? "auto" : false}
+          sx={{
+            "& .MuiTabs-flexContainer": {
+              justifyContent: isMobile ? "start" : "center",
+            },
+          }}
         >
-          <Tab label="Buyers Plan" {...a11yProps(0)} />
-          <Tab label="Sellers Plan" {...a11yProps(1)} />
-          <Tab label="Free Plans" {...a11yProps(2)} />
+          <Tab label="Buyers Plan" />
+          <Tab label="Sellers Plan" />
+          <Tab label="Free Plans" />
         </Tabs>
       </Box>
-      <TabPanel value={value} index={0}>
-        <BuyersPlan />
-      </TabPanel>
-      <TabPanel value={value} index={1}>
-        <SellerPlan />
-      </TabPanel>
-      <TabPanel value={value} index={2}>
-        <FreePlans/>
-      </TabPanel>
+
+      <Box sx={{ padding: isMobile ? 2 : 3 }}>
+        {value === 0 && <BuyersPlan />}
+        {value === 1 && <SellerPlan />}
+        {value === 2 && <FreePlans />}
+      </Box>
     </Box>
   );
 };

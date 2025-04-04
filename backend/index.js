@@ -9,7 +9,8 @@ const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
 const schedule = require("node-schedule");
 const jwt = require("jsonwebtoken");
-const moment = require("moment");
+// const moment = require("moment"); //just in case if need to switch back
+const moment = require("moment-timezone");
 const admin = require("firebase-admin");
 const crypto = require("crypto");
 const sharp = require("sharp");
@@ -165,6 +166,10 @@ const userSchema = new mongoose.Schema({
   freePlan: { type: mongoose.Schema.Types.ObjectId, ref: "FreePlan" },
   theme: { type: String, default: "classic" },
   fontTheme: { type: String, default: "classic" },
+  profilePicture: {
+    type: String,
+    // default: "default.png",
+  },
 });
 
 const User = mongoose.model("User", userSchema);
@@ -213,7 +218,7 @@ app.get("/api/wishlist/count/:userId", async (req, res) => {
 app.get("/api/wishlist/:userId", async (req, res) => {
   const { userId } = req.params;
   const { page = 1, sortby } = req.query;
-  const limit = 9;
+  const limit = 6;
   const intPage = parseInt(page) || 1;
   const startIndex = (intPage - 1) * limit;
   const endIndex = intPage * limit;
@@ -245,7 +250,9 @@ app.get("/api/wishlist/:userId", async (req, res) => {
       .skip(startIndex) // Pagination
       .limit(limit);
 
-    const totalPlot = await Plot.countDocuments(query);
+    // const totalPlot = await Plot.countDocuments(query);
+    const totalPlot = user.wishlist.length;
+    console.log(totalPlot);
 
     // Response structure
     const result = {
@@ -254,7 +261,6 @@ app.get("/api/wishlist/:userId", async (req, res) => {
       pageCount: Math.ceil(totalPlot / limit),
       paginatedPlots: plots,
     };
-
     if (endIndex < totalPlot) {
       result.next = { page: intPage + 1 };
     }
@@ -263,6 +269,7 @@ app.get("/api/wishlist/:userId", async (req, res) => {
     }
 
     res.status(200).json(result);
+    console.log(result);
   } catch (error) {
     res.status(500).json({ message: "Error fetching wishlist", error });
   }
@@ -309,8 +316,16 @@ app.delete("/api/wishlist/:userId/:plotId", async (req, res) => {
 // api for purchasedPlots
 app.get("/api/purchasedPlots/:userId", async (req, res) => {
   const { userId } = req.params;
-
+  const { page = 1 } = req.query;
+  const limit = 6;
+  const intPage = parseInt(page) || 1;
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    return res.status(400).json({ message: "Invalid user ID" });
+  }
   try {
+    // Find user and populate purchased plots
     const user = await User.findById(userId).populate({
       path: "purchasedPlots.plotId", // Populate the plotId field inside purchasedPlots
       select:
@@ -318,23 +333,59 @@ app.get("/api/purchasedPlots/:userId", async (req, res) => {
     });
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User   not found" });
     }
 
-    const purchasedPlots = user.purchasedPlots
-      .map((entry) => ({
+    // Separate plots with sponsored hours remaining from the rest
+    const sponsoredPlots = user.purchasedPlots.filter(
+      (plot) => plot.plotId.sponsoredHoursRemaining > 0
+    );
+    const nonSponsoredPlots = user.purchasedPlots.filter(
+      (plot) => plot.plotId.sponsoredHoursRemaining === 0
+    );
+
+    // Sort sponsored plots by sponsored hours remaining in descending order
+    sponsoredPlots.sort(
+      (a, b) =>
+        b.plotId.sponsoredHoursRemaining - a.plotId.sponsoredHoursRemaining
+    );
+
+    // Sort non-sponsored plots by purchase date in descending order
+    nonSponsoredPlots.sort(
+      (a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate)
+    );
+
+    // Combine sponsored and non-sponsored plots
+    const resultPlots = [...sponsoredPlots, ...nonSponsoredPlots];
+
+    // Paginate the plots
+    const paginatedPlots = resultPlots.slice(startIndex, endIndex);
+
+    // Response structure
+    const result = {
+      totalPlot: resultPlots.length,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(resultPlots.length / limit),
+      paginatedPlots: paginatedPlots.map((entry) => ({
         ...entry.plotId._doc,
         purchaseDate: entry.purchaseDate,
-      }))
-      .sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
+      })),
+    };
 
-    res.status(200).json({ purchasedPlots });
+    if (endIndex < resultPlots.length) {
+      result.next = { page: intPage + 1 };
+    }
+
+    if (startIndex > 0) {
+      result.prev = { page: intPage - 1 };
+    }
+
+    res.status(200).json(result);
   } catch (error) {
     console.error("Error fetching purchasedPlots:", error);
     res.status(500).json({ message: "Error fetching purchasedPlots", error });
   }
 });
-
 // api to display purchased plans purchasedPlans
 const purchasedBySchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
@@ -900,6 +951,33 @@ app.put("/api/users/update-profile/:id", async (req, res) => {
     res.status(500).json({ message: "Error updating user profile", error });
   }
 });
+// Update profile picture API
+app.put(
+  "/api/users/:id/profile-picture",
+  upload.single("profilePicture"),
+  async (req, res) => {
+    const { id } = req.params;
+
+    try {
+      const user = await User.findById(id);
+      if (!user) {
+        return res.status(404).json({ message: "User   not found" });
+      }
+
+      user.profilePicture = req.file.path;
+      await user.save();
+
+      res
+        .status(200)
+        .json({ message: "Profile picture updated successfully", user });
+    } catch (error) {
+      console.error(error);
+      res
+        .status(500)
+        .json({ message: "Error updating profile picture", error });
+    }
+  }
+);
 
 // API to get user details by userId
 app.get("/api/users/get-user-by-id/:id", async (req, res) => {
@@ -997,7 +1075,7 @@ app.get("/api/users/seller", async (req, res) => {
     res.status(200).json(sellers);
   } catch (error) {
     console.error("Error fetching sellers:", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1008,7 +1086,7 @@ app.get("/api/users/buyer", async (req, res) => {
     res.status(200).json(buyers);
   } catch (error) {
     console.error("Error fetching buyers:", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1221,7 +1299,7 @@ app.post("/api/buy-plan", async (req, res) => {
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // Seller Plan Schema
@@ -1304,7 +1382,7 @@ app.post("/api/buy-seller-plan", async (req, res) => {
     res.status(200).json({ message: "Plan purchased successfully", user });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1315,7 +1393,7 @@ app.get("/api/get-seller-plans", async (req, res) => {
     const plans = await PlansSeller.find().sort("discountedPrice");
     res.status(200).json(plans);
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1342,7 +1420,7 @@ app.put("/api/update-seller-plans/:id", async (req, res) => {
       return res.status(404).json({ message: "Plan not found" });
     res.status(200).json(updatedPlan);
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1354,7 +1432,7 @@ app.delete("/api/delete-seller-plans/:id", async (req, res) => {
       return res.status(404).json({ message: "Plan not found" });
     res.status(200).json({ message: "Plan deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1386,7 +1464,7 @@ app.get("/api/users/:userId/plan-purchase-history", async (req, res) => {
     res.status(200).json({ planPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // schema for storing purchase date
@@ -1416,7 +1494,7 @@ app.get("/api/users/:userId/buyer-plan-purchase-history", async (req, res) => {
     res.status(200).json({ buyerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 // API endpoint to fetch seller plan purchase history for a user
@@ -1446,7 +1524,7 @@ app.get("/api/users/:userId/seller-plan-purchase-history", async (req, res) => {
     res.status(200).json({ sellerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1472,7 +1550,7 @@ app.get("/api/users/:userId/purchased-plans", async (req, res) => {
     res.status(200).json({ purchasedPlans });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1558,8 +1636,12 @@ app.post("/api/view-plot-details", async (req, res) => {
 app.post("/api/assign-sponsor-hours", async (req, res) => {
   const { userId, plotId, sponsoredHours, startDate, startTime } = req.body;
 
-  // Use moment to create a new date object
-  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
+  // Use moment to create a new date object and convert to IST
+  const startDateTime = moment.tz(
+    `${startDate} ${startTime}`,
+    "YYYY-MM-DD HH:mm",
+    "Asia/Kolkata"
+  );
 
   // Check if the date is valid
   if (!startDateTime.isValid()) {
@@ -1572,7 +1654,7 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
   try {
     const user = await User.findById(userId);
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
     const plot = await Plot.findById(plotId);
@@ -1585,7 +1667,6 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
     }
 
     plot.sponsoredHours = sponsoredHours;
-    plot.sponsoredHoursRemaining = sponsoredHours;
     plot.sponsoredHoursStartAt = date;
     plot.sponsoredHoursExpiresAt = new Date(
       date.getTime() + sponsoredHours * 60 * 60 * 1000
@@ -1593,13 +1674,13 @@ app.post("/api/assign-sponsor-hours", async (req, res) => {
 
     await plot.save();
 
-    // Schedule the hour reducing function to start on the specified day and time
-    scheduleSponsoredHoursReduction(plotId, startDate, startTime);
+    // Schedule the update of sponsoredHoursRemaining
+    scheduleSponsoredHoursUpdate(plotId, startDate, startTime, sponsoredHours);
 
     res.status(200).json({ message: "Sponsored hours assigned successfully" });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1608,53 +1689,164 @@ async function reduceSponsoredHours(plotId) {
   try {
     const plot = await Plot.findById(plotId);
     if (!plot) {
+      console.error(`Plot with ID ${plotId} not found.`);
       return;
     }
 
     const now = new Date();
-    if (now >= plot.sponsoredHoursExpiresAt) {
-      await Plot.findByIdAndUpdate(
-        plotId,
-        { sponsoredHoursRemaining: 0 },
-        { new: true }
+
+    // Check if the current date is equal to the expiry date
+    if (
+      now.toISOString().split("T")[0] ===
+      plot.sponsoredHoursExpiresAt.toISOString().split("T")[0]
+    ) {
+      plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
+      await plot.save();
+      console.log(
+        `Sponsored hours for plot ${plotId} have expired. Remaining hours set to 0.`
       );
-      console.log(`Plot ${plotId} sponsored hours have expired`);
-    } else {
-      const newRemainingHours = plot.sponsoredHoursRemaining - 1;
-      if (newRemainingHours >= 0) {
-        const updatedPlot = await Plot.findByIdAndUpdate(
-          plotId,
-          { sponsoredHoursRemaining: newRemainingHours },
-          { new: true }
-        );
+      return;
+    }
+
+    // Check if the current time is within the scheduled period
+    if (
+      now >= plot.sponsoredHoursStartAt &&
+      now < plot.sponsoredHoursExpiresAt
+    ) {
+      // Reduce the remaining sponsored hours
+      if (plot.sponsoredHoursRemaining > 0) {
+        plot.sponsoredHoursRemaining -= 1; // Reduce by 1 hour
+        await plot.save();
         console.log(
-          `Updated plot ${updatedPlot._id} with sponsored hours remaining: ${updatedPlot.sponsoredHoursRemaining}`
+          `Reduced sponsored hours for plot ${plotId}. Remaining: ${plot.sponsoredHoursRemaining}`
         );
       } else {
-        console.log(`Plot ${plotId} already has 0 sponsored hours remaining`);
+        console.log(`No remaining sponsored hours for plot ${plotId}.`);
       }
+    } else if (now >= plot.sponsoredHoursExpiresAt) {
+      console.log(`Sponsored hours for plot ${plotId} have expired.`);
+    } else {
+      console.log(`Sponsored hours for plot ${plotId} are not active yet.`);
     }
   } catch (err) {
-    console.error(err);
+    console.error(`Error reducing sponsored hours for plot ${plotId}:`, err);
+  }
+}
+
+async function scheduleSponsoredHoursUpdate(
+  plotId,
+  startDate,
+  startTime,
+  sponsoredHours
+) {
+  const startDateTime = moment
+    .tz(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm", "Asia/Kolkata")
+    .toDate();
+  const now = new Date();
+
+  // Calculate the delay in milliseconds
+  const delay = startDateTime - now;
+
+  if (delay > 0) {
+    console.log(
+      `Scheduled to update sponsoredHoursRemaining for plot ${plotId} at ${startDateTime}`
+    );
+
+    // Use setTimeout to delay the update
+    setTimeout(async () => {
+      try {
+        const plot = await Plot.findById(plotId);
+        if (!plot) {
+          console.error(`Plot with ID ${plotId} not found.`);
+          return;
+        }
+
+        // Update the sponsoredHoursRemaining field
+        plot.sponsoredHoursRemaining = sponsoredHours;
+        await plot.save();
+
+        console.log(
+          `Updated sponsoredHoursRemaining for plot ${plotId} to ${sponsoredHours}`
+        );
+
+        // Start reducing hours after the update
+        scheduleSponsoredHoursReduction(plotId, startDate, startTime);
+      } catch (error) {
+        console.error(
+          `Error updating sponsoredHoursRemaining for plot ${plotId}:`,
+          error
+        );
+      }
+    }, delay);
+  } else {
+    console.log(
+      `Start date and time for plot ${plotId} is in the past. Updating immediately.`
+    );
+
+    // Update immediately if the date is in the past
+    try {
+      const plot = await Plot.findById(plotId);
+      if (!plot) {
+        console.error(`Plot with ID ${plotId} not found.`);
+        return;
+      }
+
+      plot.sponsoredHoursRemaining = sponsoredHours;
+      await plot.save();
+
+      console.log(
+        `Updated sponsoredHoursRemaining for plot ${plotId} to ${sponsoredHours}`
+      );
+
+      // Start reducing hours immediately
+      scheduleSponsoredHoursReduction(plotId, startDate, startTime);
+    } catch (error) {
+      console.error(
+        `Error updating sponsoredHoursRemaining for plot ${plotId}:`,
+        error
+      );
+    }
   }
 }
 
 async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
-  const startDateTime = moment(`${startDate} ${startTime}`, "YYYY-MM-DD HH:mm");
-  const cron = require("node-cron");
-  let lastReducedTime = Date.now(); // Track the last time sponsored hours were reduced
+  const startDateTime = moment(
+    `${startDate} ${startTime}`,
+    "YYYY-MM-DD HH:mm"
+  ).toDate();
+  const now = new Date();
 
-  cron.schedule("0 * * * *", () => {
-    const now = Date.now();
-    const oneHourPassed = now - lastReducedTime >= 60 * 60 * 1000; // Check if one hour has passed
+  // Calculate the delay in milliseconds
+  const delay = startDateTime - now;
 
-    if (oneHourPassed) {
-      reduceSponsoredHours(plotId); // Reduce the sponsored hour
-      lastReducedTime = now; // Update the last reduced time
-    }
-  });
+  if (delay > 0) {
+    console.log(
+      `Scheduled to start reducing sponsored hours for plot ${plotId} at ${startDateTime}`
+    );
+
+    // Use setTimeout to delay the start of the reduction
+    setTimeout(() => {
+      const cron = require("node-cron");
+      let lastReducedTime = Date.now(); // Track the last time sponsored hours were reduced
+
+      // Schedule the reduction to run every hour
+      cron.schedule("0 * * * *", () => {
+        const now = Date.now();
+        const oneHourPassed = now - lastReducedTime >= 60 * 60 * 1000; // Check if one hour has passed
+
+        if (oneHourPassed) {
+          reduceSponsoredHours(plotId); // Reduce the sponsored hour
+          lastReducedTime = now; // Update the last reduced time
+        }
+      });
+    }, delay);
+  } else {
+    console.log(
+      `Start date and time for plot ${plotId} is in the past. Starting immediately.`
+    );
+    reduceSponsoredHours(plotId); // Start reducing immediately if the date is in the past
+  }
 }
-
 app.get("/api/get-sponsor-hours", async (req, res) => {
   const userId = req.query.userId;
 
@@ -1677,7 +1869,7 @@ app.get("/api/get-sponsor-hours", async (req, res) => {
     res.status(200).json({ sponsoredHoursRemaining });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1714,7 +1906,7 @@ app.get("/api/users/:userId/purchased-seller-plans", async (req, res) => {
     res.status(200).json({ purchasedSellerPlans });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    res.status(500).json({ message: error });
   }
 });
 
@@ -1957,7 +2149,7 @@ app.post("/verify-payment", (req, res) => {
     console.error("Error verifying payment:", error);
     res.status(500).json({
       success: false,
-      message: "Internal Server Error",
+      message: error,
       error: error.message,
     });
   }

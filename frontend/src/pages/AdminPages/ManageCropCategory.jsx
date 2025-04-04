@@ -15,12 +15,18 @@ import {
   DialogContent,
   DialogActions,
   Tooltip,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
 import { Delete, Edit } from "@mui/icons-material";
 
 const ManageCropCategory = () => {
+
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   const [categories, setCategories] = useState([]);
   const [existingCategories, setExistingCategories] = useState([]);
   const [categoryType, setCategoryType] = useState("");
@@ -141,173 +147,120 @@ const ManageCropCategory = () => {
   };
 
   return (
-    <Box sx={{ margin: "20px" }}>
-      <Box sx={{ marginBottom: 5 }}>
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            fontSize: size.title,
-            fontWeight: 600,
-            color: colors.primary_dark,
-          }}
-        >
-          Manage Crop Categories
-        </Typography>
-      </Box>
-
-      <Box>
-        {error && (
-          <Typography sx={{ color: "red", fontFamily: fonts.poppins }}>
-            {error}
-          </Typography>
-        )}
-        {success && (
-          <Typography sx={{ color: "green", fontFamily: fonts.poppins }}>
-            {success}
-          </Typography>
-        )}
-      </Box>
-
-      <Box
+    <Box sx={{ margin: isMobile ? "10px" : "20px" }}>
+    <Box sx={{ marginBottom: isMobile ? 3 : 5 }}>
+      <Typography
         sx={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "flex-end",
-          alignItems: "center",
-          marginTop: 2,
-          marginBottom: 5,
+          fontFamily: fonts.poppins,
+          fontSize: isMobile ? size.subtitle : size.title,
+          fontWeight: 600,
+          color: colors.primary_dark,
         }}
       >
-        <Button
-          variant="contained"
-          onClick={handleClickOpen}
-          sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
-        >
-          Add New Category
-        </Button>
-      </Box>
+        Manage Crop Categories
+      </Typography>
+    </Box>
 
-      <Box>
-        <Dialog open={open} onClose={handleClose}>
-          <DialogTitle
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: isMobile ? "column" : "row",
+        justifyContent: "flex-end",
+        alignItems: "center",
+        marginTop: 2,
+        marginBottom: isMobile ? 3 : 5,
+      }}
+    >
+      <Button
+        variant="contained"
+        onClick={handleClickOpen}
+        sx={{
+          fontFamily: fonts.poppins,
+          backgroundImage: colors.button,
+          width: isMobile ? "100%" : "auto",
+        }}
+      >
+        Add New Category
+      </Button>
+    </Box>
+
+    {/* Dialog for Adding New Category */}
+    <Dialog open={open} onClose={handleClose} fullWidth={isMobile}>
+      <DialogTitle
+        sx={{
+          fontFamily: fonts.poppins,
+          fontWeight: 600,
+          color: colors.primary_dark,
+          fontSize: size.title,
+        }}
+      >
+        Add Crop Category
+      </DialogTitle>
+
+      <DialogContent>
+        <Box
+          component="form"
+          onSubmit={handleAddCropCategory}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 3,
+            padding: isMobile ? 2 : 4,
+            borderRadius: 2,
+            maxWidth: "1000px",
+            margin: "auto",
+            marginBottom: 5,
+          }}
+        >
+          <Box
             sx={{
-              fontFamily: fonts.poppins,
-              fontWeight: 600,
-              color: colors.primary_dark,
-              fontSize: size.title,
+              display: "flex",
+              flexWrap: "wrap",
+              flexDirection: isMobile ? "column" : "row",
+              justifyContent: "space-between",
+              gap: 3,
+              width: "100%",
             }}
           >
-            Add Crop Category
-          </DialogTitle>
-
-          <DialogContent>
-            <Box
-              component="form"
-              onSubmit={handleAddCropCategory}
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 3,
-                padding: 4,
-                borderRadius: 2,
-                maxWidth: "1000px",
-                margin: "auto",
-                marginBottom: 5,
-              }}
-            >
-              {/* Category Type and New Category Boxes Side by Side */}
-              <Box
+            <Box sx={{ flex: 1 }}>
+              <Typography
                 sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  gap: 3,
-                  width: "100%",
+                  fontFamily: fonts.poppins,
+                  fontSize: size.subtitle,
+                  fontWeight: 600,
+                  color: "#555",
+                  marginBottom: 1,
                 }}
               >
-                {/* Category Type Box */}
-                <Box sx={{ flex: 1 }}>
-                  <Typography
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.subtitle,
-                      fontWeight: 600,
-                      color: "#555",
-                      marginBottom: 1,
+                Category Type
+              </Typography>
+              <FormControl fullWidth size="small">
+                <InputLabel>Select Category</InputLabel>
+                <Select
+                  value={selectedCategory}
+                  label="Select Category"
+                  onChange={(event) => setSelectedCategory(event.target.value)}
+                >
+                  <MenuItem
+                    value=""
+                    onClick={() => {
+                      setDisplaySub(true);
                     }}
                   >
-                    Category Type
-                  </Typography>
-                  <FormControl
-                    fullWidth
-                    size="small"
-                    sx={{ backgroundColor: "white", borderRadius: 1 }}
-                  >
-                    <InputLabel id="demo-simple-select-label">
-                      Select Category
-                    </InputLabel>
-                    <Select
-                      labelId="demo-simple-select-label"
-                      id="demo-simple-select"
-                      value={selectedCategory}
-                      label="Select Category"
-                      onChange={(event) =>
-                        setSelectedCategory(event.target.value)
-                      }
-                    >
-                      <MenuItem
-                        value=""
-                        onClick={() => {
-                          setDisplaySub(true);
-                        }}
-                      >
-                        Create New Category
-                      </MenuItem>
-                      {existingCategories.map((category) => (
-                        <MenuItem
-                          key={category._id}
-                          value={category.categoryType}
-                        >
-                          {category.categoryType}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </Box>
+                    Create New Category
+                  </MenuItem>
+                  {existingCategories.map((category) => (
+                    <MenuItem key={category._id} value={category.categoryType}>
+                      {category.categoryType}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
 
-                {/* New Category Box - Appears Dynamically */}
-                {displaySub && (
-                  <Box sx={{ flex: 1 }}>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.subtitle,
-                        fontWeight: 600,
-                        color: "#555",
-                        marginBottom: 1,
-                      }}
-                    >
-                      New Category
-                    </Typography>
-                    {selectedCategory === "" && (
-                      <TextField
-                        placeholder="Add new category"
-                        value={categoryType}
-                        onChange={(event) =>
-                          setCategoryType(event.target.value)
-                        }
-                        size="small"
-                        fullWidth
-                        sx={{ backgroundColor: "white", borderRadius: 1 }}
-                      />
-                    )}
-                  </Box>
-                )}
-              </Box>
-
-              {/* Subcategories Box */}
-              <Box sx={{ width: "100%" }}>
+            {displaySub && (
+              <Box sx={{ flex: 1 }}>
                 <Typography
                   sx={{
                     fontFamily: fonts.poppins,
@@ -317,228 +270,139 @@ const ManageCropCategory = () => {
                     marginBottom: 1,
                   }}
                 >
-                  Subcategories
+                  New Category
                 </Typography>
-                <TextField
-                  value={subCategories.join(", ")}
-                  onChange={(event) =>
-                    setSubCategories(event.target.value.split(", "))
-                  }
-                  size="small"
-                  fullWidth
-                  sx={{ backgroundColor: "white", borderRadius: 1 }}
-                />
+                {selectedCategory === "" && (
+                  <TextField
+                    placeholder="Add new category"
+                    value={categoryType}
+                    onChange={(event) => setCategoryType(event.target.value)}
+                    size="small"
+                    fullWidth
+                  />
+                )}
               </Box>
-            </Box>
-          </DialogContent>
+            )}
+          </Box>
 
-          {/* Dialog Actions */}
-          <DialogActions>
-            <Button
-              variant="contained"
+          {/* Subcategories Box */}
+          <Box sx={{ width: "100%" }}>
+            <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                backgroundImage: colors.button,
-                color: "white",
-              }}
-              onClick={handleClose}
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={handleAddCropCategory}
-              type="submit"
-              form="add-crop-category-form"
-              variant="contained"
-              sx={{
-                fontFamily: fonts.poppins,
-                backgroundImage: colors.button,
-                color: "white",
+                fontSize: size.subtitle,
+                fontWeight: 600,
+                color: "#555",
+                marginBottom: 1,
               }}
             >
-              Add Category
-            </Button>
-          </DialogActions>
-        </Dialog>
-      </Box>
+              Subcategories
+            </Typography>
+            <TextField
+              value={subCategories.join(", ")}
+              onChange={(event) => setSubCategories(event.target.value.split(", "))}
+              size="small"
+              fullWidth
+            />
+          </Box>
+        </Box>
+      </DialogContent>
 
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-        {categories.map((category) => (
+      <DialogActions>
+        <Button onClick={handleClose}>Cancel</Button>
+        <Button type="submit" form="add-crop-category-form" variant="contained">
+          Add Category
+        </Button>
+      </DialogActions>
+    </Dialog>
+
+    {/* Category List */}
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      {categories.map((category) => (
+        <Box key={category._id} sx={{ width: "100%" }}>
           <Box
-            key={category._id}
             sx={{
-              width: "100%", // Full width
-              boxSizing: "border-box",
+              padding: isMobile ? 2 : 4,
+              borderRadius: 5,
+              background: "rgba(255, 255, 255, 0.8)",
+              backdropFilter: "blur(12px)",
+              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
+              transition: "transform 0.3s ease, box-shadow 0.3s ease",
+              "&:hover": {
+                transform: "translateY(-5px)",
+                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.15)",
+              },
             }}
           >
             <Box
               sx={{
-                padding: 4,
-                borderRadius: 5,
-                background: "rgba(255, 255, 255, 0.8)", // Glassmorphic background
-                backdropFilter: "blur(12px)", // Blurred effect
-                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
-                transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-5px)",
-                  boxShadow: "0 12px 32px rgba(0, 0, 0, 0.15)",
-                },
+                display: "flex",
+                flexDirection: isMobile ? "column" : "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: 3,
               }}
             >
-              <Box
+              <Typography
                 sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  marginBottom: 3,
+                  fontFamily: fonts.poppins,
+                  fontSize: size.title,
+                  fontWeight: 700,
+                  color: colors.primary_dark,
+                  textAlign: isMobile ? "center" : "left",
                 }}
               >
-                <Typography
+                {category.categoryType}
+              </Typography>
+
+              <Box sx={{ display: "flex", gap: 1.5 }}>
+                <Tooltip title="Edit">
+                  <Edit
+                    onClick={() => handleEditCategory(category._id, category.categoryType, category.subCategories)}
+                    sx={{ color: colors.primary_dark, fontSize: "1.5rem", cursor: "pointer" }}
+                  />
+                </Tooltip>
+
+                <Tooltip title="Delete">
+                  <Delete
+                    onClick={() => handleDeleteCropCategory(category._id)}
+                    sx={{ color: colors.primary_dark, fontSize: "1.5rem", cursor: "pointer" }}
+                  />
+                </Tooltip>
+              </Box>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 2,
+                marginBottom: 3,
+                flexDirection: isMobile ? "column" : "row",
+              }}
+            >
+              {category.subCategories.map((subcategory) => (
+                <Box
+                  key={subcategory}
                   sx={{
                     fontFamily: fonts.poppins,
-                    fontSize: size.title,
-                    fontWeight: 700,
-                    color: colors.primary_dark,
+                    fontSize: size.formLabel,
+                    fontWeight: 500,
+                    color: colors.text_secondary,
+                    paddingLeft: 2,
+                    borderLeft: `3px solid ${colors.primary}`,
+                    width: isMobile ? "100%" : "calc(20% - 8px)",
                   }}
                 >
-                  {category.categoryType}
-                </Typography>
-                <Box sx={{ display: "flex", gap: 1.5 }}>
-                  <Tooltip title="Edit">
-                    <Edit
-                      onClick={() =>
-                        handleEditCategory(
-                          category._id,
-                          category.categoryType,
-                          category.subCategories
-                        )
-                      }
-                      sx={{
-                        color: colors.primary_dark,
-                        fontSize: "1.5rem",
-                        cursor: "pointer",
-                      }}
-                    />
-                  </Tooltip>
-
-                  <Tooltip title="Delete">
-                    <Delete
-                      onClick={() => handleDeleteCropCategory(category._id)}
-                      sx={{
-                        color: colors.primary_dark,
-                        fontSize: "1.5rem",
-                        cursor: "pointer",
-                      }}
-                    />
-                  </Tooltip>
+                  {subcategory}
                 </Box>
-              </Box>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: 2,
-                  marginBottom: 3,
-                }}
-              >
-                {category.subCategories.map((subcategory) => (
-                  <Box
-                    key={subcategory}
-                    sx={{
-                      fontFamily: fonts.poppins,
-                      fontSize: size.formLabel,
-                      fontWeight: 500,
-                      color: colors.text_secondary,
-                      paddingLeft: 2,
-                      borderLeft: "3px solid " + colors.primary,
-                      width: "calc(20% - 8px)", // 5 items per row
-                      marginBottom: 0.8,
-                    }}
-                  >
-                    {subcategory}
-                  </Box>
-                ))}
-              </Box>
-
-              {showEditForm && editingCategoryId === category._id && (
-                <Box
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 3,
-                    background: "rgba(255, 255, 255, 0.9)",
-                    padding: 4,
-                    borderRadius: 10,
-                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.08)",
-                  }}
-                >
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.subtitle,
-                        fontWeight: 600,
-                        color: colors.primary_dark,
-                        marginBottom: 1,
-                      }}
-                    >
-                      Category Type
-                    </Typography>
-                    <TextField
-                      value={updatedCategoryType}
-                      onChange={(event) =>
-                        setUpdatedCategoryType(event.target.value)
-                      }
-                      size="small"
-                      fullWidth
-                    />
-                  </Box>
-
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        fontSize: size.subtitle,
-                        fontWeight: 600,
-                        color: colors.primary_dark,
-                        marginBottom: 1,
-                      }}
-                    >
-                      Subcategories
-                    </Typography>
-                    <TextField
-                      value={updatedSubCategories.join(", ")}
-                      onChange={(event) =>
-                        setUpdatedSubCategories(event.target.value.split(", "))
-                      }
-                      size="small"
-                      fullWidth
-                    />
-                  </Box>
-
-                  <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
-                    <Button
-                      variant="contained"
-                      size="medium"
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        paddingX: 4,
-                        borderRadius: 6,
-                        backgroundImage: colors.button,
-                      }}
-                      onClick={() => handleSaveEditCategory(category._id)}
-                    >
-                      Save
-                    </Button>
-                  </Box>
-                </Box>
-              )}
+              ))}
             </Box>
           </Box>
-        ))}
-      </Box>
+        </Box>
+      ))}
     </Box>
+  </Box>
   );
 };
 

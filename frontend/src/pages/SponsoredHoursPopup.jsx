@@ -10,6 +10,7 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  IconButton,
 } from "@mui/material";
 import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
@@ -19,6 +20,7 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { colors, fonts, size } from "../ColorFont/color";
+import { Close } from "@mui/icons-material";
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
   const [startDate, setStartDate] = useState(new Date());
@@ -34,6 +36,16 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
       setError("You cannot sponsor more hours than you have available.");
       return;
     }
+
+    // Ensure date and time are selected
+    if (!date || !time) {
+      setError("Please select both date and time.");
+      return;
+    }
+
+    // Format the date and time
+    const formattedDate = date.format("YYYY-MM-DD"); // Use dayjs or moment for formatting
+    const formattedTime = time.format("HH:mm");
 
     // Update user database with new sponsored hours
     fetch(`${url}/api/users/edit-hrs/` + user._id, {
@@ -55,11 +67,8 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
             userId: user._id,
             plotId: plot._id,
             sponsoredHours: hours,
-            startDate: startDate.toISOString().split("T")[0],
-            startTime: startDate.toLocaleTimeString("en-GB", {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
+            startDate: formattedDate,
+            startTime: formattedTime,
           }),
         })
           .then((response) => response.json())
@@ -69,24 +78,42 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
           .catch((error) => console.error(error));
 
         onClose();
-        // setUserData(user.data)
       })
       .catch((error) => console.error(error));
   };
-
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <Typography
-        sx={{
-          fontWeight: 600,
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          color: colors.primary_dark,
-          padding: "14px",
-        }}
-      >
-        Sponsor Hours
-      </Typography>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      maxWidth="sm"
+      fullWidth
+      PaperProps={{
+        sx: { borderRadius: 4 }, // Adjust the value for desired roundness
+      }}
+    >
+      <DialogTitle sx={{ padding: "14px", position: "relative" }}>
+        <Typography
+          sx={{
+            fontWeight: 600,
+            fontFamily: fonts.poppins,
+            fontSize: size.title,
+            color: colors.primary_dark,
+          }}
+        >
+          Sponsor Hours
+        </Typography>
+        <IconButton
+          onClick={onClose}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <Close />
+        </IconButton>
+      </DialogTitle>
       <DialogContent dividers sx={{ padding: "14px" }}>
         <form onSubmit={handleSubmit}>
           <Grid container spacing={2}>
@@ -106,7 +133,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
                   label="Select Date"
                   value={date}
                   onChange={(newDate) => setDate(newDate)}
-                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
+                  PopperProps={{ disablePortal: true }}
                   slotProps={{ textField: { fullWidth: true } }}
                 />
               </LocalizationProvider>
@@ -117,7 +144,7 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
                   label="Select Time"
                   value={time}
                   onChange={(newTime) => setTime(newTime)}
-                  PopperProps={{ disablePortal: true }} // Keeps picker inside modal
+                  PopperProps={{ disablePortal: true }}
                   slotProps={{ textField: { fullWidth: true } }}
                 />
               </LocalizationProvider>
@@ -131,10 +158,17 @@ const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
         </form>
       </DialogContent>
       <DialogActions sx={{ padding: "16px" }}>
-        <Button onClick={onClose} color="secondary">
-          Cancel
-        </Button>
-        <Button variant="contained" onClick={handleSubmit} color="primary">
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+          sx={{
+            fontFamily: fonts.poppins,
+            backgroundImage: colors.button,
+            padding: "8px 20px",
+            borderRadius: 2,
+            textTransform: "none",
+          }}
+        >
           Submit
         </Button>
       </DialogActions>

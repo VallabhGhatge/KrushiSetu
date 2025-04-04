@@ -12,8 +12,11 @@ import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
 import { url } from "../ConstUrl/Url";
 import { colors, fonts, size } from "../ColorFont/color";
+import { useTranslation } from "react-i18next";
 
 const SignUp = () => {
+    const { t } = useTranslation();
+  
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [selectedRole, setSelectedRole] = useState("");
   const [showRoleSelection, setShowRoleSelection] = useState(false);
@@ -61,9 +64,10 @@ const SignUp = () => {
               fontFamily: fonts.poppins,
               fontWeight: 600,
               fontSize: size.title,
+              textAlign: "center",
             }}
           >
-            Are You New User?
+            {t("loginOptions")}
           </Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
             <Button
@@ -77,7 +81,7 @@ const SignUp = () => {
               }}
               onClick={() => setShowRoleSelection(true)}
             >
-              Yes
+              {t("yes")}
             </Button>
             <Button
               variant="contained"
@@ -90,7 +94,7 @@ const SignUp = () => {
               }}
               onClick={() => setShowGoogleLogin(true)}
             >
-              No
+              {t("no")}
             </Button>
           </Box>
         </>
@@ -102,9 +106,10 @@ const SignUp = () => {
               fontSize: size.label,
               fontWeight: 600,
               color: "#555",
+              textAlign: "center",
             }}
           >
-            Please, Select a Role
+            {t("selectRole")}
           </Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
             <Paper
@@ -137,7 +142,7 @@ const SignUp = () => {
                   alt=""
                   style={{ width: 60, height: 60 }}
                 />
-                Farmer
+                {t("farmer")}
               </Box>
             </Paper>
             <Paper
@@ -170,7 +175,7 @@ const SignUp = () => {
                   alt=""
                   style={{ width: 60, height: 60 }}
                 />
-                Supplier
+                {t("supplier")}
               </Box>
             </Paper>
           </Box>
@@ -203,20 +208,30 @@ const SignUp = () => {
               disabled={loadingGoogle || !selectedRole}
             >
               <Google sx={{ fontSize: 20 }} />
-              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
-                 {loadingGoogle ? (
-                <CircularProgress size={24} style={{ color: "white" }} />
-              ) : (
-                "Continue with Google"
-              )}
+              <Typography
+                sx={{ textAlign: "center", fontFamily: fonts.poppins }}
+              >
+                {loadingGoogle ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  t("google")
+                )}
               </Typography>
-             
             </Button>
           </Box>
         </>
       ) : (
         <>
-          <Typography sx={{fontFamily:fonts.poppins, fontWeight:600, fontSize:size.title}}>Login with Google to Continue</Typography>
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              fontWeight: 600,
+              fontSize: size.title,
+              textAlign: "center",
+            }}
+          >
+            {t("continueGoogle")}
+          </Typography>
           <Box
             sx={{
               display: "flex",
@@ -246,12 +261,14 @@ const SignUp = () => {
               disabled={loadingGoogle}
             >
               <Google sx={{ fontSize: 20 }} />
-              <Typography sx={{textAlign:'center', fontFamily:fonts.poppins}}>
-                 {loadingGoogle ? (
-                <CircularProgress size={24} style={{ color: "white" }} />
-              ) : (
-                "Continue with Google"
-              )}
+              <Typography
+                sx={{ textAlign: "center", fontFamily: fonts.poppins }}
+              >
+                {loadingGoogle ? (
+                  <CircularProgress size={24} style={{ color: "white" }} />
+                ) : (
+                  t("google")
+                )}
               </Typography>
             </Button>
           </Box>
