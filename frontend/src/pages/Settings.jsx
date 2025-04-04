@@ -87,7 +87,7 @@ const Settings = ({ isUserID, userData }) => {
       headers: {
         "Content-Type": "application/json",
         "Access-Control-Allow-Methods": "PUT",
-        "Access-Control-Allow-Origin": "https://krushisetu.com",
+        "Access-Control-Allow-Origin": "*",
       },
       body: JSON.stringify({
         theme: tempSelectedTheme,
