@@ -41,8 +41,6 @@ const FreePlans = () => {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          "Access-Control-Allow-Methods": "PUT",
-          "Access-Control-Allow-Origin": "*",
         },
         body: JSON.stringify(defaultValues),
       });
