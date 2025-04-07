@@ -60,13 +60,10 @@ const Profile = ({ userData }) => {
       window.location.reload();
       navigate("/home");
     } catch (error) {
-      console.error("Error signing out:", error.message);
     }
   };
 
   const handleSubmit = async () => {
-    // e.preventDefault();
-    // reload the window when this function is called
     setIsEditing((prev) => !prev);
     const userId = userData._id;
     try {
@@ -91,15 +88,10 @@ const Profile = ({ userData }) => {
         alert("Error updating profile: " + data.message);
       }
     } catch (error) {
-      console.error("Error updating profile:", error);
       alert("Error updating profile");
     }
   };
 
-  // const handleEditClick = () => {
-  //   setShowEditModal(true);
-  //   setUserDataForEdit(userData);
-  // };
 
   const closeModal = () => {
     setShowEditModal(false);

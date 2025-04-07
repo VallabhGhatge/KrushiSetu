@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect,  useState } from "react";
 import {
   Avatar,
   Box,
@@ -6,14 +6,10 @@ import {
   Divider,
   IconButton,
   Paper,
-  TextField,
   Card,
   CardContent,
-  CardActions,
   Typography,
-  LocationOnIcon,
   Chip,
-  Stack,
   Rating,
   Modal,
   Dialog,
@@ -26,11 +22,8 @@ import {
   Call,
   Close,
   GetApp,
-  KeyboardArrowLeft,
   KeyboardArrowRight,
-  Search,
   Star,
-  StarBorder,
   SubdirectoryArrowRight,
   VisibilityOff,
 } from "@mui/icons-material";
@@ -101,7 +94,6 @@ const Home = ({
   faqsPage,
 }) => {
   // const searchInputRef = useRef(null);
-  const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -113,8 +105,6 @@ const Home = ({
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [openPopup, setOpenPopup] = useState(false);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
-  const activePage = useActivePage();
-  const [ViewedPlots, setViewedPlots] = useState(null);
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
   const [open, setOpen] = useState(false);
   const value = 5;

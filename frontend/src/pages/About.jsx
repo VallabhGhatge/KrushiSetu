@@ -2,16 +2,12 @@ import React from "react";
 import {
   Box,
   Typography,
-  Container,
   Grid,
   Card,
   CardContent,
   Button,
-  useTheme,
 } from "@mui/material";
 import {
-  EmojiObjects,
-  ThumbUp,
   VerifiedUser,
   LocalShipping,
   MonetizationOn,

@@ -3,14 +3,11 @@ import { useState } from "react";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
-import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import {
   Box,
-  Checkbox,
   Divider,
-  ListItemText,
   Typography,
   useMediaQuery,
 } from "@mui/material";
@@ -19,8 +16,6 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { styled } from "@mui/material/styles";
 import { useTheme } from "@mui/material/styles";
 import MenuItem from "@mui/material/MenuItem";
-import Chip from "@mui/material/Chip";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
 import {
   CitySelect,
   CountrySelect,
@@ -28,7 +23,6 @@ import {
 } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
 import { colors, fonts, size } from "../ColorFont/color";
-import ListPlots from "../pages/ListPlots";
 import ClearIcon from "@mui/icons-material/Clear";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
@@ -68,20 +62,16 @@ const AddPlots = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const [address, setAddress] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
   const [amount, setAmount] = useState("");
   const [contactNumber, setContactNumber] = useState("");
-  const [region, setRegion] = useState("");
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
-  // const [country, setCountry] = useState("");
   const [country, setCountry] = useState("India");
   const [state, setState] = useState("");
   const [taluka, setTaluka] = useState("");
   const [village, setVillage] = useState("");
-  const [areaUnit, setAreaUnit] = useState("");
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
   const [selectedAreaUnit, setSelectedAreaUnit] = useState("");
@@ -115,7 +105,6 @@ const AddPlots = ({
     const { target } = event;
     const value = target.value;
     const name = target.name;
-    // setSelectedFiles([...event.target.files]);
     switch (name) {
       case "village":
         setVillage(value);
@@ -171,16 +160,7 @@ const AddPlots = ({
     });
 
     try {
-      // for live server *********************************
-
-      // const response = await fetch(`${url}/api/plots`, {
-
-      // ******************************************* ^^^
-
-      // for local server **********************************
       const response = await fetch(`${url}/api/plots`, {
-        // ******************************************* ^^^
-
         method: "POST",
         body: formData,
       });
@@ -188,13 +168,10 @@ const AddPlots = ({
       if (response.ok) {
         alert("Plot details submitted successfully!");
       } else {
-        console.log("Form submission failed:", response.status);
         const errorData = await response.json();
-        console.log("Error data:", errorData);
         alert(`Failed to submit: ${errorData.error}`);
       }
     } catch (error) {
-      console.log("Error submitting form:", error);
       alert("An error occurred while submitting the form.");
     }
     handleCancelButton();
@@ -211,12 +188,6 @@ const AddPlots = ({
     setSelectedFiles((prevFiles) => [...prevFiles, ...files]);
   };
 
-  const handleCancelFile = (index) => {
-    const newSelectedFiles = [...selectedFiles];
-    newSelectedFiles.splice(index, 1);
-    setSelectedFiles(newSelectedFiles);
-    onFileCancel();
-  };
 
   const renderUploadedFiles = () => {
     return selectedFiles.map((file, index) => (

@@ -1,8 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Box, Button, Divider, Typography } from "@mui/material";
-import { fonts, colors, size } from "../ColorFont/color";
+import { Box, Divider, Typography } from "@mui/material";
+import { fonts, size } from "../ColorFont/color";
 
 const LanguageSelector = () => {
   const { t, i18n } = useTranslation();

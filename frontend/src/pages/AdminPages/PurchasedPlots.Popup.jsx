@@ -3,10 +3,7 @@ import { Box, Typography, Card, CardContent, Button } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import {
-  Close,
-  LocationCity,
   SubdirectoryArrowRight,
-  Toys,
 } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 

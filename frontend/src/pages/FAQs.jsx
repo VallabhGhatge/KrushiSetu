@@ -5,13 +5,11 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
-  Paper,
   useTheme,
   useMediaQuery
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
-import ContactSupportIcon from "@mui/icons-material/ContactSupport";
 import { colors, fonts, size } from "../ColorFont/color";
 import { useTranslation } from "react-i18next";
 

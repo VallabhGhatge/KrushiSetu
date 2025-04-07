@@ -9,7 +9,7 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import { AddCircleOutline, RemoveCircleOutline } from "@mui/icons-material";
+import {  RemoveCircleOutline } from "@mui/icons-material";
 import { fonts, colors, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
@@ -19,7 +19,6 @@ const EditPlot = ({ plot, onClose }) => {
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [subCategories, setSubCategories] = useState([]);
-  const [selectedSubCategory, setSelectedSubCategory] = useState("");
   const [newPhotos, setNewPhotos] = useState([]); // To store new photos
 
   useEffect(() => {
@@ -109,13 +108,11 @@ const EditPlot = ({ plot, onClose }) => {
       );
       if (response.ok) {
         alert("Plot details updated successfully!");
-        console.log("Plot details updated successfully", plotDetails);
       } else {
         const errorData = await response.json();
         alert(`Failed to update: ${errorData.error}`);
       }
     } catch (error) {
-      console.error("Error updating plot details:", error);
       alert("An error occurred while updating the plot details.");
     }
     onClose();

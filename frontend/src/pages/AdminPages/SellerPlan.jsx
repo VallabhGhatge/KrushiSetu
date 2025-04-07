@@ -6,9 +6,6 @@ import {
   Button,
   TextField,
   Grid,
-  IconButton,
-  Popper,
-  Fade,
   Skeleton,
   Dialog,
   DialogTitle,
@@ -19,11 +16,8 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
-import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
-import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
 
 const SellerPlan = () => {
@@ -40,30 +34,10 @@ const SellerPlan = () => {
     name: "",
     originalPrice: "",
     discountedPrice: "",
-
     sponseredHrs: "",
   });
 
   const updateFormRef = useRef(null);
-
-  // useEffect(() => {
-  //   const fetchPlans = async () => {
-  //     try {
-  //       const response = await fetch(`${url}/api/users/seller`);
-  //       if (!response.ok) {
-  //         throw new Error("Failed to fetch sellers");
-  //       }
-  //       const data = await response.json();
-  //       setPlans(data); // Update the sellers state with the fetched data
-  //     } catch (error) {
-  //       setError(error.message); // Set error message if something goes wrong
-  //     } finally {
-  //       setLoading(false); // Set loading to false after the request completes
-  //     }
-  //   };
-
-  //   fetchPlans();
-  // }, []);
 
   // Fetch all plans
   useEffect(() => {
@@ -76,7 +50,6 @@ const SellerPlan = () => {
       const data = await response.json();
       setPlans(data);
     } catch (error) {
-      console.error("Error fetching plans:", error);
     } finally {
       setLoading(false); // Set loading to false after the request completes
     }
@@ -86,9 +59,6 @@ const SellerPlan = () => {
   const handleEdit = (plan) => {
     setIsOpen(true);
     setEditingPlan({ ...plan });
-    // setTimeout(() => {
-    //   updateFormRef.current.scrollIntoView({ behavior: "smooth" });
-    // }, 100);
   };
 
   const handleEditChange = (e) => {
@@ -114,20 +84,9 @@ const SellerPlan = () => {
         setEditingPlan(null);
       }
     } catch (error) {
-      console.error("Error updating plan:", error);
     }
   };
 
-  const handleClose = () => {
-    setOpen(false);
-    // Reset form on close if needed:
-    setNewPlan({
-      name: "",
-      originalPrice: "",
-      discountedPrice: "",
-      sponseredHrs: "",
-    });
-  };
 
   const handleDelete = async (id) => {
     try {
@@ -139,45 +98,11 @@ const SellerPlan = () => {
         fetchPlans();
       }
     } catch (error) {
-      console.error("Error deleting plan:", error);
     }
   };
 
   const handleClickOpen = () => {
     setOpen(true);
-  };
-
-  //  input change for new plan
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setNewPlan({ ...newPlan, [name]: value });
-  };
-
-  //  adding a new plan
-  const handleAdd = async () => {
-    try {
-      const response = await fetch(`${url}/api/add-seller-plans`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newPlan),
-      });
-
-      if (response.ok) {
-        fetchPlans();
-        setNewPlan({
-          name: "",
-          originalPrice: "",
-          discountedPrice: "",
-
-          sponseredHrs: "",
-        });
-      }
-    } catch (error) {
-      console.error("Error adding plan:", error);
-    }
-    setOpen(false);
   };
 
   if (loading) {

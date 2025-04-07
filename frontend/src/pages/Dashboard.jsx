@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import { extendTheme, styled, useTheme } from "@mui/material/styles";
 import { auth } from "../auth/firebase-config/firebase";
 
-import PersonIcon from "@mui/icons-material/Person";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import { AppProvider } from "@toolpad/core/AppProvider";
 import { DashboardLayout } from "@toolpad/core/DashboardLayout";
@@ -14,8 +13,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
+import {  createTheme } from "@mui/material/styles";
 import {
   Avatar,
   Badge,
@@ -56,8 +54,6 @@ import {
   CardMembershipRounded,
   DashboardRounded,
   CropRounded,
-  StorefrontRounded,
-  LocalMallRounded,
   PersonRounded,
   SearchRounded,
   Contacts,
@@ -75,8 +71,6 @@ import PopupState, { bindTrigger, bindPopover } from "material-ui-popup-state";
 import { fonts, colors, size } from "../ColorFont/color";
 import { signOut } from "firebase/auth";
 import "../assets/css/style.css";
-import { dark } from "@mui/material/styles/createPalette";
-import { changeLanguage } from "i18next";
 import ViewedPlots from "./ViewedPlots";
 import PurchasedPlans from "./PurchasedPlans";
 import ManageCropCategory from "./AdminPages/ManageCropCategory";
@@ -90,26 +84,10 @@ import SearchBar from "./SearchBar";
 import TermsAndCondition from "./TermsAndCondition";
 import PrivacyPolicy from "./PrivacyPolicy";
 import FAQs from "./FAQs";
-import { color } from "framer-motion";
-import { Clock, Hourglass } from "lucide-react";
 import { fontThemes } from "../ColorFont/fontTheme";
 import { themes } from "../ColorFont/themes";
 
-const StyledButton = styled(Button)({
-  display: "flex",
-  justifyContent: "center",
-  gap: "8px",
-  backgroundImage: colors.button,
-  borderRadius: 2,
-});
 
-const StyledFavoriteIcon = styled(FavoriteIcon)({
-  color: colors.button,
-});
-
-const StyledPersonIcon = styled(PersonIcon)({
-  color: "#01AA4F",
-});
 
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
@@ -126,7 +104,7 @@ function useDemoRouter(initialPath) {
 }
 
 function ToolbarActionsSearch({
-  onLogoClick,
+  
   onSearchInputClick,
   keyword,
   setKeyword,
@@ -138,10 +116,8 @@ function ToolbarActionsSearch({
   userData,
   onContactClick,
   onHoursClick,
-  onFindNowClick,
 }) {
   const inputRef = React.useRef(null);
-  const searchInputRef = React.useRef(inputRef);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -199,7 +175,6 @@ function ToolbarActionsSearch({
             setUserDataMongoDb(data);
             const role = data?.role;
             setRole(role);
-            console.log("role:", role);
             if (role == "Buyer") {
               setShowFavBtn(true);
             } else if (role == "Seller") {
@@ -218,7 +193,6 @@ function ToolbarActionsSearch({
 
   const fetchcount = async () => {
     if (!userDetails) {
-      console.log("login");
     } else {
       try {
         const response = await fetch(
@@ -232,7 +206,6 @@ function ToolbarActionsSearch({
         const data = await response.json();
         setTotalPlots(data?.wishlistCount);
       } catch (error) {
-        console.error("Error fetching wishlist count:", error);
       }
     }
   };
@@ -262,7 +235,6 @@ function ToolbarActionsSearch({
 
       navigate("/home");
     } catch (error) {
-      console.error("Error signing out:", error.message);
     }
   };
 
@@ -278,15 +250,6 @@ function ToolbarActionsSearch({
       >
         <Tooltip title="Search" enterDelay={1000}>
           <div>
-            {/* <IconButton
-              type="button"
-              aria-label="search"
-              sx={{
-                display: { xs: "inline", md: "none" },
-              }}
-            >
-              <SearchIcon />
-            </IconButton> */}
             <TextField
               // label={t("search")}
               variant="outlined"
@@ -610,15 +573,7 @@ function ToolbarActionsSearch({
     >
       <Tooltip title="Search" enterDelay={1000}>
         <div>
-          {/* <IconButton
-              type="button"
-              aria-label="search"
-              sx={{
-                display: { xs: "inline", md: "none" },
-              }}
-            >
-              <SearchIcon />
-            </IconButton> */}
+         
           <TextField
             // label={t("search")}
             variant="outlined"
@@ -840,12 +795,10 @@ function ToolbarActionsSearch({
             </DialogContent>
           </Menu>
         </Box>
-        {/* <Divider orientation="vertical" flexItem /> */}
         {/* admin dashboard */}
 
         {userDetails.email !== adminEmail && (
           <>
-            {/* <Divider orientation="vertical" flexItem /> */}
 
             {showFavBtn && (
               <>
@@ -1203,7 +1156,6 @@ function ToolbarActionsSearch({
           <Button
             variant="contained"
             sx={{ backgroundImage: colors.button, fontFamily: fonts.poppins }}
-            // onClick={() => navigate("/signup")}
           >
             {t("login")}
           </Button>
@@ -1463,7 +1415,6 @@ const Dashboard = (props) => {
           setIsUserID(data?._id);
 
           setRole(role);
-          console.log("role:", role);
           if (role == "Buyer") {
             setIsBuyer(true);
           } else if (role == "Seller") {
@@ -1618,7 +1569,6 @@ const Dashboard = (props) => {
   });
 
   const renderPageContent = () => {
-    console.log("router:", router.pathname);
     switch (router.pathname) {
       // case "/home":
       //   return <Home userData={userDataMongoDb} />;
@@ -1743,8 +1693,6 @@ const Dashboard = (props) => {
   };
 
   return (
-    <ThemeProvider theme={darkTheme}>
-      <CssBaseline />
 
       <StyledDashboard>
         <AppProvider
@@ -1792,7 +1740,6 @@ const Dashboard = (props) => {
           </DashboardLayout>
         </AppProvider>
       </StyledDashboard>
-    </ThemeProvider>
   );
 };
 

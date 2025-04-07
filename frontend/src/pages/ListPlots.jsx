@@ -1,9 +1,7 @@
 /* eslint-disable jsx-a11y/img-redundant-alt */
 import React, { useState, useEffect, useRef } from "react";
 import {
-  Alert,
   Box,
-  CircularProgress,
   Dialog,
   DialogContent,
   Divider,
@@ -17,7 +15,6 @@ import {
   Paper,
   Popper,
   Skeleton,
-  Snackbar,
   styled,
   Switch,
   TextField,
@@ -28,7 +25,6 @@ import {
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import { colors, fonts, size } from "../ColorFont/color";
@@ -37,7 +33,6 @@ import AddPlots from "../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
   Call,
@@ -57,16 +52,7 @@ import SignUp from "../auth/SignUp";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { useTranslation } from "react-i18next";
 
-// const ITEM_HEIGHT = 48;
-// const ITEM_PADDING_TOP = 8;
-// const MenuProps = {
-//   PaperProps: {
-//     style: {
-//       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-//       width: 250,
-//     },
-//   },
-// };
+
 
 const Android12Switch = styled(Switch)(({ theme }) => ({
   padding: 8,
@@ -126,7 +112,6 @@ const ListPlots = ({ userData, setUserData }) => {
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
   const [showDetails, setShowDetails] = useState(false);
-  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -297,23 +282,7 @@ const ListPlots = ({ userData, setUserData }) => {
         }
       })
       .then((data) => {
-        // *************************test purpose for sponser*********************************************
-        // plots.sort((a, b) => {
-        //   if (a.sponsoredHoursRemaining > b.sponsoredHoursRemaining) {
-        //     return -1;
-        //   } else if (a.sponsoredHoursRemaining < b.sponsoredHoursRemaining) {
-        //     return 1;
-        //   } else {
-        //     return new Date(b.createdAt) - new Date(a.createdAt);
-        //   }
-        // });
-        // **********************************************************************
-
-        // const sortedPlots = sortAreas(data.paginatedPlots);
-
-        // setPlots(sortedPlots);
-        // setPageData(data);
-
+    
         setPlots(data.paginatedPlots);
         setPageData(data);
       })
@@ -443,7 +412,6 @@ const ListPlots = ({ userData, setUserData }) => {
   const handleChange = (event, value) => {
     setPage(value);
 
-    // console.log("Page changed", value);
   };
 
   // edit form function
@@ -476,8 +444,7 @@ const ListPlots = ({ userData, setUserData }) => {
     setPage(1);
   };
 
-  // ************************************************************************************************
-  // ************************************************************************************************
+  
 
   const handleUpdateSponsoredHours = (plot, sponsoredHoursRemaining) => {
     fetch(`${url}/api/update/`, {
@@ -501,7 +468,6 @@ const ListPlots = ({ userData, setUserData }) => {
 
   const Timer = () => {
     const [time, setTime] = useState(sponsoredHoursRemaining * 60 * 60); // convert hours to seconds
-    const [intervalId, setIntervalId] = useState(null);
 
     const intervalIdRef = useRef(null);
 
@@ -568,7 +534,6 @@ const ListPlots = ({ userData, setUserData }) => {
     setUserData(newUserData);
   };
 
-  // ***********************************************************************************************
   // ***********************************************************************************************
   useEffect(() => {
     const timers = {};

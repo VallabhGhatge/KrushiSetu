@@ -1,12 +1,12 @@
 import { Button, Divider, useMediaQuery, useTheme } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { themes } from "../ColorFont/themes";
 import { Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 import { fontThemes } from "../ColorFont/fontTheme";
 
-const Settings = ({ isUserID, userData }) => {
+const Settings = ({ isUserID }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const colorThemeArray = [
@@ -33,7 +33,6 @@ const Settings = ({ isUserID, userData }) => {
   ];
 
   const userId = isUserID;
-  console.log("User ID:", userId);
 
   // Temporary state for selected theme and font theme
   const [tempSelectedTheme, setTempSelectedTheme] = useState(() => {

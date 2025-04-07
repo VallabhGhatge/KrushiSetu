@@ -2,9 +2,7 @@ import React, { useState, useEffect } from "react";
 import {
   Box,
   Button,
-  Chip,
   MenuItem,
-  Paper,
   TextField,
   Typography,
   Select,
@@ -102,39 +100,7 @@ const ManageCropCategory = () => {
   const handleClickOpen = () => {
     setOpen(true);
   };
-  const handleSaveEditCategory = (id) => {
-    fetch(`${url}/api/update-category/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        categoryType: updatedCategoryType,
-        subCategories: updatedSubCategories,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setCategories(
-          categories.map((category) =>
-            category._id === id
-              ? {
-                  ...category,
-                  categoryType: updatedCategoryType,
-                  subCategories: updatedSubCategories,
-                }
-              : category
-          )
-        );
-        // setEditingCategoryId(null);
-        // setUpdatedCategoryType("");
-        // setUpdatedSubCategories([]);
-        setShowEditForm(false);
-        setSuccess("Crop category updated successfully!");
-      })
-      .catch((error) => setError(error.message));
-  };
-
+ 
   const handleDeleteCropCategory = (id) => {
     fetch(`${url}/api/delete-category/${id}`, {
       method: "DELETE",

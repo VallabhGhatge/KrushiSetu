@@ -1,4 +1,4 @@
-import React, { lazy, useEffect, useRef, useState } from "react";
+import React, {  useEffect, useState } from "react";
 import {
   Box,
   Paper,
@@ -11,10 +11,8 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import { Close, CurrencyRupee } from "@mui/icons-material";
-import SellIcon from "@mui/icons-material/Sell";
+import { Close,  } from "@mui/icons-material";
 import { colors, fonts, size } from "../ColorFont/color";
-import PurchasedPlans from "./PurchasedPlans";
 import PaymentPopup from "./PaymentPops/PaymentPopup";
 import { url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
@@ -31,7 +29,6 @@ const PlansPricing = ({ userData, setUserData }) => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [isSeller, setIsSeller] = useState(false);
-  const userDataRef = useRef(userData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [open, setOpen] = useState(false);
@@ -119,7 +116,6 @@ const PlansPricing = ({ userData, setUserData }) => {
           setUserData(data.user);
         } else {
           const errorData = await response.json();
-          console.error("Failed to purchase the plan:", errorData);
           alert("Failed to purchase the plan.");
         }
       } else if (type === "seller") {
@@ -138,7 +134,6 @@ const PlansPricing = ({ userData, setUserData }) => {
         setUserData(data.user);
       }
     } catch (error) {
-      console.error("Error purchasing plan:", error);
       alert("An error occurred while purchasing the plan.");
     }
   };

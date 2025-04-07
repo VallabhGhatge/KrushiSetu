@@ -3,7 +3,6 @@ import {
   Box,
   Card,
   CardContent,
-  CardActions,
   Typography,
   Button,
   Chip,
@@ -67,11 +66,8 @@ const Search = ({ userData, keyword, setUserData }) => {
   const [openPopup, setOpenPopup] = useState(false);
   const [selectedPlot, setSelectedPlot] = useState(null);
   const [isUpgradePopupOpen, setOpenUpgradePopup] = useState(false);
-  const [plotDetails, setPlotDetails] = useState();
   const [isChange, setIsChange] = useState(false);
   const [available, setAvailable] = useState(false);
-  const [openEditModal, setOpenEditModal] = useState(false);
-  const [editPlot, setEditPlot] = useState(null);
   const [isModalClosed, setIsModalClosed] = useState(false);
   const role = userData?.role;
   const [wishlist, setWishlist] = useState(userData?.wishlist);
@@ -183,7 +179,6 @@ const Search = ({ userData, keyword, setUserData }) => {
       const data = await response.json();
       setPlots(data.paginatedPlots);
       setPageData(data);
-      console.log("Output of API CALL", data);
     } catch (error) {
       console.error("Error fetching search results:", error);
     }
@@ -196,7 +191,6 @@ const Search = ({ userData, keyword, setUserData }) => {
   }, [userData]);
 
   useEffect(() => {
-    console.log("User Role: ", role);
 
     if (role == "Seller") {
       setIsSeller(true);
@@ -231,16 +225,7 @@ const Search = ({ userData, keyword, setUserData }) => {
     setPage(1);
   };
 
-  const handleChangeCat = (event) => {
-    const {
-      target: { value },
-    } = event;
-    setFilterCategory(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
-    setPage(1);
-  };
+
   useEffect(() => {
     fetchViewedPlots();
     setContactPopupClosed(false);
@@ -250,10 +235,6 @@ const Search = ({ userData, keyword, setUserData }) => {
     fetchViewedPlots();
   }, [userId, contactPopupClosed, renderPage]);
 
-  const handleCloseContact = () => {
-    setOpenPopup(false);
-    setContactPopupClosed(true);
-  };
   const handleClearFilter = (event) => {
     setShowResult(true);
     setDisplayCity(false);
@@ -273,56 +254,12 @@ const Search = ({ userData, keyword, setUserData }) => {
 
   const handleChange = (event, value) => {
     setPage(value);
-
-    console.log("Page changed", value);
   };
 
   const handleClick = (newPlacement) => (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((prev) => placement !== newPlacement || !prev);
     setPlacement(newPlacement);
-  };
-
-  const handleActivePlot = (plotId, isAvailable) => {
-    fetch(`${url}/api/update-plot`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        user: userData._id,
-        plotId,
-        isAvailable: !isAvailable,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setAvailable(!available);
-      })
-      .catch((error) => console.error(error));
-  };
-
-  const handleEditPlot = (plot) => {
-    console.log("plot details after click on edit plot", plot);
-    setEditPlot(plot);
-    setPlotDetails(plot);
-
-    setOpenEditModal(true);
-  };
-  const handleClose = () => {
-    setRenderPage(true);
-  };
-  const handleCloseEditModal = () => {
-    setOpenEditModal(false);
-    setIsModalClosed((prev) => !prev);
-  };
-
-  const handleUpdatePlot = (updatedPlot) => {
-    setPlots((prevPlots) =>
-      prevPlots.map((plot) =>
-        plot._id === updatedPlot._id ? { ...plot, ...updatedPlot } : plot
-      )
-    );
   };
 
   const handleCancel = () => {
@@ -478,7 +415,6 @@ const Search = ({ userData, keyword, setUserData }) => {
       fetch(`${url}/api/purchasedPlots/${userId}`)
         .then((response) => response.json())
         .then((data) => {
-          console.log("purchasedPlots data:", data);
           setPurchasedPlots(data.purchasedPlots);
         })
         .catch((error) =>
@@ -558,234 +494,6 @@ const Search = ({ userData, keyword, setUserData }) => {
       </Modal>
     );
   };
-
-  // if (!pageData) {
-  //   return (
-  //     <>
-  //       <Box sx={{ margin: "14px" }}>
-  //         <Box
-  //           sx={{
-  //             display: "flex",
-  //             flexDirection: "row",
-  //             alignItems: "center",
-  //             margin: "14px",
-  //             gap: 2,
-  //             marginBottom: 5,
-  //           }}
-  //         >
-  //           <Box>
-  //             <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-  //           </Box>
-
-  //           <Box>
-  //             <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-  //           </Box>
-
-  //           <Box sx={{ display: "flex", flexDirection: "row" }}>
-  //             <FormControl size="small" sx={{ width: 200 }}>
-  //               <Skeleton variant="text" sx={{ width: 200, height: 80 }} />
-  //             </FormControl>
-  //           </Box>
-  //           <Box>
-  //             <Button sx={{ borderRadius: 6 }}>
-  //               <Skeleton sx={{ width: 80, height: 40 }} />
-  //             </Button>
-  //           </Box>
-  //         </Box>
-
-  //         <Box
-  //           sx={{
-  //             display: "flex",
-  //             flexDirection: "row",
-  //             justifyContent: "center",
-  //             alignItems: "center",
-  //             gap: 4,
-  //           }}
-  //         >
-  //           <Card
-  //             sx={{
-  //               width: 320,
-  //               borderRadius: 3,
-  //               background: colors.background,
-  //               boxShadow: 1,
-  //             }}
-  //           >
-  //             <Box>
-  //               <CardContent>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     justifyContent: "space-between",
-  //                     marginBottom: 2,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     marginTop: 2,
-  //                     gap: 1,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-  //                 </Box>
-  //               </CardContent>
-  //               <CardActions
-  //                 disableSpacing
-  //                 sx={{
-  //                   fontWeight: 600,
-  //                   display: "flex",
-  //                   flexDirection: "row",
-  //                   justifyContent: "space-between",
-  //                   borderTop: "0.5px solid gray",
-  //                 }}
-  //               >
-  //                 <Skeleton sx={{ width: 200, height: 100 }} />
-  //                 <Button>
-  //                   <Skeleton sx={{ width: 100, height: 50 }} />
-  //                 </Button>
-  //               </CardActions>
-  //             </Box>
-  //           </Card>
-
-  //           <Card
-  //             sx={{
-  //               width: 320,
-  //               borderRadius: 3,
-  //               background: colors.background,
-  //               boxShadow: 1,
-  //             }}
-  //           >
-  //             <Box>
-  //               <CardContent>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     justifyContent: "space-between",
-  //                     marginBottom: 2,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     marginTop: 2,
-  //                     gap: 1,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-  //                 </Box>
-  //               </CardContent>
-  //               <CardActions
-  //                 disableSpacing
-  //                 sx={{
-  //                   fontWeight: 600,
-  //                   display: "flex",
-  //                   flexDirection: "row",
-  //                   justifyContent: "space-between",
-  //                   borderTop: "0.5px solid gray",
-  //                 }}
-  //               >
-  //                 <Skeleton sx={{ width: 200, height: 100 }} />
-  //                 <Button>
-  //                   <Skeleton sx={{ width: 100, height: 50 }} />
-  //                 </Button>
-  //               </CardActions>
-  //             </Box>
-  //           </Card>
-
-  //           <Card
-  //             sx={{
-  //               width: 320,
-  //               borderRadius: 3,
-  //               background: colors.background,
-  //               boxShadow: 1,
-  //             }}
-  //           >
-  //             <Box>
-  //               <CardContent>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     justifyContent: "space-between",
-  //                     marginBottom: 2,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 170 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 200, height: 40 }} />
-  //                 </Box>
-  //                 <Box
-  //                   sx={{
-  //                     display: "flex",
-  //                     flexDirection: "row",
-  //                     alignItems: "center",
-  //                     marginTop: 2,
-  //                     gap: 1,
-  //                   }}
-  //                 >
-  //                   <Skeleton variant="text" sx={{ width: 100, height: 20 }} />
-  //                 </Box>
-  //               </CardContent>
-  //               <CardActions
-  //                 disableSpacing
-  //                 sx={{
-  //                   fontWeight: 600,
-  //                   display: "flex",
-  //                   flexDirection: "row",
-  //                   justifyContent: "space-between",
-  //                   borderTop: "0.5px solid gray",
-  //                 }}
-  //               >
-  //                 <Skeleton sx={{ width: 200, height: 100 }} />
-  //                 <Button>
-  //                   <Skeleton sx={{ width: 100, height: 50 }} />
-  //                 </Button>
-  //               </CardActions>
-  //             </Box>
-  //           </Card>
-  //         </Box>
-  //       </Box>
-  //     </>
-  //   );
-  // }
 
   return (
     <Box sx={{ background: colors.background3 }}>

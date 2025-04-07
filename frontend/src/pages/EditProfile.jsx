@@ -47,7 +47,6 @@ const EditProfile = ({ userData, closeModal }) => {
   };
 
   const handleSubmit = async (e) => {
-    console.log("saved");
     e.preventDefault();
     setLoading(true);
     const userId = userData._id;
@@ -74,7 +73,6 @@ const EditProfile = ({ userData, closeModal }) => {
         alert("Error updating profile: " + data.message);
       }
     } catch (error) {
-      console.error("Error updating profile:", error);
       alert("Error updating profile");
     } finally {
       setLoading(false);

@@ -8,7 +8,6 @@ import {
   DialogTitle,
   Typography,
 } from "@mui/material";
-import { colors, fonts, size } from "../ColorFont/color";
 import ConfettiExplosion from "react-confetti-explosion";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 

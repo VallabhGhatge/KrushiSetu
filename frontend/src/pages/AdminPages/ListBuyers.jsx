@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import PurchasedPlotsPopup from "./PurchasedPlots.Popup";
 import Backdrop from "@mui/material/Backdrop";
 import {
@@ -7,14 +6,12 @@ import {
   Box,
   Button,
   Dialog,
-  DialogActions,
   DialogContent,
   DialogTitle,
   Fade,
   Modal,
   Paper,
   Skeleton,
-  Tab,
   Table,
   TableBody,
   TableCell,
@@ -27,14 +24,11 @@ import {
 } from "@mui/material";
 import { colors, fonts, size } from "../../ColorFont/color";
 import {
-  AccountCircle,
   CardMembership,
   Edit,
   Visibility,
 } from "@mui/icons-material";
-import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
-import PurchasedPlansComponent from "./PurchasedPlansComponent";
 import PlanPurchaseHistoryModal from "./PlanPurchaseHistoryModal";
 
 const style = {
@@ -61,7 +55,6 @@ const ListBuyers = (userData) => {
   const [selectedBuyerId, setSelectedBuyerId] = useState(null);
   const [open, setOpen] = React.useState(false);
   const [openplans, setOpenplans] = useState(false);
-  const [purchasedPlans, setPurchasedPlans] = useState([]);
   const [planPurchaseHistory, setPlanPurchaseHistory] = useState([]);
 
   const handleOpen = () => setOpen(true);
@@ -96,7 +89,6 @@ const ListBuyers = (userData) => {
       setOpenplans(true);
       setSelectedBuyerId(userId);
     } catch (error) {
-      console.error(error);
     }
   };
 
@@ -435,15 +427,6 @@ const ListBuyers = (userData) => {
                     </Button>
                   </Box>
                 </DialogContent>
-
-                {/* <DialogActions>
-                  <Button
-                    onClick={() => handleViewPurchasedPlans(selectedBuyer._id)}
-                    sx={{ color: colors.primary_dark }}
-                  >
-                    View Purchased Plans
-                  </Button>
-                </DialogActions> */}
               </Dialog>
             </Box>
           </Box>

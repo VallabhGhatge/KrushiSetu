@@ -1,4 +1,4 @@
-import { Box, Typography, Paper, Divider, useTheme, useMediaQuery } from "@mui/material";
+import { Box, Typography, Divider, useTheme, useMediaQuery } from "@mui/material";
 import GavelIcon from "@mui/icons-material/Gavel";
 import DescriptionIcon from "@mui/icons-material/Description";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";

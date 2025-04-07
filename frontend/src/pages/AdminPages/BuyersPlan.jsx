@@ -6,9 +6,6 @@ import {
   Button,
   TextField,
   Grid,
-  IconButton,
-  Popper,
-  Fade,
   Skeleton,
   Dialog,
   DialogTitle,
@@ -19,13 +16,10 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
 import AddIcon from "@mui/icons-material/Add";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
-import Popup from "reactjs-popup";
 import { url } from "../../ConstUrl/Url";
-import { Add } from "@mui/icons-material";
 
 const BuyersPlan = () => {
   const theme = useTheme();
@@ -37,9 +31,6 @@ const BuyersPlan = () => {
   const [error, setError] = useState(null); // State to handle error
   const [isOpen, setIsOpen] = useState(false);
   const [open, setOpen] = useState(false);
-
-  const [showForm, setShowForm] = useState(false);
-
   const [newPlan, setNewPlan] = useState({
     name: "",
     originalPrice: "",
@@ -48,27 +39,7 @@ const BuyersPlan = () => {
     contacts: "",
   });
 
-  const updateFormRef = useRef(null);
-
-  // useEffect(() => {
-  //   const fetchPlans = async () => {
-  //     try {
-  //       const response = await fetch(`${url}/api/users/seller`);
-  //       if (!response.ok) {
-  //         throw new Error("Failed to fetch sellers");
-  //       }
-  //       const data = await response.json();
-  //       setPlans(data); // Update the sellers state with the fetched data
-  //     } catch (error) {
-  //       setError(error.message); // Set error message if something goes wrong
-  //     } finally {
-  //       setLoading(false); // Set loading to false after the request completes
-  //     }
-  //   };
-
-  //   fetchPlans();
-  // }, []);
-
+  const updateFormRef = useRef(null)
   // Fetch all plans
   useEffect(() => {
     fetchPlans();
@@ -119,7 +90,6 @@ const BuyersPlan = () => {
         setEditingPlan(null);
       }
     } catch (error) {
-      console.error("Error updating plan:", error);
     }
   };
 
@@ -144,7 +114,6 @@ const BuyersPlan = () => {
         fetchPlans();
       }
     } catch (error) {
-      console.error("Error deleting plan:", error);
     }
   };
 
@@ -180,7 +149,6 @@ const BuyersPlan = () => {
         });
       }
     } catch (error) {
-      console.error("Error adding plan:", error);
     }
     setOpen(false);
   };

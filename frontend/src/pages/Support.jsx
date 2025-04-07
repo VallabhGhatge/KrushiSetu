@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, Paper, TextField, Button } from "@mui/material";
+import { Box, Typography, Paper } from "@mui/material";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
@@ -175,47 +175,6 @@ const Support = ({ faqsPage }) => {
           </Typography>
         </Paper>
       </Box>
-
-      {/* Contact Form */}
-      {/* <Paper
-        elevation={4}
-        sx={{
-          marginTop: 6,
-          padding: 4,
-          borderRadius: 3,
-          backgroundColor: "white",
-          maxWidth: 600,
-          marginLeft: "auto",
-          marginRight: "auto",
-        }}
-      >
-        <Typography variant="h5" sx={{ fontWeight: 600, marginBottom: 2 }}>
-          Contact Us
-        </Typography>
-        <TextField
-          fullWidth
-          label="Your Name"
-          variant="outlined"
-          sx={{ marginBottom: 2 }}
-        />
-        <TextField
-          fullWidth
-          label="Your Email"
-          variant="outlined"
-          sx={{ marginBottom: 2 }}
-        />
-        <TextField
-          fullWidth
-          label="Message"
-          multiline
-          rows={4}
-          variant="outlined"
-          sx={{ marginBottom: 2 }}
-        />
-        <Button variant="contained" color="primary" fullWidth>
-          Send Message
-        </Button>
-      </Paper> */}
     </Box>
   );
 };
