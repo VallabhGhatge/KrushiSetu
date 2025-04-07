@@ -26,6 +26,8 @@ import {
   Call,
   Close,
   GetApp,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
   Search,
   Star,
   StarBorder,
@@ -121,17 +123,22 @@ const Home = ({
   const [displaySponsored, setDisplaySponsored] = useState([]);
   const [isChange, setIsChange] = useState(false);
   const [openLogin, setOpenLogin] = useState(false);
+  const [showMoreBtn, setShowMoreBtn] = useState(false);
+  const [showManageBtn, setShowManageBtn] = useState(false);
 
   useEffect(() => {
     if (role === "Buyer") {
       setIsBuyer(true);
       setIsSeller(false);
+      setShowMoreBtn(true);
     } else if (role === "Seller") {
       setIsSeller(true);
       setIsBuyer(false);
+      setShowManageBtn(true);
     } else {
       setIsBuyer(true);
       setIsSeller(true);
+      setShowMoreBtn(true);
     }
   }, [role]);
 
@@ -441,7 +448,7 @@ const Home = ({
                 gap: 5,
                 justifyContent: "center",
                 margin: "14px",
-                marginBottom: 10,
+                // marginBottom: 10,
               }}
             >
               {displaySponsored.length === 0 ? (
@@ -1260,6 +1267,56 @@ const Home = ({
                   </Card>
                 ))
               )}
+              {showMoreBtn && (
+                <Box
+                  sx={{
+                    width: "100%", // Ensures full width
+                    display: "flex",
+                    justifyContent: "flex-end", // Forces child to the end
+                    alignItems: "center",
+                  }}
+                >
+                  <Typography
+                    onClick={handleFindNowClick}
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: isMobile ? 14 : size.formLabel,
+                      color: colors.primary_dark,
+                      cursor: "pointer",
+                      "&:hover": { opacity: 0.9 },
+                    }}
+                  >
+                    View more
+                  </Typography>
+                  <KeyboardArrowRight sx={{ color: colors.primary_dark }} />
+                </Box>
+              )}
+
+              {showManageBtn && (
+                <Box
+                  sx={{
+                    width: "100%", // Ensures full width
+                    display: "flex",
+                    justifyContent: "flex-end", // Forces child to the end
+                    alignItems: "center",
+                    cursor: "pointer",
+                    "&:hover": { opacity: 0.9 },
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      fontSize: isMobile ? 14 : size.formLabel,
+                      textTransform: "none",
+                      color: colors.primary_dark,
+                    }}
+                    onClick={handleFindNowClick}
+                  >
+                    View more
+                  </Typography>
+                  <KeyboardArrowRight sx={{ color: colors.primary_dark }} />
+                </Box>
+              )}
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
@@ -1898,12 +1955,14 @@ const Home = ({
           <Box
             sx={{
               display: "flex",
-              flexDirection: isMobile ? "column" : "row", // ✅ Stack on mobile
+              flexDirection: "row", // Always horizontal (changed from conditional column)
+              flexWrap: "wrap", // Allows items to wrap if needed
               alignItems: "center",
-              justifyContent: "center",
-              gap: isMobile ? 3 : 6, // ✅ Adjust spacing
+              justifyContent: "center", // Centers items horizontally
+              gap: isMobile ? 3 : 6, // Smaller gap on mobile
               textAlign: "center",
-              padding: isMobile ? 2 : 0, // ✅ Add padding for better spacing
+              padding: isMobile ? 1 : 0,
+          
             }}
           >
             <Typography
