@@ -31,16 +31,9 @@ const ListSellers = () => {
   const [open, setOpen] = useState(false);
   const [selectedSellerId, setSelectedSellerId] = useState(null);
   const [username, setUsername] = useState([]);
-
-  const [newNoOfContacts, setNewNoOfContacts] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
-
   const [openEditHrsPopup, setOpenEditHrsPopup] = useState(false);
-
   const [openPlansHistory, setOpenPlansHistory] = useState(false);
-  const [sellerPlanPurchaseHistory, setSellerPlanPurchaseHistory] = useState(
-    []
-  );
+  const [sellerPlanPurchaseHistory, setSellerPlanPurchaseHistory] = useState([]);
   const handleEditHrs = async (sellerId, hrs) => {
     try {
       const response = await fetch(`${url}/api/users/edit-hrs/${sellerId}`, {
@@ -58,7 +51,6 @@ const ListSellers = () => {
       alert("Hours updated successfully!");
       refetchSellers(); // Refetch sellers data after editing hours
     } catch (error) {
-      console.error(error);
     }
   };
 
@@ -74,7 +66,6 @@ const ListSellers = () => {
       setOpenPlansHistory(true);
       setSellerPlanPurchaseHistory(sellerPlanPurchaseHistory);
     } catch (error) {
-      console.error(error);
     }
   };
 
@@ -126,7 +117,6 @@ const ListSellers = () => {
       setUsername(data.firstName);
       setPlots(plots);
     } catch (error) {
-      console.error(error);
     }
   };
 

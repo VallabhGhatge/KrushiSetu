@@ -1,11 +1,9 @@
 import React, { useState } from "react";
 import {
-  Modal,
   Button,
   TextField,
   Typography,
   Grid,
-  Box,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -16,17 +14,16 @@ import { url } from "../ConstUrl/Url";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { colors, fonts, size } from "../ColorFont/color";
 import { Close } from "@mui/icons-material";
+
+
+
 const SponsoredHoursPopup = ({ open, onClose, user, plot, onUpdateUser }) => {
   const [hours, setHours] = useState("");
-  const [startDate, setStartDate] = useState(new Date());
-  const [startTime, setStartTime] = useState(new Date());
   const [error, setError] = useState(null);
-  const [value, setValue] = React.useState(null);
   const [date, setDate] = useState(null);
   const [time, setTime] = useState(null);
 

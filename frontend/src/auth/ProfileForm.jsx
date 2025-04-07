@@ -6,7 +6,6 @@ import {
   TextField,
   Box,
   FormControl,
-  FormLabel,
   RadioGroup,
   FormControlLabel,
   Radio,
@@ -71,7 +70,6 @@ const Profile = () => {
   const [countryid, setCountryid] = useState(101);
   const [stateid, setstateid] = useState(0);
   const location = useLocation();
-  const { role } = useParams();
   const [userDetails, setUserDetails] = useState(null);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -113,7 +111,6 @@ const Profile = () => {
       await signOut(auth);
       navigate("/");
     } catch (error) {
-      console.error("Error signing out:", error.message);
     }
   };
 
@@ -156,7 +153,6 @@ const Profile = () => {
         throw new Error("Failed to submit form");
       }
     } catch (error) {
-      console.error("Error:", error);
       alert("There was an error submitting the form");
     }
   };

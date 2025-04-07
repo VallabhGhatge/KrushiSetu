@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import { Box, Paper, Typography, Button, Snackbar, Alert, Modal, useTheme, useMediaQuery } from "@mui/material";
 import Confetti from "react-confetti"; // 🎉 Confetti effect
 import Lottie from "react-lottie"; // 🎥 Animated success
@@ -43,7 +43,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       });
 
       const orderData = await orderResponse.json();
-      console.log("Order created:", orderData);
 
       const options = {
         key: process.env.REACT_APP_RAZORPAY_KEY_ID,
@@ -53,7 +52,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         description: `Payment for ${plan.name}`,
         order_id: orderData.id,
         handler: async function (response) {
-          console.log("Payment response from Razorpay:", response);
 
           try {
             const verifyResponse = await fetch(`${url}/verify-payment`, {
@@ -63,7 +61,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
             });
 
             const verifyData = await verifyResponse.json();
-            console.log("Verification response:", verifyData);
 
             if (verifyData.success) {
               setOpenToast(true);
@@ -77,7 +74,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
               alert("Payment verification failed");
             }
           } catch (err) {
-            console.error("Error verifying payment:", err);
             alert("Error verifying payment. Check console logs.");
           }
         },
@@ -92,7 +88,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
       const paymentObject = new window.Razorpay(options);
       paymentObject.open();
     } catch (error) {
-      console.error("Payment initiation failed:", error);
       alert("Something went wrong. Please try again later.");
     }
   };

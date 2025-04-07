@@ -8,7 +8,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  TextField,
   Typography,
   useMediaQuery,
   useTheme,
@@ -37,7 +36,6 @@ const PurchasedPlansSeller = ({ userData }) => {
           const data = await response.json();
           setPlansData(data);
           setLoading(false);
-          console.log("datadskm,fkdm");
         } catch (err) {
           console.error(err);
           setError(err.message);

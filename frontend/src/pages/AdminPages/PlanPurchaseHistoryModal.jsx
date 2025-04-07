@@ -36,7 +36,6 @@ const PlanPurchaseHistoryModal = ({ buyerId, isOpen, onClose }) => {
         const data = await response.json();
         setPlanPurchaseHistory(data.planPurchaseHistory);
       } catch (error) {
-        console.error(error);
       }
     };
 

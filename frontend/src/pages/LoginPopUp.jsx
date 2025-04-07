@@ -2,9 +2,8 @@ import React, { useState } from "react";
 import { Box, Paper, Typography, Button, Snackbar, Alert } from "@mui/material";
 import { CurrencyRupee } from "@mui/icons-material";
 import { colors, fonts, size } from "../ColorFont/color";
-// import { colors, fonts, size } from "../../ColorFont/color";
 
-const LoginPopUp = ({ plan, onClose, onPayNow, userData }) => {
+const LoginPopUp = ({ plan, onClose, onPayNow }) => {
   const [openToast, setOpenToast] = useState(false);
 
   const handlePayNow = async () => {

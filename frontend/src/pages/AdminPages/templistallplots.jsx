@@ -13,7 +13,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
@@ -25,8 +24,6 @@ import OutlinedInput from "@mui/material/OutlinedInput";
 import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
-  Favorite,
-  FavoriteBorder,
   RestartAlt,
   SwapVert,
 } from "@mui/icons-material";
@@ -61,7 +58,6 @@ const ListPlots = ({ userData }) => {
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
   const [showDetails, setShowDetails] = useState(false);
-  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -84,7 +80,6 @@ const ListPlots = ({ userData }) => {
 
   // Fetch data from the backend
   useEffect(() => {
-    // console.log("User Role: ", role);
 
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
@@ -96,7 +91,6 @@ const ListPlots = ({ userData }) => {
     // Construct the URL dynamically
     let URI = `${url}/api/plots?category=${filterCategory.join(",")}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
-    // console.log("Url: " + url);
     //filter data according to category
     fetch(URI)
       .then((response) => {
@@ -109,7 +103,6 @@ const ListPlots = ({ userData }) => {
       .then((data) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
-        // console.log("Output of API CALL", data);
         const disabledPlotsObj = {};
         data.paginatedPlots.forEach((plot) => {
           disabledPlotsObj[plot._id] = plot.isDisabled;
@@ -147,32 +140,9 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   };
 
-  // ********************
-
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`${URI}/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
-  // pagination
   const handleChange = (event, value) => {
     setPage(value);
 
-    // console.log("Page changed", value);
   };
 
   const handleChangeCat = (event) => {

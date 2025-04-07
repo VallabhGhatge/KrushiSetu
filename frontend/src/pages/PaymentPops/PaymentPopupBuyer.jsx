@@ -5,7 +5,7 @@ import { colors, fonts } from "../ColorFont/color";
 import { CurrencyRupee } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
 
-const PaymentPopupBuyer = ({ plan, onClose, onPayNow, userData }) => {
+const PaymentPopupBuyer = ({ plan, onClose, userData }) => {
   const handlePayNow = async () => {
     const userId = userData?._id;
     const planId = plan._id;
@@ -19,7 +19,6 @@ const PaymentPopupBuyer = ({ plan, onClose, onPayNow, userData }) => {
         body: JSON.stringify({ userId, planId }),
       });
     } catch (error) {
-      console.error("Error purchasing plan:", error);
       alert("An error occurred while purchasing the plan.");
     }
   };

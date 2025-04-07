@@ -55,12 +55,10 @@ const LogIn = () => {
         password
       );
       const user = userCredential.user;
-      console.log("User logged in successfully!", user);
       navigate("/dashboard", {
         state: { username: user.displayName || email },
       });
     } catch (error) {
-      console.log("Error:", error.message);
     }
   };
 

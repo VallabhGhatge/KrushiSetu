@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, Paper, Divider, useTheme, useMediaQuery } from "@mui/material";
+import { Box, Typography, Divider, useTheme, useMediaQuery } from "@mui/material";
 import LockIcon from "@mui/icons-material/Lock";
 import InfoIcon from "@mui/icons-material/Info";
 import SecurityIcon from "@mui/icons-material/Security";

@@ -6,7 +6,7 @@ import {
   CircularProgress,
   Paper,
 } from "@mui/material";
-import { ArrowBack, Google } from "@mui/icons-material";
+import {  Google } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
@@ -28,8 +28,6 @@ const SignUp = () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
-      console.log("Google login success:", user);
-
       const response = await fetch(`${url}/api/check-user/${user.email}`);
       const data = await response.json();
 
@@ -39,7 +37,6 @@ const SignUp = () => {
         navigate(`/userform?role=${selectedRole}`);
       }
     } catch (error) {
-      console.error("Google login error:", error.message);
       alert("Error logging in with Google. Please try again.");
     } finally {
       setLoadingGoogle(false);
@@ -187,10 +184,6 @@ const SignUp = () => {
               alignItems: "center",
             }}
           >
-            {/* <Button
-              startIcon={<ArrowBack />}
-              onClick={() => setShowRoleSelection(false)}
-            /> */}
             <Button
               variant="contained"
               sx={{
@@ -240,10 +233,6 @@ const SignUp = () => {
               alignItems: "center",
             }}
           >
-            {/* <Button
-              startIcon={<ArrowBack />}
-              onClick={() => setShowGoogleLogin(false)}
-            /> */}
             <Button
               variant="contained"
               sx={{

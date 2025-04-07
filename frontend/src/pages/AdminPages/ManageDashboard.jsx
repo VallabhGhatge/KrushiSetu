@@ -2,19 +2,12 @@ import React, { useState, useEffect } from "react";
 import {
   Box,
   Button,
-  Chip,
-  MenuItem,
   Paper,
-  TextField,
   Typography,
-  Select,
-  FormControl,
-  InputLabel,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-  Tooltip,
   useMediaQuery,
   IconButton,
 } from "@mui/material";
@@ -51,7 +44,6 @@ const ManageDashboard = () => {
     fetch(`${url}/api/get-banner-images`)
       .then((response) => response.json())
       .then((data) => {
-        console.log("Received banner images:", data);
         setBannerImages(data);
       })
       .catch((error) => console.error(error));
@@ -93,49 +85,6 @@ const ManageDashboard = () => {
     setBannerImages(bannerImages.filter((image) => image._id !== id));
   };
 
-  const handleEditImage = (id, image) => {
-    setEditingImageId(id);
-    setUpdatedImage(image);
-  };
-
-  const handleSaveEditImage = (id) => {
-    // Update the image in the backend
-    fetch(`${url}/api/update-banner-image/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ image: updatedImage }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setBannerImages(
-          bannerImages.map((image) =>
-            image._id === id
-              ? {
-                  ...image,
-                  image: updatedImage,
-                }
-              : image
-          )
-        );
-        setEditingImageId(null);
-        setUpdatedImage(null);
-      })
-      .catch((error) => console.error(error));
-  };
-
-  const VisuallyHiddenInput = styled("input")({
-    clip: "rect(0 0 0 0)",
-    clipPath: "inset(50%)",
-    height: 1,
-    overflow: "hidden",
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    whiteSpace: "nowrap",
-    width: 1,
-  });
 
   return (
     <Box sx={{ margin: "14px" }}>

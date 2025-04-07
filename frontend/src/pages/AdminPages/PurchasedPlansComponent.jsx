@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Box, Typography, Paper, Button, Skeleton } from "@mui/material";
+import { Box, Typography, Paper, Skeleton } from "@mui/material";
 import { colors, fonts } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
 
@@ -110,14 +110,11 @@ const PlanDetails = ({ planId }) => {
   useEffect(() => {
     const fetchPlan = async () => {
       try {
-        console.log("planId:", planId);
         const response = await fetch(`${url}/api/plans/${planId}`);
-        console.log("response:", response);
         if (!response.ok) {
           throw new Error("Failed to fetch ");
         }
         const data = await response.json();
-        console.log("data:", data);
         setPlan(data);
       } catch (error) {
         setError(error.message);

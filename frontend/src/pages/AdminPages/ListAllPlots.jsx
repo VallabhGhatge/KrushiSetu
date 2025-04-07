@@ -2,12 +2,10 @@
 import React, { useState, useEffect } from "react";
 import {
   Box,
-  Checkbox,
   Divider,
   Fade,
   FormControl,
   Grid,
-  ListItemText,
   Pagination,
   Paper,
   Popper,
@@ -18,7 +16,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
 import Typography from "@mui/material/Typography";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
 import Chip from "@mui/material/Chip";
 import { colors, fonts, size } from "../../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
@@ -26,19 +23,11 @@ import AddPlots from "../../components/AddPlots";
 import AddIcon from "@mui/icons-material/Add";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import TuneIcon from "@mui/icons-material/Tune";
 import { CitySelect, StateSelect } from "react-country-state-city";
 import {
-  Favorite,
-  FavoriteBorder,
-  RestartAlt,
-  SwapVert,
-  Tune,
+  Tune
 } from "@mui/icons-material";
 import { url } from "../../ConstUrl/Url";
-
-const categories = ["Apple Farm", "Pomegranate Farm", "Orange Farm"];
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -55,7 +44,6 @@ const ListPlots = ({ userData }) => {
   const role = userData?.role;
   // const URI = `${url}`;
   const [wishlist, setWishlist] = useState([]);
-
   const [addPlots, setAddPlots] = useState(false);
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
@@ -67,7 +55,6 @@ const ListPlots = ({ userData }) => {
   const [stateid, setstateid] = useState(0);
   const [state, setState] = useState("");
   const [showDetails, setShowDetails] = useState(false);
-  const [search, setSearch] = useState("");
   const [tehsil, setTehsil] = useState("");
   const [page, setPage] = useState(1);
   const [pageData, setPageData] = useState(null);
@@ -86,11 +73,7 @@ const ListPlots = ({ userData }) => {
   const [subCategories, setSubCategories] = useState([]);
   const [categories, setCategories] = useState([]); // To store
   useEffect(() => {
-    // ***********************Local Server***********************
-
-    // fetch(`http://localhost:5000/api/get-categories`)
-
-    // ***********************Live Server***********************
+   
 
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
@@ -150,8 +133,6 @@ const ListPlots = ({ userData }) => {
 
   // Fetch data from the backend
   useEffect(() => {
-    // console.log("User Role: ", role);
-
     //modify when we add some fuctionality in same page for admin
     if (role == "Seller") {
       setIsSeller(true);
@@ -162,7 +143,6 @@ const ListPlots = ({ userData }) => {
     // Construct the URL dynamically
     let URI = `${url}/api/plots?category=${filterCategory.join(",")}&subCategory=${filterSubCategory}&state=${state}&tehsil=${tehsil}&page=${page}&sortby=${sortBy}`;
 
-    // console.log("Url: " + url);
     //filter data according to category
     fetch(URI)
       .then((response) => {
@@ -175,7 +155,6 @@ const ListPlots = ({ userData }) => {
       .then((data) => {
         setPlots(data.paginatedPlots);
         setPageData(data);
-        // console.log("Output of API CALL", data);
         const disabledPlotsObj = {};
         data.paginatedPlots.forEach((plot) => {
           disabledPlotsObj[plot._id] = plot.isDisabled;
@@ -213,44 +192,11 @@ const ListPlots = ({ userData }) => {
       .catch((error) => console.error(error));
   };
 
-  // ********************
-
-  // delete btn
-  // const handleDelete = (id) => {
-  //   fetch(`${URI}/api/plots/${id}`, {
-  //     method: "DELETE",
-  //   })
-  //     .then((response) => {
-  //       if (response.ok) {
-  //         return response.json();
-  //       } else {
-  //         throw new Error("Failed to delete plot.");
-  //       }
-  //     })
-  //     .then(() => {
-  //       console.log("Plot deleted successfully");
-  //       setPlots(plots.filter((plot) => plot.id !== id));
-  //     })
-  //     .catch((error) => console.error(error));
-  // };
-
   // pagination
   const handleChange = (event, value) => {
     setPage(value);
-
-    // console.log("Page changed", value);
   };
 
-  const handleChangeCat = (event) => {
-    const {
-      target: { value },
-    } = event;
-    setFilterCategory(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
-    setPage(1);
-  };
   const handleSort = (event) => {
     const {
       target: { value },

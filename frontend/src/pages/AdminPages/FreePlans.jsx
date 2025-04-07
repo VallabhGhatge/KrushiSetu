@@ -15,7 +15,6 @@ const FreePlans = () => {
         const data = await response.json();
         setDefaultValues(data);
       } catch (error) {
-        console.error(error);
       } finally {
         setLoading(false);
       }
@@ -30,7 +29,6 @@ const FreePlans = () => {
       const data = await response.json();
       setFreePlans(data);
     } catch (error) {
-      console.error(error);
     }
   };
 
@@ -47,7 +45,6 @@ const FreePlans = () => {
       const data = await response.json();
       setDefaultValues(data);
     } catch (error) {
-      console.error(error);
     }
   };
 
