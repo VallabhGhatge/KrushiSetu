@@ -197,8 +197,78 @@ const Wishlist = ({ userData, setUserData, role }) => {
 
     // console.log("Page changed", value);
   };
+
+   const UpgradePlanPopup = ({ onClose }) => {
+      const [open, setOpen] = useState(true);
+  
+      const style = {
+        position: "absolute",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        width: 400,
+        bgcolor: "background.paper",
+        border: "2px solid #000",
+        boxShadow: 24,
+        p: 4,
+      };
+  
+      return (
+        <Modal open={open} onClose={onClose}>
+          <Box sx={{ ...style, p: 4, borderRadius: 3, maxWidth: 400 }}>
+            <Card sx={{ boxShadow: 4, p: 3 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 2,
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 600,
+                    color: colors.primary_dark,
+                    fontSize: size.title,
+                  }}
+                >
+                  Upgrade Your Plan
+                </Typography>
+                <Button onClick={onClose} sx={{ minWidth: "auto", p: 0 }}>
+                  <Close sx={{ color: colors.primary_dark }} />
+                </Button>
+              </Box>
+              <Typography
+                sx={{ mb: 3, fontFamily: fonts.poppins, color: colors.text }}
+              >
+                You need to purchase a plan to view plot contact details.
+              </Typography>
+              <Box sx={{ display: "flex", justifyContent: "center", gap: 2 }}>
+                <Button
+                  variant="contained"
+                  fullWidth
+                  sx={{
+                    borderRadius: 2,
+                    backgroundImage: colors.button,
+                    fontSize: size.formLabel,
+                    padding: "8px 20px",
+                    textTransform: "none",
+                  }}
+                >
+                  Upgrade Plan
+                </Button>
+              </Box>
+            </Card>
+          </Box>
+        </Modal>
+      );
+    };
   return (
     <Box sx={{ margin: "14px" }}>
+      {isUpgradePopupOpen && (
+        <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
+      )}
       <Typography
         sx={{
           fontFamily: fonts.poppins,

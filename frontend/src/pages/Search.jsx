@@ -1538,9 +1538,9 @@ const Search = ({ userData, keyword, setUserData }) => {
                         onClick={() => handleWishlist(plot._id)}
                         sx={{
                           minWidth: 0,
-                          padding: 0.5,
+                          padding: 0.4,
                           background: "white",
-                          borderRadius: 3,
+                          borderRadius: 2,
                           opacity: "90%",
                         }}
                       >
@@ -1548,7 +1548,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           <Favorite
                             sx={{
                               color: "#C91A1A",
-                              fontSize: isMobile ? 20 : 25,
+                              fontSize: isMobile ? "1rem" : "1.2rem",
                             }}
                           />
                         ) : (
