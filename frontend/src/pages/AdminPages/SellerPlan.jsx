@@ -19,6 +19,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import CachedIcon from "@mui/icons-material/Cached";
 import { fonts, size, colors } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
+import { Add } from "@mui/icons-material";
 
 const SellerPlan = () => {
   const theme = useTheme();
@@ -61,6 +62,46 @@ const SellerPlan = () => {
     setEditingPlan({ ...plan });
   };
 
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setNewPlan({ ...newPlan, [name]: value });
+  };
+
+  const handleAdd = async () => {
+    try {
+      const response = await fetch(`${url}/api/add-seller-plans`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(newPlan),
+      });
+
+      if (response.ok) {
+        fetchPlans();
+        setNewPlan({
+          name: "",
+          originalPrice: "",
+          discountedPrice: "",
+          sponseredHrs: "",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+    setOpen(false);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setNewPlan({
+      name: "",
+      originalPrice: "",
+      discountedPrice: "",
+      sponseredHrs: "",
+    });
+  };
+
   const handleEditChange = (e) => {
     const { name, value } = e.target;
     setEditingPlan({ ...editingPlan, [name]: value });
@@ -83,10 +124,8 @@ const SellerPlan = () => {
         fetchPlans();
         setEditingPlan(null);
       }
-    } catch (error) {
-    }
+    } catch (error) {}
   };
-
 
   const handleDelete = async (id) => {
     try {
@@ -97,8 +136,7 @@ const SellerPlan = () => {
       if (response.ok) {
         fetchPlans();
       }
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   const handleClickOpen = () => {
@@ -263,6 +301,8 @@ const SellerPlan = () => {
             fontFamily: fonts.poppins,
             backgroundImage: colors.button,
             width: isMobile ? "100%" : "auto",
+            padding: "8px 20px",
+            borderRadius: 2,
           }}
         >
           Add New Plan
@@ -377,6 +417,104 @@ const SellerPlan = () => {
           </DialogActions>
         </Dialog>
       </Box>
+
+      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+        <DialogTitle
+          sx={{ fontFamily: fonts.poppins, color: colors.primary_dark }}
+        >
+          Add New Seller Plan
+        </DialogTitle>
+        <DialogContent>
+          <Paper sx={{ padding: "14px" }}>
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  size="small"
+                  label="Plan Name"
+                  name="name"
+                  value={newPlan.name}
+                  onChange={handleChange}
+                  fullWidth
+                  required
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "8px",
+                    },
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  size="small"
+                  label="Original Price"
+                  name="originalPrice"
+                  value={newPlan.originalPrice}
+                  onChange={handleChange}
+                  fullWidth
+                  required
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "8px",
+                    },
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  size="small"
+                  label="Discounted Price"
+                  name="discountedPrice"
+                  value={newPlan.discountedPrice}
+                  onChange={handleChange}
+                  fullWidth
+                  required
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "8px",
+                    },
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  size="small"
+                  label="No of Hours"
+                  name="sponseredHrs"
+                  value={newPlan.sponseredHrs}
+                  onChange={handleChange}
+                  fullWidth
+                  required
+                  sx={{
+                    "& .MuiOutlinedInput-root": {
+                      borderRadius: "8px",
+                    },
+                  }}
+                />
+              </Grid>
+            </Grid>
+          </Paper>
+        </DialogContent>
+        <DialogActions sx={{ padding: "14px" }}>
+          <Button
+            variant="contained"
+            size="small"
+            onClick={handleClose}
+            sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            size="small"
+            color="primary"
+            onClick={handleAdd}
+            startIcon={<Add />}
+            sx={{ fontFamily: fonts.poppins, backgroundImage: colors.button }}
+          >
+            Add Plan
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       <Box
         sx={{

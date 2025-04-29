@@ -39,7 +39,7 @@ const BuyersPlan = () => {
     contacts: "",
   });
 
-  const updateFormRef = useRef(null)
+  const updateFormRef = useRef(null);
   // Fetch all plans
   useEffect(() => {
     fetchPlans();
@@ -89,8 +89,7 @@ const BuyersPlan = () => {
         fetchPlans();
         setEditingPlan(null);
       }
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   const handleClose = () => {
@@ -113,8 +112,7 @@ const BuyersPlan = () => {
       if (response.ok) {
         fetchPlans();
       }
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   const handleClickOpen = () => {
@@ -148,8 +146,7 @@ const BuyersPlan = () => {
           contacts: "",
         });
       }
-    } catch (error) {
-    }
+    } catch (error) {}
     setOpen(false);
   };
 
@@ -311,6 +308,8 @@ const BuyersPlan = () => {
             fontFamily: fonts.poppins,
             backgroundImage: colors.button,
             width: isMobile ? "100%" : "auto",
+            padding: "8px 20px",
+            borderRadius: 2,
           }}
         >
           Add New Plan
@@ -457,6 +456,7 @@ const BuyersPlan = () => {
                 >
                   {plan.name}
                 </Typography>
+
                 <Box>
                   <Dialog
                     open={isOpen}
@@ -553,6 +553,7 @@ const BuyersPlan = () => {
                   </Dialog>
                 </Box>
               </Box>
+              
               <Box
                 sx={{
                   display: "flex",

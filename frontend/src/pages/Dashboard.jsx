@@ -359,7 +359,7 @@ function ToolbarActionsSearch({
               />
             </Tooltip>
 
-            {/* Dropdown Menu */}
+            {/* Dropdown Menu */} 
             <Menu
               anchorEl={anchorEl} // Anchor to the GTranslate icon
               open={Boolean(anchorEl)} // Open when anchorEl is set

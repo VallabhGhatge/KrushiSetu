@@ -301,7 +301,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                               height: isMobile ? "150px" : "200px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: isMobile ? "10px" : "14px",
+                              padding: isMobile ? "10px" : "16px",
                             }}
                           />
                         ))}
@@ -315,7 +315,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                           height: isMobile ? "150px" : "200px",
                           objectFit: "cover",
                           borderRadius: "30px",
-                          padding: isMobile ? "10px" : "14px",
+                          padding: isMobile ? "10px" : "16px",
                         }}
                       />
                     )
@@ -328,7 +328,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         height: isMobile ? "150px" : "200px",
                         objectFit: "cover",
                         borderRadius: "30px",
-                        padding: isMobile ? "10px" : "14px",
+                        padding: isMobile ? "10px" : "16px",
                       }}
                     />
                   )}
@@ -358,12 +358,12 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     sx={{
                       position: "absolute",
                       zIndex: 10,
-                      top: isMobile ? 10 : 15,
-                      right: isMobile ? 10 : 15,
+                      top: isMobile ? 15 : 20,
+                      right: isMobile ? 15 : 20,
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      padding: isMobile ? 0.5 : 1,
+                      padding:0.5
                     }}
                   >
                     <Favorite
@@ -412,7 +412,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       flexDirection: "row",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      paddingInline: isMobile ? "10px" : "14px",
+                      paddingInline: isMobile ? "16px" : "16px",
                       marginTop: isMobile ? 1 : 0,
                     }}
                   >
@@ -449,7 +449,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                     sx={{
                       marginBottom: isMobile ? 1 : 2,
                       marginTop: isMobile ? 1 : 2,
-                      paddingInline: isMobile ? "10px" : "14px",
+                      paddingInline: isMobile ? "16px" : "16px",
                     }}
                   >
                     <Typography
@@ -501,7 +501,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       flexDirection: "row",
                       alignItems: "baseline",
                       gap: 1,
-                      paddingInline: isMobile ? "10px" : "14px",
+                      paddingInline: isMobile ? "16px" : "16px",
                     }}
                   >
                     <Typography

@@ -52,8 +52,6 @@ import SignUp from "../auth/SignUp";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { useTranslation } from "react-i18next";
 
-
-
 const Android12Switch = styled(Switch)(({ theme }) => ({
   padding: 8,
   "& .MuiSwitch-track": {
@@ -282,7 +280,6 @@ const ListPlots = ({ userData, setUserData }) => {
         }
       })
       .then((data) => {
-    
         setPlots(data.paginatedPlots);
         setPageData(data);
       })
@@ -411,7 +408,6 @@ const ListPlots = ({ userData, setUserData }) => {
   // pagination
   const handleChange = (event, value) => {
     setPage(value);
-
   };
 
   // edit form function
@@ -443,8 +439,6 @@ const ListPlots = ({ userData, setUserData }) => {
     setSortBy(value);
     setPage(1);
   };
-
-  
 
   const handleUpdateSponsoredHours = (plot, sponsoredHoursRemaining) => {
     fetch(`${url}/api/update/`, {
@@ -629,7 +623,7 @@ const ListPlots = ({ userData, setUserData }) => {
       {isUpgradePopupOpen && (
         <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
       )}
-      <Box sx={{ margin: "14px" }}>
+      <Box sx={{ margin: "16px" }}>
         {userData?.email == `${admin}` && (
           <Typography
             sx={{
@@ -755,7 +749,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         borderRadius: "20px",
                         backgroundColor: "#ffffff",
                         boxShadow: "0px 10px 30px rgba(0, 0, 0, 0.15)",
-                        p: isMobile ? "10px" : "14px",
+                        p: isMobile ? "10px" : "16px",
                         width: "100%",
                       }}
                     >
@@ -1240,7 +1234,7 @@ const ListPlots = ({ userData, setUserData }) => {
               </Box>
             )}
 
-            <Grid container sx={{ justifyContent: "flex-end", margin: "14px" }}>
+            <Grid container sx={{ justifyContent: "flex-end", margin: "16px" }}>
               <Grid item>
                 <Box
                   sx={{ display: "flex", flexDirection: "row", gap: 0.5 }}
@@ -1270,7 +1264,7 @@ const ListPlots = ({ userData, setUserData }) => {
               flexWrap: "wrap",
               gap: 5,
               justifyContent: "center",
-              margin: "14px",
+              margin: "16px",
             }}
           >
             {plots.length === 0
@@ -1297,7 +1291,7 @@ const ListPlots = ({ userData, setUserData }) => {
                       height={isMobile ? 150 : 200}
                       sx={{
                         borderRadius: "30px",
-                        margin: isMobile ? "10px" : "14px",
+                        margin: isMobile ? "10px" : "16px",
                       }}
                     />
 
@@ -1361,7 +1355,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 opacity: "50%",
                                 color: colors.primary_dark,
                                 padding: 5,
-                                marginInline: isMobile ? 5 : 20,
+                                marginInline: isMobile ? 20 : 20,
                               },
                             }}
                           >
@@ -1375,7 +1369,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                   height: isMobile ? "150px" : "200px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
-                                  padding: isMobile ? "10px" : "14px",
+                                  padding: isMobile ? "10px" : "16px",
                                 }}
                               />
                             ))}
@@ -1389,7 +1383,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               height: isMobile ? "150px" : "200px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: isMobile ? "10px" : "14px",
+                              padding: isMobile ? "10px" : "16px",
                             }}
                           />
                         )
@@ -1402,7 +1396,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             height: isMobile ? "150px" : "200px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: isMobile ? "10px" : "14px",
+                            padding: isMobile ? "10px" : "16px",
                           }}
                         />
                       )}
@@ -1412,8 +1406,8 @@ const ListPlots = ({ userData, setUserData }) => {
                           sx={{
                             position: "absolute",
                             zIndex: 10,
-                            top: isMobile ? 10 : 15,
-                            right: isMobile ? 10 : 15,
+                            top: isMobile ? 15 : 20,
+                            right: isMobile ? 15 : 20,
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
@@ -1428,7 +1422,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               borderRadius: 2,
                               opacity: "90%",
                               cursor: "pointer",
-                              fontSize: isMobile ? "1rem" : "1.2rem",
+                              fontSize: isMobile ? "1.5rem" : "1.5rem",
                             }}
                             onClick={() => handleEditPlot(plot)}
                           />
@@ -1488,12 +1482,12 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           position: "absolute",
                           zIndex: 10,
-                          top: isMobile ? 10 : 15,
+                          top: isMobile ? 15 : 20,
                           right: isMobile
                             ? userData?.role === "Seller"
                               ? 40
-                              : 10
-                            : 15,
+                              : 15
+                            : 20,
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "center",
@@ -1543,7 +1537,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           flexDirection: "row",
                           alignItems: "center",
                           justifyContent: "space-between",
-                          paddingInline: isMobile ? "10px" : "14px",
+                          paddingInline: isMobile ? "16px" : "16px",
                           marginTop: isMobile ? 1 : 0,
                         }}
                       >
@@ -1603,7 +1597,7 @@ const ListPlots = ({ userData, setUserData }) => {
                         sx={{
                           marginBottom: isMobile ? 1 : 2,
                           marginTop: isMobile ? 1 : 2,
-                          paddingInline: isMobile ? "10px" : "14px",
+                          paddingInline: isMobile ? "16px" : "16px",
                         }}
                       >
                         <Typography
@@ -1657,7 +1651,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           flexDirection: "row",
                           alignItems: "baseline",
                           gap: 1,
-                          paddingInline: isMobile ? "10px" : "14px",
+                          paddingInline: isMobile ? "16px" : "16px",
                         }}
                       >
                         <Typography
@@ -1788,14 +1782,39 @@ const ListPlots = ({ userData, setUserData }) => {
                                       borderRadius: 2,
                                     }}
                                   >
-                                    Sponsored Hours:{" "}
-                                    <strong>
-                                      {plot.sponsoredHoursRemaining > 0
-                                        ? plotTimers[plot._id] ||
-                                          plot.sponsoredHoursRemaining
-                                        : 0}{" "}
-                                      Hrs
-                                    </strong>
+                                    {plot.sponsoredHoursRemaining > 0 ? (
+                                      <>
+                                        Sponsored Hours:{plotTimers[plot._id]}{" "}
+                                        <strong>{plot.sponsoredHoursRemaining} Hrs</strong>
+                                      </>
+                                    ) : (
+                                      <>
+                                        {plot.sponsoredHoursStartAt ? (
+                                          <>
+                                            {plot.sponsoredHoursRemaining ===
+                                              0 && (
+                                              <>
+                                                Sponsor is scheduled at :{" "}
+                                                <strong>
+                                                     {new Date(
+                                                  plot?.sponsoredHoursStartAt
+                                                ).toLocaleString("en-US", {
+                                                  year: "numeric",
+                                                  month: "long",
+                                                  day: "numeric",
+                                                  hour: "2-digit",
+                                                  minute: "2-digit",
+                                                })}
+                                                </strong>
+                                             
+                                              </>
+                                            )}
+                                          </>
+                                        ) : (
+                                          <strong>Sponsor your Plot</strong>
+                                        )}
+                                      </>
+                                    )}{" "}
                                   </Typography>
                                 </Box>
 
@@ -1833,7 +1852,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                       whiteSpace: "nowrap",
                                       fontSize: isMobile
                                         ? size.formLabelMobile
-                                        : size.formLabel,
+                                        : size.text,
                                     }}
                                   >
                                     {plot.contactNumber}
