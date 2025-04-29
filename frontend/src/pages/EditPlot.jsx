@@ -100,9 +100,9 @@ const EditPlot = ({ plot, onClose }) => {
 
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          // headers: {
+          //   "Content-Type": "application/json",
+          // },
           body: formData,
         }
       );

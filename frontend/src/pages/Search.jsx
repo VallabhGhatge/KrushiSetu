@@ -1233,8 +1233,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                     sx={{
                       position: "absolute",
                       zIndex: 10,
-                      top: isMobile ? 10 : 15,
-                      right: isMobile ? 10 : 15,
+                      top: isMobile ? 15 : 20,
+                      right: isMobile ? 15 : 20,
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",

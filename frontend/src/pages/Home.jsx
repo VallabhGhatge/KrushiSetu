@@ -1,4 +1,4 @@
-import React, { useEffect,  useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Avatar,
   Box,
@@ -125,6 +125,7 @@ const Home = ({
       setIsSeller(true);
       setIsBuyer(false);
       setShowManageBtn(true);
+      setShowMoreBtn(false);
     } else {
       setIsBuyer(true);
       setIsSeller(true);
@@ -1952,7 +1953,6 @@ const Home = ({
               gap: isMobile ? 3 : 6, // Smaller gap on mobile
               textAlign: "center",
               padding: isMobile ? 1 : 0,
-          
             }}
           >
             <Typography
@@ -2024,17 +2024,23 @@ const Home = ({
                 cursor: "pointer",
               }}
             />
-            <img
-              className="img1"
-              src="instagram.jpg"
-              alt="logo"
-              style={{
-                width: 35,
-                height: 35,
-                borderRadius: 14,
-                cursor: "pointer",
-              }}
-            />
+            <a
+              href="https://www.instagram.com/krushi.setu/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                className="img1"
+                src="instagram.jpg"
+                alt="Instagram logo"
+                style={{
+                  width: 35,
+                  height: 35,
+                  borderRadius: 14,
+                  cursor: "pointer",
+                }}
+              />
+            </a>
             <img
               className="img1"
               src="linkedin.jpg"

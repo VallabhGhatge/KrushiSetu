@@ -149,8 +149,8 @@ const ViewedPlots = ({ userData }) => {
                   sx={{
                     position: "absolute",
                     zIndex: 10,
-                    top: isMobile ? 60 : 80, // Adjusted for smaller image
-                    left: isMobile ? -20 : -25, // Adjusted for mobile
+                    top: 70, // Adjusted for smaller image
+                    left:-20, // Adjusted for mobile
                     background: "#B40E0E",
                     fontFamily: fonts.poppins,
                     color: "white",

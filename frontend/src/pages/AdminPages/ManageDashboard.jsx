@@ -221,19 +221,6 @@ const ManageDashboard = () => {
               >
                 {image.name}
               </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: size.formLabel,
-                  color: colors.textSecondary,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1,
-                }}
-              >
-                <CalendarToday fontSize="small" />
-                {new Date(image.createdAt).toLocaleDateString()}
-              </Typography>
             </Box>
           </Paper>
         ))}

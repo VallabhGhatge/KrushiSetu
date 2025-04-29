@@ -69,8 +69,9 @@ const FreePlans = () => {
       <Paper sx={{ padding: "20px", borderRadius: "8px", boxShadow: 3 }}>
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6}>
+            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>Add No.of Contacts</Typography>
             <TextField
-              label="No of Contacts"
+              // label="No of Contacts"
               value={defaultValues.noOfContacts}
               onChange={(e) =>
                 setDefaultValues({
@@ -90,8 +91,9 @@ const FreePlans = () => {
           </Grid>
 
           <Grid item xs={12} sm={6}>
+            <Typography sx={{fontFamily:fonts.poppins, fontWeight:600}}>Add No.of Hours</Typography>
             <TextField
-              label="Sponsored Hours"
+              // label="Sponsored Hours"
               value={defaultValues.sponsoredHours}
               onChange={(e) =>
                 setDefaultValues({
