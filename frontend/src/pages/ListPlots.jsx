@@ -1785,7 +1785,9 @@ const ListPlots = ({ userData, setUserData }) => {
                                     {plot.sponsoredHoursRemaining > 0 ? (
                                       <>
                                         Sponsored Hours:{plotTimers[plot._id]}{" "}
-                                        <strong>{plot.sponsoredHoursRemaining} Hrs</strong>
+                                        <strong>
+                                          {plot.sponsoredHoursRemaining} Hrs
+                                        </strong>
                                       </>
                                     ) : (
                                       <>
@@ -1796,17 +1798,16 @@ const ListPlots = ({ userData, setUserData }) => {
                                               <>
                                                 Sponsor is scheduled at :{" "}
                                                 <strong>
-                                                     {new Date(
-                                                  plot?.sponsoredHoursStartAt
-                                                ).toLocaleString("en-US", {
-                                                  year: "numeric",
-                                                  month: "long",
-                                                  day: "numeric",
-                                                  hour: "2-digit",
-                                                  minute: "2-digit",
-                                                })}
+                                                  {new Date(
+                                                    plot?.sponsoredHoursStartAt
+                                                  ).toLocaleString("en-US", {
+                                                    year: "numeric",
+                                                    month: "long",
+                                                    day: "numeric",
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                  })}
                                                 </strong>
-                                             
                                               </>
                                             )}
                                           </>

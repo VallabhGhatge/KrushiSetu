@@ -191,7 +191,6 @@ const Search = ({ userData, keyword, setUserData }) => {
   }, [userData]);
 
   useEffect(() => {
-
     if (role == "Seller") {
       setIsSeller(true);
     } else if (role == "Buyer") {
@@ -224,7 +223,6 @@ const Search = ({ userData, keyword, setUserData }) => {
     setSortBy(value);
     setPage(1);
   };
-
 
   useEffect(() => {
     fetchViewedPlots();

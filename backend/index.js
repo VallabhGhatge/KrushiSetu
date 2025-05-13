@@ -2192,5 +2192,31 @@ app.get("/api/users/:id/theme", async (req, res) => {
     res.status(500).json({ message: "Error fetching user theme", error });
   }
 });
+
+//create a basic login form with username and password
+app.post("/api/login-user", async (req, res) => {
+  const { username, password } = req.body;
+
+  try {
+    const user = await User.find({ username });
+
+    // const passkeys = "12345678";
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    // if (user.password !== passkeys) {
+    //   return res.status(401).json({ message: "Invalid password" });
+    // }
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching user", error });
+  }
+});
+
 const PORT = 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

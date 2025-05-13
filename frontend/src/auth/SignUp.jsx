@@ -5,23 +5,71 @@ import {
   Typography,
   CircularProgress,
   Paper,
+  TextField,
 } from "@mui/material";
-import {  Google } from "@mui/icons-material";
+import { Google } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
 import { signInWithPopup } from "@firebase/auth";
 import { auth, googleProvider } from "./firebase-config/firebase";
 import { url } from "../ConstUrl/Url";
 import { colors, fonts, size } from "../ColorFont/color";
 import { useTranslation } from "react-i18next";
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+} from "@firebase/auth";
 
 const SignUp = () => {
-    const { t } = useTranslation();
-  
+  const { t } = useTranslation();
+
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [selectedRole, setSelectedRole] = useState("");
   const [showRoleSelection, setShowRoleSelection] = useState(false);
   const [showGoogleLogin, setShowGoogleLogin] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false); // State to toggle between Login and Sign Up
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState(""); // For Sign Up
+
+  const handleLogIn = async (e) => {
+    e.preventDefault();
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const user = userCredential.user;
+      navigate("/home", {
+        state: { username: user.displayName || email },
+      });
+    } catch (error) {
+      alert(`Login failed: ${error.message}`);
+    }
+  };
+
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    if (password !== confirmPassword) {
+      alert("Passwords do not match!");
+      return;
+    }
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const user = userCredential.user;
+      navigate("/home", {
+        state: { username: user.displayName || email },
+      });
+      alert("Sign up successful!");
+    } catch (error) {
+      alert(`Sign up failed: ${error.message}`);
+    }
+  };
 
   const signInWithGoogle = async () => {
     setLoadingGoogle(true);
@@ -263,6 +311,69 @@ const SignUp = () => {
           </Box>
         </>
       )}
+      <div>or</div>
+      <div>
+        <Typography
+          sx={{
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            fontSize: size.label,
+            textAlign: "center",
+            mt: 3,
+            mb: 1,
+          }}
+        >
+          {isSignUp ? "signUpWithEmail" : "log In With Email"}
+        </Typography>
+        <TextField
+          label="Email"
+          type="email"
+          variant="outlined"
+          placeholder="enterYourEmail"
+          fullWidth
+          required
+          margin="normal"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <TextField
+          label="Password"
+          type="password"
+          variant="outlined"
+          placeholder="enterYourPassword"
+          fullWidth
+          required
+          margin="normal"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {isSignUp && (
+          <TextField
+            label="confirmYourPassword"
+            type="password"
+            variant="outlined"
+            placeholder="confirmYourPassword"
+            fullWidth
+            required
+            margin="normal"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+        )}
+        <Button
+          type="submit"
+          variant="contained"
+          color="primary"
+          fullWidth
+          onClick={isSignUp ? handleSignUp : handleLogIn}
+          sx={{ mt: 2, backgroundImage: colors.button }}
+        >
+          {isSignUp ? "signUp" : "logIn"}
+        </Button>
+        {/* <Button onClick={() => setIsSignUp(!isSignUp)} sx={{ mt: 1 }}>
+          {isSignUp ? "already Account" : "create account"}
+        </Button> */}
+      </div>
     </Box>
   );
 };
