@@ -13,7 +13,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
-import {  createTheme } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 import {
   Avatar,
   Badge,
@@ -87,8 +87,6 @@ import FAQs from "./FAQs";
 import { fontThemes } from "../ColorFont/fontTheme";
 import { themes } from "../ColorFont/themes";
 
-
-
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
 
@@ -104,7 +102,6 @@ function useDemoRouter(initialPath) {
 }
 
 function ToolbarActionsSearch({
-  
   onSearchInputClick,
   keyword,
   setKeyword,
@@ -205,8 +202,7 @@ function ToolbarActionsSearch({
 
         const data = await response.json();
         setTotalPlots(data?.wishlistCount);
-      } catch (error) {
-      }
+      } catch (error) {}
     }
   };
 
@@ -234,8 +230,7 @@ function ToolbarActionsSearch({
       window.location.reload();
 
       navigate("/home");
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   if (!userDetails) {
@@ -359,7 +354,7 @@ function ToolbarActionsSearch({
               />
             </Tooltip>
 
-            {/* Dropdown Menu */} 
+            {/* Dropdown Menu */}
             <Menu
               anchorEl={anchorEl} // Anchor to the GTranslate icon
               open={Boolean(anchorEl)} // Open when anchorEl is set
@@ -573,7 +568,6 @@ function ToolbarActionsSearch({
     >
       <Tooltip title="Search" enterDelay={1000}>
         <div>
-         
           <TextField
             // label={t("search")}
             variant="outlined"
@@ -799,7 +793,6 @@ function ToolbarActionsSearch({
 
         {userDetails.email !== adminEmail && (
           <>
-
             {showFavBtn && (
               <>
                 <Divider orientation="vertical" flexItem />
@@ -1693,53 +1686,52 @@ const Dashboard = (props) => {
   };
 
   return (
-
-      <StyledDashboard>
-        <AppProvider
-          navigation={NAVIGATION}
-          router={router}
-          theme={demoTheme}
-          branding={{
-            logo: (
-              <img
-                src="KrushiSetu.png"
-                alt="logo"
-                fontSize="100px"
-                style={{
-                  objectFit: "contain",
-                }}
+    <StyledDashboard>
+      <AppProvider
+        navigation={NAVIGATION}
+        router={router}
+        theme={demoTheme}
+        branding={{
+          logo: (
+            <img
+              src="KrushiSetu.png"
+              alt="logo"
+              fontSize="100px"
+              style={{
+                objectFit: "contain",
+              }}
+            />
+          ),
+          title: <Typography></Typography>,
+        }}
+      >
+        <DashboardLayout
+          slots={{
+            toolbarActions: () => (
+              <ToolbarActionsSearch
+                onSearchInputClick={handleSearchInputClick}
+                onSearchInputClickHome={handleSearchInputClickHome}
+                keyword={keyword}
+                setKeyword={setKeyword}
+                isAutoFocusSearchOn={isAutoFocusSearchOn}
+                onUpgradePlansClick={handleUpgradePlans}
+                onWishlistClick={handleWishlistPage}
+                userProfilePage={handleUserProfilePage}
+                userSupporPage={handleUserSupporPage}
+                inputRef={searchInputRef}
+                onContactClick={handleContactClick}
+                onHoursClick={handleHoursClick}
+                onFindNowClick={handleListPlotPage}
               />
             ),
-            title: <Typography></Typography>,
+
+            sidebarFooter: SidebarFooter,
           }}
         >
-          <DashboardLayout
-            slots={{
-              toolbarActions: () => (
-                <ToolbarActionsSearch
-                  onSearchInputClick={handleSearchInputClick}
-                  onSearchInputClickHome={handleSearchInputClickHome}
-                  keyword={keyword}
-                  setKeyword={setKeyword}
-                  isAutoFocusSearchOn={isAutoFocusSearchOn}
-                  onUpgradePlansClick={handleUpgradePlans}
-                  onWishlistClick={handleWishlistPage}
-                  userProfilePage={handleUserProfilePage}
-                  userSupporPage={handleUserSupporPage}
-                  inputRef={searchInputRef}
-                  onContactClick={handleContactClick}
-                  onHoursClick={handleHoursClick}
-                  onFindNowClick={handleListPlotPage}
-                />
-              ),
-
-              sidebarFooter: SidebarFooter,
-            }}
-          >
-            {renderPageContent()}
-          </DashboardLayout>
-        </AppProvider>
-      </StyledDashboard>
+          {renderPageContent()}
+        </DashboardLayout>
+      </AppProvider>
+    </StyledDashboard>
   );
 };
 

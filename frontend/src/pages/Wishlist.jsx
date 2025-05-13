@@ -363,7 +363,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      padding:0.5
+                      padding: 0.5,
                     }}
                   >
                     <Favorite
