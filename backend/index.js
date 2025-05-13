@@ -705,11 +705,123 @@ app.get("/api/display-plots-home", async (req, res) => {
 
 // api for display only plots with sponsoredHoursRemaining
 app.get("/api/sponsored-plots", async (req, res) => {
+  const {
+    category,
+    state,
+    tehsil,
+    page,
+    sortby,
+    search,
+    user,
+    disabled,
+    subCategory,
+    status,
+    sponsoredHoursRemaining,
+  } = req.query;
+  const limit = 6;
+  const intPage = parseInt(page);
+  const startIndex = (intPage - 1) * limit;
+  const endIndex = intPage * limit;
   try {
+    const query = {};
+
+    let sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+
+    if (status) {
+      if (status === "sold") {
+        query.isAvailable = false;
+      } else if (status === "unsold") {
+        query.isAvailable = true;
+      }
+    }
+
+    // sorting using updatedAt updated one is first
+    // let sorting = { updatedAt: -1 };
+    if (user) {
+      query.user = user;
+    }
+    if (disabled === "false") {
+      query.isDisabled = false;
+    } else if (disabled === "true") {
+      query.isDisabled = true;
+    }
+    if (category) {
+      const categories = category.split(",");
+      if (categories.length > 0) {
+        query.category = { $in: categories };
+      }
+    }
+    if (subCategory) {
+      query.subCategory = subCategory;
+    }
+
+    if (state) query.state = state;
+    if (tehsil) query.taluka = tehsil;
+    if (user) query.user = user;
+
+    // Apply custom sorting if `sortby` is provided
+    if (sortby) {
+      if (sortby === "area") {
+        sorting = { sponsoredHoursRemaining: -1, areaInSquareMeters: 1 };
+      } else if (sortby === "-area") {
+        sorting = { sponsoredHoursRemaining: -1, areaInSquareMeters: -1 };
+      } else {
+        sorting = { sponsoredHoursRemaining: -1, [sortby]: 1 };
+        if (sortby.startsWith("-")) {
+          sorting = { sponsoredHoursRemaining: -1, [sortby.slice(1)]: -1 };
+        }
+      }
+    }
+
+    // Sort plots by sponsored hours
+    if (sortby === "sponsoredHoursRemaining") {
+      query.sponsoredHoursRemaining = { $gt: 0 };
+      sorting = { sponsoredHoursRemaining: -1, createdAt: -1 };
+    }
+
+    if (search) {
+      const keyword = search;
+      query.$or = [
+        { state: { $regex: keyword, $options: "i" } },
+        { taluka: { $regex: keyword, $options: "i" } },
+        { village: { $regex: keyword, $options: "i" } },
+        { category: { $regex: keyword, $options: "i" } },
+        { subCategory: { $regex: keyword, $options: "i" } },
+      ];
+    }
+
+    console.log("Query: ", query);
+
     const sponsoredPlots = await Plot.find({
       sponsoredHoursRemaining: { $gt: 0 },
-    });
-    res.status(200).json(sponsoredPlots);
+    })
+      .sort(sorting)
+      .skip(startIndex) // Pagination: Skip to the starting index
+      .limit(limit); // Pagination: Limit the number of results
+
+    const result = {
+      totalPlot,
+      plotsPerPage: limit,
+      pageCount: Math.ceil(totalPlot / limit),
+      paginatedPlots: plots,
+    };
+
+    // Add next page information if applicable
+    if (endIndex < totalPlot) {
+      result.next = {
+        page: intPage + 1,
+      };
+    }
+
+    // Add previous page information if applicable
+    if (startIndex > 0) {
+      result.prev = {
+        page: intPage - 1,
+        limit,
+      };
+    }
+
+    res.status(200).json(sponsoredPlots, result);
   } catch (error) {
     res.status(500).json({ message: "Error fetching sponsored plots" });
   }
