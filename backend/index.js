@@ -799,11 +799,13 @@ app.get("/api/sponsored-plots", async (req, res) => {
       .skip(startIndex) // Pagination: Skip to the starting index
       .limit(limit); // Pagination: Limit the number of results
 
+    const totalPlot = await Plot.countDocuments(query); // Get total count of matching documents
+
     const result = {
       totalPlot,
       plotsPerPage: limit,
       pageCount: Math.ceil(totalPlot / limit),
-      paginatedPlots: plots,
+      paginatedPlots: sponsoredPlots,
     };
 
     // Add next page information if applicable
@@ -821,9 +823,10 @@ app.get("/api/sponsored-plots", async (req, res) => {
       };
     }
 
-    res.status(200).json(sponsoredPlots, result);
+    res.status(200).json(result);
   } catch (error) {
     res.status(500).json({ message: "Error fetching sponsored plots" });
+    console.log("error fetching spnsored plots", error);
   }
 });
 
@@ -1809,14 +1812,11 @@ async function reduceSponsoredHours(plotId) {
     const now = new Date();
 
     // Check if the current date is equal to the expiry date
-    if (
-      now.toISOString().split("T")[0] ===
-      plot.sponsoredHoursExpiresAt.toISOString().split("T")[0]
-    ) {
+    if (now >= plot.sponsoredHoursExpiresAt) {
       plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
       await plot.save();
       console.log(
-        `Sponsored hours for plot ${plotId} have expired. Remaining hours set to 0.`
+        `Sponsored hours for plot ${plotId} have expired (or are expiring now). Remaining hours set to 0.`
       );
       return;
     }
