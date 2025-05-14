@@ -799,8 +799,9 @@ app.get("/api/sponsored-plots", async (req, res) => {
       .skip(startIndex) // Pagination: Skip to the starting index
       .limit(limit); // Pagination: Limit the number of results
 
-    const totalPlot = await Plot.countDocuments(query); // Get total count of matching documents
-
+    const totalPlot = await Plot.countDocuments({
+      sponsoredHoursRemaining: { $gt: 0 },
+    });
     const result = {
       totalPlot,
       plotsPerPage: limit,
