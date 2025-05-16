@@ -49,11 +49,7 @@ const TermsAndConditions = () => {
       title: t("t&cPoint6"),
       content: t("t&cDesc6"),
     },
-    {
-      icon: <UpdateIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
-      title: t("t&cPoint7"),
-      content: t("t&cDesc7"),
-    },
+   
   ];
 
   return (

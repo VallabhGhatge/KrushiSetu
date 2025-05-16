@@ -17,14 +17,23 @@ import {
   Skeleton,
   useTheme,
   useMediaQuery,
+  Fab,
 } from "@mui/material";
 import {
+  Add,
   Call,
   Close,
+  Email,
+  Facebook,
   GetApp,
+  Instagram,
   KeyboardArrowRight,
+  LinkedIn,
+  LocationOn,
+  Phone,
   Star,
   SubdirectoryArrowRight,
+  Twitter,
   VisibilityOff,
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
@@ -92,6 +101,9 @@ const Home = ({
   termsConditionPage,
   privacyPolicyPage,
   faqsPage,
+  refundPolicyPage,
+  shippingPolicyPage,
+  cancellationPolicyPage,
 }) => {
   // const searchInputRef = useRef(null);
   const theme = useTheme();
@@ -1309,6 +1321,38 @@ const Home = ({
                 </Box>
               )}
 
+               {showMoreBtn && (<Fab
+                  color="primary"
+                  aria-label="add"
+                  onClick={handleFindNowClick}
+
+                  sx={{
+                    position: "fixed",
+                    bottom: 32,
+                    right: 32,
+                    zIndex: 2000,
+                    boxShadow: 6,
+                  }}
+                >
+                  <Add />
+                </Fab>)}
+
+                {showManageBtn && (<Fab
+                  color="primary"
+                  aria-label="add"
+                  onClick={handleFindNowClick}
+
+                  sx={{
+                    position: "fixed",
+                    bottom: 32,
+                    right: 32,
+                    zIndex: 2000,
+                    boxShadow: 6,
+                  }}
+                >
+                  <Add />
+                </Fab>)}
+
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
                 open={openLogin}
@@ -1942,146 +1986,197 @@ const Home = ({
             )}
           </Box>
 
-          {/* aboutus t&c p&p faqs section */}
+          {/* Footer with background */}
           <Box
             sx={{
-              display: "flex",
-              flexDirection: "row", // Always horizontal (changed from conditional column)
-              flexWrap: "wrap", // Allows items to wrap if needed
-              alignItems: "center",
-              justifyContent: "center", // Centers items horizontally
-              gap: isMobile ? 3 : 6, // Smaller gap on mobile
-              textAlign: "center",
-              padding: isMobile ? 1 : 0,
+              background: colors.background2, // Cool gradient background
+              padding: { xs: 3, md: 5 },
+              marginTop: 5,
+              boxShadow: "0 -4px 20px rgba(0,0,0,0.1)",
             }}
           >
-            <Typography
+            {/* Footer content container */}
+            <Box
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.text,
-                cursor: "pointer",
+                maxWidth: 1200,
+                margin: " auto",
+                display: "flex",
+                flexDirection: { xs: "column", md: "row" },
+                gap: 15,
               }}
-              onClick={aboutUsPage}
             >
-              {t("aboutUs")}
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.text,
-                cursor: "pointer",
-              }}
-              onClick={termsConditionPage}
-            >
-              {t("termsConditions")}
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.text,
-                cursor: "pointer",
-              }}
-              onClick={privacyPolicyPage}
-            >
-              {t("privacyPolicy")}
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.label,
-                color: colors.text,
-                cursor: "pointer",
-              }}
-              onClick={faqsPage}
-            >
-              {t("faqs")}
-            </Typography>
-          </Box>
-          <Divider sx={{ margin: 5, color: colors.dark }} />
-
-          {/* footer section */}
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 2,
-              marginBottom: 3,
-            }}
-          >
-            <img
-              className="img1"
-              src="facebook.jpg"
-              alt="logo"
-              style={{
-                width: 35,
-                height: 35,
-                borderRadius: 14,
-                cursor: "pointer",
-              }}
-            />
-            <a
-              href="https://www.instagram.com/krushi.setu/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="img1"
-                src="instagram.jpg"
-                alt="Instagram logo"
-                style={{
-                  width: 35,
-                  height: 35,
-                  borderRadius: 14,
-                  cursor: "pointer",
+              {/* Logo and company info */}
+              <Box
+                sx={{
+                  flex: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 2,
                 }}
-              />
-            </a>
-            <img
-              className="img1"
-              src="linkedin.jpg"
-              alt="logo"
-              style={{
-                width: 35,
-                height: 35,
-                borderRadius: 14,
-                cursor: "pointer",
-              }}
-            />
-            <img
-              className="img1"
-              src="twitter.jpg"
-              alt="logo"
-              style={{
-                width: 35,
-                height: 35,
-                borderRadius: 14,
-                cursor: "pointer",
-              }}
-            />
-          </Box>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              marginBottom: 4,
-            }}
-          >
-            <Typography
+              >
+                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                  <img
+                    src="KrushiSetu.png" // Replace with your logo path
+                    alt="Company Logo"
+                    style={{
+                      width: 150,
+                      borderRadius: "50%",
+                      objectFit: "contain",
+                    }}
+                  />
+                </Box>
+                <Typography sx={{ opacity: 0.8, fontSize: 14 }}>
+                  {t("home-title") ||
+                    "Making agriculture smarter and more efficient"}
+                </Typography>
+
+                <Box sx={{ display: "flex", gap: 2, mt: 1 }}>
+                  {[
+                    {
+                      name: "facebook",
+                      icon: (
+                        <Facebook sx={{ fontSize: 40, color: colors.dark }} />
+                      ),
+                      url: "#",
+                    },
+                    {
+                      name: "instagram",
+                      icon: (
+                        <Instagram sx={{ fontSize: 40, color: colors.dark }} />
+                      ),
+                      url: "https://www.instagram.com/krushi.setu/",
+                    },
+                    {
+                      name: "linkedin",
+                      icon: (
+                        <LinkedIn sx={{ fontSize: 40, color: colors.dark }} />
+                      ),
+                      url: "#",
+                    },
+                    {
+                      name: "twitter",
+                      icon: (
+                        <Twitter sx={{ fontSize: 40, color: colors.dark }} />
+                      ),
+                      url: "#",
+                    },
+                  ].map((platform) => (
+                    <a
+                      key={platform.name}
+                      href={platform.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Box
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: "50%",
+                          backgroundColor: "rgba(255,255,255,0.1)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          transition: "all 0.3s ease",
+                          ":hover": {
+                            backgroundColor: "rgba(255,255,255,0.2)",
+                            transform: "scale(1.1)",
+                          },
+                        }}
+                      >
+                        {platform.icon}
+                      </Box>
+                    </a>
+                  ))}
+                </Box>
+              </Box>
+
+              {/* Quick links */}
+              <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+                <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+                  Quick Links
+                </Typography>
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                      xs: "1fr 1fr",
+                      sm: "repeat(2, 1fr)",
+                    },
+                    gap: 1.5,
+                  }}
+                >
+                  {[
+                    { label: t("aboutUs"), action: aboutUsPage },
+                    { label: t("termsConditions"), action: termsConditionPage },
+                    { label: t("privacyPolicy"), action: privacyPolicyPage },
+                    { label: t("faqs"), action: faqsPage },
+                    { label: t("rfTitle"), action: refundPolicyPage },
+                    { label: t("spTitle"), action: shippingPolicyPage },
+                  ].map((item, index) => (
+                    <Typography
+                      key={index}
+                      onClick={item.action}
+                      sx={{
+                        cursor: "pointer",
+                        fontSize: 14,
+                        opacity: 0.8,
+                        ":hover": {
+                          opacity: 1,
+                          textDecoration: "underline",
+                          color: colors.primary_dark,
+                        },
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      {item.label}
+                    </Typography>
+                  ))}
+                </Box>
+              </Box>
+
+              {/* Contact info */}
+              <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+                <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+                  Contact Us
+                </Typography>
+                <Box
+                  sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                    <LocationOn sx={{ fontSize: 20, opacity: 0.8 }} />
+                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                      123 Farm Street, Agricultural City
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                    <Email sx={{ fontSize: 20, opacity: 0.8 }} />
+                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                      contact@krushisetu.com
+                    </Typography>
+                  </Box>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                    <Phone sx={{ fontSize: 20, opacity: 0.8 }} />
+                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                      +91 9876543210
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+
+            {/* Copyright section */}
+            <Box
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                color: colors.dark,
+                borderTop: "1px solid rgba(255,255,255,0.1)",
+                marginTop: 4,
+                paddingTop: 3,
+                textAlign: "center",
               }}
             >
-              {t("footer")}
-            </Typography>
+              <Typography sx={{ fontSize: 12, opacity: 0.7 }}>
+                © {new Date().getFullYear()} Krushi Setu. All rights reserved.
+              </Typography>
+            </Box>
           </Box>
         </>
       </Box>

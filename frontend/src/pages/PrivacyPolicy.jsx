@@ -1,5 +1,11 @@
 import React from "react";
-import { Box, Typography, Divider, useTheme, useMediaQuery } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Divider,
+  useTheme,
+  useMediaQuery,
+} from "@mui/material";
 import LockIcon from "@mui/icons-material/Lock";
 import InfoIcon from "@mui/icons-material/Info";
 import SecurityIcon from "@mui/icons-material/Security";
@@ -10,33 +16,62 @@ import { t } from "i18next";
 
 const PrivacyPolicy = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const sections = [
     {
-      icon: <InfoIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      icon: (
+        <InfoIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
       title: t("ppPoint1"),
       content: t("ppDesc1"),
     },
     {
-      icon: <PersonIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      icon: (
+        <PersonIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
       title: t("ppPoint2"),
       content: t("ppDesc2"),
     },
     {
-      icon: <SecurityIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      icon: (
+        <SecurityIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
       title: t("ppPoint3"),
       content: t("ppDesc3"),
     },
     {
-      icon: <LockIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      icon: (
+        <LockIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
       title: t("ppPoint4"),
       content: t("ppDesc4"),
     },
     {
-      icon: <UpdateIcon sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }} />,
+      icon: (
+        <UpdateIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
       title: t("ppPoint5"),
       content: t("ppDesc5"),
+    },
+    {
+      icon: (
+        <UpdateIcon
+          sx={{ fontSize: isMobile ? 24 : 30, color: colors.primary_dark }}
+        />
+      ),
+      title: t("ppPoint6"),
+      content: t("ppDesc6"),
     },
   ];
 
@@ -99,7 +134,9 @@ const PrivacyPolicy = () => {
               borderRadius: isMobile ? 2 : 3,
               mb: isMobile ? 2 : 3,
               backgroundColor: "#fff",
-              borderLeft: isMobile ? `4px solid ${colors.primary_dark}` : `6px solid ${colors.primary_dark}`,
+              borderLeft: isMobile
+                ? `4px solid ${colors.primary_dark}`
+                : `6px solid ${colors.primary_dark}`,
               boxShadow: "0px 1px 4px rgba(0,0,0,0.1)",
               transition: isMobile ? "none" : "transform 0.2s ease-in-out",
               "&:hover": {
@@ -108,16 +145,20 @@ const PrivacyPolicy = () => {
               },
             }}
           >
-            <Box sx={{ 
-              display: "flex", 
-              alignItems: "flex-start", 
-              mb: isMobile ? 0.5 : 1 
-            }}>
-              <Box sx={{ 
-                mr: isMobile ? 1 : 2,
-                mt: isMobile ? 0.5 : 0,
-                color: colors.primary_dark 
-              }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                mb: isMobile ? 0.5 : 1,
+              }}
+            >
+              <Box
+                sx={{
+                  mr: isMobile ? 1 : 2,
+                  mt: isMobile ? 0.5 : 0,
+                  color: colors.primary_dark,
+                }}
+              >
                 {section.icon}
               </Box>
               <Typography
@@ -145,6 +186,22 @@ const PrivacyPolicy = () => {
             </Typography>
           </Box>
         ))}
+
+        <Box>
+        <Typography sx={{fontFamily:fonts.poppins, textAlign:"center", marginTop:isMobile?2:3, fontSize:isMobile?"12px":"14px", color:colors.text}}>
+            {t("footerPP")}
+              <a
+                href="mailto:krushisetuexporter@gmail.com"
+                style={{
+                  marginLeft: "5px",
+                  color: "blue",
+                  textDecoration: "underline",
+                }}
+              >
+                krushisetuexporter@gmail.com
+              </a>
+            </Typography>
+        </Box>
 
         {/* Footer Section */}
         <Divider sx={{ marginY: isMobile ? 2 : 3 }} />
