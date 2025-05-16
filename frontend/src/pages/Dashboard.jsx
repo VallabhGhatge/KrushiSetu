@@ -60,6 +60,8 @@ import {
   AccessTime,
   Close,
   SpeakerNotes,
+  LocalShipping,
+  GppBad,
 } from "@mui/icons-material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -86,6 +88,9 @@ import PrivacyPolicy from "./PrivacyPolicy";
 import FAQs from "./FAQs";
 import { fontThemes } from "../ColorFont/fontTheme";
 import { themes } from "../ColorFont/themes";
+import RefundPolicy from "./RefundPolicy";
+import ShippingPolicy from "./ShippingPolicy";
+import CancellationPolicy from "./CancellationPolicy";
 
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
@@ -1324,6 +1329,15 @@ const Dashboard = (props) => {
   const faqsPage = () => {
     router.navigate("/faqs");
   };
+  const refundPolicyPage = () => {
+    router.navigate("/refund-policy");
+  };
+  const shippingPolicyPage = () => {
+    router.navigate("/shipping-policy");
+  };
+  const cancellationPolicyPage = () => {
+    router.navigate("/cancellation-policy");
+  };
   const privacyPolicyPage = () => {
     router.navigate("/privacy-policy");
   };
@@ -1533,6 +1547,21 @@ const Dashboard = (props) => {
             icon: <ShieldRounded />,
           },
           {
+            segment: "refund-policy",
+            title: t("rfTitle"),
+            icon: <ShieldRounded />,
+          },
+          {
+            segment: "shipping-policy",
+            title: t("spTitle"),
+            icon: <LocalShipping/>,
+          },
+          {
+            segment: "cancellation-policy",
+            title: t("cptitle"),
+            icon: <GppBad/>,
+          },
+          {
             segment: "faqs",
             title: t("faqs"),
             icon: <QuizRounded />,
@@ -1577,6 +1606,9 @@ const Dashboard = (props) => {
             termsConditionPage={termsConditionPage}
             privacyPolicyPage={privacyPolicyPage}
             faqsPage={faqsPage}
+            refundPolicyPage={refundPolicyPage}
+            shippingPolicyPage={shippingPolicyPage}
+            cancellationPolicyPage={cancellationPolicyPage}
           />
         );
       case "/searchbar":
@@ -1663,6 +1695,12 @@ const Dashboard = (props) => {
         return <TermsAndCondition />;
       case "/privacy-policy":
         return <PrivacyPolicy />;
+        case "/refund-policy":
+        return <RefundPolicy />;
+        case "/shipping-policy":
+        return <ShippingPolicy />;
+        case "/cancellation-policy":
+          return <CancellationPolicy />;
       case "/faqs":
         return <FAQs />;
       default:
@@ -1680,6 +1718,9 @@ const Dashboard = (props) => {
             termsConditionPage={termsConditionPage}
             privacyPolicyPage={privacyPolicyPage}
             faqsPage={faqsPage}
+            refundPolicyPage={refundPolicyPage}
+            shippingPolicyPage={shippingPolicyPage}
+            cancellationPolicyPage={cancellationPolicyPage}
           />
         );
     }
