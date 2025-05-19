@@ -793,7 +793,12 @@ app.get("/api/sponsored-plots", async (req, res) => {
     console.log("Query: ", query);
 
     const sponsoredPlots = await Plot.find({
-      sponsoredHoursRemaining: { $gt: 0 },
+      $and: [
+        query,
+        {
+          sponsoredHoursRemaining: { $gt: 0 },
+        },
+      ],
     })
       .sort(sorting)
       .skip(startIndex) // Pagination: Skip to the starting index
