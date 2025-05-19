@@ -640,9 +640,9 @@ app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
 
     // Check if new images are uploaded
     if (req.files.length > 0) {
-      photos = req.files.map((file) => file.path);
+      const plot = await Plot.findById(id);
+      photos = [...plot.photos, ...req.files.map((file) => file.path)];
     } else {
-      // If no new images are uploaded, use the existing images from the database
       const plot = await Plot.findById(id);
       photos = plot.photos;
     }
