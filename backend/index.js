@@ -21,6 +21,7 @@ require("dotenv").config();
 app.use(cors());
 
 app.use(bodyParser.json());
+app.use(express.urlencoded({ limit: "30mb", extended: true }));
 
 // ++++++++++++++++++++++ SETTING UP JWT ++++++++++++++++++++++
 
