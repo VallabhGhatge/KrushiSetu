@@ -805,7 +805,12 @@ app.get("/api/sponsored-plots", async (req, res) => {
       .limit(limit); // Pagination: Limit the number of results
 
     const totalPlot = await Plot.countDocuments({
-      sponsoredHoursRemaining: { $gt: 0 },
+      $and: [
+        query,
+        {
+          sponsoredHoursRemaining: { $gt: 0 },
+        },
+      ],
     });
     const result = {
       totalPlot,
