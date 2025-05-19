@@ -546,7 +546,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage: storage,
-  limits: { fileSize: 1024 * 1024 * 5 },
+  limits: { fileSize: 1024 * 1024 * 30 },
 });
 
 // API endpoint to handle form data and file uploads
@@ -2154,7 +2154,7 @@ const bannerStorage = multer.diskStorage({
 
 const bannerUpload = multer({
   storage: bannerStorage,
-  limits: { fileSize: 1024 * 1024 * 5 },
+  limits: { fileSize: 1024 * 1024 * 30 },
 });
 // Create a new mongoose model for images
 const bannerImage = new mongoose.Schema({
