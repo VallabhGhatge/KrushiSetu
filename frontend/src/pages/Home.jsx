@@ -18,6 +18,7 @@ import {
   useTheme,
   useMediaQuery,
   Fab,
+  Tooltip,
 } from "@mui/material";
 import {
   Add,
@@ -30,6 +31,7 @@ import {
   KeyboardArrowRight,
   LinkedIn,
   LocationOn,
+  Pageview,
   Phone,
   Star,
   SubdirectoryArrowRight,
@@ -1321,7 +1323,10 @@ const Home = ({
                 </Box>
               )}
 
-               {showMoreBtn && (<Fab
+               {showMoreBtn && (
+                <Tooltip
+                 title="View Plot" arrow>
+                  <Fab
                   color="primary"
                   aria-label="add"
                   onClick={handleFindNowClick}
@@ -1332,12 +1337,18 @@ const Home = ({
                     right: 32,
                     zIndex: 2000,
                     boxShadow: 6,
+                    backgroundImage: colors.button,
                   }}
                 >
-                  <Add />
-                </Fab>)}
+                  <Pageview/>
+                </Fab>
+                </Tooltip>
+                )}
 
-                {showManageBtn && (<Fab
+                {showManageBtn && (
+                  <Tooltip
+                 title="Add Plot" arrow>
+                  <Fab
                   color="primary"
                   aria-label="add"
                   onClick={handleFindNowClick}
@@ -1348,10 +1359,13 @@ const Home = ({
                     right: 32,
                     zIndex: 2000,
                     boxShadow: 6,
+                    backgroundImage: colors.button,
                   }}
                 >
                   <Add />
-                </Fab>)}
+                </Fab>
+                </Tooltip>
+              )}
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
