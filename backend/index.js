@@ -26,7 +26,7 @@ app.use(express.urlencoded({ limit: "30mb", extended: true }));
 // ++++++++++++++++++++++ SETTING UP JWT ++++++++++++++++++++++
 
 const config = {
-  secretKey: "your-secret-key-here",
+  secretKey: "xsakje2312jkn124nm", //changed the key
 };
 
 const generateToken = (user) => {
@@ -547,7 +547,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage: storage,
-  limits: { fileSize: 1024 * 1024 * 30 },
+  // limits: { fileSize: 1024 * 1024 * 30 },
 });
 
 // API endpoint to handle form data and file uploads
@@ -2155,7 +2155,7 @@ const bannerStorage = multer.diskStorage({
 
 const bannerUpload = multer({
   storage: bannerStorage,
-  limits: { fileSize: 1024 * 1024 * 30 },
+  // limits: { fileSize: 1024 * 1024 * 30 },
 });
 // Create a new mongoose model for images
 const bannerImage = new mongoose.Schema({
