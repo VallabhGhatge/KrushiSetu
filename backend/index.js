@@ -622,63 +622,215 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 app.use(express.json());
 
 // update plot details
-app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
-  const { id } = req.params;
-  const {
-    country,
-    state,
-    taluka,
-    village,
-    area,
-    amount,
-    contactNumber,
-    category,
-    subCategory,
-    sponsoredHoursRemaining,
-  } = req.body;
+// app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
+//   const { id } = req.params;
+//   const {
+//     country,
+//     state,
+//     taluka,
+//     village,
+//     area,
+//     amount,
+//     contactNumber,
+//     category,
+//     subCategory,
+//     sponsoredHoursRemaining,
+//   } = req.body;
 
-  try {
-    let photos = [];
+//   try {
+//     // Fetch existing plot to get old photos
+//     const plot = await Plot.findById(id);
+//     if (!plot) {
+//       return res.status(404).json({ message: "Plot not found" });
+//     }
 
-    // Check if new images are uploaded
-    if (req.files.length > 0) {
+//     // Existing photos sent from frontend (strings)
+//     let existingPhotos = [];
+//     if (req.body.photos) {
+//       if (typeof req.body.photos === "string") {
+//         // If only one photo string is sent, convert to array
+//         existingPhotos = [req.body.photos];
+//       } else if (Array.isArray(req.body.photos)) {
+//         existingPhotos = req.body.photos;
+//       }
+//     }
+
+//     // Determine photos removed by user (photos in old plot but not in existingPhotos)
+//     const removedPhotos = plot.photos.filter(
+//       (photo) => !existingPhotos.includes(photo)
+//     );
+
+//     // Delete removed photos from filesystem
+//     for (const photoPath of removedPhotos) {
+//       try {
+//         if (fs.existsSync(photoPath)) {
+//           fs.unlinkSync(photoPath);
+//         }
+//       } catch (err) {
+//         console.error(`Failed to delete photo ${photoPath}:`, err);
+//       }
+//     }
+
+//     // Process new uploaded photos from req.files
+//     const newPhotos = [];
+//     if (req.files && req.files.length > 0) {
+//       for (const file of req.files) {
+//         // Compress image using sharp
+//         const compressedImage = await sharp(file.path)
+//           .jpeg({ quality: 80 })
+//           .toBuffer();
+
+//         // Overwrite the original file with compressed image
+//         await sharp(compressedImage).toFile(file.path);
+
+//         newPhotos.push(file.path);
+//       }
+//     }
+
+//     // Combine existing photos and new photos
+//     const photos = [...existingPhotos, ...newPhotos];
+
+//     // Update the plot with new data
+//     const updatedPlot = await Plot.findByIdAndUpdate(
+//       id,
+//       {
+//         country,
+//         state,
+//         taluka,
+//         village,
+//         area,
+//         amount,
+//         contactNumber,
+//         category,
+//         subCategory,
+//         photos,
+//         sponsoredHoursRemaining,
+//       },
+//       { new: true }
+//     );
+
+//     if (!updatedPlot) {
+//       return res.status(404).json({ message: "Plot not found" });
+//     }
+
+//     res
+//       .status(200)
+//       .json({ message: "Plot details updated successfully", updatedPlot });
+//   } catch (error) {
+//     console.error("Error updating plot details:", error);
+//     res.status(500).json({ message: "Error updating plot details", error });
+//   }
+// });
+
+app.put(
+  "/api/plots/update/:id",
+  upload.array("photos", 5),
+  async (req, res) => {
+    const { id } = req.params;
+    const {
+      country,
+      state,
+      taluka,
+      village,
+      area,
+      amount,
+      contactNumber,
+      category,
+      subCategory,
+      sponsoredHoursRemaining,
+    } = req.body;
+
+    try {
+      // Fetch existing plot to get old photos
       const plot = await Plot.findById(id);
-      photos = [...plot.photos, ...req.files.map((file) => file.path)];
-    } else {
-      const plot = await Plot.findById(id);
-      photos = plot.photos;
+      if (!plot) {
+        return res.status(404).json({ message: "Plot not found" });
+      }
+
+      // Existing photos sent from frontend (strings)
+      let existingPhotos = [];
+      if (req.body.photos) {
+        if (typeof req.body.photos === "string") {
+          // If only one photo string is sent, convert to array
+          existingPhotos = [req.body.photos];
+        } else if (Array.isArray(req.body.photos)) {
+          existingPhotos = req.body.photos;
+        }
+      }
+
+      // Determine photos removed by user (photos in old plot but not in existingPhotos)
+      const removedPhotos = plot.photos.filter(
+        (photo) => !existingPhotos.includes(photo)
+      );
+
+      // Delete removed photos from filesystem
+      for (const photoPath of removedPhotos) {
+        try {
+          if (fs.existsSync(photoPath)) {
+            fs.unlinkSync(photoPath);
+          }
+        } catch (err) {
+          console.error(`Failed to delete photo ${photoPath}:`, err);
+        }
+      }
+
+      // Process new uploaded photos from req.files
+      const newPhotos = [];
+      if (req.files && req.files.length > 0) {
+        for (const file of req.files) {
+          // Compress image using sharp
+          const compressedImage = await sharp(file.path)
+            .jpeg({ quality: 80 })
+            .toBuffer();
+
+          // Overwrite the original file with compressed image
+          await sharp(compressedImage).toFile(file.path);
+
+          newPhotos.push(file.path);
+        }
+      }
+
+      // Combine existing photos and new photos
+      let photos = [...existingPhotos, ...newPhotos];
+
+      // Remove concatenated entries completely
+      photos = photos.filter((photo) => !photo.includes(","));
+
+      // Remove duplicates
+      photos = [...new Set(photos)];
+
+      // Update the plot with new data
+      const updatedPlot = await Plot.findByIdAndUpdate(
+        id,
+        {
+          country,
+          state,
+          taluka,
+          village,
+          area,
+          amount,
+          contactNumber,
+          category,
+          subCategory,
+          photos,
+          sponsoredHoursRemaining,
+        },
+        { new: true }
+      );
+
+      if (!updatedPlot) {
+        return res.status(404).json({ message: "Plot not found" });
+      }
+
+      res
+        .status(200)
+        .json({ message: "Plot details updated successfully", updatedPlot });
+    } catch (error) {
+      console.error("Error updating plot details:", error);
+      res.status(500).json({ message: "Error updating plot details", error });
     }
-
-    const updatedPlot = await Plot.findByIdAndUpdate(
-      id,
-      {
-        country,
-        state,
-        taluka,
-        village,
-        area,
-        amount,
-        contactNumber,
-        category,
-        subCategory,
-        photos,
-        sponsoredHoursRemaining,
-      },
-      { new: true }
-    );
-
-    if (!updatedPlot) {
-      return res.status(404).json({ message: "Plot not found" });
-    }
-
-    res
-      .status(200)
-      .json({ message: "Plot details updated successfully", updatedPlot });
-  } catch (error) {
-    console.error("Error updating plot details:", error);
-    res.status(500).json({ message: "Error updating plot details", error });
   }
-});
+);
 
 // api for display sponsored plots
 app.get("/api/display-plots-home", async (req, res) => {
@@ -1925,7 +2077,12 @@ async function scheduleSponsoredHoursUpdate(
       );
 
       // Start reducing hours immediately
-      scheduleSponsoredHoursReduction(plotId, startDate, startTime);
+      scheduleSponsoredHoursReduction(
+        plotId,
+        startDate,
+        startTime,
+        sponsoredHours
+      );
     } catch (error) {
       console.error(
         `Error updating sponsoredHoursRemaining for plot ${plotId}:`,
@@ -1934,8 +2091,13 @@ async function scheduleSponsoredHoursUpdate(
     }
   }
 }
-
-async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
+const cron = require("node-cron");
+async function scheduleSponsoredHoursReduction(
+  plotId,
+  startDate,
+  startTime,
+  sponsoredHours
+) {
   const startDateTime = moment(
     `${startDate} ${startTime}`,
     "YYYY-MM-DD HH:mm"
@@ -1951,28 +2113,67 @@ async function scheduleSponsoredHoursReduction(plotId, startDate, startTime) {
     );
 
     // Use setTimeout to delay the start of the reduction
+    // setTimeout(() => {
+    //   let lastReducedTime = Date.now(); // Track the last time sponsored hours were reduced
+
+    //   // Schedule the reduction to run every hour
+    //   cron.schedule("0 * * * *", () => {
+    //     const now = Date.now();
+    //     const oneHourPassed = now - lastReducedTime >= 60 * 60 * 1000; // Check if one hour has passed
+
+    //     if (oneHourPassed) {
+    //       reduceSponsoredHours(plotId); // Reduce the sponsored hour
+    //       lastReducedTime = now; // Update the last reduced time
+    //     }
+    //   });
+    // }, delay);
+
+    //using the setTomout to delay the reduction
+
     setTimeout(() => {
-      const cron = require("node-cron");
-      let lastReducedTime = Date.now(); // Track the last time sponsored hours were reduced
-
-      // Schedule the reduction to run every hour
-      cron.schedule("0 * * * *", () => {
-        const now = Date.now();
-        const oneHourPassed = now - lastReducedTime >= 60 * 60 * 1000; // Check if one hour has passed
-
-        if (oneHourPassed) {
-          reduceSponsoredHours(plotId); // Reduce the sponsored hour
-          lastReducedTime = now; // Update the last reduced time
-        }
-      });
+      scheduleDynamicCronJob(plotId, startDateTime, sponsoredHours);
     }, delay);
   } else {
     console.log(
       `Start date and time for plot ${plotId} is in the past. Starting immediately.`
     );
-    reduceSponsoredHours(plotId); // Start reducing immediately if the date is in the past
+
+    scheduleDynamicCronJob(plotId, startDateTime, sponsoredHours);
+
+    // reduceSponsoredHours(plotId);
+    // Start reducing immediately if the date is in the past
   }
 }
+
+function scheduleDynamicCronJob(plotId, startDateTime, sponsoredHours) {
+  const expiresAt = new Date(
+    startDateTime.getTime() + sponsoredHours * 60 * 60 * 1000
+  ); // Calculate the expiration time
+  const startMinute = startDateTime.getMinutes();
+
+  const cronExpression = `${startMinute} * * * *`;
+  console.log(
+    `Cron job is scheduled for the plot ${plotId} with expression: ${cronExpression}`
+  );
+
+  const hourlyJob = cron.schedule(cronExpression, async () => {
+    console.log(`Running cron job for the plot ${plotId} at ${new Date()}`);
+    await reduceSponsoredHours(plotId);
+  });
+
+  setTimeout(async () => {
+    console.log(
+      `Setting sponsored hours to 0 for plot ${plotId} at ${new Date()}`
+    );
+    const plot = await Plot.findById(plotId);
+    if (plot) {
+      plot.sponsoredHoursRemaining = 0;
+      await plot.save();
+    }
+    hourlyJob.stop(); // Stop the hourly job
+  }, expiresAt - Date.now());
+}
+
 app.get("/api/get-sponsor-hours", async (req, res) => {
   const userId = req.query.userId;
 

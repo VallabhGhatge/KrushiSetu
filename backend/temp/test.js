@@ -1,31 +1,22 @@
-// API to fetch categories
+if (req.files.length > 0) {
+  const plot = await Plot.findById(id);
+  const updatedPhotos = [...plot.photos]; // create a copy of the original photos array
 
-const categorySchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    unique: true,
-  },
-});
-app.get("/categories", async (req, res) => {
-  try {
-    const categories = await Category.find(); // Fetch all categories
-    res.json(categories);
-  } catch (error) {
-    res.status(500).json({ message: "Failed to fetch categories", error });
+  // remove deleted images
+  if (req.body.deletedImages) {
+    req.body.deletedImages.forEach((image) => {
+      const index = updatedPhotos.indexOf(image);
+      if (index !== -1) {
+        updatedPhotos.splice(index, 1);
+      }
+    });
   }
-});
 
-// API to add a category (optional, for testing)
-app.post("/categories", async (req, res) => {
-  const { name } = req.body;
-  try {
-    const newCategory = new Category({ name });
-    await newCategory.save();
-    res
-      .status(201)
-      .json({ message: "Category added successfully", newCategory });
-  } catch (error) {
-    res.status(500).json({ message: "Failed to add category", error });
-  }
-});
+  // add new images
+  updatedPhotos.push(...req.files.map((file) => file.path));
+
+  photos = updatedPhotos;
+} else {
+  const plot = await Plot.findById(id);
+  photos = plot.photos;
+}
