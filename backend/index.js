@@ -622,63 +622,215 @@ app.post("/api/plots", upload.array("photos", 5), async (req, res) => {
 app.use(express.json());
 
 // update plot details
-app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
-  const { id } = req.params;
-  const {
-    country,
-    state,
-    taluka,
-    village,
-    area,
-    amount,
-    contactNumber,
-    category,
-    subCategory,
-    sponsoredHoursRemaining,
-  } = req.body;
+// app.put("/api/plots/update/:id", upload.array("photos"), async (req, res) => {
+//   const { id } = req.params;
+//   const {
+//     country,
+//     state,
+//     taluka,
+//     village,
+//     area,
+//     amount,
+//     contactNumber,
+//     category,
+//     subCategory,
+//     sponsoredHoursRemaining,
+//   } = req.body;
 
-  try {
-    let photos = [];
+//   try {
+//     // Fetch existing plot to get old photos
+//     const plot = await Plot.findById(id);
+//     if (!plot) {
+//       return res.status(404).json({ message: "Plot not found" });
+//     }
 
-    // Check if new images are uploaded
-    if (req.files.length > 0) {
+//     // Existing photos sent from frontend (strings)
+//     let existingPhotos = [];
+//     if (req.body.photos) {
+//       if (typeof req.body.photos === "string") {
+//         // If only one photo string is sent, convert to array
+//         existingPhotos = [req.body.photos];
+//       } else if (Array.isArray(req.body.photos)) {
+//         existingPhotos = req.body.photos;
+//       }
+//     }
+
+//     // Determine photos removed by user (photos in old plot but not in existingPhotos)
+//     const removedPhotos = plot.photos.filter(
+//       (photo) => !existingPhotos.includes(photo)
+//     );
+
+//     // Delete removed photos from filesystem
+//     for (const photoPath of removedPhotos) {
+//       try {
+//         if (fs.existsSync(photoPath)) {
+//           fs.unlinkSync(photoPath);
+//         }
+//       } catch (err) {
+//         console.error(`Failed to delete photo ${photoPath}:`, err);
+//       }
+//     }
+
+//     // Process new uploaded photos from req.files
+//     const newPhotos = [];
+//     if (req.files && req.files.length > 0) {
+//       for (const file of req.files) {
+//         // Compress image using sharp
+//         const compressedImage = await sharp(file.path)
+//           .jpeg({ quality: 80 })
+//           .toBuffer();
+
+//         // Overwrite the original file with compressed image
+//         await sharp(compressedImage).toFile(file.path);
+
+//         newPhotos.push(file.path);
+//       }
+//     }
+
+//     // Combine existing photos and new photos
+//     const photos = [...existingPhotos, ...newPhotos];
+
+//     // Update the plot with new data
+//     const updatedPlot = await Plot.findByIdAndUpdate(
+//       id,
+//       {
+//         country,
+//         state,
+//         taluka,
+//         village,
+//         area,
+//         amount,
+//         contactNumber,
+//         category,
+//         subCategory,
+//         photos,
+//         sponsoredHoursRemaining,
+//       },
+//       { new: true }
+//     );
+
+//     if (!updatedPlot) {
+//       return res.status(404).json({ message: "Plot not found" });
+//     }
+
+//     res
+//       .status(200)
+//       .json({ message: "Plot details updated successfully", updatedPlot });
+//   } catch (error) {
+//     console.error("Error updating plot details:", error);
+//     res.status(500).json({ message: "Error updating plot details", error });
+//   }
+// });
+
+app.put(
+  "/api/plots/update/:id",
+  upload.array("photos", 5),
+  async (req, res) => {
+    const { id } = req.params;
+    const {
+      country,
+      state,
+      taluka,
+      village,
+      area,
+      amount,
+      contactNumber,
+      category,
+      subCategory,
+      sponsoredHoursRemaining,
+    } = req.body;
+
+    try {
+      // Fetch existing plot to get old photos
       const plot = await Plot.findById(id);
-      photos = [...plot.photos, ...req.files.map((file) => file.path)];
-    } else {
-      const plot = await Plot.findById(id);
-      photos = plot.photos;
+      if (!plot) {
+        return res.status(404).json({ message: "Plot not found" });
+      }
+
+      // Existing photos sent from frontend (strings)
+      let existingPhotos = [];
+      if (req.body.photos) {
+        if (typeof req.body.photos === "string") {
+          // If only one photo string is sent, convert to array
+          existingPhotos = [req.body.photos];
+        } else if (Array.isArray(req.body.photos)) {
+          existingPhotos = req.body.photos;
+        }
+      }
+
+      // Determine photos removed by user (photos in old plot but not in existingPhotos)
+      const removedPhotos = plot.photos.filter(
+        (photo) => !existingPhotos.includes(photo)
+      );
+
+      // Delete removed photos from filesystem
+      for (const photoPath of removedPhotos) {
+        try {
+          if (fs.existsSync(photoPath)) {
+            fs.unlinkSync(photoPath);
+          }
+        } catch (err) {
+          console.error(`Failed to delete photo ${photoPath}:`, err);
+        }
+      }
+
+      // Process new uploaded photos from req.files
+      const newPhotos = [];
+      if (req.files && req.files.length > 0) {
+        for (const file of req.files) {
+          // Compress image using sharp
+          const compressedImage = await sharp(file.path)
+            .jpeg({ quality: 80 })
+            .toBuffer();
+
+          // Overwrite the original file with compressed image
+          await sharp(compressedImage).toFile(file.path);
+
+          newPhotos.push(file.path);
+        }
+      }
+
+      // Combine existing photos and new photos
+      let photos = [...existingPhotos, ...newPhotos];
+
+      // Remove concatenated entries completely
+      photos = photos.filter((photo) => !photo.includes(","));
+
+      // Remove duplicates
+      photos = [...new Set(photos)];
+
+      // Update the plot with new data
+      const updatedPlot = await Plot.findByIdAndUpdate(
+        id,
+        {
+          country,
+          state,
+          taluka,
+          village,
+          area,
+          amount,
+          contactNumber,
+          category,
+          subCategory,
+          photos,
+          sponsoredHoursRemaining,
+        },
+        { new: true }
+      );
+
+      if (!updatedPlot) {
+        return res.status(404).json({ message: "Plot not found" });
+      }
+
+      res
+        .status(200)
+        .json({ message: "Plot details updated successfully", updatedPlot });
+    } catch (error) {
+      console.error("Error updating plot details:", error);
+      res.status(500).json({ message: "Error updating plot details", error });
     }
-
-    const updatedPlot = await Plot.findByIdAndUpdate(
-      id,
-      {
-        country,
-        state,
-        taluka,
-        village,
-        area,
-        amount,
-        contactNumber,
-        category,
-        subCategory,
-        photos,
-        sponsoredHoursRemaining,
-      },
-      { new: true }
-    );
-
-    if (!updatedPlot) {
-      return res.status(404).json({ message: "Plot not found" });
-    }
-
-    res
-      .status(200)
-      .json({ message: "Plot details updated successfully", updatedPlot });
-  } catch (error) {
-    console.error("Error updating plot details:", error);
-    res.status(500).json({ message: "Error updating plot details", error });
   }
-});
+);
 
 // api for display sponsored plots
 app.get("/api/display-plots-home", async (req, res) => {
