@@ -1975,23 +1975,14 @@ async function reduceSponsoredHours(plotId) {
     }
 
     const now = new Date();
+    console.log(
+      `Checking reduction for plot ${plotId} at ${now}. Start: ${plot.sponsoredHoursStartAt}, Expires: ${plot.sponsoredHoursExpiresAt}`
+    );
 
-    // Check if the current date is equal to the expiry date
-    if (now >= plot.sponsoredHoursExpiresAt) {
-      plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
-      await plot.save();
-      console.log(
-        `Sponsored hours for plot ${plotId} have expired (or are expiring now). Remaining hours set to 0.`
-      );
-      return;
-    }
-
-    // Check if the current time is within the scheduled period
     if (
       now >= plot.sponsoredHoursStartAt &&
       now < plot.sponsoredHoursExpiresAt
     ) {
-      // Reduce the remaining sponsored hours
       if (plot.sponsoredHoursRemaining > 0) {
         plot.sponsoredHoursRemaining -= 1; // Reduce by 1 hour
         await plot.save();
@@ -2001,10 +1992,8 @@ async function reduceSponsoredHours(plotId) {
       } else {
         console.log(`No remaining sponsored hours for plot ${plotId}.`);
       }
-    } else if (now >= plot.sponsoredHoursExpiresAt) {
-      console.log(`Sponsored hours for plot ${plotId} have expired.`);
     } else {
-      console.log(`Sponsored hours for plot ${plotId} are not active yet.`);
+      console.log(`Current time is outside the active sponsorship period.`);
     }
   } catch (err) {
     console.error(`Error reducing sponsored hours for plot ${plotId}:`, err);
@@ -2145,33 +2134,38 @@ async function scheduleSponsoredHoursReduction(
   }
 }
 
+const activeJobs = new Map();
+
 function scheduleDynamicCronJob(plotId, startDateTime, sponsoredHours) {
   const expiresAt = new Date(
     startDateTime.getTime() + sponsoredHours * 60 * 60 * 1000
   ); // Calculate the expiration time
   const startMinute = startDateTime.getMinutes();
 
+  // Cron expression to run at the startMinute of every hour
   const cronExpression = `${startMinute} * * * *`;
+
   console.log(
     `Cron job is scheduled for the plot ${plotId} with expression: ${cronExpression}`
   );
 
   const hourlyJob = cron.schedule(cronExpression, async () => {
-    console.log(`Running cron job for the plot ${plotId} at ${new Date()}`);
-    await reduceSponsoredHours(plotId);
-  });
-
-  setTimeout(async () => {
-    console.log(
-      `Setting sponsored hours to 0 for plot ${plotId} at ${new Date()}`
-    );
-    const plot = await Plot.findById(plotId);
-    if (plot) {
-      plot.sponsoredHoursRemaining = 0;
-      await plot.save();
+    const now = new Date();
+    if (now >= expiresAt) {
+      console.log(
+        `Sponsored hours expired for plot ${plotId} at ${now}. Setting remaining to 0 and stopping job.`
+      );
+      const plot = await Plot.findById(plotId);
+      if (plot) {
+        plot.sponsoredHoursRemaining = 0;
+        await plot.save();
+      }
+      hourlyJob.stop();
+    } else {
+      console.log(`Running cron job for the plot ${plotId} at ${now}`);
+      await reduceSponsoredHours(plotId);
     }
-    hourlyJob.stop(); // Stop the hourly job
-  }, expiresAt - Date.now());
+  });
 }
 
 app.get("/api/get-sponsor-hours", async (req, res) => {
