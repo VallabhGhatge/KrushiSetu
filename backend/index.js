@@ -820,6 +820,8 @@ app.put(
         { new: true }
       );
 
+      console.log("updatedPlot", updatedPlot);
+
       if (!updatedPlot) {
         return res.status(404).json({ message: "Plot not found" });
       }
