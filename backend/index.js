@@ -845,7 +845,11 @@ app.get("/api/display-plots-home", async (req, res) => {
 
     if (sponsoredPlots.length < 3) {
       const remainingPlots = 3 - sponsoredPlots.length;
-      const recentPlots = await Plot.find()
+
+      console.log("remainingPlots", remainingPlots);
+      const recentPlots = await Plot.find({
+        sponsoredHoursRemaining: { $eq: 0 },
+      })
         .sort({ createdAt: -1 })
         .limit(remainingPlots);
 
