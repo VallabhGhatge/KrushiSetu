@@ -8,6 +8,8 @@ const path = require("path");
 const Razorpay = require("razorpay");
 const { timeStamp } = require("console");
 const schedule = require("node-schedule");
+const cron = require("node-cron");
+
 const jwt = require("jsonwebtoken");
 // const moment = require("moment"); //just in case if need to switch back
 const moment = require("moment-timezone");
@@ -2111,7 +2113,6 @@ async function scheduleSponsoredHoursUpdate(
   }
 }
 
-const cron = require("node-cron");
 const activeJobs = new Map(); // To track active cron jobs
 
 async function scheduleSponsoredHoursReduction(
@@ -2215,6 +2216,36 @@ async function initializeCronJobs() {
 
 // Call this function when the server starts
 initializeCronJobs();
+
+// Function to check and update expired sponsored hours
+function checkExpiredSponsoredHours() {
+  cron.schedule("* * * * *", async () => {
+    console.log(`Running expiration check at ${new Date()}`);
+
+    try {
+      const now = new Date();
+
+      // Find plots where sponsoredHoursExpiresAt is less than or equal to the current time
+      const expiredPlots = await Plot.find({
+        sponsoredHoursExpiresAt: { $lte: now },
+        sponsoredHoursRemaining: { $gt: 0 }, // Only check plots with remaining hours
+      });
+
+      console.log(`Found ${expiredPlots.length} expired plots.`);
+
+      for (const plot of expiredPlots) {
+        plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
+        await plot.save();
+        console.log(`Set sponsoredHoursRemaining to 0 for plot ${plot._id}.`);
+      }
+    } catch (error) {
+      console.error("Error checking expired sponsored hours:", error);
+    }
+  });
+}
+
+// Call this function to start the cron job
+checkExpiredSponsoredHours();
 app.get("/api/get-sponsor-hours", async (req, res) => {
   const userId = req.query.userId;
 
