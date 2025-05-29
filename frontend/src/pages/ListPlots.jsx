@@ -2058,9 +2058,9 @@ const ListPlots = ({ userData, setUserData }) => {
                 }}
               >
                 <img
-                  src="KrushiSetu.png"
+                  src="Krushsetu.png"
                   alt="logo"
-                  style={{ width: isMobile ? 150 : 200 }} // Scale logo size for mobile
+                  style={{ width: isMobile ? 150 : 250 }} // Scale logo size for mobile
                 />
                 <Typography
                   sx={{

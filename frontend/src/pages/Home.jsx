@@ -1393,12 +1393,12 @@ const Home = ({
                           sx={{
                             position: 'relative',
                             bgcolor: 'background.paper',
-                            p: 2,
+                            paddingTop:1,
                             borderRadius: 2,
                             boxShadow: 3,
-                            border: '2px solid #222',
-                            minWidth: 180,
-                            minHeight: 80,
+                            // border: '2px solid #222',
+                            minWidth: 140,
+                            minHeight: 40,
                             mb: 4,
                             '::before': {
                               content: '""',
@@ -1464,7 +1464,7 @@ const Home = ({
                       sx={{
                         position: "fixed",
                         bottom: 32,
-                        right: 32,
+                        right: 40,
                         zIndex: 2000,
                         boxShadow: showHighlight ? 12 : 6,
                         backgroundImage: colors.button,
@@ -1508,12 +1508,11 @@ const Home = ({
                           sx={{
                             position: 'relative',
                             bgcolor: 'background.paper',
-                            p: 2,
+                            paddingTop:1,
                             borderRadius: 2,
                             boxShadow: 3,
-                            border: '2px solid #222',
-                            minWidth: 180,
-                            minHeight: 80,
+                            minWidth: 140,
+                            minHeight: 40,
                             mb: 4,
                             '::before': {
                               content: '""',
@@ -1566,7 +1565,7 @@ const Home = ({
                       sx={{
                         position: "fixed",
                         bottom: 32,
-                        right: 32,
+                        right: 40,
                         zIndex: 2000,
                         boxShadow: showHighlight ? 12 : 6,
                         backgroundImage: colors.button,
@@ -1639,7 +1638,7 @@ const Home = ({
                     marginTop: 5,
                   }}
                 >
-                  <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
+                  <img src="Krushsetu.png" alt="logo" style={{ width: 250 }} />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -2257,10 +2256,10 @@ const Home = ({
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                   <img
-                    src="KrushiSetu.png" // Replace with your logo path
+                    src="Krushsetu.png" // Replace with your logo path
                     alt="Company Logo"
                     style={{
-                      width: 150,
+                      width: 250,
                       borderRadius: "50%",
                       objectFit: "contain",
                     }}
