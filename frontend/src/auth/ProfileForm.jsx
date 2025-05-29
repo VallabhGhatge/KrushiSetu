@@ -219,10 +219,10 @@ const Profile = () => {
           {/* Logo Section */}
           <Box sx={{ mb: 3 }}>
             <img
-              src="KrushiSetu.png"
+              src="Krushsetu.png"
               alt="logo"
               style={{
-                width: 150,
+                width: 250,
               }}
             />
           </Box>

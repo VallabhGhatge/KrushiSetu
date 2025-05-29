@@ -747,10 +747,10 @@ const PlansPricing = ({ userData, setUserData }) => {
           }}
         >
           <img
-            src="KrushiSetu.png"
+            src="Krushsetu.png"
             alt="logo"
             style={{
-              width: isMobile ? 150 : 200, // Adjust size for mobile
+              width: isMobile ? 150 : 250, // Adjust size for mobile
             }}
           />
           <Typography
