@@ -61,7 +61,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
         description: `Payment for ${plan.name}`,
         order_id: orderData.id,
         email: userData.email,
-        handler: async function () {
+        handler: async function (response) {
           try {
             const verifyResponse = await fetch(`${url}/verify-payment`, {
               method: "POST",
