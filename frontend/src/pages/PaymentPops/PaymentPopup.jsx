@@ -22,7 +22,6 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
 
   const [openToast, setOpenToast] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  
 
   const loadRazorpayScript = (src) => {
     return new Promise((resolve) => {
@@ -77,10 +76,10 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
               setOpenToast(true);
               setShowSuccessModal(true); // 🎉 Show success modal with animation
               onPayNow(plan);
-              onClose();
+              // onClose();
               setTimeout(() => {
                 setShowSuccessModal(false);
-              }, 4000); // Close after animation
+              }, 4000);
             } else {
               alert("Payment verification failed");
             }
@@ -104,210 +103,183 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   };
 
   return (
-    <Box
-      sx={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        zIndex: 3000,
-        backdropFilter: "blur(5px)",
-        padding: isMobile ? "0 16px" : "0", // Adds padding on smaller screens
-      }}
-    >
-      <Paper
-        sx={{
-          padding: isMobile ? 3 : 4,
-          width: isMobile ? "90%" : "50%",
-          maxWidth: 500,
-          borderRadius: 12,
-          background: "#fff",
-          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.2)",
-          border: "2px solid rgba(0, 255, 0, 0.4)",
-          transition: "transform 0.3s ease",
-          "&:hover": { transform: "scale(1.02)" },
-        }}
-      >
-        {/* Plan Title */}
-        <Typography
-          sx={{
-            fontSize: isMobile ? 24 : 30,
-            fontWeight: 700,
-            marginBottom: 3,
-            fontFamily: fonts.poppins,
-            color: colors.primary_dark,
-          }}
-        >
-          {plan.name}
-        </Typography>
-
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 1,
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: isMobile ? 16 : 20,
-              fontFamily: fonts.poppins,
-            }}
-          >
-            {plan.sponseredHrs && "Sponsored Hours:"}
-            {plan.contacts && "No of Contacts:"}
-          </Typography>
-
-          <Typography
-            sx={{
-              fontSize: isMobile ? 16 : 20,
-              fontFamily: fonts.poppins,
-              color: colors.primary_dark,
-              fontWeight: 600,
-            }}
-          >
-            {plan.sponseredHrs && plan.sponseredHrs}
-            {plan.contacts && plan.contacts}
-          </Typography>
-        </Box>
-
-        {/* Price */}
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            flexDirection: "row",
-            justifyContent: "flex-start",
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: isMobile ? 20 : 25,
-              fontWeight: 600,
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 1,
-              marginTop: 1,
-              fontFamily: "Poppins, sans-serif",
-              color: colors.primary_dark,
-            }}
-          >
-            ₹{plan.discountedPrice}
-            <Typography
-              sx={{
-                fontFamily: "Poppins, sans-serif",
-                textDecoration: "line-through",
-                color: "gray",
-                fontSize: isMobile ? 14 : 16,
-              }}
-            >
-              ₹{plan.originalPrice}
-            </Typography>
-          </Typography>
-        </Box>
-
-        {/* Buttons */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-            marginTop: 4,
-          }}
-        >
-          <Button
-            variant="contained"
-            sx={{
-              width: "100%",
-              backgroundImage: colors.button,
-              color: "#fff",
-              borderRadius: 2,
-              padding: isMobile ? "6px 16px" : "8px 20px",
-              fontSize: isMobile ? "14px" : size.formLabel,
-              fontFamily: fonts.poppins,
-            }}
-            onClick={handlePayNow}
-          >
-            Pay Now
-          </Button>
-
-          <Button
-            variant="outlined"
-            sx={{
-              width: "100%",
-              borderColor: colors.primary_dark,
-              color: colors.primary_dark,
-              borderRadius: 2,
-              padding: isMobile ? "6px 16px" : "8px 20px",
-              fontSize: isMobile ? "14px" : size.formLabel,
-              fontFamily: fonts.poppins,
-            }}
-            onClick={onClose}
-          >
-            Close
-          </Button>
-        </Box>
-      </Paper>
-
-      {/* Snackbar (Toast Notification) */}
-      <Snackbar
-        open={openToast}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-      >
-        <Alert
-          severity="success"
-          sx={{ backgroundColor: "black", color: "white" }}
-        >
-          Payment Successful! 🎉
-        </Alert>
-      </Snackbar>
-
-      {/* Success Modal with Animation */}
-      <Modal open={showSuccessModal} onClose={() => setShowSuccessModal(false)}>
+    <>
+      {!openToast && (
         <Box
           sx={{
             position: "fixed",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: isMobile ? "90%" : 400,
-            bgcolor: "white",
-            p: 4,
-            borderRadius: 3,
-            boxShadow: 24,
-            textAlign: "center",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 3000,
+            backdropFilter: "blur(5px)",
+            padding: isMobile ? "0 16px" : "0", // Adds padding on smaller screens
           }}
         >
-          <Lottie
-            options={{
-              loop: false,
-              autoplay: true,
-              // animationData: successAnimation,
+          <Paper
+            sx={{
+              padding: isMobile ? 3 : 4,
+              width: isMobile ? "90%" : "50%",
+              maxWidth: 500,
+              borderRadius: 12,
+              background: "#fff",
+              boxShadow: "0 4px 16px rgba(0, 0, 0, 0.2)",
+              border: "2px solid rgba(0, 255, 0, 0.4)",
+              transition: "transform 0.3s ease",
+              "&:hover": { transform: "scale(1.02)" },
             }}
-            height={150}
-            width={150}
-          />
-          <Typography
-            sx={{ fontSize: isMobile ? 20 : 24, fontWeight: 600, mt: 2 }}
           >
-            🎉 Plan Purchased Successfully! 🎉
-          </Typography>
+            {/* Plan Title */}
+            <Typography
+              sx={{
+                fontSize: isMobile ? 24 : 30,
+                fontWeight: 700,
+                marginBottom: 3,
+                fontFamily: fonts.poppins,
+                color: colors.primary_dark,
+              }}
+            >
+              {plan.name}
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: isMobile ? 16 : 20,
+                  fontFamily: fonts.poppins,
+                }}
+              >
+                {plan.sponseredHrs && "Sponsored Hours:"}
+                {plan.contacts && "No of Contacts:"}
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontSize: isMobile ? 16 : 20,
+                  fontFamily: fonts.poppins,
+                  color: colors.primary_dark,
+                  fontWeight: 600,
+                }}
+              >
+                {plan.sponseredHrs && plan.sponseredHrs}
+                {plan.contacts && plan.contacts}
+              </Typography>
+            </Box>
+
+            {/* Price */}
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                flexDirection: "row",
+                justifyContent: "flex-start",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: isMobile ? 20 : 25,
+                  fontWeight: 600,
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 1,
+                  marginTop: 1,
+                  fontFamily: "Poppins, sans-serif",
+                  color: colors.primary_dark,
+                }}
+              >
+                ₹{plan.discountedPrice}
+                <Typography
+                  sx={{
+                    fontFamily: "Poppins, sans-serif",
+                    textDecoration: "line-through",
+                    color: "gray",
+                    fontSize: isMobile ? 14 : 16,
+                  }}
+                >
+                  ₹{plan.originalPrice}
+                </Typography>
+              </Typography>
+            </Box>
+
+            {/* Buttons */}
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+                marginTop: 4,
+              }}
+            >
+              <Button
+                variant="contained"
+                sx={{
+                  width: "100%",
+                  backgroundImage: colors.button,
+                  color: "#fff",
+                  borderRadius: 2,
+                  padding: isMobile ? "6px 16px" : "8px 20px",
+                  fontSize: isMobile ? "14px" : size.formLabel,
+                  fontFamily: fonts.poppins,
+                }}
+                onClick={handlePayNow}
+              >
+                Pay Now
+              </Button>
+
+              <Button
+                variant="outlined"
+                sx={{
+                  width: "100%",
+                  borderColor: colors.primary_dark,
+                  color: colors.primary_dark,
+                  borderRadius: 2,
+                  padding: isMobile ? "6px 16px" : "8px 20px",
+                  fontSize: isMobile ? "14px" : size.formLabel,
+                  fontFamily: fonts.poppins,
+                }}
+                onClick={onClose}
+              >
+                Close
+              </Button>
+            </Box>
+          </Paper>
+
+          {/* Snackbar (Toast Notification) */}
         </Box>
-      </Modal>
+      )}
+      {showSuccessModal && (
+        <Snackbar
+          open={openToast}
+          autoHideDuration={3000}
+          anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        >
+          <Alert
+            severity="success"
+            sx={{ backgroundColor: "black", color: "white" }}
+          >
+            Payment Successful! 🎉
+          </Alert>
+        </Snackbar>
+      )}
 
       {/* Confetti Effect 🎉 */}
       {showSuccessModal && (
         <Confetti width={window.innerWidth} height={window.innerHeight} />
       )}
-    </Box>
+    </>
   );
 };
 
