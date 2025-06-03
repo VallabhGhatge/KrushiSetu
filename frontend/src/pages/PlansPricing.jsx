@@ -166,28 +166,7 @@ const PlansPricing = ({ userData, setUserData }) => {
             </Typography>
           </Box>
 
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              textAlign: "center",
-              paddingX: isMobile ? 2 : 0,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: "Poppins, sans-serif",
-                fontSize: isMobile ? 16 : 20,
-                fontWeight: 500,
-                marginBottom: isMobile ? 2 : 4,
-                color: colors.text,
-                maxWidth: "90%",
-              }}
-            >
-              {t("subTitle")}
-            </Typography>
-          </Box>
+          
 
           {buyerPlans.length === 0 ? (
             // Skeleton for 3 placeholder cards
@@ -436,29 +415,7 @@ const PlansPricing = ({ userData, setUserData }) => {
             </Typography>
           </Box>
 
-          {/* Subtitle */}
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              textAlign: "center",
-              paddingX: isMobile ? 2 : 0,
-            }}
-          >
-            <Typography
-              sx={{
-                fontFamily: "Poppins, sans-serif",
-                fontSize: isMobile ? 16 : 20,
-                fontWeight: 500,
-                marginBottom: isMobile ? 2 : 4,
-                color: colors.text,
-                maxWidth: "90%",
-              }}
-            >
-             {t("subTitle")}
-            </Typography>
-          </Box>
+        
 
           {/* Plan Cards */}
           {sellerPlans.length === 0 ? (

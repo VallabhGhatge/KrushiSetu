@@ -144,7 +144,7 @@ const Profile = () => {
           state: "",
           tahsil: "",
           age: "",
-          role: location.state?.role, //Nikhil - why u are updating role?
+          role: location.state?.role,
           email: userDetails?.email || "",
           phoneNumber: userDetails?.phoneNumber || "",
         });
@@ -174,150 +174,139 @@ const Profile = () => {
   }
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: isMobile ? "column" : "row", // Use isMobile instead of breakpoints
-        alignItems: isMobile ? "center" : "flex-start",
-        justifyContent: "center",
-        marginTop: isMobile ? 3 : 5,
-        gap: isMobile ? 4 : 20,
-        marginBottom: isMobile ? 3 : 5,
-        padding: isMobile ? 1 : 2,
-        maxWidth: 1200,
-        margin: "0 auto",
-        width: "100%",
-      }}
-    >
-      <Box
+    <Box sx={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      padding: '20px',
+      maxWidth: '800px',
+      margin: '50px auto',
+      width: '100%'
+    }}>
+      <Typography
+        variant="h4"
+        align="center"
+        gutterBottom
         sx={{
-          width: isMobile ? "100%" : 350,
-          position: isMobile ? "static" : "sticky",
-          top: isMobile ? 0 : 100,
-          mb: isMobile ? 2 : 0,
+          color: colors.primary_dark,
+          fontFamily: fonts.poppins,
+          fontWeight: 600,
+          fontSize: isMobile ? 28 : 36,
+          marginBottom: isMobile ? 4 : 6,
         }}
       >
-        {/* Left Profile Card */}
-        <Card
+        {t("profileDetails")}
+      </Typography>
+
+      <Card
+        sx={{
+          width: "100%",
+          maxWidth: 350,
+          borderRadius: "20px",
+          boxShadow: isMobile
+            ? "0 5px 15px rgba(0, 0, 0, 0.1)"
+            : "0 10px 30px rgba(0, 0, 0, 0.1)",
+          padding: isMobile ? "15px" : "20px",
+          backgroundColor: colors.background3,
+          textAlign: "center",
+          transition: "transform 0.3s ease, box-shadow 0.3s ease",
+          "&:hover": {
+            transform: "translateY(-10px)",
+            boxShadow: "0 12px 40px rgba(0, 0, 0, 0.2)",
+          },
+          marginBottom: isMobile ? 4 : 6,
+        }}
+      >
+        <Box sx={{ mb: 3 }}>
+          <img
+            src="Krushsetu.png"
+            alt="logo"
+            style={{
+              width: 250,
+            }}
+          />
+        </Box>
+
+        <Avatar
+          src={userDetails.photoURL}
           sx={{
-            width: "100%",
-            maxWidth: 350,
-            borderRadius: "20px",
-            boxShadow: isMobile
-              ? "0 5px 15px rgba(0, 0, 0, 0.1)"
-              : "0 10px 30px rgba(0, 0, 0, 0.1)",
-            padding: isMobile ? "15px" : "20px",
-            backgroundColor: colors.background3,
-            textAlign: "center",
-            transition: "transform 0.3s ease, box-shadow 0.3s ease",
-            "&:hover": {
-              transform: "translateY(-10px)",
-              boxShadow: "0 12px 40px rgba(0, 0, 0, 0.2)",
-            },
+            width: 100,
+            height: 100,
+            margin: "0 auto",
+            mb: 2,
+            backgroundColor: colors.button,
+            fontSize: 40,
+            fontFamily: fonts.poppins,
+            boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
           }}
         >
-          {/* Logo Section */}
-          <Box sx={{ mb: 3 }}>
-            <img
-              src="Krushsetu.png"
-              alt="logo"
-              style={{
-                width: 250,
-              }}
-            />
-          </Box>
+          {userDetails.username.charAt(0).toUpperCase()}
+        </Avatar>
 
-          {/* Avatar */}
-          <Avatar
-            src={userDetails.photoURL}
+        <CardContent>
+          <Typography
             sx={{
-              width: 100,
-              height: 100,
-              margin: "0 auto",
-              mb: 2,
-              backgroundColor: colors.button,
-              fontSize: 40,
               fontFamily: fonts.poppins,
-              boxShadow: "0 4px 15px rgba(0, 0, 0, 0.2)",
+              fontWeight: "bold",
+              color: colors.primary_dark,
+              fontSize: size.title,
             }}
           >
-            {userDetails.username.charAt(0).toUpperCase()}
-          </Avatar>
+            {t("welcome")} {userDetails.username}
+          </Typography>
 
-          {/* User Information */}
-          <CardContent>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontWeight: "bold",
-                color: colors.primary_dark,
-                fontSize: size.title,
-              }}
-            >
-              {t("welcome")} {userDetails.username}
-            </Typography>
-
-            <Typography
-              variant="body2"
-              sx={{
-                fontFamily: fonts.poppins,
-                color: colors.text,
-                mt: 1,
-              }}
-            >
-              {userDetails.phoneNumber
-                ? `${t("phone")}: ${userDetails.phoneNumber}`
-                : `${t("Email")}: ${userDetails.email}`}
-            </Typography>
-          </CardContent>
-
-          {/* Sign Out Button */}
-          <Button
-            variant="contained"
-            color="error"
+          <Typography
+            variant="body2"
             sx={{
-              mt: 3,
-              width: "100%",
               fontFamily: fonts.poppins,
-              borderRadius: 2,
-              padding: "8px 20px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1,
-              backgroundImage: colors.button,
-              boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
-              transition: "background 0.3s ease",
-              "&:hover": {
-                backgroundColor: colors.primary_dark,
-              },
-              textTransform: "none",
-              fontSize: size.formLabel,
+              color: colors.text,
+              mt: 1,
             }}
-            onClick={handleSignOut}
           >
-            {t("signout")}
-            <Logout />
-          </Button>
-        </Card>
-      </Box>
+            {userDetails.phoneNumber
+              ? `${t("phone")}: ${userDetails.phoneNumber}`
+              : `${t("Email")}: ${userDetails.email}`}
+          </Typography>
+        </CardContent>
 
-      {/* Right Form Section */}
-      <Box
-        sx={{
-          flex: 1,
-          minWidth: 0,
-          width: "100%",
-          px: isMobile ? 1 : 0,
-        }}
-      >
+        <Button
+          variant="contained"
+          color="error"
+          sx={{
+            mt: 3,
+            width: "100%",
+            fontFamily: fonts.poppins,
+            borderRadius: 2,
+            padding: "8px 20px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 1,
+            backgroundImage: colors.button,
+            boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+            transition: "background 0.3s ease",
+            "&:hover": {
+              backgroundColor: colors.primary_dark,
+            },
+            textTransform: "none",
+            fontSize: size.formLabel,
+          }}
+          onClick={handleSignOut}
+        >
+          {t("signout")}
+          <Logout />
+        </Button>
+      </Card>
+
+      <Box sx={{ width: '100%' }}>
         <Paper
           elevation={5}
           sx={{
             padding: isMobile ? "10px" : "14px",
-            borderRadius: isMobile ? 3 : 5, // Slightly smaller radius on mobile
+            borderRadius: isMobile ? 3 : 5,
             width: "100%",
-            maxWidth: isMobile ? "100%" : 800,
+            maxWidth: 800,
+            margin: '0 auto'
           }}
         >
           <Box>
@@ -327,7 +316,7 @@ const Profile = () => {
                 color: colors.primary_dark,
                 fontFamily: fonts.poppins,
                 fontWeight: 600,
-                fontSize: isMobile ? 24 : 30, // Smaller font on mobile
+                fontSize: isMobile ? 24 : 30,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -347,7 +336,6 @@ const Profile = () => {
               gap: isMobile ? 2 : 3,
             }}
           >
-            {/* Personal Details Section */}
             <Paper
               sx={{
                 padding: isMobile ? "15px" : "20px",
@@ -366,22 +354,8 @@ const Profile = () => {
                 {t("personalDetail")}
               </Typography>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", md: "row" },
-                  gap: 3,
-                }}
-              >
-                {/* Left Column */}
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                  }}
-                >
+              {isMobile ? (
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <TextField
                     label={t("firstname")}
                     name="firstName"
@@ -389,6 +363,19 @@ const Profile = () => {
                     onChange={handleInputChange}
                     fullWidth
                     margin="dense"
+                    required
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    autoFocus
+                  />
+
+                  <TextField
+                    label={t("lastname")}
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    required
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
@@ -399,6 +386,7 @@ const Profile = () => {
                     onChange={handleInputChange}
                     fullWidth
                     margin="dense"
+                    required
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
@@ -410,26 +398,7 @@ const Profile = () => {
                     onChange={handleInputChange}
                     fullWidth
                     margin="dense"
-                    InputProps={{ style: { borderRadius: "8px" } }}
-                  />
-                </Box>
-
-                {/* Right Column */}
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
-                  }}
-                >
-                  <TextField
-                    label={t("lastname")}
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleInputChange}
-                    fullWidth
-                    margin="dense"
+                    required
                     InputProps={{ style: { borderRadius: "8px" } }}
                   />
 
@@ -445,51 +414,160 @@ const Profile = () => {
                   />
 
                   <FormControl fullWidth margin="dense">
-                    <InputLabel id="role-label">{t("role")}</InputLabel>
+                    <InputLabel>{t("role")}</InputLabel>
                     <Select
-                      labelId="role-label"
+                      label={t("role")}
                       name="role"
                       value={formData.role}
                       onChange={handleInputChange}
+                      disabled
                       sx={{ borderRadius: "8px" }}
                     >
                       <MenuItem value="Seller">{t("seller")}</MenuItem>
                       <MenuItem value="Buyer">{t("buyer")}</MenuItem>
                     </Select>
                   </FormControl>
-                </Box>
-              </Box>
 
-              <Box sx={{ mt: 3 }}>
-                <Typography
-                  component="legend"
-                  sx={{ fontFamily: fonts.poppins, color: colors.text, mb: 1 }}
-                >
-                  {t("gender")}
-                </Typography>
-                <RadioGroup
-                  row
-                  name="gender"
-                  value={formData.gender}
-                  onChange={handleInputChange}
-                >
-                  <FormControlLabel
-                    value="female"
-                    control={<Radio />}
-                    label={t("female")}
-                    sx={{ color: "gray" }}
+                  <Box sx={{ mt: 2 }}>
+                    <Typography
+                      component="legend"
+                      sx={{ fontFamily: fonts.poppins, color: colors.text, mb: 1 }}
+                    >
+                      {t("gender")}
+                    </Typography>
+                    <RadioGroup
+                      row
+                      name="gender"
+                      value={formData.gender}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <FormControlLabel
+                        value="female"
+                        control={<Radio />}
+                        label={t("female")}
+                        sx={{ color: "gray" }}
+                      />
+                      <FormControlLabel
+                        value="male"
+                        control={<Radio />}
+                        label={t("male")}
+                        sx={{ color: "gray" }}
+                      />
+                    </RadioGroup>
+                  </Box>
+                </Box>
+              ) : (
+                <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 3 }}>
+                  <TextField
+                    label={t("firstname")}
+                    name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    required
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    autoFocus
+                    sx={{ gridColumn: "1" }}
                   />
-                  <FormControlLabel
-                    value="male"
-                    control={<Radio />}
-                    label={t("male")}
-                    sx={{ color: "gray" }}
+
+                  <TextField
+                    label={t("lastname")}
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    required
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    sx={{ gridColumn: "2" }}
                   />
-                </RadioGroup>
-              </Box>
+
+                  <TextField
+                    label={t("phone")}
+                    name="phoneNumber"
+                    value={formData.phoneNumber}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    required
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    sx={{ gridColumn: "1" }}
+                  />
+
+                  <TextField
+                    label={t("age")}
+                    name="age"
+                    type="number"
+                    value={formData.age}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    required
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    sx={{ gridColumn: "2" }}
+                  />
+
+                  <TextField
+                    label={t("email")}
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    fullWidth
+                    margin="dense"
+                    disabled={!userDetails.phoneNumber}
+                    InputProps={{ style: { borderRadius: "8px" } }}
+                    sx={{ gridColumn: "1" }}
+                  />
+
+                  <FormControl fullWidth margin="dense" sx={{ gridColumn: "2" }}>
+                    <InputLabel>{t("role")}</InputLabel>
+                    <Select
+                      label={t("role")}
+                      name="role"
+                      value={formData.role}
+                      onChange={handleInputChange}
+                      disabled
+                      sx={{ borderRadius: "8px" }}
+                    >
+                      <MenuItem value="Seller">{t("seller")}</MenuItem>
+                      <MenuItem value="Buyer">{t("buyer")}</MenuItem>
+                    </Select>
+                  </FormControl>
+
+                  <Box sx={{ mt: 2, gridColumn: "1 / -1" }}>
+                    <Typography
+                      component="legend"
+                      sx={{ fontFamily: fonts.poppins, color: colors.text, mb: 1 }}
+                    >
+                      {t("gender")}
+                    </Typography>
+                    <RadioGroup
+                      row
+                      name="gender"
+                      value={formData.gender}
+                      onChange={handleInputChange}
+                      required
+                    >
+                      <FormControlLabel
+                        value="female"
+                        control={<Radio />}
+                        label={t("female")}
+                        sx={{ color: "gray" }}
+                      />
+                      <FormControlLabel
+                        value="male"
+                        control={<Radio />}
+                        label={t("male")}
+                        sx={{ color: "gray" }}
+                      />
+                    </RadioGroup>
+                  </Box>
+                </Box>
+              )}
             </Paper>
 
-            {/* Address Details Section */}
             <Paper sx={{ padding: "20px", borderRadius: 3 }}>
               <Typography
                 sx={{
@@ -503,104 +581,86 @@ const Profile = () => {
                 {t("addressDetails")}
               </Typography>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: { xs: "column", md: "row" },
-                  gap: 3,
-                }}
-              >
-                {/* Left Column */}
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
+              <Box sx={{ 
+                display: "grid", 
+                gridTemplateColumns: {
+                  xs: "1fr", // One column on mobile
+                  sm: "1fr 1fr" // Two columns on tablet and up
+                }, 
+                gap: 3 
+              }}>
+                <CountrySelect
+                  onChange={(e) => {
+                    setCountryid(e.id);
+                    setFormData((prevData) => ({
+                      ...prevData,
+                      country: e.name,
+                    }));
                   }}
-                >
-                  <CountrySelect
-                    onChange={(e) => {
-                      setCountryid(e.id);
-                      setFormData((prevData) => ({
-                        ...prevData,
-                        country: e.name,
-                      }));
-                    }}
-                    placeHolder={t("selectCountry")}
-                    region={region}
-                    defaultValue={{ id: 101, name: "India" }}
-                    style={{
-                      borderRadius: "8px",
-                      fontFamily: "Roboto, sans-serif",
-                      height: "40px",
-                      width: "100%",
-                      fontSize: "16px",
-                      padding: "8px 12px",
-                    }}
-                    name="country"
-                    value={formData.country}
-                    disabled
-                  />
-
-                  <CitySelect
-                    countryid={countryid}
-                    stateid={stateid}
-                    onChange={(e) => {
-                      setFormData((prevData) => ({
-                        ...prevData,
-                        tahsil: e.name,
-                      }));
-                    }}
-                    placeHolder={t("selectTahsil")}
-                    style={{
-                      borderRadius: "8px",
-                      fontFamily: "Roboto, sans-serif",
-                      height: "40px",
-                      width: "100%",
-                      fontSize: "16px",
-                      padding: "8px 12px",
-                    }}
-                    name="tahsil"
-                    value={formData.tahsil}
-                  />
-                </Box>
-
-                {/* Right Column */}
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 2,
+                  placeHolder={t("selectCountry")}
+                  region={region}
+                  defaultValue={{ id: 101, name: "India" }}
+                  style={{
+                    borderRadius: "8px",
+                    fontFamily: "Roboto, sans-serif",
+                    height: "40px",
+                    width: "100%",
+                    fontSize: "16px",
+                    padding: "8px 12px",
                   }}
-                >
-                  <StateSelect
-                    countryid={countryid}
-                    onChange={(e) => {
-                      setstateid(e.id);
-                      setFormData((prevData) => ({
-                        ...prevData,
-                        state: e.name,
-                      }));
-                    }}
-                    placeHolder={t("selectState")}
-                    style={{
-                      borderRadius: "8px",
-                      fontFamily: "Roboto, sans-serif",
-                      height: "40px",
-                      width: "100%",
-                      fontSize: "16px",
-                      padding: "8px 12px",
-                    }}
-                    name="state"
-                    value={formData.state}
-                  />
-                </Box>
+                  name="country"
+                  value={formData.country}
+                  disabled
+                />
+
+                <StateSelect
+                  countryid={countryid}
+                  onChange={(e) => {
+                    setstateid(e.id);
+                    setFormData((prevData) => ({
+                      ...prevData,
+                      state: e.name,
+                    }));
+                  }}
+                  placeHolder={t("selectState")}
+                  required
+                  style={{
+                    borderRadius: "8px",
+                    fontFamily: "Roboto, sans-serif",
+                    height: "40px",
+                    width: "100%",
+                    fontSize: "16px",
+                    padding: "8px 12px",
+                  }}
+                  name="state"
+                  value={formData.state}
+                />
+
+                <CitySelect
+                  countryid={countryid}
+                  stateid={stateid}
+                  onChange={(e) => {
+                    setFormData((prevData) => ({
+                      ...prevData,
+                      tahsil: e.name,
+                    }));
+                  }}
+                  placeHolder={t("selectTahsil")}
+                  required
+                  style={{
+                    borderRadius: "8px",
+                    fontFamily: "Roboto, sans-serif",
+                    height: "40px",
+                    width: "100%",
+                    fontSize: "16px",
+                    padding: "8px 12px",
+                  }}
+                  name="tahsil"
+                  value={formData.tahsil}
+                />
               </Box>
             </Paper>
 
-            {/* Submit Button */}
             <Box
               sx={{
                 display: "flex",

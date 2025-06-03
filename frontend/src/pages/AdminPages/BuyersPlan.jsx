@@ -638,7 +638,7 @@ const BuyersPlan = () => {
                   <Typography>Edit</Typography>
                 </Button>
 
-                <Button
+                {/* <Button
                   variant="contained"
                   sx={{
                     backgroundImage: colors.button,
@@ -648,7 +648,7 @@ const BuyersPlan = () => {
                   onClick={() => handleDelete(plan._id)}
                 >
                   <DeleteIcon />
-                </Button>
+                </Button> */}
               </Box>
             </Box>
           </Paper>

@@ -414,58 +414,67 @@ const Home = ({
         />
 
         {/* Banner section */}
-        <Box sx={{ padding: "14px", position: "relative" }}>
-          {images.length === 0 ? (
-            <Skeleton
-              variant="rectangular"
-              width="100%"
-              height={isMobile ? 150 : 200}
-              sx={{ borderRadius: "10px" }}
-            />
-          ) : (
-            <Carousel
-              autoPlay={true}
-              interval={3000}
-              timeout={1000}
-              animation="slide"
-              indicators={false}
-              navButtonsAlwaysVisible
-              swipe={true}
-              cycleNavigation={true}
-              navButtonsProps={{
-                style: {
-                  backgroundColor: colors.background_light,
-                  opacity: "70%",
-                  color: colors.primary_dark,
-                  padding: 5,
-                  marginInline: 10,
-                },
-              }}
-            >
-              {images.map((image, index) => (
-                <Box
-                  key={index}
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    position: "relative",
-                  }}
-                >
-                  <img
-                    src={`${url}/${image.url}`}
-                    alt={image.name}
-                    style={{
-                      width: "100%",
-                      height: isMobile ? "150px" : "200px",
-                      objectFit: "cover",
-                      borderRadius: "10px",
-                    }}
-                  />
-                </Box>
-              ))}
-            </Carousel>
-          )}
+     <Box sx={{ padding: "14px", position: "relative" }}>
+  {images.length === 0 ? (
+    <Skeleton
+      variant="rectangular"
+      width="100%"
+      height={isMobile ? "calc(100vw / 1.77)" : "calc(100vw / 1.77)"}
+      sx={{ borderRadius: "10px" }}
+    />
+  ) : (
+    <Carousel
+      autoPlay={true}
+      interval={3000}
+      timeout={1000}
+      animation="slide"
+      indicators={false}
+      navButtonsAlwaysVisible
+      swipe={true}
+      cycleNavigation={true}
+      navButtonsProps={{
+        style: {
+          backgroundColor: colors.background_light,
+          opacity: "70%",
+          color: colors.primary_dark,
+          padding: 5,
+          marginInline: 10,
+        },
+      }}
+      sx={{
+        width: "100%",
+        "& .CarouselItem-root": {
+          width: "100%",
+        },
+      }}
+    >
+      {images.map((image, index) => (
+        <Box
+          key={index}
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            position: "relative",
+            width: "100%",
+            aspectRatio: "16/9", // Maintain 16:9 aspect ratio
+            maxHeight: "720px", // Maximum height based on your original image size
+          }}
+        >
+          <img
+            src={`${url}/${image.url}`}
+            alt={image.name}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              borderRadius: "10px",
+            }}
+          />
         </Box>
+      ))}
+    </Carousel>
+  )}
+</Box>
 
         <>
           {/* Heading*/}
