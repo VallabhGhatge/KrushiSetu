@@ -801,6 +801,8 @@ app.put(
       // Remove duplicates
       photos = [...new Set(photos)];
 
+      console.log("data from req body", req.body);
+      console.log("photos", photos);
       // Update the plot with new data
       const updatedPlot = await Plot.findByIdAndUpdate(
         id,
