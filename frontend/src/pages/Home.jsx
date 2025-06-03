@@ -18,10 +18,6 @@ import {
   useTheme,
   useMediaQuery,
   Fab,
-  Tooltip,
-  Backdrop,
-  Popper,
-  Fade,
 } from "@mui/material";
 import {
   Add,
@@ -34,14 +30,11 @@ import {
   KeyboardArrowRight,
   LinkedIn,
   LocationOn,
-  Pageview,
   Phone,
   Star,
   SubdirectoryArrowRight,
   Twitter,
   VisibilityOff,
-  ArrowUpward,
-  Visibility,
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 import { fonts, colors, size } from "../ColorFont/color";
@@ -54,7 +47,7 @@ import CountUp from "react-countup";
 import { url } from "../ConstUrl/Url";
 import Carousel from "react-material-ui-carousel";
 import ContactPopup from "../components/ViewDetails";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useActivePage } from "@toolpad/core/useActivePage";
 import SignUp from "../auth/SignUp";
 import "slick-carousel/slick/slick.css";
@@ -112,7 +105,7 @@ const Home = ({
   shippingPolicyPage,
   cancellationPolicyPage,
 }) => {
-  const location = useLocation();
+  // const searchInputRef = useRef(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -134,10 +127,6 @@ const Home = ({
   const [openLogin, setOpenLogin] = useState(false);
   const [showMoreBtn, setShowMoreBtn] = useState(false);
   const [showManageBtn, setShowManageBtn] = useState(false);
-  const [showHighlight, setShowHighlight] = useState(false);
-  const [showBackdrop, setShowBackdrop] = useState(false);
-  const [showArrow, setShowArrow] = useState(false);
-  const [anchorEl, setAnchorEl] = useState(null);
 
   useEffect(() => {
     if (role === "Buyer") {
@@ -301,38 +290,6 @@ const Home = ({
     fetchSponsoredPlots();
   }, []);
 
-  useEffect(() => {
-    // Check if this is a fresh page load or refresh
-    const isPageRefresh = performance.navigation.type === performance.navigation.TYPE_RELOAD;
-    const isFirstVisit = !sessionStorage.getItem('hasVisitedBefore');
-    
-    if (isPageRefresh || isFirstVisit) {
-      // Show highlight only on refresh or first visit
-      setShowHighlight(true);
-      // setShowBackdrop(true);
-      setShowArrow(true);
-      
-      // Set the visited flag
-      sessionStorage.setItem('hasVisitedBefore', 'true');
-      
-      // Hide highlight after 5 seconds
-      const timer = setTimeout(() => {
-        setShowHighlight(false);
-        setShowBackdrop(false);
-        setShowArrow(false);
-      },5000);
-
-      return () => clearTimeout(timer);
-    }
-  }, []); // Empty dependency array means this only runs once when component mounts
-
-  const handleButtonClick = (event) => {
-    setShowBackdrop(false);
-    setShowHighlight(false);
-    setShowArrow(false);
-    handleFindNowClick();
-  };
-
   const UpgradePlanPopup = ({ onClose }) => {
     const [open, setOpen] = useState(true);
 
@@ -399,82 +356,59 @@ const Home = ({
         <UpgradePlanPopup onClose={() => setOpenUpgradePopup(false)} />
       )}
       <Box sx={{ background: colors.background3 }}>
-        {/* Add Backdrop */}
-        <Backdrop
-          sx={{
-            color: '#fff',
-            zIndex: 1999,
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            backdropFilter: 'blur(4px)',
-            transition: 'opacity 0.5s ease-in-out',
-            opacity: showBackdrop ? 1 : 0,
-            pointerEvents: showBackdrop ? 'auto' : 'none',
-          }}
-          open={showBackdrop}
-        />
-
         {/* Banner section */}
-     <Box sx={{ padding: "14px", position: "relative" }}>
-  {images.length === 0 ? (
-    <Skeleton
-      variant="rectangular"
-      width="100%"
-      height={isMobile ? "calc(100vw / 1.77)" : "calc(100vw / 1.77)"}
-      sx={{ borderRadius: "10px" }}
-    />
-  ) : (
-    <Carousel
-      autoPlay={true}
-      interval={3000}
-      timeout={1000}
-      animation="slide"
-      indicators={false}
-      navButtonsAlwaysVisible
-      swipe={true}
-      cycleNavigation={true}
-      navButtonsProps={{
-        style: {
-          backgroundColor: colors.background_light,
-          opacity: "70%",
-          color: colors.primary_dark,
-          padding: 5,
-          marginInline: 10,
-        },
-      }}
-      sx={{
-        width: "100%",
-        "& .CarouselItem-root": {
-          width: "100%",
-        },
-      }}
-    >
-      {images.map((image, index) => (
-        <Box
-          key={index}
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            position: "relative",
-            width: "100%",
-            aspectRatio: "16/9", // Maintain 16:9 aspect ratio
-            maxHeight: "720px", // Maximum height based on your original image size
-          }}
-        >
-          <img
-            src={`${url}/${image.url}`}
-            alt={image.name}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              borderRadius: "10px",
-            }}
-          />
+        <Box sx={{ padding: "14px", position: "relative" }}>
+          {images.length === 0 ? (
+            <Skeleton
+              variant="rectangular"
+              width="100%"
+              height={isMobile ? 150 : 200}
+              sx={{ borderRadius: "10px" }}
+            />
+          ) : (
+            <Carousel
+              autoPlay={true}
+              interval={3000}
+              timeout={1000}
+              animation="slide"
+              indicators={false}
+              navButtonsAlwaysVisible
+              swipe={true}
+              cycleNavigation={true}
+              navButtonsProps={{
+                style: {
+                  backgroundColor: colors.background_light,
+                  opacity: "70%",
+                  color: colors.primary_dark,
+                  padding: 5,
+                  marginInline: 10,
+                },
+              }}
+            >
+              {images.map((image, index) => (
+                <Box
+                  key={index}
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    position: "relative",
+                  }}
+                >
+                  <img
+                    src={`${url}/${image.url}`}
+                    alt={image.name}
+                    style={{
+                      width: "100%",
+                      height: isMobile ? "150px" : "200px",
+                      objectFit: "cover",
+                      borderRadius: "10px",
+                    }}
+                  />
+                </Box>
+              ))}
+            </Carousel>
+          )}
         </Box>
-      ))}
-    </Carousel>
-  )}
-</Box>
 
         <>
           {/* Heading*/}
@@ -1387,220 +1321,37 @@ const Home = ({
                 </Box>
               )}
 
-              {showMoreBtn && (
-                <>
-                  <Popper
-                    open={showArrow}
-                    anchorEl={anchorEl}
-                    placement="top"
-                    transition
-                    sx={{ zIndex: 2001 }}
-                  >
-                    {({ TransitionProps }) => (
-                      <Fade {...TransitionProps} timeout={350}>
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            bgcolor: 'background.paper',
-                            paddingTop:1,
-                            borderRadius: 2,
-                            boxShadow: 3,
-                            // border: '2px solid #222',
-                            minWidth: 140,
-                            minHeight: 40,
-                            mb: 4,
-                            '::before': {
-                              content: '""',
-                              position: 'absolute',
-                              bottom: -18,
-                              left: '50%',
-                              transform: 'translateX(-50%)',
-                              width: 0,
-                              height: 0,
-                              borderLeft: '16px solid transparent',
-                              borderRight: '16px solid transparent',
-                              borderTop: '18px solid #fff',
-                              zIndex: 1,
-                            },
-                            '::after': {
-                              content: '""',
-                              position: 'absolute',
-                              bottom: -20,
-                              left: '50%',
-                              transform: 'translateX(-50%)',
-                              width: 0,
-                              height: 0,
-                              borderLeft: '18px solid transparent',
-                              borderRight: '18px solid transparent',
-                              borderTop: '20px solid #222',
-                              zIndex: 0,
-                            },
-                          }}
-                        >
-                          {!userData ? (
-                            <Typography
-                            sx={{
-                              fontFamily: fonts.poppins,
-                              fontSize: '14px',
-                              color: colors.primary_dark,
-                              textAlign: 'center',
-                            }}
-                          >
-                            Click to Add plots
-                          </Typography>
-                          ) : (
-                            <Typography
-                            sx={{
-                              fontFamily: fonts.poppins,
-                              fontSize: '14px',
-                              color: colors.primary_dark,
-                              textAlign: 'center',
-                            }}
-                          >
-                            Click to view plots
-                          </Typography>
-                          )}
-                        </Box>
-                      </Fade>
-                    )}
-                  </Popper>
-                  <Tooltip title="View Plot" arrow>
-                    <Fab
-                      color="primary"
-                      aria-label="add"
-                      onClick={handleButtonClick}
-                      ref={setAnchorEl}
-                      sx={{
-                        position: "fixed",
-                        bottom: 32,
-                        right: 40,
-                        zIndex: 2000,
-                        boxShadow: showHighlight ? 12 : 6,
-                        backgroundImage: colors.button,
-                        animation: showHighlight ? 'pulse 2s infinite' : 'none',
-                        '@keyframes pulse': {
-                          '0%': {
-                            boxShadow: '0 0 0 0 rgba(0, 0, 0, 0.4)',
-                            transform: 'scale(1)',
-                          },
-                          '70%': {
-                            boxShadow: '0 0 0 20px rgba(0, 0, 0, 0)',
-                            transform: 'scale(1.1)',
-                          },
-                          '100%': {
-                            boxShadow: '0 0 0 0 rgba(0, 0, 0, 0)',
-                            transform: 'scale(1)',
-                          },
-                        },
-                        transition: 'all 0.3s ease-in-out',
-                      }}
-                    >
-                      {!userData ? <Add /> : <Visibility />}
-                      {/* <Pageview /> */}
-                    </Fab>
-                  </Tooltip>
-                </>
-              )}
+               {showMoreBtn && (<Fab
+                  color="primary"
+                  aria-label="add"
+                  onClick={handleFindNowClick}
 
-              {showManageBtn && (
-                <>
-                  <Popper
-                    open={showArrow}
-                    anchorEl={anchorEl}
-                    placement="top"
-                    transition
-                    sx={{ zIndex: 2001 }}
-                  >
-                    {({ TransitionProps }) => (
-                      <Fade {...TransitionProps} timeout={350}>
-                        <Box
-                          sx={{
-                            position: 'relative',
-                            bgcolor: 'background.paper',
-                            paddingTop:1,
-                            borderRadius: 2,
-                            boxShadow: 3,
-                            minWidth: 140,
-                            minHeight: 40,
-                            mb: 4,
-                            '::before': {
-                              content: '""',
-                              position: 'absolute',
-                              bottom: -18,
-                              left: '50%',
-                              transform: 'translateX(-50%)',
-                              width: 0,
-                              height: 0,
-                              borderLeft: '16px solid transparent',
-                              borderRight: '16px solid transparent',
-                              borderTop: '18px solid #fff',
-                              zIndex: 1,
-                            },
-                            '::after': {
-                              content: '""',
-                              position: 'absolute',
-                              bottom: -20,
-                              left: '50%',
-                              transform: 'translateX(-50%)',
-                              width: 0,
-                              height: 0,
-                              borderLeft: '18px solid transparent',
-                              borderRight: '18px solid transparent',
-                              borderTop: '20px solid #222',
-                              zIndex: 0,
-                            },
-                          }}
-                        >
-                          <Typography
-                            sx={{
-                              fontFamily: fonts.poppins,
-                              fontSize: '14px',
-                              color: colors.primary_dark,
-                              textAlign: 'center',
-                            }}
-                          >
-                            Click to add plot
-                          </Typography>
-                        </Box>
-                      </Fade>
-                    )}
-                  </Popper>
-                  <Tooltip title="Add Plot" arrow>
-                    <Fab
-                      color="primary"
-                      aria-label="add"
-                      onClick={handleButtonClick}
-                      ref={setAnchorEl}
-                      sx={{
-                        position: "fixed",
-                        bottom: 32,
-                        right: 40,
-                        zIndex: 2000,
-                        boxShadow: showHighlight ? 12 : 6,
-                        backgroundImage: colors.button,
-                        animation: showHighlight ? 'pulse 2s infinite' : 'none',
-                        '@keyframes pulse': {
-                          '0%': {
-                            boxShadow: '0 0 0 0 rgba(0, 0, 0, 0.4)',
-                            transform: 'scale(1)',
-                          },
-                          '70%': {
-                            boxShadow: '0 0 0 20px rgba(0, 0, 0, 0)',
-                            transform: 'scale(1.1)',
-                          },
-                          '100%': {
-                            boxShadow: '0 0 0 0 rgba(0, 0, 0, 0)',
-                            transform: 'scale(1)',
-                          },
-                        },
-                        transition: 'all 0.3s ease-in-out',
-                      }}
-                    >
-                      <Add />
-                    </Fab>
-                  </Tooltip>
-                </>
-              )}
+                  sx={{
+                    position: "fixed",
+                    bottom: 32,
+                    right: 32,
+                    zIndex: 2000,
+                    boxShadow: 6,
+                  }}
+                >
+                  <Add />
+                </Fab>)}
+
+                {showManageBtn && (<Fab
+                  color="primary"
+                  aria-label="add"
+                  onClick={handleFindNowClick}
+
+                  sx={{
+                    position: "fixed",
+                    bottom: 32,
+                    right: 32,
+                    zIndex: 2000,
+                    boxShadow: 6,
+                  }}
+                >
+                  <Add />
+                </Fab>)}
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
@@ -1647,7 +1398,7 @@ const Home = ({
                     marginTop: 5,
                   }}
                 >
-                  <img src="Krushsetu.png" alt="logo" style={{ width: 250 }} />
+                  <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -2265,11 +2016,11 @@ const Home = ({
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                   <img
-                    src="Krushsetu.png" // Replace with your logo path
+                    src="KrushiSetu.png" // Replace with your logo path
                     alt="Company Logo"
                     style={{
-                      width: 250,
-                      // borderRadius: "50%",
+                      width: 150,
+                      borderRadius: "50%",
                       objectFit: "contain",
                     }}
                   />
