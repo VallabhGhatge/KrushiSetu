@@ -9,18 +9,18 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
-import {  RemoveCircleOutline } from "@mui/icons-material";
+import { RemoveCircleOutline } from "@mui/icons-material";
 import { fonts, colors, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 
 const EditPlot = ({ plot, onClose }) => {
   const [plotDetails, setPlotDetails] = useState(plot);
-  const [photos, setphotos] = useState(plot.photos || []);
+  const [photos, setPhotos] = useState(plot.photos || []);
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
   const [categories, setCategories] = useState([]); // To store fetched categories
   const [subCategories, setSubCategories] = useState([]);
-  const [newPhotos, setNewPhotos] = useState([]); // To store new photos
 
+  // Fetch categories on component mount
   useEffect(() => {
     fetch(`${url}/api/get-categories`)
       .then((response) => response.json())
@@ -30,6 +30,7 @@ const EditPlot = ({ plot, onClose }) => {
       .catch((error) => console.error(error));
   }, []);
 
+  // Update subcategories when the selected category changes
   useEffect(() => {
     if (selectedCategory) {
       const category = categories.find(
@@ -39,8 +40,16 @@ const EditPlot = ({ plot, onClose }) => {
         setSubCategories(category.subCategories);
       }
     }
-  }, [selectedCategory]);
+  }, [selectedCategory, categories]);
 
+  // Update state when the plot prop changes
+  useEffect(() => {
+    setPlotDetails(plot);
+    setPhotos(plot.photos || []);
+    setSelectedCategory(plot.category || "");
+  }, [plot]);
+
+  // Handle input changes
   const handleChange = (event) => {
     const { name, value } = event.target;
     if (name === "category") {
@@ -49,7 +58,10 @@ const EditPlot = ({ plot, onClose }) => {
       );
       if (category) {
         setSubCategories(category.subCategories);
+      } else {
+        setSubCategories([]);
       }
+      setSelectedCategory(value);
       setPlotDetails({ ...plotDetails, category: value });
     } else if (name === "subCategory") {
       setPlotDetails({ ...plotDetails, subCategory: value });
@@ -58,54 +70,47 @@ const EditPlot = ({ plot, onClose }) => {
     }
   };
 
-  const handleRemovephoto = (index) => {
-    const newphotos = [...photos];
-    newphotos.splice(index, 1);
-    setphotos(newphotos);
+  // Remove a photo from the list
+  const handleRemovePhoto = (index) => {
+    const newPhotos = [...photos];
+    newPhotos.splice(index, 1);
+    setPhotos(newPhotos);
   };
-  useEffect(() => {
-    setphotos(plot.photos || []);
-    setNewPhotos(plot.photos || []);
-  }, [plot]);
 
-  const handlephotoChange = (event) => {
-    const newphotos = Array.from(event.target.files);
-    if (newphotos.length > 0) {
-      setNewPhotos([...photos, ...newphotos]);
+  // Handle new photo uploads
+  const handlePhotoChange = (event) => {
+    const newFiles = Array.from(event.target.files);
+    if (newFiles.length > 0) {
+      setPhotos((prevPhotos) => [...prevPhotos, ...newFiles]);
     }
   };
 
+  // Submit updated plot details
   const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData();
 
+    // Append plot details to formData
     Object.entries(plotDetails).forEach(([key, value]) => {
       formData.append(key, value);
     });
 
-    // Append the updated photos to the form data
-    for (const photo of newPhotos) {
+    // Append photos to formData
+    for (const photo of photos) {
       if (typeof photo === "string") {
-        // If photo is a string, append it as a string
+        // Existing photo URL string
         formData.append("photos", photo);
       } else {
-        // If photo is a file object, append it as a file
+        // New file object
         formData.append("photos", photo, photo.name);
       }
     }
 
     try {
-      const response = await fetch(
-        `${url}/api/plots/update/${plot._id}`,
-
-        {
-          method: "PUT",
-          // headers: {
-          //   "Content-Type": "application/json",
-          // },
-          body: formData,
-        }
-      );
+      const response = await fetch(`${url}/api/plots/update/${plot._id}`, {
+        method: "PUT",
+        body: formData,
+      });
       if (response.ok) {
         alert("Plot details updated successfully!");
       } else {
@@ -148,7 +153,14 @@ const EditPlot = ({ plot, onClose }) => {
           }}
         >
           <Box>
-            <Typography sx={{ fontFamily: fonts.poppins, marginBottom:1, fontWeight:600, color:colors.text }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                marginBottom: 1,
+                fontWeight: 600,
+                color: colors.text,
+              }}
+            >
               Area
             </Typography>
             <TextField
@@ -164,9 +176,9 @@ const EditPlot = ({ plot, onClose }) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontWeight:600,
-                marginBottom:1,
-                color:colors.text
+                fontWeight: 600,
+                marginBottom: 1,
+                color: colors.text,
               }}
             >
               Select Crop
@@ -189,9 +201,9 @@ const EditPlot = ({ plot, onClose }) => {
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
-                fontWeight:600,
-                marginBottom:1,
-                color:colors.text
+                fontWeight: 600,
+                marginBottom: 1,
+                color: colors.text,
               }}
             >
               Select Subcategory
@@ -211,9 +223,14 @@ const EditPlot = ({ plot, onClose }) => {
             </FormControl>
           </Box>
           <Box>
-            <Typography sx={{ fontFamily: fonts.poppins, fontWeight:600,
-                marginBottom:1,
-                color:colors.text}}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                marginBottom: 1,
+                color: colors.text,
+              }}
+            >
               Amount
             </Typography>
             <TextField
@@ -226,9 +243,14 @@ const EditPlot = ({ plot, onClose }) => {
             />
           </Box>
           <Box>
-            <Typography sx={{ fontFamily: fonts.poppins, fontWeight:600,
-                marginBottom:1,
-                color:colors.text}}>
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontWeight: 600,
+                marginBottom: 1,
+                color: colors.text,
+              }}
+            >
               Contact
             </Typography>
             <TextField
@@ -244,7 +266,12 @@ const EditPlot = ({ plot, onClose }) => {
 
         <Box sx={{ marginTop: 3 }}>
           <Typography
-            sx={{ fontFamily: fonts.poppins, marginBottom: 1, fontWeight:600, color:colors.text }}
+            sx={{
+              fontFamily: fonts.poppins,
+              marginBottom: 1,
+              fontWeight: 600,
+              color: colors.text,
+            }}
           >
             Photos
           </Typography>
@@ -252,7 +279,7 @@ const EditPlot = ({ plot, onClose }) => {
             type="file"
             multiple
             accept="image/*"
-            onChange={handlephotoChange}
+            onChange={handlePhotoChange}
           />
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, marginTop: 2 }}>
             {photos.map((photo, index) => (
@@ -284,7 +311,7 @@ const EditPlot = ({ plot, onClose }) => {
                   />
                 )}
                 <IconButton
-                  onClick={() => handleRemovephoto(index)}
+                  onClick={() => handleRemovePhoto(index)}
                   sx={{
                     position: "absolute",
                     top: -5,
