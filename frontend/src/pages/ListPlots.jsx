@@ -1369,7 +1369,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                   height: isMobile ? "150px" : "200px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
-                                  padding: isMobile ? "10px" : "16px",
+                                  padding: isMobile ? "10px" : "12px",
                                 }}
                               />
                             ))}
@@ -1383,7 +1383,7 @@ const ListPlots = ({ userData, setUserData }) => {
                               height: isMobile ? "150px" : "200px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: isMobile ? "10px" : "16px",
+                              padding: isMobile ? "10px" : "12px",
                             }}
                           />
                         )
@@ -1396,7 +1396,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             height: isMobile ? "150px" : "200px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: isMobile ? "10px" : "16px",
+                            padding: isMobile ? "10px" : "12px",
                           }}
                         />
                       )}
