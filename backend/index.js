@@ -1736,23 +1736,29 @@ app.get("/api/users/:userId/plan-purchase-history", async (req, res) => {
     const user = await User.findById(userId).populate({
       path: "purchasedPlans.planId",
       select: "name originalPrice discountedPrice contacts",
-      model: "Plan", // Specify the model name as Plan
+      model: "Plan",
     });
 
     if (!user) {
-      return res.status(404).json({ message: "User  not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    const planPurchaseHistory = user.purchasedPlans.map((plan) => ({
-      planId: plan.planId._id,
-      name: plan.planId.name,
-      originalPrice: plan.planId.originalPrice,
-      discountedPrice: plan.planId.discountedPrice,
-      contacts: plan.planId.contacts,
-      purchaseDate: plan.purchaseDate,
-    }));
+    // Safely access plan details from populated planId
+    const planPurchaseHistory = user.purchasedPlans
+      .map((plan) => {
+        if (!plan.planId) return null; // In case the plan was deleted
+        return {
+          planId: plan.planId._id,
+          name: plan.planId.name,
+          originalPrice: plan.planId.originalPrice,
+          discountedPrice: plan.planId.discountedPrice,
+          contacts: plan.planId.contacts,
+          purchaseDate: plan.purchaseDate,
+        };
+      })
+      .filter(Boolean); // Remove nulls
 
-    res.status(200).json({ planPurchaseHistory });
+    res.status(200).json(planPurchaseHistory);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: error });
@@ -1761,7 +1767,7 @@ app.get("/api/users/:userId/plan-purchase-history", async (req, res) => {
 // schema for storing purchase date
 app.get("/api/users/:userId/buyer-plan-purchase-history", async (req, res) => {
   const { userId } = req.params;
-
+  console.log("user id ", userId);
   try {
     const user = await User.findById(userId).populate({
       path: "purchasedPlans.planId",
@@ -1785,7 +1791,7 @@ app.get("/api/users/:userId/buyer-plan-purchase-history", async (req, res) => {
     res.status(200).json({ buyerPlanPurchaseHistory });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: error });
+    res.status(500).json({ message: error.message || "Internal server error" });
   }
 });
 // API endpoint to fetch seller plan purchase history for a user
@@ -2218,8 +2224,6 @@ async function initializeCronJobs() {
     // Schedule the reduction
     scheduleSponsoredHoursReduction(_id, startDate, startTime, sponsoredHours);
   }
-
-  console.log("Cron jobs initialized for active plots.");
 }
 
 // Call this function when the server starts
@@ -2228,8 +2232,6 @@ initializeCronJobs();
 // Function to check and update expired sponsored hours
 function checkExpiredSponsoredHours() {
   cron.schedule("* * * * *", async () => {
-    console.log(`Running expiration check at ${new Date()}`);
-
     try {
       const now = new Date();
 
@@ -2239,16 +2241,11 @@ function checkExpiredSponsoredHours() {
         sponsoredHoursRemaining: { $gt: 0 }, // Only check plots with remaining hours
       });
 
-      console.log(`Found ${expiredPlots.length} expired plots.`);
-
       for (const plot of expiredPlots) {
         plot.sponsoredHoursRemaining = 0; // Set remaining hours to 0
         await plot.save();
-        console.log(`Set sponsoredHoursRemaining to 0 for plot ${plot._id}.`);
       }
-    } catch (error) {
-      console.error("Error checking expired sponsored hours:", error);
-    }
+    } catch (error) {}
   });
 }
 
@@ -2301,7 +2298,6 @@ app.get("/api/get-sponsor-hours", async (req, res) => {
 
     res.status(200).json({ sponsoredHoursRemaining });
   } catch (error) {
-    console.error(error);
     res.status(500).json({ message: error });
   }
 });
