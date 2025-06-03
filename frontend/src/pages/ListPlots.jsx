@@ -1200,7 +1200,7 @@ const ListPlots = ({ userData, setUserData }) => {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  justifyContent: "flex-start",
+                  justifyContent: "center",
                   textAlign: "center",
                   animation: "fadeIn 0.5s ease-in-out",
                   height: "100vh",
@@ -2058,9 +2058,9 @@ const ListPlots = ({ userData, setUserData }) => {
                 }}
               >
                 <img
-                  src="KrushiSetu.png"
+                  src="Krushsetu.png"
                   alt="logo"
-                  style={{ width: isMobile ? 150 : 200 }} // Scale logo size for mobile
+                  style={{ width: isMobile ? 150 : 250 }} // Scale logo size for mobile
                 />
                 <Typography
                   sx={{

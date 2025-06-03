@@ -267,16 +267,13 @@ function ToolbarActionsSearch({
               inputRef={inputRef}
               placeholder={t("searchHere")} // Placeholder text for the search bar
               sx={{
-                width: "100px",
+                width: "140px",
                 display: { xs: "block", md: "none" },
               }} // Adjust the width here
               slotProps={{
                 input: {
                   endAdornment: (
-                    <IconButton type="button" aria-label="search" size="small">
-                      <SearchIcon sx={{ color: colors.primary_dark }} />{" "}
-                      {/* Color of the search icon */}
-                    </IconButton>
+                      <SearchIcon sx={{ color: colors.primary_dark }} />
                   ),
                 },
               }}
@@ -524,10 +521,10 @@ function ToolbarActionsSearch({
                 }}
               >
                 <img
-                  src="KrushiSetu.png"
+                  src="Krushsetu.png"
                   alt="logo"
                   style={{
-                    width: isMobile ? 150 : 200, // Adjust size for mobile
+                    width: isMobile ? 150 : 250, // Adjust size for mobile
                   }}
                 />
                 <Typography
@@ -590,7 +587,7 @@ function ToolbarActionsSearch({
             inputRef={inputRef}
             placeholder={t("searchHere")} // Placeholder text for the search bar
             sx={{
-              width: "80px",
+              width: "140px",
               display: { xs: "block", md: "none" },
             }} // Adjust the width here
             slotProps={{
@@ -1728,24 +1725,24 @@ const Dashboard = (props) => {
 
   return (
     <StyledDashboard>
-      <AppProvider
-        navigation={NAVIGATION}
-        router={router}
-        theme={demoTheme}
-        branding={{
-          logo: (
-            <img
-              src="KrushiSetu.png"
-              alt="logo"
-              fontSize="100px"
-              style={{
-                objectFit: "contain",
-              }}
-            />
-          ),
-          title: <Typography></Typography>,
+   <AppProvider
+  navigation={NAVIGATION}
+  router={router}
+  theme={demoTheme}
+  branding={{
+    logo: (
+      <img
+        src={isMobile ? "Krushsetu1.png" : "Krushsetu.png"}
+        alt="logo"
+        style={{
+          objectFit: "contain",
+          height: isMobile ? "40px" : "100px" // Optional: adjust height for mobile
         }}
-      >
+      />
+    ),
+    title: <Typography></Typography>,
+  }}
+>
         <DashboardLayout
           slots={{
             toolbarActions: () => (

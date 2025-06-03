@@ -9,6 +9,7 @@ import {
   Modal,
   useTheme,
   useMediaQuery,
+  TextareaAutosize,
 } from "@mui/material";
 import Confetti from "react-confetti"; // 🎉 Confetti effect
 import Lottie from "react-lottie"; // 🎥 Animated success
@@ -144,18 +145,67 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
           {plan.name}
         </Typography>
 
-        {/* Price */}
-        <Typography
+<Box sx={{display:'flex', flexDirection: 'row', alignItems: 'center', gap:1}}>
+  <Typography
           sx={{
-            fontSize: isMobile ? 28 : 36,
-            fontWeight: 600,
-            marginTop: 3,
+            fontSize: isMobile ? 16 : 20,
             fontFamily: fonts.poppins,
-            color: colors.primary_dark,
+            
           }}
         >
-          ₹{plan.discountedPrice}
+          {plan.sponseredHrs && "Sponsored Hours:"}
+          {plan.contacts && "No of Contacts:"}
         </Typography>
+
+        <Typography
+          sx={{
+            fontSize: isMobile ? 16 : 20,
+            fontFamily: fonts.poppins,
+            color: colors.primary_dark,
+            fontWeight:600
+          }}
+        >
+          {plan.sponseredHrs && plan.sponseredHrs}
+          {plan.contacts && plan.contacts}
+        </Typography>
+</Box>
+        
+
+        {/* Price */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            flexDirection: "row",
+            justifyContent: "flex-start",
+          }}
+        >
+          <Typography
+            sx={{
+              fontSize: isMobile ? 20 : 25,
+              fontWeight: 600,
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 1,
+              marginTop: 1,
+              fontFamily: "Poppins, sans-serif",
+              color: colors.primary_dark,
+            }}
+          >
+            ₹{plan.discountedPrice}
+            <Typography
+              sx={{
+                fontFamily: "Poppins, sans-serif",
+                textDecoration: "line-through",
+                color: "gray",
+                fontSize: isMobile ? 14 : 16,
+              }}
+            >
+              ₹{plan.originalPrice}
+            </Typography>
+          </Typography>
+        </Box>
 
         {/* Buttons */}
         <Box
