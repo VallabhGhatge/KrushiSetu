@@ -583,7 +583,7 @@ const SellerPlan = () => {
                         color: colors.primary_dark,
                       }}
                     >
-                      {plan.sponseredHrs}
+                      {plan.sponseredHrs} Hrs
                     </Typography>
                   </Typography>
                 </Box>
@@ -641,7 +641,7 @@ const SellerPlan = () => {
                   <Typography>Edit</Typography>
                 </Button>
 
-                <Button
+                {/* <Button
                   variant="contained"
                   sx={{
                     backgroundImage: colors.button,
@@ -651,7 +651,7 @@ const SellerPlan = () => {
                   onClick={() => handleDelete(plan._id)}
                 >
                   <DeleteIcon />
-                </Button>
+                </Button> */}
               </Box>
             </Box>
           </Paper>

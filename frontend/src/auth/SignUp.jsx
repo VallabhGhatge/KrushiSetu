@@ -311,7 +311,7 @@ const SignUp = () => {
           </Box>
         </>
       )}
-      <div>or</div>
+      {/* <div>or</div>
       <div>
         <Typography
           sx={{
@@ -370,10 +370,10 @@ const SignUp = () => {
         >
           {isSignUp ? "signUp" : "logIn"}
         </Button>
-        {/* <Button onClick={() => setIsSignUp(!isSignUp)} sx={{ mt: 1 }}>
+        <Button onClick={() => setIsSignUp(!isSignUp)} sx={{ mt: 1 }}>
           {isSignUp ? "already Account" : "create account"}
-        </Button> */}
-      </div>
+        </Button>
+      </div> */}
     </Box>
   );
 };
