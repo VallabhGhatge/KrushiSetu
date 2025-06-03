@@ -273,7 +273,7 @@ function ToolbarActionsSearch({
               slotProps={{
                 input: {
                   endAdornment: (
-                      <SearchIcon sx={{ color: colors.primary_dark }} />
+                    <SearchIcon sx={{ color: colors.primary_dark }} />
                   ),
                 },
               }}
@@ -874,7 +874,10 @@ function ToolbarActionsSearch({
               <>
                 <Tooltip title="Profile">
                   <Avatar
-                    src={userDetails.photoURL}
+                    src={
+                      `${url}/${userDataMongoDb?.profilePicture.replace(/\\/g, "/")}` ||
+                      userDetails.photoURL
+                    }
                     sx={{
                       width: isMobile ? 36 : 40,
                       height: isMobile ? 36 : 40,
@@ -1551,12 +1554,12 @@ const Dashboard = (props) => {
           {
             segment: "shipping-policy",
             title: t("spTitle"),
-            icon: <LocalShipping/>,
+            icon: <LocalShipping />,
           },
           {
             segment: "cancellation-policy",
             title: t("cptitle"),
-            icon: <GppBad/>,
+            icon: <GppBad />,
           },
           {
             segment: "faqs",
@@ -1692,12 +1695,12 @@ const Dashboard = (props) => {
         return <TermsAndCondition />;
       case "/privacy-policy":
         return <PrivacyPolicy />;
-        case "/refund-policy":
+      case "/refund-policy":
         return <RefundPolicy />;
-        case "/shipping-policy":
+      case "/shipping-policy":
         return <ShippingPolicy />;
-        case "/cancellation-policy":
-          return <CancellationPolicy />;
+      case "/cancellation-policy":
+        return <CancellationPolicy />;
       case "/faqs":
         return <FAQs />;
       default:
@@ -1725,24 +1728,24 @@ const Dashboard = (props) => {
 
   return (
     <StyledDashboard>
-   <AppProvider
-  navigation={NAVIGATION}
-  router={router}
-  theme={demoTheme}
-  branding={{
-    logo: (
-      <img
-        src={isMobile ? "Krushsetu1.png" : "Krushsetu.png"}
-        alt="logo"
-        style={{
-          objectFit: "contain",
-          height: isMobile ? "40px" : "100px" // Optional: adjust height for mobile
+      <AppProvider
+        navigation={NAVIGATION}
+        router={router}
+        theme={demoTheme}
+        branding={{
+          logo: (
+            <img
+              src={isMobile ? "Krushsetu1.png" : "Krushsetu.png"}
+              alt="logo"
+              style={{
+                objectFit: "contain",
+                height: isMobile ? "40px" : "100px", // Optional: adjust height for mobile
+              }}
+            />
+          ),
+          title: <Typography></Typography>,
         }}
-      />
-    ),
-    title: <Typography></Typography>,
-  }}
->
+      >
         <DashboardLayout
           slots={{
             toolbarActions: () => (
