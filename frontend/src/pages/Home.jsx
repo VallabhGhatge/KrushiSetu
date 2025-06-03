@@ -2269,7 +2269,7 @@ const Home = ({
                     alt="Company Logo"
                     style={{
                       width: 250,
-                      borderRadius: "50%",
+                      // borderRadius: "50%",
                       objectFit: "contain",
                     }}
                   />
