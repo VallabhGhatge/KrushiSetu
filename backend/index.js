@@ -2547,6 +2547,11 @@ app.post("/create-order", async (req, res) => {
   }
 });
 
+//custom endpoint for the razorpay
+app.post("/app/create-payment-order", async (req, res) => {
+  const { amount } = req.body;
+});
+
 // Verify Payment Signature
 app.post("/verify-payment", (req, res) => {
   try {
