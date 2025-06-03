@@ -145,31 +145,36 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
           {plan.name}
         </Typography>
 
-<Box sx={{display:'flex', flexDirection: 'row', alignItems: 'center', gap:1}}>
-  <Typography
+        <Box
           sx={{
-            fontSize: isMobile ? 16 : 20,
-            fontFamily: fonts.poppins,
-            
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 1,
           }}
         >
-          {plan.sponseredHrs && "Sponsored Hours:"}
-          {plan.contacts && "No of Contacts:"}
-        </Typography>
+          <Typography
+            sx={{
+              fontSize: isMobile ? 16 : 20,
+              fontFamily: fonts.poppins,
+            }}
+          >
+            {plan.sponseredHrs && "Sponsored Hours:"}
+            {plan.contacts && "No of Contacts:"}
+          </Typography>
 
-        <Typography
-          sx={{
-            fontSize: isMobile ? 16 : 20,
-            fontFamily: fonts.poppins,
-            color: colors.primary_dark,
-            fontWeight:600
-          }}
-        >
-          {plan.sponseredHrs && plan.sponseredHrs}
-          {plan.contacts && plan.contacts}
-        </Typography>
-</Box>
-        
+          <Typography
+            sx={{
+              fontSize: isMobile ? 16 : 20,
+              fontFamily: fonts.poppins,
+              color: colors.primary_dark,
+              fontWeight: 600,
+            }}
+          >
+            {plan.sponseredHrs && plan.sponseredHrs}
+            {plan.contacts && plan.contacts}
+          </Typography>
+        </Box>
 
         {/* Price */}
         <Box
