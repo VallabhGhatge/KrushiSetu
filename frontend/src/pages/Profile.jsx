@@ -17,8 +17,9 @@ import { auth } from "../auth/firebase-config/firebase";
 import { useTranslation } from "react-i18next";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { colors, fonts, size } from "../ColorFont/color";
-import { Edit } from "@mui/icons-material";
+import { Edit, Upload, UploadFile } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
+import PhotoCamera from "@mui/icons-material/PhotoCamera";
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
@@ -31,6 +32,38 @@ const Profile = ({ userData }) => {
   const [isModalClosed, setIsModalClosed] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(userData);
+  const [uploading, setUploading] = useState(false);
+
+  const handleProfilePicChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploading(true);
+    const formDataData = new FormData();
+    formDataData.append("profilePicture", file);
+
+    try {
+      const response = await fetch(
+        `${url}/api/users/${userData._id}/profile-picture`,
+        {
+          method: "PUT",
+          body: formDataData,
+        }
+      );
+      const data = await response.json();
+      if (response.ok) {
+        setFormData((prev) => ({
+          ...prev,
+          profilePicture: data.user.profilePicture,
+        }));
+        alert("Profile picture updated!");
+      } else {
+        alert(data.message || "Failed to update profile picture");
+      }
+    } catch (error) {
+      alert("Error uploading profile picture");
+    }
+    setUploading(false);
+  };
 
   const handleEditClick = () => {
     setIsEditing((prev) => !prev);
@@ -59,8 +92,7 @@ const Profile = ({ userData }) => {
       await signOut(auth);
       window.location.reload();
       navigate("/home");
-    } catch (error) {
-    }
+    } catch (error) {}
   };
 
   const handleSubmit = async () => {
@@ -91,7 +123,6 @@ const Profile = ({ userData }) => {
       alert("Error updating profile");
     }
   };
-
 
   const closeModal = () => {
     setShowEditModal(false);
@@ -346,35 +377,58 @@ const Profile = ({ userData }) => {
                 {/* Avatar Container (Relative for Edit Positioning) */}
                 <Box sx={{ position: "relative", display: "inline-block" }}>
                   <Avatar
-                    src={formData.photoURL}
+                    src={
+                      formData.profilePicture
+                        ? `${url}/${formData.profilePicture.replace(/\\/g, "/")}`
+                        : formData.photoURL
+                    }
                     sx={{
                       width: isMobile ? 60 : 70,
                       height: isMobile ? 60 : 70,
-                    }} // Adjust avatar size
+                    }}
                   >
                     {formData.username
                       ? formData.username.charAt(0).toUpperCase()
                       : "U"}
                   </Avatar>
+                  {/* Upload Button */}
 
                   {/* Edit Icon Positioned on Avatar */}
-                  <Tooltip title="Edit">
-                    <Edit
-                      onClick={handleEditClick}
-                      sx={{
-                        position: "absolute",
-                        bottom: 2,
-                        right: 2,
-                        background: "#fff",
-                        borderRadius: "50%",
-                        padding: "4px",
-                        fontSize: isMobile ? 22 : 25, // Adjust icon size
-                        cursor: "pointer",
-                        boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
-                        color: colors.primary_dark,
-                      }}
-                    />
-                  </Tooltip>
+                  {!isEditing && (
+                    <Tooltip title="Edit">
+                      <Edit
+                        onClick={handleEditClick}
+                        sx={{
+                          position: "absolute",
+                          bottom: 2,
+                          right: 2,
+                          background: "#fff",
+                          borderRadius: "50%",
+                          padding: "4px",
+                          fontSize: isMobile ? 22 : 25, // Adjust icon size
+                          cursor: "pointer",
+                          boxShadow: "0px 2px 5px rgba(0,0,0,0.2)",
+                          color: colors.primary_dark,
+                        }}
+                      />
+                    </Tooltip>
+                  )}
+
+                  {isEditing && (
+                    <>
+                      <input
+                        accept="image/*"
+                        style={{ display: "none" }}
+                        id="profile-pic-upload"
+                        type="file"
+                        onChange={handleProfilePicChange}
+                        // disabled={uploading}
+                      />
+                      <label htmlFor="profile-pic-upload">
+                        upload pic <UploadFile />{" "}
+                      </label>
+                    </>
+                  )}
                 </Box>
 
                 {/* Role Text Below Avatar */}
@@ -397,6 +451,7 @@ const Profile = ({ userData }) => {
         {formData && (
           <Box>
             {/* First Line */}
+
             <Box
               sx={{
                 display: "flex",
