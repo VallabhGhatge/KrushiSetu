@@ -22,6 +22,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
 
   const [openToast, setOpenToast] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  
 
   const loadRazorpayScript = (src) => {
     return new Promise((resolve) => {
@@ -76,9 +77,9 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
               setOpenToast(true);
               setShowSuccessModal(true); // 🎉 Show success modal with animation
               onPayNow(plan);
+              onClose();
               setTimeout(() => {
                 setShowSuccessModal(false);
-                onClose();
               }, 4000); // Close after animation
             } else {
               alert("Payment verification failed");
