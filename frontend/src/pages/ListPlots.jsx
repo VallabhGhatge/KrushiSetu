@@ -653,7 +653,7 @@ const ListPlots = ({ userData, setUserData }) => {
                 color: colors.primary_dark,
               }}
             >
-              Your Plots
+              {t("YourPlots")}
             </Typography>
             <Typography sx={{ fontFamily: fonts.poppins }}>
               {sponsoredHoursRemaining > 0 && <Timer />}
@@ -768,6 +768,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             cursor: "pointer",
                             fontWeight: 600,
                             color: "#FF4D4D",
+                            fontFamily: fonts.poppins,
                             transition: "all 0.3s",
                             fontSize: isMobile ? "0.9rem" : "1rem",
                             "&:hover": {
@@ -784,6 +785,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             cursor: "pointer",
                             fontWeight: 600,
                             color: "#1976D2",
+                            fontFamily: fonts.poppins,
                             transition: "all 0.3s",
                             fontSize: isMobile ? "0.9rem" : "1rem",
                             "&:hover": {
@@ -1366,7 +1368,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 alt={`Plot ${index} - Image ${idx}`}
                                 style={{
                                   width: "100%",
-                                  height: isMobile ? "150px" : "200px",
+                                  height: isMobile ? "150px" : "250px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
                                   padding: isMobile ? "10px" : "12px",
@@ -1380,7 +1382,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             alt={`Plot ${index} - Image`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "200px",
+                              height: isMobile ? "150px" : "250px",
                               objectFit: "cover",
                               borderRadius: "30px",
                               padding: isMobile ? "10px" : "12px",
@@ -1393,7 +1395,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           alt="Default Placeholder"
                           style={{
                             width: "100%",
-                            height: isMobile ? "150px" : "200px",
+                            height: isMobile ? "150px" : "250px",
                             objectFit: "cover",
                             borderRadius: "30px",
                             padding: isMobile ? "10px" : "12px",
@@ -1812,7 +1814,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                             )}
                                           </>
                                         ) : (
-                                          <strong>Sponsor your Plot</strong>
+                                          <strong>{t("sponsorYourPlot")}</strong>
                                         )}
                                       </>
                                     )}{" "}
@@ -1885,7 +1887,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                         : size.formLabel,
                                     }}
                                   >
-                                    Sponsor
+                                    {t("sponsor")}
                                     <Campaign
                                       sx={{ fontSize: isMobile ? 16 : 20 }}
                                     />
@@ -2071,7 +2073,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     textAlign: "center",
                   }}
                 >
-                  Welcome to KrushiSetu
+                  {t("t&cWelcome")}
                 </Typography>
                 <Typography
                   sx={{
@@ -2080,7 +2082,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     textAlign: "center",
                   }}
                 >
-                  Bridge Between Farmers and Exporters
+                  {t("home-title")}
                 </Typography>
               </Box>
 

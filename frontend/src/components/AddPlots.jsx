@@ -27,6 +27,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import { url } from "../ConstUrl/Url";
+import { useTranslation } from "react-i18next";
 
 const VisuallyHiddenInput = styled("input")({
   clip: "rect(0 0 0 0)",
@@ -61,7 +62,7 @@ const AddPlots = ({
 }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
+const {t} = useTranslation();
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
   const [amount, setAmount] = useState("");
@@ -248,7 +249,7 @@ const AddPlots = ({
                 textAlign: isMobile ? "left" : "inherit",
               }}
             >
-              Plot Details
+              {t("plotDetails")}
             </Typography>
             <ClearIcon
               sx={{
@@ -281,7 +282,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Country
+                  {t("country")}
                 </Typography>
                 <CountrySelect
                   onChange={(e) => {
@@ -306,7 +307,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  State
+                  {t("state")}
                 </Typography>
 
                 <StateSelect
@@ -334,7 +335,7 @@ const AddPlots = ({
                       color: colors.text,
                     }}
                   >
-                    Tehsil
+                    {t("tahsil")}
                   </Typography>
                   <CitySelect
                     countryid={countryid}
@@ -369,7 +370,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Village
+                  {t("village")}
                 </Typography>
                 <TextField
                   placeholder="Enter Village"
@@ -390,7 +391,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Select Crop
+                  {t("selectCategory")}
                 </Typography>
                 <FormControl size="small" fullWidth>
                   <Select
@@ -424,7 +425,7 @@ const AddPlots = ({
                       color: colors.text,
                     }}
                   >
-                    Select Subcategory
+                    {t("selectSubCrop")}
                   </Typography>
                   <FormControl size="small" fullWidth>
                     <Select
@@ -464,7 +465,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Plot Area*
+                  {t("area")}
                 </Typography>
                 <FormControl variant="outlined" size="small" fullWidth>
                   <OutlinedInput
@@ -503,7 +504,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Amount
+                  {t("amount")}
                 </Typography>
                 <FormControl size="small" fullWidth>
                   <OutlinedInput
@@ -532,7 +533,7 @@ const AddPlots = ({
                     color: colors.text,
                   }}
                 >
-                  Contact No
+                 {t("contactNo")}
                 </Typography>
                 <TextField
                   size="small"
@@ -562,7 +563,7 @@ const AddPlots = ({
                   color: colors.text,
                 }}
               >
-                Add Photos*
+              {t("addPhotos")}
               </Typography>
               <Box
                 sx={{
@@ -586,7 +587,7 @@ const AddPlots = ({
                     width: isMobile ? "100%" : "auto",
                   }}
                 >
-                  Upload Files
+                 {t("uploadFiles")}
                   <input
                     type="file"
                     onChange={handleFileChange}
@@ -640,7 +641,7 @@ const AddPlots = ({
                 variant="contained"
                 onClick={handleSubmit}
               >
-                Submit
+                {t("submitPlot")}
               </Button>
             </Box>
 

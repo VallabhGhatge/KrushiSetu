@@ -12,8 +12,11 @@ import {
 import { RemoveCircleOutline } from "@mui/icons-material";
 import { fonts, colors, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
+import { useTranslation } from "react-i18next";
 
 const EditPlot = ({ plot, onClose }) => {
+    const { t } = useTranslation();
+  
   const [plotDetails, setPlotDetails] = useState(plot);
   const [photos, setPhotos] = useState(plot.photos || []);
   const [selectedCategory, setSelectedCategory] = useState(""); // Selected category
@@ -142,7 +145,7 @@ const EditPlot = ({ plot, onClose }) => {
           textAlign: "center",
         }}
       >
-        Update Plot Details
+        {t("UpdatePlotDetails")}
       </Typography>
       <form onSubmit={handleSubmit}>
         <Box
@@ -161,7 +164,7 @@ const EditPlot = ({ plot, onClose }) => {
                 color: colors.text,
               }}
             >
-              Area
+              {t("area")}
             </Typography>
             <TextField
               name="area"
@@ -181,7 +184,7 @@ const EditPlot = ({ plot, onClose }) => {
                 color: colors.text,
               }}
             >
-              Select Crop
+              {t("selectCrop")}
             </Typography>
             <FormControl size="small" fullWidth>
               <Select
@@ -206,7 +209,7 @@ const EditPlot = ({ plot, onClose }) => {
                 color: colors.text,
               }}
             >
-              Select Subcategory
+              {t("selectSubCrop")}
             </Typography>
             <FormControl size="small" fullWidth>
               <Select
@@ -231,7 +234,7 @@ const EditPlot = ({ plot, onClose }) => {
                 color: colors.text,
               }}
             >
-              Amount
+              {t("amount")}
             </Typography>
             <TextField
               name="amount"
@@ -251,7 +254,7 @@ const EditPlot = ({ plot, onClose }) => {
                 color: colors.text,
               }}
             >
-              Contact
+              {t("contactNo")}
             </Typography>
             <TextField
               name="contactNumber"
@@ -273,7 +276,7 @@ const EditPlot = ({ plot, onClose }) => {
               color: colors.text,
             }}
           >
-            Photos
+            {t("photos")}
           </Typography>
           <input
             type="file"
@@ -344,7 +347,7 @@ const EditPlot = ({ plot, onClose }) => {
               backgroundImage: colors.button,
             }}
           >
-            Update
+            {t("update")}
           </Button>
         </Box>
       </form>

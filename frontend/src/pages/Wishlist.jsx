@@ -235,7 +235,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
           fontSize: size.title,
         }}
       >
-        My Wishlist
+        {t("myWishlist")}
       </Typography>
 
       {wishlistPlots.paginatedPlots &&
@@ -256,6 +256,8 @@ const Wishlist = ({ userData, setUserData, role }) => {
             flexWrap: "wrap",
             gap: 5,
             justifyContent: "center",
+                        margin: "14px",
+
           }}
         >
           {wishlistPlots.paginatedPlots &&
@@ -298,10 +300,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "200px",
+                              height: isMobile ? "150px" : "250px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: isMobile ? "10px" : "16px",
+                              padding: isMobile ? "10px" : "12px",
                             }}
                           />
                         ))}
@@ -312,10 +314,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
-                          height: isMobile ? "150px" : "200px",
+                          height: isMobile ? "150px" : "250px",
                           objectFit: "cover",
                           borderRadius: "30px",
-                          padding: isMobile ? "10px" : "16px",
+                          padding: isMobile ? "10px" : "12px",
                         }}
                       />
                     )
@@ -325,10 +327,10 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "200px",
+                        height: isMobile ? "150px" : "250px",
                         objectFit: "cover",
                         borderRadius: "30px",
-                        padding: isMobile ? "10px" : "16px",
+                        padding: isMobile ? "10px" : "12px",
                       }}
                     />
                   )}

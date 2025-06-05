@@ -18,6 +18,8 @@ import {
   useTheme,
   useMediaQuery,
   Fab,
+  Tooltip,
+  Backdrop,
 } from "@mui/material";
 import {
   Add,
@@ -34,6 +36,7 @@ import {
   Star,
   SubdirectoryArrowRight,
   Twitter,
+  Visibility,
   VisibilityOff,
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
@@ -127,6 +130,16 @@ const Home = ({
   const [openLogin, setOpenLogin] = useState(false);
   const [showMoreBtn, setShowMoreBtn] = useState(false);
   const [showManageBtn, setShowManageBtn] = useState(false);
+    const [highlightButton, setHighlightButton] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHighlightButton(false);
+    }, 5000); // Highlight for 5 seconds (adjust as needed)
+
+    return () => clearTimeout(timer);
+  }, []);
+
 
   useEffect(() => {
     if (role === "Buyer") {
@@ -141,7 +154,8 @@ const Home = ({
     } else {
       setIsBuyer(true);
       setIsSeller(true);
-      setShowMoreBtn(true);
+      // setShowMoreBtn(true);
+      setShowManageBtn(true);
     }
   }, [role]);
 
@@ -956,10 +970,10 @@ const Home = ({
                                 alt={`Plot ${index} - Image ${idx}`}
                                 style={{
                                   width: "100%",
-                                  height: "200px",
+                                  height: "250px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
-                                  padding: "14px",
+                                  padding: "12px",
                                 }}
                               />
                             ))}
@@ -970,10 +984,10 @@ const Home = ({
                             alt={`Plot ${index} - Image`}
                             style={{
                               width: "100%",
-                              height: "200px",
+                              height: "250px",
                               objectFit: "cover",
                               borderRadius: "30px",
-                              padding: "14px",
+                              padding: "12px",
                             }}
                           />
                         )
@@ -983,10 +997,10 @@ const Home = ({
                           alt="Default Placeholder"
                           style={{
                             width: "100%",
-                            height: "200px",
+                            height: "250px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: "14px",
+                            padding: "12px",
                           }}
                         />
                       )}
@@ -1289,7 +1303,7 @@ const Home = ({
                       "&:hover": { opacity: 0.9 },
                     }}
                   >
-                    View more
+                    {t("viewMore")}
                   </Typography>
                   <KeyboardArrowRight sx={{ color: colors.primary_dark }} />
                 </Box>
@@ -1315,43 +1329,123 @@ const Home = ({
                     }}
                     onClick={handleFindNowClick}
                   >
-                    View more
+                    {t("viewMore")}
                   </Typography>
                   <KeyboardArrowRight sx={{ color: colors.primary_dark }} />
                 </Box>
               )}
 
-               {showMoreBtn && (<Fab
-                  color="primary"
-                  aria-label="add"
-                  onClick={handleFindNowClick}
+              <>
+      {/* Semi-transparent overlay to dim the rest of the page */}
+      {/* <Backdrop
+        open={highlightButton}
+        sx={{
+          backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
+          zIndex: 1999, // Just below the FAB
+          pointerEvents: 'none', // Allows clicking through
+        }}
+      /> */}
 
-                  sx={{
-                    position: "fixed",
-                    bottom: 32,
-                    right: 32,
-                    zIndex: 2000,
-                    boxShadow: 6,
-                  }}
-                >
-                  <Add />
-                </Fab>)}
+      {/* Floating Action Button (FAB) */}
+      {showManageBtn && (
+        <Tooltip title="View Plots" arrow>
+          <Fab
+            aria-label="add"
+            onClick={handleFindNowClick}
+            sx={{
+              position: "fixed",
+              bottom: 32,
+              right: 32,
+              zIndex: 2000,
+              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
+              backgroundColor: colors.primary,
+              color: colors.light,
+              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
+              transition: 'all 0.5s ease',
+              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
+              border: highlightButton ? `3px solid ${colors.light}` : 'none',
+              '&:hover': {
+                backgroundColor: colors.primary,
+              },
+            }}
+          >
+            <Add />
+          </Fab>
+        </Tooltip>
+      )}
 
-                {showManageBtn && (<Fab
-                  color="primary"
-                  aria-label="add"
-                  onClick={handleFindNowClick}
+      {/* Add CSS Keyframes for animations */}
+      <style>
+        {`
+          @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1.2); }
+          }
+          @keyframes glow {
+            0% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+            50% { box-shadow: 0 0 20px 10px ${colors.primary}; }
+            100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+          }
+        `}
+      </style>
+    </>
 
-                  sx={{
-                    position: "fixed",
-                    bottom: 32,
-                    right: 32,
-                    zIndex: 2000,
-                    boxShadow: 6,
-                  }}
-                >
-                  <Add />
-                </Fab>)}
+              <>
+      {/* Semi-transparent overlay to dim the rest of the page */}
+      {/* <Backdrop
+        open={highlightButton}  
+        sx={{
+          backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
+          zIndex: 1999, // Just below the FAB
+          pointerEvents: 'none', // Allows clicking through
+        }}
+      /> */}
+
+      {/* Floating Action Button (FAB) */}
+      {showMoreBtn && userData?.role === "Buyer" && (
+        <Tooltip title="View Plots" arrow>
+          <Fab
+            aria-label="add"
+            onClick={handleFindNowClick}
+            sx={{
+              position: "fixed",
+              bottom: 32,
+              right: 32,
+              zIndex: 2000,
+              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
+              backgroundColor: colors.primary,
+              color: colors.light,
+              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
+              transition: 'all 0.5s ease',
+              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
+              border: highlightButton ? `3px solid ${colors.light}` : 'none',
+              '&:hover': {
+                backgroundColor: colors.primary,
+              },
+            }}
+          >
+            <Visibility/>
+          </Fab>
+        </Tooltip>
+      )}
+
+      {/* Add CSS Keyframes for animations */}
+      <style>
+        {`
+          @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1.2); }
+          }
+          @keyframes glow {
+            0% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+            50% { box-shadow: 0 0 20px 10px ${colors.primary}; }
+            100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+          }
+        `}
+      </style>
+    </>
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
@@ -1398,7 +1492,7 @@ const Home = ({
                     marginTop: 5,
                   }}
                 >
-                  <img src="KrushiSetu.png" alt="logo" style={{ width: 200 }} />
+                  <img src="Krushsetu.png" alt="logo" style={{ width: 200 }} />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -1407,12 +1501,12 @@ const Home = ({
                       color: colors.primary_dark,
                     }}
                   >
-                    Welcome to KrushiSetu
+                    {t("t&cWelcome")}
                   </Typography>
                   <Typography
                     sx={{ fontFamily: fonts.poppins, fontSize: size.subtitle }}
                   >
-                    Bridge Between Farmers and Exporter
+                    {t("home-title")}
                   </Typography>
                 </Box>
 
@@ -2016,11 +2110,10 @@ const Home = ({
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                   <img
-                    src="KrushiSetu.png" // Replace with your logo path
+                    src="Krushsetu.png" // Replace with your logo path
                     alt="Company Logo"
                     style={{
-                      width: 150,
-                      borderRadius: "50%",
+                      width: 240,
                       objectFit: "contain",
                     }}
                   />
@@ -2093,7 +2186,7 @@ const Home = ({
               {/* Quick links */}
               <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
                 <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-                  Quick Links
+                  {t("quickLinks")}
                 </Typography>
                 <Box
                   sx={{
@@ -2137,7 +2230,7 @@ const Home = ({
               {/* Contact info */}
               <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
                 <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
-                  Contact Us
+                  {t("contactUs")}
                 </Typography>
                 <Box
                   sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}

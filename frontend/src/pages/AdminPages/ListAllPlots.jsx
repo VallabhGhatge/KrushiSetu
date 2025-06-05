@@ -763,10 +763,10 @@ const ListPlots = ({ userData }) => {
                                    alt={`Plot ${index} - Image ${idx}`}
                                    style={{
                                      width: "100%",
-                                     height: "180px", // Slightly reduced height for mobile
+                                     height: "250px", // Slightly reduced height for mobile
                                      objectFit: "cover",
                                      borderRadius: "30px 30px 0 0", // Only round top corners
-                                     padding: "8px", // Reduced padding for mobile
+                                     padding: "12px", // Reduced padding for mobile
                                    }}
                                  />
                                ))}
@@ -777,10 +777,10 @@ const ListPlots = ({ userData }) => {
                                alt={`Plot ${index} - Image`}
                                style={{
                                  width: "100%",
-                                 height: "180px",
+                                 height: "250px",
                                  objectFit: "cover",
                                  borderRadius: "30px 30px 0 0",
-                                 padding: "8px",
+                                 padding: "12px",
                                }}
                              />
                            )
@@ -790,10 +790,10 @@ const ListPlots = ({ userData }) => {
                              alt="Default Placeholder"
                              style={{
                                width: "100%",
-                               height: "180px",
+                               height: "250px",
                                objectFit: "cover",
                                borderRadius: "30px 30px 0 0",
-                               padding: "8px",
+                               padding: "12px",
                              }}
                            />
                          )}

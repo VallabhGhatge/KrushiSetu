@@ -12,8 +12,10 @@ import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
 import { url } from "../ConstUrl/Url";
 import { Call, SubdirectoryArrowRight } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 
 const ViewedPlots = ({ userData }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const userId = userData?._id;
@@ -50,7 +52,7 @@ const ViewedPlots = ({ userData }) => {
           fontSize: size.title,
         }}
       >
-        My Viewed Plots
+        {t("myViewedPlots")}
       </Typography>
 
       {wishlistPlots.length === 0 ? (
@@ -77,13 +79,15 @@ const ViewedPlots = ({ userData }) => {
             <Card
               key={index}
               sx={{
-                width: isMobile ? "90%" : "30%", // Full width on mobile, 30% on desktop
+                width: isMobile ? "100%" : "30%",
+                minWidth: isMobile ? "none" : "300px",
                 borderRadius: "30px",
-                border: "1px solid rgba(128, 128, 128, 0.5)",
+                background: colors.background,
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                margin: isMobile ? "0 auto 20px" : undefined, // Center on mobile with bottom margin
+                border: "1px solid rgba(128, 128, 128, 0.5)",
+                marginBottom: isMobile ? 2 : 0,
               }}
             >
               <Box sx={{ position: "relative" }}>
@@ -92,13 +96,13 @@ const ViewedPlots = ({ userData }) => {
                     <Carousel
                       autoPlay={false}
                       indicators={false}
-                      navButtonsAlwaysVisible={!isMobile} // Hide buttons on mobile if they're too intrusive
+                      navButtonsAlwaysVisible={!isMobile}
                       navButtonsProps={{
                         style: {
                           backgroundColor: colors.background_light,
                           opacity: "50%",
                           color: colors.primary_dark,
-                          padding: isMobile ? 2 : 5, // Smaller buttons on mobile
+                          padding: isMobile ? 3 : 5,
                           marginInline: isMobile ? 5 : 20,
                         },
                       }}
@@ -110,10 +114,10 @@ const ViewedPlots = ({ userData }) => {
                           alt={`Plot ${index} - Image ${idx}`}
                           style={{
                             width: "100%",
-                            height: isMobile ? "150px" : "200px", // Smaller height on mobile
+                            height: isMobile ? "150px" : "250px",
                             objectFit: "cover",
                             borderRadius: "30px",
-                            padding: isMobile ? "8px" : "14px", // Less padding on mobile
+                            padding: isMobile ? "10px" : "12px",
                           }}
                         />
                       ))}
@@ -124,10 +128,10 @@ const ViewedPlots = ({ userData }) => {
                       alt={`Plot ${index} - Image`}
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "200px",
+                        height: isMobile ? "150px" : "250px",
                         objectFit: "cover",
                         borderRadius: "30px",
-                        padding: isMobile ? "8px" : "14px",
+                        padding: isMobile ? "10px" : "12px",
                       }}
                     />
                   )
@@ -137,10 +141,10 @@ const ViewedPlots = ({ userData }) => {
                     alt="Default Placeholder"
                     style={{
                       width: "100%",
-                      height: isMobile ? "150px" : "200px",
+                      height: isMobile ? "150px" : "250px",
                       objectFit: "cover",
                       borderRadius: "30px",
-                      padding: isMobile ? "8px" : "14px",
+                      padding: isMobile ? "10px" : "12px",
                     }}
                   />
                 )}
@@ -150,7 +154,7 @@ const ViewedPlots = ({ userData }) => {
                     position: "absolute",
                     zIndex: 10,
                     top: 70, // Adjusted for smaller image
-                    left:-20, // Adjusted for mobile
+                    left: -20, // Adjusted for mobile
                     background: "#B40E0E",
                     fontFamily: fonts.poppins,
                     color: "white",
@@ -244,7 +248,7 @@ const ViewedPlots = ({ userData }) => {
                       fontSize: isMobile ? size.smallText : size.text,
                     }}
                   >
-                    Address:
+                    {t("address")}:
                   </Typography>
                   <Typography
                     sx={{
@@ -285,7 +289,7 @@ const ViewedPlots = ({ userData }) => {
                         fontSize: isMobile ? size.smallText : size.text,
                       }}
                     >
-                      Area:
+                      {t("area")}:
                     </Typography>
                     <Typography
                       sx={{

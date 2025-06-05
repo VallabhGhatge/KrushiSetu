@@ -310,7 +310,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                         color: theme.palette.text.primary,
                       }}
                     >
-                      {t("contacts")}:{" "}
+                      {t("contacts")}{" "}
                       <Typography
                         component="span"
                         sx={{
@@ -563,7 +563,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                         color: colors.dark,
                       }}
                     >
-                      {t("hours")}:{" "}
+                      {t("hours")}{" "}
                       <Typography
                         component="span"
                         sx={{
@@ -719,7 +719,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               marginTop: isMobile ? 1 : 2,
             }}
           >
-            Welcome to KrushiSetu
+            {t("t&cWelcome")}
           </Typography>
           <Typography
             sx={{
@@ -728,7 +728,7 @@ const PlansPricing = ({ userData, setUserData }) => {
               marginTop: isMobile ? 0.5 : 1,
             }}
           >
-            Bridge Between Farmers and Exporters
+            {t("home-title")}
           </Typography>
         </Box>
 

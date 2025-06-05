@@ -577,6 +577,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           cursor: "pointer",
                           fontWeight: 600,
                           color: "#FF4D4D",
+                          fontFamily: fonts.poppins,
                           transition: "all 0.3s",
                           fontSize: isMobile ? "0.875rem" : "1rem", // Smaller text on mobile
                           "&:hover": {
@@ -593,6 +594,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           cursor: "pointer",
                           fontWeight: 600,
                           color: "#1976D2",
+                          fontFamily: fonts.poppins,
                           transition: "all 0.3s",
                           fontSize: isMobile ? "0.875rem" : "1rem", // Smaller text on mobile
                           "&:hover": {
@@ -1171,10 +1173,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "200px",
+                              height: isMobile ? "150px" : "250px",
                               objectFit: "cover",
                               borderRadius: isMobile ? "20px" : "30px",
-                              padding: isMobile ? "10px" : "16px",
+                              padding: isMobile ? "10px" : "12px",
                             }}
                           />
                         ))}
@@ -1185,10 +1187,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
-                          height: isMobile ? "150px" : "200px",
+                          height: isMobile ? "150px" : "250px",
                           objectFit: "cover",
                           borderRadius: isMobile ? "20px" : "30px",
-                          padding: isMobile ? "10px" : "16px",
+                          padding: isMobile ? "10px" : "12px",
                         }}
                       />
                     )
@@ -1198,10 +1200,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "200px",
+                        height: isMobile ? "150px" : "250px",
                         objectFit: "cover",
                         borderRadius: isMobile ? "20px" : "30px",
-                        padding: isMobile ? "10px" : "16px",
+                        padding: isMobile ? "10px" : "12px",
                       }}
                     />
                   )}
@@ -1474,7 +1476,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           />
                           {isMobile
                             ? "No Contact"
-                            : "You can't view the contact"}
+                            : t("cantView")}
                         </Button>
                       ) : userData?.purchasedPlots?.some(
                           (purchasedPlot) => purchasedPlot.plotId === plot._id
@@ -1640,7 +1642,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                 textAlign: "center", // Center align for better mobile UI
               }}
             >
-              Welcome to KrushiSetu
+                         {t("t&cWelcome")}
+             
             </Typography>
             <Typography
               sx={{
@@ -1649,7 +1652,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                 textAlign: "center",
               }}
             >
-              Bridge Between Farmers and Exporters
+              {t("home-title")}
             </Typography>
           </Box>
 
