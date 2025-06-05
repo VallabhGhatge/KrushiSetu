@@ -1,8 +1,11 @@
+// LanguageSelector.jsx
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Box, Divider, Typography } from "@mui/material";
-import { fonts, size } from "../ColorFont/color";
+import { Box, Typography, Divider, IconButton } from "@mui/material";
+import { fonts, size, colors } from "../ColorFont/color";
+import LanguageIcon from '@mui/icons-material/Language';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 
 const LanguageSelector = () => {
   const { t, i18n } = useTranslation();
@@ -13,72 +16,116 @@ const LanguageSelector = () => {
     navigate("/home");
   };
 
+  const languages = [
+    { 
+      lang: "en", 
+      label: "English", 
+      flag: "🇬🇧",
+      color: "#3A7BD5" // Blue
+    },
+    { 
+      lang: "hin", 
+      label: "हिन्दी", 
+      flag: "🇮🇳",
+      color: "#FF9933" // Saffron
+    },
+    { 
+      lang: "mar", 
+      label: "मराठी", 
+      flag: "🇮🇳",
+      color: "#138808" // Green
+    }
+  ];
+
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "#fff",
-      }}
-    >
-      {/* Main Card */}
-      <Box
-        sx={{
-          borderRadius: 4,
-          backgroundColor: "#fff", // Clean white background
-          textAlign: "center",
-          width: "100%", // Full width by default
-          maxWidth: "250px", // Reduced width for the box
-          color: "#333",
-        }}
-      >
-        {/* Language Buttons */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-          {[
-            { lang: "en", label: "English", icon: "letter-aa.png" },
-            { lang: "hin", label: "हिन्दी", icon: "letter-a.png" },
-            { lang: "mar", label: "मराठी", icon: "letter-k.png" },
-          ].map(({ lang, label, icon }) => (
-            <Box
-              key={lang} // Add a key for each item
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 3, // Add gap between icon and text
-              }}
-            >
-              <img
-                src={icon}
-                alt={label}
-                style={{
-                  width: 30,
-                  height: 30,
-                  // borderRadius: 5,
-                  cursor: "pointer",
-                  borderRadius:10,
-                }}
-                onClick={() => changeLanguage(lang)}
-              />
-              <Typography
-                onClick={() => changeLanguage(lang)}
-                sx={{
-                  fontSize: size.formLabel,
-                  cursor: "pointer",
-                  flexGrow: 1, // Allow text to take remaining space
-                  textAlign: "left", // Align text to the left
-                  fontFamily:fonts.poppins,
-                  fontWeight:600,
-                  fontSize:size.label
-                }}
-              >
-                {t(label)}
-                <Divider/>
-              </Typography>
+    <Box sx={{ 
+      width: 290,
+      p: 3,
+    }}>
+      <Box sx={{ 
+        display: 'flex', 
+        alignItems: 'center',
+        mb: 3,
+        p: 1,
+        background: "rgba(255, 255, 255, 0.7)",
+        borderRadius: 3,
+        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)"
+      }}>
+        <LanguageIcon sx={{ 
+          mr: 2, 
+          color: colors.primary_dark,
+          fontSize: 28
+        }} />
+        <Typography variant="h6" sx={{
+          fontFamily: fonts.poppins,
+          fontWeight: 600,
+          color: colors.primary_dark,
+          flexGrow: 1
+        }}>
+          {t("selectLanguage")}
+        </Typography>
+      </Box>
+
+      <Box sx={{ 
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1
+      }}>
+        {languages.map(({ lang, label, flag, color }) => (
+          <Box
+            key={lang}
+            onClick={() => changeLanguage(lang)}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              p: 2,
+              borderRadius: 2,
+              cursor: 'pointer',
+              transition: 'all 0.3s ease',
+              background: i18n.language === lang 
+                ? `linear-gradient(90deg, ${color}20 0%, ${color}10 100%)`
+                : 'transparent',
+              border: i18n.language === lang 
+                ? `1px solid ${color}30`
+                : '1px solid transparent',
+              '&:hover': {
+                background: `linear-gradient(90deg, ${color}15 0%, ${color}05 100%)`,
+                transform: 'translateX(5px)'
+              }
+            }}
+          >
+            <Box sx={{
+              width: 40,
+              height: 40,
+              borderRadius: '50%',
+              background: `${color}20`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              mr: 2,
+              fontSize: 20
+            }}>
+              {flag}
             </Box>
-          ))}
-        </Box>
+            
+            <Typography sx={{
+              fontSize: size.label,
+              fontFamily: fonts.poppins,
+              fontWeight: i18n.language === lang ? 600 : 500,
+              color: i18n.language === lang ? color : '#333',
+              flexGrow: 1
+            }}>
+              {t(label)}
+            </Typography>
+            
+            {i18n.language === lang && (
+              <CheckCircleRoundedIcon sx={{ 
+                color: color,
+                fontSize: 24
+              }} />
+            )}
+          </Box>
+        ))}
       </Box>
     </Box>
   );
