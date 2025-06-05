@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useTransition } from "react";
 import {
   Box,
   Paper,
@@ -14,8 +14,10 @@ import {
 } from "@mui/material";
 import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
+import { useTranslation } from "react-i18next";
 
 const PurchasedPlansSeller = ({ userData }) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const userId = userData?._id;
@@ -61,7 +63,7 @@ const PurchasedPlansSeller = ({ userData }) => {
             fontWeight: 600,
           }}
         >
-          Purchased Seller Plans
+             {t("purchasedSellerPlans")}
         </Typography>
       </Box>
 
@@ -95,7 +97,7 @@ const PurchasedPlansSeller = ({ userData }) => {
             transition: "all 0.3s ease-in-out",
           }}
         >
-          Sponsored Hours Remaining: {userData.sponseredHours}
+          {t("sponsoredHrsRemaining")}: {userData.sponseredHours}
         </Typography>
       </Box>
 
@@ -130,7 +132,7 @@ const PurchasedPlansSeller = ({ userData }) => {
                       padding: isMobile ? "8px" : "16px",
                     }}
                   >
-                    Plan Name
+                   {t("planName")}
                   </TableCell>
                   <TableCell
                     sx={{ 
@@ -140,7 +142,7 @@ const PurchasedPlansSeller = ({ userData }) => {
                       padding: isMobile ? "8px" : "16px",
                     }}
                   >
-                    Discounted Price
+                    {t("discountedPrice")}
                   </TableCell>
                   <TableCell
                     sx={{ 
@@ -150,7 +152,7 @@ const PurchasedPlansSeller = ({ userData }) => {
                       padding: isMobile ? "8px" : "16px",
                     }}
                   >
-                    Sponsored Hours
+                    {t("sponsoredHrs")}
                   </TableCell>
                   <TableCell
                     sx={{ 
@@ -160,7 +162,7 @@ const PurchasedPlansSeller = ({ userData }) => {
                       padding: isMobile ? "8px" : "16px",
                     }}
                   >
-                    Purchase Date
+                    {t("purchasedDate")}
                   </TableCell>
                 </TableRow>
               </TableHead>

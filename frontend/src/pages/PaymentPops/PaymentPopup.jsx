@@ -15,6 +15,7 @@ import Confetti from "react-confetti"; // 🎉 Confetti effect
 import Lottie from "react-lottie"; // 🎥 Animated success
 import { colors, fonts, size } from "../../ColorFont/color";
 import { url } from "../../ConstUrl/Url";
+import { t } from "i18next";
 
 const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
   const theme = useTheme();
@@ -161,8 +162,8 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
                   fontFamily: fonts.poppins,
                 }}
               >
-                {plan.sponseredHrs && "Sponsored Hours:"}
-                {plan.contacts && "No of Contacts:"}
+                {plan.sponseredHrs && t("hours")}
+                {plan.contacts && t("contacts")}
               </Typography>
 
               <Typography
@@ -236,7 +237,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
                 }}
                 onClick={handlePayNow}
               >
-                Pay Now
+                {t("payNow")}
               </Button>
 
               <Button
@@ -252,7 +253,7 @@ const PaymentPopup = ({ plan, onClose, onPayNow, userData }) => {
                 }}
                 onClick={onClose}
               >
-                Close
+                {t("cancel")}
               </Button>
             </Box>
           </Paper>

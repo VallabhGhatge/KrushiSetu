@@ -20,6 +20,9 @@ import { colors, fonts, size } from "../ColorFont/color";
 import { Edit, Upload, UploadFile } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
@@ -37,33 +40,60 @@ const Profile = ({ userData }) => {
   const handleProfilePicChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    
+    // Validate file type and size if needed
+    if (!file.type.match('image.*')) {
+        toast.error('Please select an image file', {
+            position: "top-center",
+            autoClose: 3000,
+        });
+        return;
+    }
+
     setUploading(true);
     const formDataData = new FormData();
     formDataData.append("profilePicture", file);
 
     try {
-      const response = await fetch(
-        `${url}/api/users/${userData._id}/profile-picture`,
-        {
-          method: "PUT",
-          body: formDataData,
+        const response = await fetch(
+            `${url}/api/users/${userData._id}/profile-picture`,
+            {
+                method: "PUT",
+                body: formDataData,
+            }
+        );
+        const data = await response.json();
+        
+        if (response.ok) {
+            setFormData((prev) => ({
+                ...prev,
+                profilePicture: data.user.profilePicture,
+            }));
+            toast.success("Profile picture updated successfully!", {
+                position: "top-center",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+            });
+        } else {
+            toast.error(data.message || "Failed to update profile picture", {
+                position: "top-center",
+                autoClose: 4000,
+            });
         }
-      );
-      const data = await response.json();
-      if (response.ok) {
-        setFormData((prev) => ({
-          ...prev,
-          profilePicture: data.user.profilePicture,
-        }));
-        alert("Profile picture updated!");
-      } else {
-        alert(data.message || "Failed to update profile picture");
-      }
     } catch (error) {
-      alert("Error uploading profile picture");
+        toast.error("Network error: Could not upload profile picture", {
+            position: "top-center",
+            autoClose: 4000,
+        });
+        console.error("Upload error:", error);
+    } finally {
+        setUploading(false);
     }
-    setUploading(false);
-  };
+};
 
   const handleEditClick = () => {
     setIsEditing((prev) => !prev);
@@ -291,7 +321,7 @@ const Profile = ({ userData }) => {
               color: colors.primary_dark,
             }}
           >
-            User
+            {t("user")}
           </Typography>
           <Button
             variant="contained"
@@ -413,22 +443,6 @@ const Profile = ({ userData }) => {
                       />
                     </Tooltip>
                   )}
-
-                  {isEditing && (
-                    <>
-                      <input
-                        accept="image/*"
-                        style={{ display: "none" }}
-                        id="profile-pic-upload"
-                        type="file"
-                        onChange={handleProfilePicChange}
-                        // disabled={uploading}
-                      />
-                      <label htmlFor="profile-pic-upload">
-                        upload pic <UploadFile />{" "}
-                      </label>
-                    </>
-                  )}
                 </Box>
 
                 {/* Role Text Below Avatar */}
@@ -449,86 +463,108 @@ const Profile = ({ userData }) => {
         </Box>
 
         {formData && (
-          <Box>
-            {/* First Line */}
+          <>
+            <Box sx={{display: "flex", justifyContent: "end", marginBottom: 2}}>
+              {isEditing && (
+                <>
+                  <input
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    id="profile-pic-upload"
+                    type="file"
+                    onChange={handleProfilePicChange}
+                  />
+                  <label
+                    htmlFor="profile-pic-upload"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      padding: "10px 16px",
+                      borderRadius: "50px",
+                      background: "linear-gradient(145deg, #f0f0f0, #ffffff)",
+                      boxShadow: "3px 3px 6px #d9d9d9, -3px -3px 6px #ffffff",
+                      cursor: "pointer",
+                      transition: "all 0.3s ease",
+                      position: "relative",
+                      overflow: "hidden",
+                      border: "2px solid rgba(0,0,0,0.1)",
+                      ":hover": {
+                        transform: "translateY(-2px)",
+                        boxShadow:
+                          "5px 5px 10px #d9d9d9, -5px -5px 10px #ffffff",
+                      },
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "inline-block",
+                        width: "24px",
+                        height: "24px",
+                        backgroundColor: colors.primary_dark,
+                        borderRadius: "50%",
+                        position: "relative",
+                      }}
+                    >
+                      <UploadFile
+                        style={{
+                          position: "absolute",
+                          top: "50%",
+                          left: "50%",
+                          transform: "translate(-50%, -50%)",
+                          color: "white",
+                          fontSize: "14px",
+                        }}
+                      />
+                    </span>
+                    <span
+                      style={{
+                       color: colors.primary_dark,
+                        WebkitBackgroundClip: "text",
+                        backgroundClip: "text",
+                        fontWeight: "600",
+                      }}
+                    >
+                      Upload New Avatar
+                    </span>
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "-50%",
+                        left: "-50%",
+                        width: "200%",
+                        height: "200%",
+                        background:
+                          "linear-gradient(transparent, rgba(255,255,255,0.3), transparent)",
+                        transform: "rotate(30deg)",
+                        transition: "all 0.3s",
+                        pointerEvents: "none",
+                      }}
+                      className="shimmer-effect"
+                    />
+                  </label>
 
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                gap: isMobile ? 2 : 10,
-                marginBottom: 3,
-              }}
-            >
-              <Box sx={{ flex: 1 }}>
-                <Typography
-                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                >
-                  {t("firstname")}
-                </Typography>
-                <TextField
-                  fullWidth
-                  variant="outlined"
-                  name="firstName"
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                  sx={{
-                    background: "white",
-                    "& .MuiOutlinedInput-root": { borderRadius: 2 },
-                  }}
-                />
-              </Box>
-              <Box sx={{ flex: 1 }}>
-                <Typography
-                  sx={{ fontFamily: fonts.poppins, color: colors.text }}
-                >
-                  {t("lastname")}
-                </Typography>
-                <TextField
-                  fullWidth
-                  variant="outlined"
-                  name="lastName"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  disabled={!isEditing}
-                  sx={{
-                    background: "white",
-                    "& .MuiOutlinedInput-root": { borderRadius: 2 },
-                  }}
-                />
-              </Box>
+                  <style jsx>{`
+                    label:hover .shimmer-effect {
+                      animation: shimmer 1.5s infinite;
+                    }
+                    @keyframes shimmer {
+                      0% {
+                        transform: translateX(-100%) rotate(30deg);
+                      }
+                      100% {
+                        transform: translateX(100%) rotate(30deg);
+                      }
+                    }
+                  `}</style>
+                </>
+              )}
             </Box>
 
-            {/* Repeat for other lines */}
-            {[
-              {
-                label1: "phone",
-                label2: "Email",
-                name1: "phoneNumber",
-                name2: "email",
-              },
-              {
-                label1: "gender",
-                label2: "age",
-                name1: "gender",
-                name2: "age",
-              },
-              {
-                label1: "role",
-                label2: "country",
-                name1: "role",
-                name2: "country",
-              },
-              {
-                label1: "state",
-                label2: "tahsil",
-                name1: "state",
-                name2: "tahsil",
-              },
-            ].map(({ label1, label2, name1, name2 }, index) => (
+            <Box>
+              {/* First Line */}
+
               <Box
-                key={index}
                 sx={{
                   display: "flex",
                   flexDirection: isMobile ? "column" : "row",
@@ -540,13 +576,13 @@ const Profile = ({ userData }) => {
                   <Typography
                     sx={{ fontFamily: fonts.poppins, color: colors.text }}
                   >
-                    {t(label1)}
+                    {t("firstname")}
                   </Typography>
                   <TextField
                     fullWidth
                     variant="outlined"
-                    name={name1}
-                    value={formData[name1]}
+                    name="firstName"
+                    value={formData.firstName}
                     onChange={handleChange}
                     disabled={!isEditing}
                     sx={{
@@ -559,13 +595,13 @@ const Profile = ({ userData }) => {
                   <Typography
                     sx={{ fontFamily: fonts.poppins, color: colors.text }}
                   >
-                    {t(label2)}
+                    {t("lastname")}
                   </Typography>
                   <TextField
                     fullWidth
                     variant="outlined"
-                    name={name2}
-                    value={formData[name2]}
+                    name="lastName"
+                    value={formData.lastName}
                     onChange={handleChange}
                     disabled={!isEditing}
                     sx={{
@@ -575,50 +611,127 @@ const Profile = ({ userData }) => {
                   />
                 </Box>
               </Box>
-            ))}
 
-            {/* Save & Cancel Buttons */}
-            {isEditing && (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: isMobile ? "column" : "row",
-                  justifyContent: "flex-end",
-                  gap: 2,
-                  marginTop: 2,
-                }}
-              >
-                <Button
-                  variant="contained"
-                  onClick={() => setIsEditing((prev) => !prev)}
+              {/* Repeat for other lines */}
+              {[
+                {
+                  label1: "phone",
+                  label2: "Email",
+                  name1: "phoneNumber",
+                  name2: "email",
+                },
+                {
+                  label1: "gender",
+                  label2: "age",
+                  name1: "gender",
+                  name2: "age",
+                },
+                {
+                  label1: "role",
+                  label2: "country",
+                  name1: "role",
+                  name2: "country",
+                },
+                {
+                  label1: "state",
+                  label2: "tahsil",
+                  name1: "state",
+                  name2: "tahsil",
+                },
+              ].map(({ label1, label2, name1, name2 }, index) => (
+                <Box
+                  key={index}
                   sx={{
-                    fontFamily: fonts.poppins,
-                    backgroundImage: colors.button,
-                    borderRadius: 2,
-                    padding: "8px 20px",
-                    fontSize: size.formLabel,
-                    textTransform: "none",
+                    display: "flex",
+                    flexDirection: isMobile ? "column" : "row",
+                    gap: isMobile ? 2 : 10,
+                    marginBottom: 3,
                   }}
                 >
-                  Cancel
-                </Button>
-                <Button
-                  variant="contained"
-                  onClick={handleSubmit}
+                  <Box sx={{ flex: 1 }}>
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                    >
+                      {t(label1)}
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      variant="outlined"
+                      name={name1}
+                      value={formData[name1]}
+                      onChange={handleChange}
+                      disabled={!isEditing}
+                      sx={{
+                        background: "white",
+                        "& .MuiOutlinedInput-root": { borderRadius: 2 },
+                      }}
+                    />
+                  </Box>
+                  <Box sx={{ flex: 1 }}>
+                    <Typography
+                      sx={{ fontFamily: fonts.poppins, color: colors.text }}
+                    >
+                      {t(label2)}
+                    </Typography>
+                    <TextField
+                      fullWidth
+                      variant="outlined"
+                      name={name2}
+                      value={formData[name2]}
+                      onChange={handleChange}
+                      disabled={!isEditing}
+                      sx={{
+                        background: "white",
+                        "& .MuiOutlinedInput-root": { borderRadius: 2 },
+                      }}
+                    />
+                  </Box>
+                </Box>
+              ))}
+
+              {/* Save & Cancel Buttons */}
+              {isEditing && (
+                <Box
                   sx={{
-                    fontFamily: fonts.poppins,
-                    backgroundImage: colors.button,
-                    borderRadius: 2,
-                    padding: "8px 20px",
-                    fontSize: size.formLabel,
-                    textTransform: "none",
+                    display: "flex",
+                    flexDirection: isMobile ? "column" : "row",
+                    justifyContent: "flex-end",
+                    gap: 2,
+                    marginTop: 2,
                   }}
                 >
-                  Save Changes
-                </Button>
-              </Box>
-            )}
-          </Box>
+                  <Button
+                    variant="contained"
+                    onClick={() => setIsEditing((prev) => !prev)}
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                      borderRadius: 2,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
+                      textTransform: "none",
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="contained"
+                    onClick={handleSubmit}
+                    sx={{
+                      fontFamily: fonts.poppins,
+                      backgroundImage: colors.button,
+                      borderRadius: 2,
+                      padding: "8px 20px",
+                      fontSize: size.formLabel,
+                      textTransform: "none",
+                    }}
+                  >
+                    Save Changes
+                  </Button>
+                </Box>
+              )}
+            </Box>
+          </>
         )}
       </Box>
     </Box>

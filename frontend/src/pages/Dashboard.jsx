@@ -875,7 +875,7 @@ function ToolbarActionsSearch({
                 <Tooltip title="Profile">
                   <Avatar
                     src={
-                      `${url}/${userDataMongoDb?.profilePicture.replace(/\\/g, "/")}` ||
+                      `${url}/${userDataMongoDb?.profilePicture?.replace(/\\/g, "/")}` ||
                       userDetails.photoURL
                     }
                     sx={{

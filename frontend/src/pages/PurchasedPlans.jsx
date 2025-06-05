@@ -14,9 +14,10 @@ import {
 import React, { useEffect, useState } from "react";
 import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
+import { useTranslation } from "react-i18next";
 
 const PurchasedPlans = ({ userData }) => {
-
+const { t } = useTranslation();
   const theme = useTheme();
 const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -63,7 +64,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
         fontWeight: 600,
       }}
     >
-      Purchased Plans
+      {t("purchasedBuyerPlans")}
     </Typography>
   </Box>
 
@@ -98,7 +99,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
           transition: "all 0.3s ease-in-out",
         }}
       >
-        Number of Contacts Remaining: {userData.noOfContacts}
+        {t("noOfContactsRemaining")}: {userData.noOfContacts}
       </Typography>
     </Box>
 
@@ -132,7 +133,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
                   padding: isMobile ? "8px" : "16px",
                 }}
               >
-                Plan Name
+                {t("planName")}
               </TableCell>
               <TableCell
                 sx={{ 
@@ -142,7 +143,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
                   padding: isMobile ? "8px" : "16px",
                 }}
               >
-                Discounted Price
+                {t("discountedPrice")}
               </TableCell>
               <TableCell
                 sx={{ 
@@ -152,7 +153,7 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
                   padding: isMobile ? "8px" : "16px",
                 }}
               >
-                Contacts
+                {t("noOfContacts")}
               </TableCell>
               <TableCell
                 sx={{ 
