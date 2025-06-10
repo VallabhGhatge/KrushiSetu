@@ -1051,7 +1051,7 @@ const Search = ({ userData, keyword, setUserData }) => {
               fontSize: "24px",
             }}
           >
-            SORRY!
+            {t("sorry")}
           </Typography>
           <Typography
             sx={{
@@ -1061,7 +1061,7 @@ const Search = ({ userData, keyword, setUserData }) => {
               fontSize: "16px",
             }}
           >
-            We haven't found any Plot
+            {t("sorryWeHaventFound")}
           </Typography>
         </Box>
       )}

@@ -104,15 +104,17 @@ const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     </Box>
 
     {plansData.purchasedPlans.length === 0 ? (
-      <Typography
-        sx={{ 
-          fontFamily: fonts.poppins, 
-          fontSize: isMobile ? size.smallLabel : size.formLabel,
-          textAlign: isMobile ? "center" : "left",
-        }}
-      >
-        No plans purchased yet.
-      </Typography>
+      <Box sx={{display:"flex", flexDirection:"row", justifyContent:"center", alignItems:"center", height:"60vh"}}>
+                  <Typography
+                  sx={{ 
+                    fontFamily: fonts.poppins, 
+                    fontSize: isMobile ? size.smallLabel : size.formLabel,
+                    textAlign: isMobile ? "center" : "left",
+                  }}
+                >
+                  {t("noPlansPurchased")}
+                </Typography>
+                </Box>
     ) : (
       <TableContainer
         component={Paper}

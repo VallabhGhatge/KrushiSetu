@@ -321,7 +321,11 @@
   "myViewedPlots": "My Viewed Plots",
   "purchased": "Purchased",
   "sponsored": "Sponsored",
-  "selectLanguage": "Select Language"
+  "selectLanguage": "Select Language",
+  "uploadNewAvatar":"Upload New Avatar",
+  "noPlansPurchased": "No Plans Purchased",
+  "sorry": "SORRY!",
+  "sorryWeHaventFound": "Sorry, we haven't found any Plot yet."
 }
 
 

@@ -320,5 +320,10 @@
   "myViewedPlots": "मेरे देखे गए प्लॉट्स",
     "purchased": "खरीदा गया",
   "sponsored": "प्रायोजित",
-  "selectLanguage": "भाषा चुनें"
+  "selectLanguage": "भाषा चुनें",
+  "uploadNewAvatar": "नया अवतार अपलोड करें",
+  "noPlansPurchased": "आपने अभी तक कोई योजना नहीं खरीदी है।",
+  "sorry": "क्षमा करें!",
+  "sorryWeHaventFound":  "माफ़ कीजिए, हमें अभी तक कोई प्लॉट नहीं मिला।"
+  
 }

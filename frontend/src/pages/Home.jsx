@@ -130,7 +130,7 @@ const Home = ({
   const [openLogin, setOpenLogin] = useState(false);
   const [showMoreBtn, setShowMoreBtn] = useState(false);
   const [showManageBtn, setShowManageBtn] = useState(false);
-    const [highlightButton, setHighlightButton] = useState(true);
+  const [highlightButton, setHighlightButton] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -139,7 +139,6 @@ const Home = ({
 
     return () => clearTimeout(timer);
   }, []);
-
 
   useEffect(() => {
     if (role === "Buyer") {
@@ -478,12 +477,17 @@ const Home = ({
                       "& .slick-slide": {
                         padding: "0 10px",
                       },
+                      "& .slick-dots": {
+                        bottom: isMobile ? "-25px" : "inherit", // Adjust dot position for mobile
+                      },
                     }}
                     dots={true}
                     infinite={true}
                     speed={500}
-                    slidesToShow={1}
+                    slidesToShow={isMobile ? 1 : 1} // You can adjust this if needed
                     slidesToScroll={1}
+                    adaptiveHeight={true} // Helps with varying content heights
+                    arrows={!isMobile} // Hide arrows on mobile if needed
                   >
                     {Array.from({ length: 3 }).map((_, index) => (
                       <div key={index}>
@@ -492,12 +496,13 @@ const Home = ({
                             width: "100%",
                             borderRadius: "20px",
                             border: "1px solid rgba(128, 128, 128, 0.5)",
+                            minHeight: isMobile ? "300px" : "auto", // Ensure consistent height on mobile
                           }}
                         >
                           <Skeleton
                             variant="rectangular"
                             width="100%"
-                            height={180}
+                            height={isMobile ? 150 : 180}
                             sx={{ borderRadius: "20px", margin: "10px" }}
                           />
                           <CardContent sx={{ padding: "10px" }}>
@@ -1336,8 +1341,8 @@ const Home = ({
               )}
 
               <>
-      {/* Semi-transparent overlay to dim the rest of the page */}
-      {/* <Backdrop
+                {/* Semi-transparent overlay to dim the rest of the page */}
+                {/* <Backdrop
         open={highlightButton}
         sx={{
           backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
@@ -1346,37 +1351,43 @@ const Home = ({
         }}
       /> */}
 
-      {/* Floating Action Button (FAB) */}
-      {showManageBtn && (
-        <Tooltip title="View Plots" arrow>
-          <Fab
-            aria-label="add"
-            onClick={handleFindNowClick}
-            sx={{
-              position: "fixed",
-              bottom: 32,
-              right: 32,
-              zIndex: 2000,
-              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
-              backgroundColor: colors.primary,
-              color: colors.light,
-              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
-              transition: 'all 0.5s ease',
-              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
-              border: highlightButton ? `3px solid ${colors.light}` : 'none',
-              '&:hover': {
-                backgroundColor: colors.primary,
-              },
-            }}
-          >
-            <Add />
-          </Fab>
-        </Tooltip>
-      )}
+                {/* Floating Action Button (FAB) */}
+                {showManageBtn && (
+                  <Tooltip title="View Plots" arrow>
+                    <Fab
+                      aria-label="add"
+                      onClick={handleFindNowClick}
+                      sx={{
+                        position: "fixed",
+                        bottom: 32,
+                        right: 32,
+                        zIndex: 2000,
+                        boxShadow: highlightButton
+                          ? `0 0 20px 10px ${colors.primary}`
+                          : 6,
+                        backgroundColor: colors.primary,
+                        color: colors.light,
+                        transform: highlightButton ? "scale(1.2)" : "scale(1)",
+                        transition: "all 0.5s ease",
+                        animation: highlightButton
+                          ? "pulse 1.5s infinite, glow 2s infinite"
+                          : "none",
+                        border: highlightButton
+                          ? `3px solid ${colors.light}`
+                          : "none",
+                        "&:hover": {
+                          backgroundColor: colors.primary,
+                        },
+                      }}
+                    >
+                      <Add />
+                    </Fab>
+                  </Tooltip>
+                )}
 
-      {/* Add CSS Keyframes for animations */}
-      <style>
-        {`
+                {/* Add CSS Keyframes for animations */}
+                <style>
+                  {`
           @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.25); }
@@ -1388,12 +1399,12 @@ const Home = ({
             100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
           }
         `}
-      </style>
-    </>
+                </style>
+              </>
 
               <>
-      {/* Semi-transparent overlay to dim the rest of the page */}
-      {/* <Backdrop
+                {/* Semi-transparent overlay to dim the rest of the page */}
+                {/* <Backdrop
         open={highlightButton}  
         sx={{
           backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
@@ -1402,37 +1413,43 @@ const Home = ({
         }}
       /> */}
 
-      {/* Floating Action Button (FAB) */}
-      {showMoreBtn && userData?.role === "Buyer" && (
-        <Tooltip title="View Plots" arrow>
-          <Fab
-            aria-label="add"
-            onClick={handleFindNowClick}
-            sx={{
-              position: "fixed",
-              bottom: 32,
-              right: 32,
-              zIndex: 2000,
-              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
-              backgroundColor: colors.primary,
-              color: colors.light,
-              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
-              transition: 'all 0.5s ease',
-              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
-              border: highlightButton ? `3px solid ${colors.light}` : 'none',
-              '&:hover': {
-                backgroundColor: colors.primary,
-              },
-            }}
-          >
-            <Visibility/>
-          </Fab>
-        </Tooltip>
-      )}
+                {/* Floating Action Button (FAB) */}
+                {showMoreBtn && userData?.role === "Buyer" && (
+                  <Tooltip title="View Plots" arrow>
+                    <Fab
+                      aria-label="add"
+                      onClick={handleFindNowClick}
+                      sx={{
+                        position: "fixed",
+                        bottom: 32,
+                        right: 32,
+                        zIndex: 2000,
+                        boxShadow: highlightButton
+                          ? `0 0 20px 10px ${colors.primary}`
+                          : 6,
+                        backgroundColor: colors.primary,
+                        color: colors.light,
+                        transform: highlightButton ? "scale(1.2)" : "scale(1)",
+                        transition: "all 0.5s ease",
+                        animation: highlightButton
+                          ? "pulse 1.5s infinite, glow 2s infinite"
+                          : "none",
+                        border: highlightButton
+                          ? `3px solid ${colors.light}`
+                          : "none",
+                        "&:hover": {
+                          backgroundColor: colors.primary,
+                        },
+                      }}
+                    >
+                      <Visibility />
+                    </Fab>
+                  </Tooltip>
+                )}
 
-      {/* Add CSS Keyframes for animations */}
-      <style>
-        {`
+                {/* Add CSS Keyframes for animations */}
+                <style>
+                  {`
           @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.25); }
@@ -1444,8 +1461,8 @@ const Home = ({
             100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
           }
         `}
-      </style>
-    </>
+                </style>
+              </>
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
