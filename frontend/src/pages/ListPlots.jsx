@@ -678,13 +678,14 @@ const ListPlots = ({ userData, setUserData }) => {
                     padding: "8px 20px",
                     fontSize: size.formLabel,
                     textTransform: "none", // Prevents automatic uppercase transformation
+                    borderRadius:2
                   }}
                   startIcon={
                     <AddIcon sx={{ fontSize: "small", color: "white" }} />
                   }
                   onClick={handleAddPlotClick}
                 >
-                  Add Plot {/* Now in lowercase */}
+                  {t("addPlot")} {/* Now in lowercase */}
                 </Button>
               </Box>
             </Box>
@@ -1198,48 +1199,48 @@ const ListPlots = ({ userData, setUserData }) => {
               </Popper>
             </Box>
             {navigator.onLine && plots.length === 0 && (
-  <Box
-    sx={{
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",  // Changed from "flex-start" to "center"
-      textAlign: "center",
-      animation: "fadeIn 0.5s ease-in-out",
-      height: "100vh",          // This ensures full viewport height
-      width: "5000vw",           // Optional: ensures full viewport width
-      // position: "fixed",        // Ensures it stays centered regardless of other content
-      // top: 0,
-      // left: 0,
-    }}
-  >
-    <Box
-      component="img"
-      src="NoPlotFound.png"
-      alt="No Document Found"
-      sx={{ width: 250, height: "auto" }}  // Added margin bottom for spacing
-    />
-    <Typography
-      sx={{
-        fontFamily: fonts.poppins,
-        fontWeight: 700,
-        fontSize: "24px",
-      }}
-    >
-      {t("sorry")}
-    </Typography>
-    <Typography
-      sx={{
-        fontFamily: fonts.poppins,
-        fontWeight: 400,
-        color: colors.text,
-        fontSize: "16px",
-      }}
-    >
-      {t("sorryWeHaventFound")}
-    </Typography>
-  </Box>
-)}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center", // Changed from "flex-start" to "center"
+                  textAlign: "center",
+                  animation: "fadeIn 0.5s ease-in-out",
+                  height: "100vh", // This ensures full viewport height
+                  width: "5000vw", // Optional: ensures full viewport width
+                  // position: "fixed",        // Ensures it stays centered regardless of other content
+                  // top: 0,
+                  // left: 0,
+                }}
+              >
+                <Box
+                  component="img"
+                  src="NoPlotFound.png"
+                  alt="No Document Found"
+                  sx={{ width: 250, height: "auto" }} // Added margin bottom for spacing
+                />
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 700,
+                    fontSize: "24px",
+                  }}
+                >
+                  {t("sorry")}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: fonts.poppins,
+                    fontWeight: 400,
+                    color: colors.text,
+                    fontSize: "16px",
+                  }}
+                >
+                  {t("sorryWeHaventFound")}
+                </Typography>
+              </Box>
+            )}
 
             <Grid container sx={{ justifyContent: "flex-end", margin: "16px" }}>
               <Grid item>
@@ -1338,7 +1339,7 @@ const ListPlots = ({ userData, setUserData }) => {
                   <Card
                     key={index}
                     sx={{
-                      width: isMobile ? "100%" : "30%",
+                      width: isMobile ? "85%" : "30%",
                       minWidth: isMobile ? "none" : "300px",
                       borderRadius: "30px",
                       background: colors.background3,
@@ -1373,7 +1374,7 @@ const ListPlots = ({ userData, setUserData }) => {
                                 alt={`Plot ${index} - Image ${idx}`}
                                 style={{
                                   width: "100%",
-                                  height: isMobile ? "150px" : "250px",
+                                  height: isMobile ? "180px" : "250px",
                                   objectFit: "cover",
                                   borderRadius: "30px",
                                   padding: isMobile ? "10px" : "12px",
@@ -1387,7 +1388,7 @@ const ListPlots = ({ userData, setUserData }) => {
                             alt={`Plot ${index} - Image`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "250px",
+                              height: isMobile ? "180px" : "250px",
                               objectFit: "cover",
                               borderRadius: "30px",
                               padding: isMobile ? "10px" : "12px",
@@ -1400,7 +1401,7 @@ const ListPlots = ({ userData, setUserData }) => {
                           alt="Default Placeholder"
                           style={{
                             width: "100%",
-                            height: isMobile ? "150px" : "250px",
+                            height: isMobile ? "180px" : "250px",
                             objectFit: "cover",
                             borderRadius: "30px",
                             padding: isMobile ? "10px" : "12px",
@@ -1819,7 +1820,9 @@ const ListPlots = ({ userData, setUserData }) => {
                                             )}
                                           </>
                                         ) : (
-                                          <strong>{t("sponsorYourPlot")}</strong>
+                                          <strong>
+                                            {t("sponsorYourPlot")}
+                                          </strong>
                                         )}
                                       </>
                                     )}{" "}
@@ -1830,14 +1833,14 @@ const ListPlots = ({ userData, setUserData }) => {
                                 <Box
                                   sx={{
                                     display: "flex",
-                                    flexDirection: isMobile ? "column" : "row",
+                                    flexDirection: isMobile ? "row" : "row", // Always row (changed from column)
                                     alignItems: "center",
                                     justifyContent: "space-between",
                                     width: "100%",
                                     gap: isMobile ? 1 : 2,
                                   }}
                                 >
-                                  {/* Contact Number Box */}
+                                  {/* Contact Number Box - 50% width on mobile */}
                                   <Box
                                     sx={{
                                       backgroundColor: colors.primary_dark,
@@ -1846,14 +1849,13 @@ const ListPlots = ({ userData, setUserData }) => {
                                       alignItems: "center",
                                       justifyContent: "center",
                                       padding: isMobile
-                                        ? "6px 10px"
-                                        : "8px 50px",
+                                        ? "6px 5px"
+                                        : "8px 50px", // Reduced side padding on mobile
                                       boxShadow:
                                         "0px 2px 10px rgba(0, 0, 0, 0.3)",
-                                      flex: 1,
+                                      flex: isMobile ? "1 1 50%" : 1, // 50% width on mobile
                                       color: "white",
                                       fontFamily: fonts.poppins,
-                                      width: isMobile ? "100%" : "auto",
                                       boxSizing: "border-box",
                                       overflow: "hidden",
                                       textOverflow: "ellipsis",
@@ -1861,12 +1863,13 @@ const ListPlots = ({ userData, setUserData }) => {
                                       fontSize: isMobile
                                         ? size.formLabelMobile
                                         : size.text,
+                                      minWidth: 0, // Ensures text truncation works
                                     }}
                                   >
                                     {plot.contactNumber}
                                   </Box>
 
-                                  {/* Sponsor Button */}
+                                  {/* Sponsor Button - 50% width on mobile */}
                                   <Button
                                     variant="contained"
                                     onClick={() =>
@@ -1882,14 +1885,14 @@ const ListPlots = ({ userData, setUserData }) => {
                                       gap: 0.5,
                                       borderRadius: 2,
                                       padding: isMobile
-                                        ? "6px 10px"
-                                        : "8px 16px",
-                                      flex: 1,
-                                      width: isMobile ? "100%" : "auto",
+                                        ? "6px 5px"
+                                        : "8px 16px", // Reduced side padding on mobile
+                                      flex: isMobile ? "1 1 50%" : 1, // 50% width on mobile
                                       boxSizing: "border-box",
                                       fontSize: isMobile
                                         ? size.formLabelMobile
                                         : size.formLabel,
+                                      minWidth: 0, // Ensures text truncation works
                                     }}
                                   >
                                     {t("sponsor")}
@@ -2142,7 +2145,7 @@ const ListPlots = ({ userData, setUserData }) => {
               }}
             >
               {/* Compact Header with timestamps */}
-              <Box
+              {/* <Box
                 sx={{
                   display: "flex",
                   flexDirection: { xs: "column", sm: "row" },
@@ -2188,7 +2191,7 @@ const ListPlots = ({ userData, setUserData }) => {
                     minute: "2-digit",
                   })}
                 </Typography>
-              </Box>
+              </Box> */}
 
               {/* Edit Plot Component - Make sure EditPlot component also has compact styling */}
               <Box sx={{ maxHeight: "60vh", overflowY: "auto" }}>

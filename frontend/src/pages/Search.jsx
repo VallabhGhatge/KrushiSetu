@@ -1089,22 +1089,22 @@ const Search = ({ userData, keyword, setUserData }) => {
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  mb: isMobile ? 2 : 0,
+                  marginBottom: isMobile ? "40px" : 0, // Adjusted margin for mobile
                 }}
               >
                 {/* Skeleton for Image */}
                 <Skeleton
                   variant="rectangular"
                   width="100%"
-                  height={isMobile ? 150 : 200}
+                  height={isMobile ? 180 : 250}
                   sx={{
                     borderRadius: isMobile ? "20px" : "30px",
-                    margin: isMobile ? "10px" : "14px",
+                    margin: isMobile ? "10px" : "12px",
                   }}
                 />
 
                 {/* Skeleton for Content */}
-                <CardContent sx={{ p: isMobile ? "10px" : "16px" }}>
+                <CardContent sx={{ p: "10px" }}>
                   <Skeleton
                     variant="text"
                     width="60%"
@@ -1139,14 +1139,14 @@ const Search = ({ userData, keyword, setUserData }) => {
               <Card
                 key={index}
                 sx={{
-                  width: isMobile ? "100%" : "30%",
+                  width: isMobile ? "80%" : "30%",
                   borderRadius: isMobile ? "20px" : "30px",
                   background: colors.background,
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
                   border: "1px solid rgba(128, 128, 128, 0.5)",
-                  mb: isMobile ? 2 : 0,
+                  marginBottom: isMobile ? "40px" : 0, // Adjusted margin for mobile
                 }}
               >
                 <Box sx={{ position: "relative" }}>
@@ -1161,7 +1161,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                             backgroundColor: colors.background_light,
                             opacity: "50%",
                             color: colors.primary_dark,
-                            padding: isMobile ? 3 : 5,
+                            padding: 5,
                             marginInline: isMobile ? 10 : 20,
                           },
                         }}
@@ -1173,7 +1173,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "250px",
+                              height: isMobile ? "180px" : "250px",
                               objectFit: "cover",
                               borderRadius: isMobile ? "20px" : "30px",
                               padding: isMobile ? "10px" : "12px",
@@ -1187,7 +1187,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
-                          height: isMobile ? "150px" : "250px",
+                          height: isMobile ? "180px" : "250px",
                           objectFit: "cover",
                           borderRadius: isMobile ? "20px" : "30px",
                           padding: isMobile ? "10px" : "12px",
@@ -1200,7 +1200,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "250px",
+                        height: isMobile ? "180px" : "250px",
                         objectFit: "cover",
                         borderRadius: isMobile ? "20px" : "30px",
                         padding: isMobile ? "10px" : "12px",
@@ -1213,12 +1213,12 @@ const Search = ({ userData, keyword, setUserData }) => {
                       sx={{
                         position: "absolute",
                         zIndex: 10,
-                        top: isMobile ? 60 : 85,
+                        top: isMobile ? 70 : 80,
                         left: isMobile ? -20 : -25,
                         background: "linear-gradient(to left,#FFD700,#FFD700)",
                         fontFamily: fonts.poppins,
                         color: "black",
-                        padding: isMobile ? "4px 30px" : "6px 42px",
+                        padding: isMobile ? "4px 30px" : "5px 40px",
                         transform: "rotate(-45deg)",
                         transformOrigin: "0 0",
                         fontWeight: "bold",
@@ -1277,7 +1277,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       flexDirection: "row",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      paddingInline: isMobile ? "10px" : "14px",
+                      paddingInline: "10px",
                       mt: isMobile ? 1 : 0,
                     }}
                   >
@@ -1305,6 +1305,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         color: "black",
                         fontFamily: fonts.poppins,
                         borderRadius: 2,
+                        fontSize: isMobile ? "0.6rem" : "0.7rem",
                       }}
                     />
                   </Box>
@@ -1313,14 +1314,14 @@ const Search = ({ userData, keyword, setUserData }) => {
                     sx={{
                       marginBottom: isMobile ? 1 : 2,
                       marginTop: isMobile ? 1 : 2,
-                      paddingInline: isMobile ? "10px" : "14px",
+                      paddingInline: "10px",
                     }}
                   >
                     <Typography
                       sx={{
                         fontWeight: 500,
                         fontFamily: fonts.poppins,
-                        fontSize: isMobile ? "0.875rem" : size.label,
+                        fontSize: isMobile ? "0.9rem" : size.label,
                         color: colors.dark,
                       }}
                     >
@@ -1338,19 +1339,15 @@ const Search = ({ userData, keyword, setUserData }) => {
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
-                        mt: isMobile ? 0.5 : 1,
                       }}
                     >
                       <SubdirectoryArrowRight
-                        sx={{
-                          color: colors.dark,
-                          fontSize: isMobile ? "1rem" : "1.25rem",
-                        }}
+                        sx={{ color: colors.dark, fontSize: isMobile ? "1rem" : "1.2rem" }}
                       />
                       <Typography
                         sx={{
                           fontFamily: fonts.poppins,
-                          fontSize: isMobile ? "0.875rem" : size.subtitle,
+                          fontSize: isMobile ? "0.8rem" : size.subtitle,
                           fontWeight: 600,
                           color: colors.primary_dark,
                         }}
@@ -1363,17 +1360,17 @@ const Search = ({ userData, keyword, setUserData }) => {
                   <Box
                     sx={{
                       display: "flex",
-                      flexDirection: isMobile ? "column" : "row",
-                      alignItems: isMobile ? "flex-start" : "baseline",
-                      gap: isMobile ? 0.5 : 1,
-                      paddingInline: isMobile ? "10px" : "14px",
+                      flexDirection: "row",
+                      alignItems: "baseline",
+                      gap: 1,
+                      paddingInline: "10px",
                     }}
                   >
                     <Typography
                       sx={{
                         fontFamily: fonts.poppins,
-                        fontSize: isMobile ? "0.875rem" : size.text,
                         fontWeight: 600,
+                        fontSize: isMobile ? "0.75rem" : size.text,
                         color: colors.dark,
                       }}
                     >
@@ -1381,8 +1378,8 @@ const Search = ({ userData, keyword, setUserData }) => {
                     </Typography>
                     <Typography
                       sx={{
-                        fontFamily: fonts.poppins,
                         fontSize: isMobile ? "0.75rem" : size.formLabel,
+                        fontFamily: fonts.poppins,
                         color: colors.dark,
                       }}
                     >
@@ -1393,15 +1390,14 @@ const Search = ({ userData, keyword, setUserData }) => {
                 </Box>
 
                 <Box>
-                  <CardContent sx={{ p: isMobile ? "10px" : "16px" }}>
+                  <CardContent sx={{ padding: "10px" }}>
                     <Box
                       sx={{
                         display: "flex",
                         flexDirection: "row",
-                        alignItems: "center",
+                        alignItems: "baseline",
                         justifyContent: "space-between",
-                        marginBottom: isMobile ? 1 : 2,
-                        gap: 1,
+                        marginBottom: 1,
                       }}
                     >
                       <Box
@@ -1416,7 +1412,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                           sx={{
                             fontWeight: 600,
                             fontFamily: fonts.poppins,
-                            fontSize: isMobile ? "0.875rem" : size.text,
+                            fontSize: isMobile ? "0.75rem" : "12px",
                             color: colors.dark,
                           }}
                         >
@@ -1424,27 +1420,24 @@ const Search = ({ userData, keyword, setUserData }) => {
                         </Typography>
                         <Typography
                           sx={{
+                            fontSize: isMobile ? "0.75rem" : "12px",
                             fontFamily: fonts.poppins,
-                            fontSize: isMobile ? "0.75rem" : size.formLabel,
                             color: colors.dark,
                           }}
                         >
-                          {plot.area || "N/A"} Ghuntas
+                          {plot.area || "N/A"} {plot.areaUnit}
                         </Typography>
                       </Box>
-
-                      <Box>
-                        <Typography
-                          sx={{
-                            fontFamily: fonts.poppins,
-                            color: colors.primary_dark,
-                            fontWeight: 600,
-                            fontSize: isMobile ? "1rem" : size.title,
-                          }}
-                        >
-                          ₹{plot.amount || "N/A"}
-                        </Typography>
-                      </Box>
+                      <Typography
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontWeight: 600,
+                          fontSize: isMobile ? "1rem" : "16px",
+                          color: colors.primary_dark,
+                        }}
+                      >
+                        ₹{plot.amount || "N/A"}
+                      </Typography>
                     </Box>
 
                     <Box
@@ -1463,23 +1456,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: isMobile ? "6px 12px" : "8px 20px",
-                            fontSize: isMobile ? "0.75rem" : size.formLabel,
+                            padding: "6px 10px",
+                            fontSize: "12px",
                             textTransform: "none",
+                            color: colors.light,
                           }}
                         >
-                          <VisibilityOff
-                            sx={{
-                              fontSize: isMobile ? "0.875rem" : size.label,
-                              mr: 0.5,
-                            }}
-                          />
-                          {isMobile
-                            ? "No Contact"
-                            : t("cantView")}
+                          <VisibilityOff sx={{ fontSize: "12px" }} />{" "}
+                          You can't view the contact
                         </Button>
                       ) : userData?.purchasedPlots?.some(
-                          (purchasedPlot) => purchasedPlot.plotId === plot._id
+                          (purchasedPlot) =>
+                            purchasedPlot.plotId === plot._id
                         ) ? (
                         <Box
                           sx={{
@@ -1497,16 +1485,17 @@ const Search = ({ userData, keyword, setUserData }) => {
                               justifyContent: "center",
                               alignItems: "center",
                               gap: 1,
-                              padding: isMobile ? "6px 12px" : "8px 20px",
+                              padding: "6px 10px",
                               width: "100%",
                               maxWidth: "500px",
-                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                              boxShadow:
+                                "0px 4px 10px rgba(0, 0, 0, 0.3)",
                             }}
                           >
                             <Call
                               sx={{
                                 color: "white",
-                                fontSize: isMobile ? "0.875rem" : "1rem",
+                                fontSize: "14px",
                               }}
                             />
                             <Typography
@@ -1515,17 +1504,18 @@ const Search = ({ userData, keyword, setUserData }) => {
                               sx={{
                                 fontFamily: fonts.poppins,
                                 fontWeight: 600,
-                                fontSize: isMobile ? "0.75rem" : size.text,
+                                fontSize: "12px",
                                 color: "white",
                                 textDecoration: "none",
                                 cursor: "pointer",
                               }}
                             >
-                              {plot.contactNumber || "No phone number"}
+                              {plot.contactNumber ||
+                                "No phone number"}
                             </Typography>
                           </Box>
                         </Box>
-                      ) : plot?.isAvailable ? (
+                      ) : (
                         <Button
                           variant="contained"
                           sx={{
@@ -1533,49 +1523,16 @@ const Search = ({ userData, keyword, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: isMobile ? "6px 12px" : "8px 20px",
-                            fontSize: isMobile ? "0.75rem" : size.formLabel,
+                            padding: "6px 10px",
+                            fontSize: "12px",
                             textTransform: "none",
+                            color: colors.light,
                           }}
                           onClick={() => handleGetContact(plot)}
                         >
-                          <GetApp
-                            sx={{
-                              fontSize: isMobile ? "0.875rem" : size.label,
-                              mr: 0.5,
-                            }}
-                          />
-                          {isMobile ? "Contact" : t("getContact")}
+                          <GetApp sx={{ fontSize: "12px" }} />
+                          {t("getContact")}
                         </Button>
-                      ) : (
-                        <Box
-                          sx={{
-                            width: "100%",
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            margin: "0 auto",
-                          }}
-                        >
-                          <Box
-                            sx={{
-                              display: "inline-block",
-                              width: "100%",
-                              textAlign: "center",
-                              padding: isMobile ? "6px 12px" : "8px 20px",
-                              backgroundColor: "#D32F2F",
-                              color: "white",
-                              fontWeight: "bold",
-                              fontSize: isMobile ? "0.75rem" : "1rem",
-                              borderRadius: 2,
-                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
-                              fontFamily: fonts.poppins,
-                              textTransform: "none",
-                            }}
-                          >
-                            {t("sold")}
-                          </Box>
-                        </Box>
                       )}
                     </Box>
                   </CardContent>
@@ -1629,7 +1586,7 @@ const Search = ({ userData, keyword, setUserData }) => {
             }}
           >
             <img
-              src="kurshisetuLogo.png"
+              src="krushisetuLogo.png" // Update with the correct path
               alt="logo"
               style={{ width: isMobile ? 150 : 250 }} // Scale image size for mobile
             />
@@ -1642,8 +1599,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                 textAlign: "center", // Center align for better mobile UI
               }}
             >
-                         {t("t&cWelcome")}
-             
+              {t("t&cWelcome")}
             </Typography>
             <Typography
               sx={{

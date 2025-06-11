@@ -22,7 +22,7 @@ import { url } from "../ConstUrl/Url";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
+import { motion } from "framer-motion";
 
 const Profile = ({ userData }) => {
   const { t } = useTranslation();
@@ -36,6 +36,14 @@ const Profile = ({ userData }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState(userData);
   const [uploading, setUploading] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 800); // Simulate loading for 800ms
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleProfilePicChange = async (e) => {
     const file = e.target.files[0];
@@ -158,6 +166,331 @@ const Profile = ({ userData }) => {
     setShowEditModal(false);
     setIsModalClosed((prev) => !prev);
   };
+
+  if (loading) {
+    return (
+      <Box sx={{ background: colors.background3, flex: 1 }}>
+        <Box sx={{ margin: "14px" }}>
+          {/* Header Skeleton */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+                gap: isMobile ? 1 : 2,
+                marginBottom: 5,
+              }}
+            >
+              <Skeleton 
+                variant="text" 
+                width={isMobile ? 120 : 150} 
+                height={isMobile ? 32 : 40}
+                sx={{ 
+                  borderRadius: 1,
+                  backgroundColor: "rgba(255, 255, 255, 0.3)"
+                }}
+              />
+              <Skeleton 
+                variant="rectangular" 
+                width={isMobile ? 100 : 120} 
+                height={isMobile ? 36 : 40}
+                sx={{ 
+                  borderRadius: 2,
+                  backgroundColor: "rgba(255, 255, 255, 0.3)"
+                }}
+              />
+            </Box>
+          </motion.div>
+
+          {/* User Info Section Skeleton */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+          >
+            <Box sx={{ marginBottom: 4 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: isMobile ? "center" : "flex-end",
+                  alignItems: "center",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: isMobile ? "column" : "row",
+                    alignItems: "center",
+                    gap: isMobile ? 1.5 : 2,
+                    justifyContent: "flex-end",
+                  }}
+                >
+                  {/* User Details Skeleton */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-end",
+                      alignItems: isMobile ? "center" : "flex-start",
+                      textAlign: isMobile ? "center" : "left",
+                    }}
+                  >
+                    <Skeleton 
+                      variant="text" 
+                      width={isMobile ? 180 : 220} 
+                      height={isMobile ? 24 : 28}
+                      sx={{ 
+                        borderRadius: 1,
+                        backgroundColor: "rgba(255, 255, 255, 0.3)",
+                        mb: 0.5
+                      }}
+                    />
+                    <Skeleton 
+                      variant="text" 
+                      width={isMobile ? 140 : 180} 
+                      height={isMobile ? 16 : 18}
+                      sx={{ 
+                        borderRadius: 1,
+                        backgroundColor: "rgba(255, 255, 255, 0.3)"
+                      }}
+                    />
+                  </Box>
+
+                  {/* Avatar Skeleton */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                    }}
+                  >
+                    <Box sx={{ position: "relative", display: "inline-block" }}>
+                      <Skeleton 
+                        variant="circular" 
+                        width={isMobile ? 60 : 70} 
+                        height={isMobile ? 60 : 70}
+                        sx={{ 
+                          backgroundColor: "rgba(255, 255, 255, 0.3)"
+                        }}
+                      />
+                      <Skeleton 
+                        variant="circular" 
+                        width={isMobile ? 22 : 25} 
+                        height={isMobile ? 22 : 25}
+                        sx={{ 
+                          position: "absolute",
+                          bottom: 2,
+                          right: 2,
+                          backgroundColor: "rgba(255, 255, 255, 0.5)"
+                        }}
+                      />
+                    </Box>
+                    <Skeleton 
+                      variant="text" 
+                      width={isMobile ? 60 : 80} 
+                      height={isMobile ? 16 : 18}
+                      sx={{ 
+                        mt: 0.5,
+                        borderRadius: 1,
+                        backgroundColor: "rgba(255, 255, 255, 0.3)"
+                      }}
+                    />
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+          </motion.div>
+
+          {/* Upload Button Skeleton */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
+          >
+            <Box sx={{ display: "flex", justifyContent: "end", marginBottom: 2 }}>
+              <Skeleton 
+                variant="rectangular" 
+                width={isMobile ? 140 : 160} 
+                height={isMobile ? 36 : 40}
+                sx={{ 
+                  borderRadius: "50px",
+                  backgroundColor: "rgba(255, 255, 255, 0.3)"
+                }}
+              />
+            </Box>
+          </motion.div>
+
+          {/* Form Fields Skeleton */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
+          >
+            <Box>
+              {/* First Row - First Name & Last Name */}
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: isMobile ? "column" : "row",
+                  gap: isMobile ? 2 : 10,
+                  marginBottom: 3,
+                }}
+              >
+                <Box sx={{ flex: 1 }}>
+                  <Skeleton 
+                    variant="text" 
+                    width={isMobile ? 80 : 100} 
+                    height={isMobile ? 20 : 24}
+                    sx={{ 
+                      borderRadius: 1,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)",
+                      mb: 1
+                    }}
+                  />
+                  <Skeleton 
+                    variant="rectangular" 
+                    height={isMobile ? 48 : 56}
+                    sx={{ 
+                      borderRadius: 2,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)"
+                    }}
+                  />
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                  <Skeleton 
+                    variant="text" 
+                    width={isMobile ? 80 : 100} 
+                    height={isMobile ? 20 : 24}
+                    sx={{ 
+                      borderRadius: 1,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)",
+                      mb: 1
+                    }}
+                  />
+                  <Skeleton 
+                    variant="rectangular" 
+                    height={isMobile ? 48 : 56}
+                    sx={{ 
+                      borderRadius: 2,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)"
+                    }}
+                  />
+                </Box>
+              </Box>
+
+              {/* Additional Form Rows */}
+              {[1, 2, 3, 4].map((index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ 
+                    duration: 0.5, 
+                    ease: "easeOut", 
+                    delay: 0.8 + (index * 0.1) 
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: isMobile ? "column" : "row",
+                      gap: isMobile ? 2 : 10,
+                      marginBottom: 3,
+                    }}
+                  >
+                    <Box sx={{ flex: 1 }}>
+                      <Skeleton 
+                        variant="text" 
+                        width={isMobile ? 60 : 80} 
+                        height={isMobile ? 20 : 24}
+                        sx={{ 
+                          borderRadius: 1,
+                          backgroundColor: "rgba(255, 255, 255, 0.3)",
+                          mb: 1
+                        }}
+                      />
+                      <Skeleton 
+                        variant="rectangular" 
+                        height={isMobile ? 48 : 56}
+                        sx={{ 
+                          borderRadius: 2,
+                          backgroundColor: "rgba(255, 255, 255, 0.3)"
+                        }}
+                      />
+                    </Box>
+                    <Box sx={{ flex: 1 }}>
+                      <Skeleton 
+                        variant="text" 
+                        width={isMobile ? 60 : 80} 
+                        height={isMobile ? 20 : 24}
+                        sx={{ 
+                          borderRadius: 1,
+                          backgroundColor: "rgba(255, 255, 255, 0.3)",
+                          mb: 1
+                        }}
+                      />
+                      <Skeleton 
+                        variant="rectangular" 
+                        height={isMobile ? 48 : 56}
+                        sx={{ 
+                          borderRadius: 2,
+                          backgroundColor: "rgba(255, 255, 255, 0.3)"
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                </motion.div>
+              ))}
+
+              {/* Action Buttons Skeleton */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 1.2 }}
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    flexDirection: isMobile ? "column" : "row",
+                    justifyContent: "flex-end",
+                    gap: 2,
+                    marginTop: 2,
+                  }}
+                >
+                  <Skeleton 
+                    variant="rectangular" 
+                    width={isMobile ? 100 : 120} 
+                    height={isMobile ? 40 : 44}
+                    sx={{ 
+                      borderRadius: 2,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)"
+                    }}
+                  />
+                  <Skeleton 
+                    variant="rectangular" 
+                    width={isMobile ? 120 : 140} 
+                    height={isMobile ? 40 : 44}
+                    sx={{ 
+                      borderRadius: 2,
+                      backgroundColor: "rgba(255, 255, 255, 0.3)"
+                    }}
+                  />
+                </Box>
+              </motion.div>
+            </Box>
+          </motion.div>
+        </Box>
+      </Box>
+    );
+  }
 
   if (!userDetails) {
     return (
@@ -413,8 +746,8 @@ const Profile = ({ userData }) => {
                         : formData.photoURL
                     }
                     sx={{
-                      width: isMobile ? 60 : 70,
-                      height: isMobile ? 60 : 70,
+                      width: isMobile ? 80 : 70,
+                      height: isMobile ? 80 : 70,
                     }}
                   >
                     {formData.username

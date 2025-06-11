@@ -156,7 +156,7 @@ const Settings = ({ isUserID }) => {
               pb: 2,
               px: 3,
               fontWeight: 600,
-              color: activeTab === 'colors' ? getPrimaryColor() : colors.textSecondary,
+              color: activeTab === 'colors' ? getPrimaryColor() : "gray",
               borderBottom: activeTab === 'colors' ? `3px solid ${getPrimaryColor()}` : 'none',
               '&:hover': {
                 backgroundColor: 'transparent'
@@ -171,7 +171,7 @@ const Settings = ({ isUserID }) => {
               pb: 2,
               px: 3,
               fontWeight: 600,
-              color: activeTab === 'fonts' ? getPrimaryColor() : colors.textSecondary,
+              color: activeTab === 'fonts' ? getPrimaryColor() : "gray",
               borderBottom: activeTab === 'fonts' ? `3px solid ${getPrimaryColor()}` : 'none',
               '&:hover': {
                 backgroundColor: 'transparent'

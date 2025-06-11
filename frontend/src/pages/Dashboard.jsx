@@ -496,17 +496,34 @@ function ToolbarActionsSearch({
             )}
           </Box>
           <Box>
-            <Typography
-              sx={{
-                fontFamily: fonts.poppins,
-                fontSize: size.formLabel,
-                cursor: "pointer",
-              }}
-              onClick={handleOpen}
-            >
-              {t("login")}
-            </Typography>
-
+          <Typography
+      onClick={handleOpen}
+      sx={{
+        fontFamily: 'fonts.poppins',
+        fontSize: isMobile ? '0.7rem' : '0.8rem', // Smaller on mobile
+        fontWeight: 600,
+        color: '#388e3c',
+        // bgcolor: colors.background_light, // Lighter background color
+        p: isMobile ? '0.3rem 0.8rem 0.3rem 1.5rem' : '0.5rem 1rem 0.5rem 1.8rem',
+        borderRadius: '6px',
+        border: `1px solid ${colors.primary_dark}`,
+        position: 'relative',
+        cursor: 'pointer',
+        transition: 'transform 0.2s',
+        '&:hover': { 
+          transform: isMobile ? 'none' : 'scale(1.03)', // Disable hover effect on mobile
+          bgcolor: colors.background_light, // Change background color on hover
+        },
+        '&:before': {
+          content: '"🌱"',
+          position: 'absolute',
+          left: isMobile ? '0.5rem' : '0.6rem',
+          fontSize: isMobile ? '0.6rem' : '0.7rem'
+        }
+      }}
+    >
+      {t("login")}
+    </Typography>
             <Dialog
               open={open}
               onClose={handleClose}

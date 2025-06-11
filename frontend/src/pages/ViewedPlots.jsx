@@ -79,7 +79,7 @@ const ViewedPlots = ({ userData }) => {
             <Card
               key={index}
               sx={{
-                width: isMobile ? "100%" : "30%",
+                width: isMobile ? "85%" : "30%",
                 minWidth: isMobile ? "none" : "300px",
                 borderRadius: "30px",
                 background: colors.background,
@@ -114,7 +114,7 @@ const ViewedPlots = ({ userData }) => {
                           alt={`Plot ${index} - Image ${idx}`}
                           style={{
                             width: "100%",
-                            height: isMobile ? "150px" : "250px",
+                            height: isMobile ? "180px" : "250px",
                             objectFit: "cover",
                             borderRadius: "30px",
                             padding: isMobile ? "10px" : "12px",
@@ -128,7 +128,7 @@ const ViewedPlots = ({ userData }) => {
                       alt={`Plot ${index} - Image`}
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "250px",
+                        height: isMobile ? "180px" : "250px",
                         objectFit: "cover",
                         borderRadius: "30px",
                         padding: isMobile ? "10px" : "12px",
@@ -141,7 +141,7 @@ const ViewedPlots = ({ userData }) => {
                     alt="Default Placeholder"
                     style={{
                       width: "100%",
-                      height: isMobile ? "150px" : "250px",
+                      height: isMobile ? "180px" : "250px",
                       objectFit: "cover",
                       borderRadius: "30px",
                       padding: isMobile ? "10px" : "12px",
@@ -168,7 +168,7 @@ const ViewedPlots = ({ userData }) => {
                   PURCHASED
                 </Box>
 
-                <Box sx={{ paddingInline: isMobile ? "8px" : "14px" }}>
+                <Box sx={{ paddingInline: isMobile ? "16px" : "16px" }}>
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -189,7 +189,7 @@ const ViewedPlots = ({ userData }) => {
                 <Box
                   sx={{
                     marginBottom: isMobile ? 1 : 2,
-                    paddingInline: isMobile ? "8px" : "14px",
+                    paddingInline: isMobile ? "16px" : "16px",
                     marginTop: isMobile ? 1 : 2,
                   }}
                 >
@@ -235,10 +235,12 @@ const ViewedPlots = ({ userData }) => {
                 <Box
                   sx={{
                     display: "flex",
-                    flexDirection: isMobile ? "column" : "row", // Stack on mobile
-                    alignItems: isMobile ? "flex-start" : "baseline",
+                    flexDirection: isMobile ? "row" : "row", // Always row (removed column)
+                    alignItems: "baseline", // Consistent alignment
                     gap: 1,
-                    paddingInline: isMobile ? "8px" : "14px",
+                    paddingInline: isMobile ? "16px" : "16px",
+                    flexWrap: isMobile ? "nowrap" : "wrap", // Prevent wrapping on mobile
+                    overflow: "hidden", // Hide overflow
                   }}
                 >
                   <Typography
@@ -246,6 +248,7 @@ const ViewedPlots = ({ userData }) => {
                       fontFamily: fonts.poppins,
                       fontWeight: 600,
                       fontSize: isMobile ? size.smallText : size.text,
+                      whiteSpace: "nowrap", // Prevent label from wrapping
                     }}
                   >
                     {t("address")}:
@@ -254,6 +257,10 @@ const ViewedPlots = ({ userData }) => {
                     sx={{
                       fontSize: isMobile ? size.smallText : size.formLabel,
                       fontFamily: fonts.poppins,
+                      whiteSpace: "nowrap", // Prevent text from wrapping
+                      overflow: "hidden",
+                      textOverflow: "ellipsis", // Add ellipsis if text overflows
+                      maxWidth: isMobile ? "calc(100% - 60px)" : "none", // Reserve space for label
                     }}
                   >
                     {plot.state || "Unknown State"},{" "}
@@ -262,23 +269,24 @@ const ViewedPlots = ({ userData }) => {
                 </Box>
               </Box>
 
-              <CardContent sx={{ padding: isMobile ? "8px" : "16px" }}>
+              <CardContent sx={{ padding: isMobile ? "16px" : "16px" }}>
                 <Box
                   sx={{
                     display: "flex",
-                    flexDirection: isMobile ? "column" : "row", // Stack on mobile
-                    alignItems: isMobile ? "flex-start" : "baseline",
-                    justifyContent: "space-between",
+                    flexDirection: isMobile ? "row" : "row", // Always row (no column stacking)
+                    alignItems: "center", // Consistent vertical alignment
+                    justifyContent: "space-between", // Forces space-between on all screens
                     marginBottom: 1,
                     gap: 1,
+                    width: "100%", // Ensures full width for space-between
                   }}
                 >
+                  {/* Area Box */}
                   <Box
                     sx={{
                       display: "flex",
                       flexDirection: "row",
                       alignItems: "center",
-                      marginTop: 1,
                       gap: 1,
                     }}
                   >
@@ -300,12 +308,15 @@ const ViewedPlots = ({ userData }) => {
                       {plot.area || "N/A"} {plot.areaUnit}
                     </Typography>
                   </Box>
+
+                  {/* Price */}
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
                       fontWeight: 600,
                       fontSize: isMobile ? size.subtitle : size.title,
                       color: colors.primary_dark,
+                      whiteSpace: "nowrap", // Prevent price from wrapping
                     }}
                   >
                     ₹{plot.amount || "N/A"}

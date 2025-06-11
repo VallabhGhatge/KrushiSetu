@@ -8,7 +8,7 @@ export const themes = {
     border: "#EBEBEB",
     primary: "#5baf5d",
     primary_dark: "#462521",
-    primary_light: "#6db86f",
+    primary_light: "#c68d86",
     button: "linear-gradient(to right,#462521, #462521)",
     light: "#ffffff",
     dark: "#000000",

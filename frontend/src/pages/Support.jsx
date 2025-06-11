@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, Typography, Paper } from "@mui/material";
+import { Box, Typography, Paper, useMediaQuery, useTheme } from "@mui/material";
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
@@ -7,22 +7,25 @@ import { colors, fonts, size } from "../ColorFont/color";
 import { useTranslation } from "react-i18next";
 
 const Support = ({ faqsPage }) => {
-    const { t } = useTranslation();
-  
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
   return (
     <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
-                    fontFamily: "Poppins, sans-serif",
-                    fontSize:  35,
-                    fontWeight: 600,
-                    color: colors.primary_dark,
-                    textAlign: "center",
-                    textDecoration: "underline",
-                    textDecorationThickness: "3px", // Controls underline thickness
-                    textUnderlineOffset: "8px", // Controls distance from text
-                    marginBottom: 5,
-                  }}
+          fontFamily: "Poppins, sans-serif",
+          fontSize: isMobile ? 24 : 35,
+          fontWeight: 600,
+          color: colors.primary_dark,
+          textAlign: "center",
+          paddingX: isMobile ? 2 : 0,
+          textDecoration: "underline",
+          textDecorationThickness: "3px", // Controls underline thickness
+          textUnderlineOffset: "8px", // Controls distance from text
+          marginBottom: 5,
+        }}
       >
         {t("supportTitle")}
       </Typography>
@@ -73,7 +76,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-           {t("checkFAQs")}
+            {t("checkFAQs")}
           </Typography>
         </Paper>
 
@@ -110,7 +113,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-            {t("reachUs")} {" "}
+            {t("reachUs")}{" "}
             <a
               href="mailto:support@krushisetu.com"
               style={{
@@ -161,7 +164,7 @@ const Support = ({ faqsPage }) => {
               color: colors.dark,
             }}
           >
-            {t("supportTeam")} {" "}
+            {t("supportTeam")}{" "}
             <a
               href="tel:+911234567890"
               style={{

@@ -198,86 +198,86 @@ const testresponse = () => {
             {t("login")}
           </Typography>
 
-          <Dialog
-            open={open}
-            onClose={handleClose}
-            fullWidth
-            maxWidth={false}
-            PaperProps={{
-              sx: {
-                width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
-                maxWidth: "600px", // Limits width on larger screens
-                height: "auto", // Auto height adjustment
-                maxHeight: "90vh", // Prevent overflow on tall screens
-                margin: "auto",
-                overflow: "auto", // Enables scroll if content overflows
-                borderRadius: 5,
-                position: "relative", // Needed for absolute positioning of the close button
-              },
-            }}
-          >
-            {/* Close Icon Button */}
-            <IconButton
-              aria-label="close"
-              onClick={handleClose} // Close the dialog on click
-              sx={{
-                position: "absolute", // Position the button absolutely
-                right: 10, // Distance from the right edge
-                top: 10, // Distance from the top edge
-                zIndex: 1, // Ensure it's above other content
-                color: "gray", // Customize the icon color
-                "&:hover": {
-                  backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
-                },
-              }}
-            >
-              <Close />
-            </IconButton>
-
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                marginTop: isMobile ? 3 : 5,
-                textAlign: "center",
-                padding: isMobile ? "10px" : "20px",
-              }}
-            >
-              <img
-                 src={`${KrushiSetu}`}
-                alt="logo"
-                style={{
-                  width: isMobile ? 150 : 250, // Adjust size for mobile
-                }}
-              />
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontWeight: 600,
-                  fontSize: isMobile ? 24 : 30, // Smaller font size on mobile
-                  color: colors.primary_dark,
-                  marginTop: isMobile ? 1 : 2,
-                }}
-              >
-                {t("t&cWelcome")}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: fonts.poppins,
-                  fontSize: isMobile ? 14 : size.subtitle, // Smaller font size on mobile
-                  marginTop: isMobile ? 0.5 : 1,
-                }}
-              >
-                {t("home-title")}
-              </Typography>
-            </Box>
-
-            <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
-              <SignUp /> {/* Render Signup inside popup */}
-            </DialogContent>
-          </Dialog>
+           <Dialog
+                        open={open}
+                        onClose={handleClose}
+                        fullWidth
+                        maxWidth={false}
+                        PaperProps={{
+                          sx: {
+                            width: { xs: "90%", sm: "70%", md: "50%" }, // Responsive width
+                            maxWidth: "600px", // Limits width on larger screens
+                            height: "auto", // Auto height adjustment
+                            maxHeight: "90vh", // Prevent overflow on tall screens
+                            margin: "auto",
+                            overflow: "auto", // Enables scroll if content overflows
+                            borderRadius: 5,
+                            position: "relative", // Needed for absolute positioning of the close button
+                          },
+                        }}
+                      >
+                        {/* Close Icon Button */}
+                        <IconButton
+                          aria-label="close"
+                          onClick={handleClose} // Close the dialog on click
+                          sx={{
+                            position: "absolute", // Position the button absolutely
+                            right: 10, // Distance from the right edge
+                            top: 10, // Distance from the top edge
+                            zIndex: 1, // Ensure it's above other content
+                            color: "gray", // Customize the icon color
+                            "&:hover": {
+                              backgroundColor: "rgba(0, 0, 0, 0.04)", // Hover effect
+                            },
+                          }}
+                        >
+                          <Close />
+                        </IconButton>
+          
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            marginTop: isMobile ? 3 : 5,
+                            textAlign: "center",
+                            padding: isMobile ? "10px" : "20px",
+                          }}
+                        >
+                          <img
+                          src={`${KrushiSetu}`}
+                            alt="logo"
+                            style={{
+                              width: isMobile ? 150 : 250, // Adjust size for mobile
+                            }}
+                          />
+                          <Typography
+                            sx={{
+                              fontFamily: fonts.poppins,
+                              fontWeight: 600,
+                              fontSize: isMobile ? 24 : 30, // Smaller font size on mobile
+                              color: colors.primary_dark,
+                              marginTop: isMobile ? 1 : 2,
+                            }}
+                          >
+                            {t("t&cWelcome")}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontFamily: fonts.poppins,
+                              fontSize: isMobile ? 14 : size.subtitle, // Smaller font size on mobile
+                              marginTop: isMobile ? 0.5 : 1,
+                            }}
+                          >
+                            {t("home-title")}
+                          </Typography>
+                        </Box>
+          
+                        <DialogContent sx={{ overflowY: "auto", maxHeight: "70vh" }}>
+                          <SignUp /> {/* Render Signup inside popup */}
+                        </DialogContent>
+                      </Dialog>
         </Box>
       </Box>
     </Box>

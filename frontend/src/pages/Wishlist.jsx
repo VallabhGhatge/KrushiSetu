@@ -265,7 +265,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
               <Card
                 key={index}
                 sx={{
-                  width: isMobile ? "100%" : "30%",
+                  width: isMobile ? "85%" : "30%",
                   minWidth: isMobile ? "none" : "300px",
                   borderRadius: "30px",
                   background: colors.background,
@@ -300,7 +300,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                             alt={`Plot ${index} - Image ${idx}`}
                             style={{
                               width: "100%",
-                              height: isMobile ? "150px" : "250px",
+                              height: isMobile ? "180px" : "250px",
                               objectFit: "cover",
                               borderRadius: "30px",
                               padding: isMobile ? "10px" : "12px",
@@ -314,7 +314,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                         alt={`Plot ${index} - Image`}
                         style={{
                           width: "100%",
-                          height: isMobile ? "150px" : "250px",
+                          height: isMobile ? "180px" : "250px",
                           objectFit: "cover",
                           borderRadius: "30px",
                           padding: isMobile ? "10px" : "12px",
@@ -327,7 +327,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
                       alt="Default Placeholder"
                       style={{
                         width: "100%",
-                        height: isMobile ? "150px" : "250px",
+                        height: isMobile ? "180px" : "250px",
                         objectFit: "cover",
                         borderRadius: "30px",
                         padding: isMobile ? "10px" : "12px",
