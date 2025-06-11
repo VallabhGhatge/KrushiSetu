@@ -92,6 +92,7 @@ import { themes } from "../ColorFont/themes";
 import RefundPolicy from "./RefundPolicy";
 import ShippingPolicy from "./ShippingPolicy";
 import CancellationPolicy from "./CancellationPolicy";
+import { KrushiSetu } from "../constants/constant";
 
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
@@ -314,7 +315,7 @@ function ToolbarActionsSearch({
                 ),
                 sx: {
                   pr: 0.5,
-                  width: "700px",
+                  width: "300px",
                   borderRadius: 2, // Adding a rounded border radius
                   transition: "all 0.3s ease-in-out", // Smooth transition effect on focus
                   "&:focus": {
@@ -345,7 +346,7 @@ function ToolbarActionsSearch({
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
-            gap: 2,
+            gap: 1,
           }}
         >
           <Divider orientation="vertical" flexItem />
@@ -361,7 +362,7 @@ function ToolbarActionsSearch({
                     transform: "rotate(12deg)",
                   },
                   transition: "all 0.3s ease",
-                  p: 1.5,
+                  // p: 1.5,
                 }}
               >
                 <Language />
@@ -434,12 +435,24 @@ function ToolbarActionsSearch({
                       },
                     }}
                   >
-                    <FavoriteIcon
-                      sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                      onClick={() => {
-                        onWishlistClick();
-                      }}
-                    />
+                  
+  <FavoriteIcon
+  sx={{
+    color: colors.primary_dark,
+    cursor: "pointer",
+    transition: "all 0.5s ease",
+    "&:hover": {
+      color: "#ff4081", // A vibrant pink (or choose another accent color)
+      animation: "bounce 0.5s ease infinite alternate",
+    },
+    "@keyframes bounce": {
+      "0%": { transform: "translateY(0) scale(1)" },
+      "100%": { transform: "translateY(-5px) scale(1.1)" },
+    },
+  }}
+  onClick={() => onWishlistClick()}
+/>
+                    
                   </Badge>
                 </Tooltip>
               </Box>
@@ -448,41 +461,38 @@ function ToolbarActionsSearch({
           <Divider orientation="vertical" flexItem />
 
           <Box sx={{ display: "flex", alignItems: "center" }}>
-            <Tooltip title={isMobile ? "Upgrade Plans" : "Plans"}>
-              <Button
-                onClick={onUpgradePlansClick}
-                variant="contained"
-                sx={{
-                  backgroundImage: colors.button,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: fonts.poppins,
-                  borderRadius: 2,
-                  padding: isMobile ? "6px" : "6px 12px",
-                  fontSize: isMobile ? 0 : size.text, // Hide text by setting font size to 0
-                  textTransform: "none",
-                  minWidth: "unset",
-                }}
-              >
-                {isMobile ? (
-                  <img
-                    src="crown.png"
-                    alt="Upgrade"
-                    height="20px"
-                    width="20px"
-                  />
-                ) : (
-                  <>
+            {!isMobile && (
+              <Tooltip title="Plans">
+                <Button
+                  variant="contained"
+                  sx={{
+                    backgroundImage: colors.button,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: fonts.poppins,
+                    borderRadius: 2,
+                    padding: "6px 12px",
+                    fontSize: size.text,
+                    textTransform: "none",
+                  }}
+                  onClick={onUpgradePlansClick}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                     {t("upgrade")}
-                    <img src="crown.png" alt="" height="20px" width="20px" />
-                  </>
-                )}
-              </Button>
-            </Tooltip>
+                    <img
+                      src="crown.png"
+                      alt="logo"
+                      height="20px"
+                      width="20px"
+                    />
+                  </Box>
+                </Button>
+              </Tooltip>
+            )}
 
             {!isMobile && (
-              <Divider orientation="vertical" flexItem sx={{ ml: 1 }} />
+              <Divider orientation="vertical" />
             )}
           </Box>
           <Box>
@@ -545,7 +555,7 @@ function ToolbarActionsSearch({
                 }}
               >
                 <img
-                  src="Krushsetu.png"
+                src={`${KrushiSetu}`}
                   alt="logo"
                   style={{
                     width: isMobile ? 150 : 250, // Adjust size for mobile
@@ -739,7 +749,7 @@ function ToolbarActionsSearch({
             ),
             sx: {
               // pr: 0.5,
-              width: "500px",
+              width: "300px",
               borderRadius: 2,
               transition: "all 0.3s ease-in-out",
               "&:focus": {
@@ -775,69 +785,69 @@ function ToolbarActionsSearch({
           flexDirection: "row",
           justifyContent: "center",
           alignItems: "center",
-          gap: 1.5,
+          gap: 1,
         }}
       >
         <Box sx={{ position: "relative" }}>
-            <Tooltip title="Change Language">
-              <IconButton
-                onClick={handleOpenLanguage}
-                sx={{
-                  color: colors.primary_dark,
-                  background: "rgba(58, 123, 213, 0.1)",
-                  "&:hover": {
-                    background: "rgba(58, 123, 213, 0.2)",
-                    transform: "rotate(12deg)",
-                  },
-                  transition: "all 0.3s ease",
-                  p: 1.5,
-                }}
-              >
-                <Language />
-              </IconButton>
-            </Tooltip>
-
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={handleCloseLanguage}
-              PaperProps={{
-                sx: {
-                  width: 300,
-                  maxHeight: "none",
-                  overflow: "visible",
-                  borderRadius: 4,
-                  boxShadow: "0 12px 40px rgba(0, 0, 0, 0.15)",
-                  border: "1px solid rgba(0, 0, 0, 0.05)",
-                  mt: 1.5,
-                  "&:before": {
-                    content: '""',
-                    display: "block",
-                    position: "absolute",
-                    top: -10,
-                    right: 20,
-                    width: 20,
-                    height: 20,
-                    bgcolor: "background.paper",
-                    transform: "rotate(45deg)",
-                    zIndex: 0,
-                    borderTop: "1px solid rgba(0, 0, 0, 0.05)",
-                    borderLeft: "1px solid rgba(0, 0, 0, 0.05)",
-                  },
+          <Tooltip title="Change Language">
+            <IconButton
+              onClick={handleOpenLanguage}
+              sx={{
+                color: colors.primary_dark,
+                background: "rgba(58, 123, 213, 0.1)",
+                "&:hover": {
+                  background: "rgba(58, 123, 213, 0.2)",
+                  transform: "rotate(12deg)",
                 },
-              }}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "right",
-              }}
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right",
+                transition: "all 0.3s ease",
+                // p: 1.5,
               }}
             >
-              <LanguageSelector />
-            </Menu>
-          </Box>
+              <Language />
+            </IconButton>
+          </Tooltip>
+
+          <Menu
+            anchorEl={anchorEl}
+            open={Boolean(anchorEl)}
+            onClose={handleCloseLanguage}
+            PaperProps={{
+              sx: {
+                width: 300,
+                maxHeight: "none",
+                overflow: "visible",
+                borderRadius: 4,
+                boxShadow: "0 12px 40px rgba(0, 0, 0, 0.15)",
+                border: "1px solid rgba(0, 0, 0, 0.05)",
+                mt: 1.5,
+                "&:before": {
+                  content: '""',
+                  display: "block",
+                  position: "absolute",
+                  top: -10,
+                  right: 20,
+                  width: 20,
+                  height: 20,
+                  bgcolor: "background.paper",
+                  transform: "rotate(45deg)",
+                  zIndex: 0,
+                  borderTop: "1px solid rgba(0, 0, 0, 0.05)",
+                  borderLeft: "1px solid rgba(0, 0, 0, 0.05)",
+                },
+              },
+            }}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "right",
+            }}
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+          >
+            <LanguageSelector />
+          </Menu>
+        </Box>
         {/* admin dashboard */}
 
         {userDetails.email !== adminEmail && (
@@ -861,44 +871,47 @@ function ToolbarActionsSearch({
                         },
                       }}
                     >
-                      <FavoriteIcon
-                        sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                        onClick={() => {
-                          onWishlistClick();
-                        }}
-                      />
-                    </Badge>
+<FavoriteIcon
+  sx={{
+    color: colors.primary_dark,
+    cursor: "pointer",
+    transition: "all 0.5s ease",
+    "&:hover": {
+      color: "#ff4081", // A vibrant pink (or choose another accent color)
+      animation: "bounce 0.5s ease infinite alternate",
+    },
+    "@keyframes bounce": {
+      "0%": { transform: "translateY(0) scale(1)" },
+      "100%": { transform: "translateY(-5px) scale(1.1)" },
+    },
+  }}
+  onClick={() => onWishlistClick()}
+/>   
+
+    </Badge>
                   </Tooltip>
                 </Box>
               </>
             )}
             <Divider orientation="vertical" flexItem />
 
-            <Tooltip title="Plans">
-              <Button
-                variant="contained"
-                sx={{
-                  backgroundImage: colors.button,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: fonts.poppins,
-                  borderRadius: 2,
-                  padding: isMobile ? "4px" : "6px 12px",
-                  fontSize: isMobile ? 0 : size.text, // Hide text on mobile
-                  textTransform: "none",
-                  minWidth: "unset", // Allow button to be square on mobile
-                }}
-                onClick={onUpgradePlansClick}
-              >
-                {isMobile ? (
-                  <img
-                    src="crown.png"
-                    alt="Upgrade"
-                    height="20px"
-                    width="20px"
-                  />
-                ) : (
+            {!isMobile && (
+              <Tooltip title="Plans">
+                <Button
+                  variant="contained"
+                  sx={{
+                    backgroundImage: colors.button,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: fonts.poppins,
+                    borderRadius: 2,
+                    padding: "6px 12px",
+                    fontSize: size.text,
+                    textTransform: "none",
+                  }}
+                  onClick={onUpgradePlansClick}
+                >
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                     {t("upgrade")}
                     <img
@@ -908,10 +921,10 @@ function ToolbarActionsSearch({
                       width="20px"
                     />
                   </Box>
-                )}
-              </Button>
-            </Tooltip>
-            <Divider orientation="vertical" flexItem />
+                </Button>
+              </Tooltip>
+            )}
+            {/* <Divider orientation="vertical" flexItem /> */}
           </>
         )}
 
@@ -1782,11 +1795,11 @@ const Dashboard = (props) => {
         branding={{
           logo: (
             <img
-              src={isMobile ? "Krushsetu1.png" : "Krushsetu.png"}
+              src={isMobile ? "KrushisetuLogo2.png" :  `${KrushiSetu}`}
               alt="logo"
               style={{
                 objectFit: "contain",
-                height: isMobile ? "40px" : "100px", // Optional: adjust height for mobile
+                height: isMobile ? "35px" : "100px", // Optional: adjust height for mobile
               }}
             />
           ),

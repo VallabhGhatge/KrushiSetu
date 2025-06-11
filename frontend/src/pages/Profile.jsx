@@ -525,7 +525,7 @@ const Profile = ({ userData }) => {
                         fontWeight: "600",
                       }}
                     >
-                      Upload New Avatar
+                      {t("uploadNewAvatar")}
                     </span>
                     <div
                       style={{

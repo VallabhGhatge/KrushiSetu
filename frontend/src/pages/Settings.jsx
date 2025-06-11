@@ -5,36 +5,54 @@ import { Box, Typography, Paper } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 import { fontThemes } from "../ColorFont/fontTheme";
+import { t } from "i18next";
 
 const Settings = ({ isUserID }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const [activeTab, setActiveTab] = useState('colors'); // 'colors' or 'fonts'
+  
   const colorThemeArray = [
+    {
+      theme: "default",
+      colorSet: ["#462521", "#c68d86", "#e6cecb", "#868889", "#fcfafa"],
+      name: "Default",
+      description: t("colorDesc1")
+    },
     {
       theme: "classic",
       colorSet: ["#49A74C", "#AEDC81", "#EBFFD7", "#868889", "#fcfafa"],
+      name: t("color1"),
+      description: t("colorDesc1")
     },
     {
       theme: "modern",
       colorSet: ["#4682B4", "#6495ED", "#87CEFA", "#868889", "#fcfafa"],
+      name: t("color2"),
+      description: t("colorDesc2")
     },
     {
       theme: "tangerine",
       colorSet: ["#FF8C00", "#FFA07A", "#FFC080", "#868889", "#fcfafa"],
+      name: t("color3"),
+      description: t("colorDesc3")
     },
     {
       theme: "bubblegum",
       colorSet: ["#814b56", "#b27883", "#e5a7b2", "#868889", "#fcfafa"],
+      name: t("color4"),
+      description: t("colorDesc4")
     },
     {
       theme: "woodland",
       colorSet: ["#726e18", "#a39c46", "#d6cd74", "#868889", "#fcfafa"],
+      name: t("color5"),
+      description: t("colorDesc5")
     },
   ];
 
   const userId = isUserID;
 
-  // Temporary state for selected theme and font theme
   const [tempSelectedTheme, setTempSelectedTheme] = useState(() => {
     const storedTheme = localStorage.getItem("theme");
     return storedTheme && themes[storedTheme] ? storedTheme : "classic";
@@ -47,40 +65,23 @@ const Settings = ({ isUserID }) => {
       : "classic";
   });
 
-  // Get the primary color for the selected theme
   const getPrimaryColor = () => {
     const selectedThemeData = colorThemeArray.find(
       (theme) => theme.theme === tempSelectedTheme
     );
-    return selectedThemeData ? selectedThemeData.colorSet[0] : "#49A74C"; // Default to classic theme's primary color
+    return selectedThemeData ? selectedThemeData.colorSet[0] : "#49A74C";
   };
 
-  // Apply changes on button click
   const handleApplyChanges = () => {
-    // Save theme and font theme to localStorage
     localStorage.setItem("theme", tempSelectedTheme);
     localStorage.setItem("fontTheme", tempSelectedFontTheme);
 
-    // Update the UI with the new theme and font theme
     const root = document.documentElement;
-    root.style.setProperty(
-      "--primary-color",
-      themes[tempSelectedTheme].primary
-    );
-    root.style.setProperty(
-      "--primary-dark-color",
-      themes[tempSelectedTheme].primary_dark
-    );
-    root.style.setProperty(
-      "--primary-light-color",
-      themes[tempSelectedTheme].primary_light
-    );
-    root.style.setProperty(
-      "--primary-font",
-      fontThemes[tempSelectedFontTheme].poppins
-    );
+    root.style.setProperty("--primary-color", themes[tempSelectedTheme].primary);
+    root.style.setProperty("--primary-dark-color", themes[tempSelectedTheme].primary_dark);
+    root.style.setProperty("--primary-light-color", themes[tempSelectedTheme].primary_light);
+    root.style.setProperty("--primary-font", fontThemes[tempSelectedFontTheme].poppins);
 
-    // Send the updated theme and font theme to the backend
     fetch(`${url}/api/users/${userId}/theme`, {
       method: "PUT",
       headers: {
@@ -92,293 +93,464 @@ const Settings = ({ isUserID }) => {
       }),
     })
       .then((response) => response.json())
-      .then((data) => console.log("Theme and font theme updated", data))
-      .catch((error) =>
-        console.error("Error updating theme and font theme", error)
-      );
+      .then((data) => console.log("Theme updated", data))
+      .catch((error) => console.error("Error updating theme", error));
 
     window.location.reload();
   };
 
+  const selectedThemeData = colorThemeArray.find(theme => theme.theme === tempSelectedTheme);
+  const selectedFontTheme = fontThemes[tempSelectedFontTheme];
+
   return (
-    <>
-      <Divider />
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          padding: isMobile ? "8px" : "14px",
-        }}
-      >
-        <Box>
-          {/* Heading */}
-          <Typography
+    <Box sx={{
+      maxWidth: 1200,
+      margin: '0 auto',
+      padding: isMobile ? 2 : 4,
+    }}>
+      {/* Header */}
+      <Box sx={{
+        textAlign: 'center',
+        mb: 4
+      }}>
+        <Typography variant="h3"  sx={{
+                     fontFamily: "Poppins, sans-serif",
+                     fontSize: isMobile ? 24 : 35,
+                     fontWeight: 600,
+                     color: colors.primary_dark,
+                     textAlign: "center",
+                     paddingX: isMobile ? 2 : 0,
+                     textDecoration: "underline",
+                     textDecorationThickness: "3px", // Controls underline thickness
+                     textUnderlineOffset: "8px", // Controls distance from text
+                     marginBottom: 5
+                   }}>
+          {t("personalize")}
+        </Typography>
+        <Typography sx={{
+          fontFamily: fonts.poppins,
+          color: colors.textSecondary,
+          maxWidth: 600,
+          margin: '0 auto',
+          fontSize: isMobile ? '1rem' : '1.1rem'
+        }}>
+          {t("desc")}
+        </Typography>
+      </Box>
+
+      {/* Navigation Tabs */}
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        mb: 4,
+        borderBottom: `1px solid ${colors.border}`,
+        position: 'relative'
+      }}>
+        <Box sx={{
+          display: 'flex',
+          gap: 2
+        }}>
+          <Button 
+            onClick={() => setActiveTab('colors')}
             sx={{
-              color: colors.primary_dark,
-              fontFamily: fonts.poppins,
-              marginBottom: isMobile ? 3 : 5,
-              fontSize: isMobile ? size.subtitle : size.title,
+              pb: 2,
+              px: 3,
               fontWeight: 600,
-              textAlign: isMobile ? "center" : "left",
+              color: activeTab === 'colors' ? getPrimaryColor() : colors.textSecondary,
+              borderBottom: activeTab === 'colors' ? `3px solid ${getPrimaryColor()}` : 'none',
+              '&:hover': {
+                backgroundColor: 'transparent'
+              }
             }}
           >
-            Theme Switcher
-          </Typography>
+            {t("theme")}
+          </Button>
+          <Button 
+            onClick={() => setActiveTab('fonts')}
+            sx={{
+              pb: 2,
+              px: 3,
+              fontWeight: 600,
+              color: activeTab === 'fonts' ? getPrimaryColor() : colors.textSecondary,
+              borderBottom: activeTab === 'fonts' ? `3px solid ${getPrimaryColor()}` : 'none',
+              '&:hover': {
+                backgroundColor: 'transparent'
+              }
+            }}
+          >
+            {t("font")}
+          </Button>
         </Box>
+      </Box>
 
-        {/* Theme Selection Buttons */}
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: isMobile ? "column" : "row",
-            gap: isMobile ? 2 : 4,
-            marginBottom: isMobile ? 3 : 5,
-            alignItems: "center",
-            justifyContent: isMobile ? "center" : "flex-start",
-          }}
-        >
-          {colorThemeArray.map(({ theme, colorSet }) => (
-            <Box
-              key={theme}
-              sx={{
-                width: isMobile ? "100%" : "auto",
-                maxWidth: isMobile ? "300px" : "none",
-              }}
-            >
-              <Paper
-                elevation={isMobile ? 3 : 5}
+      {/* Color Themes Section */}
+      {activeTab === 'colors' && (
+        <Box sx={{
+          mb: 6,
+          animation: 'fadeIn 0.5s ease'
+        }}>
+          <Typography variant="h5" sx={{
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            mb: 3,
+            color: colors.textPrimary,
+            textAlign: 'center'
+          }}>
+            {t("select")}
+          </Typography>
+          
+          <Box sx={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: 3,
+            mb: 4
+          }}>
+            {colorThemeArray.map(({ theme, colorSet, name, description }) => (
+              <Paper 
+                key={theme}
+                elevation={tempSelectedTheme === theme ? 6 : 2}
                 onClick={() => setTempSelectedTheme(theme)}
                 sx={{
-                  padding: isMobile ? 1.5 : 2,
-                  borderRadius: isMobile ? 3 : 5,
-                  textAlign: "center",
-                  minWidth: isMobile ? "100%" : 200,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  cursor: "pointer",
-                  transition: "transform 0.3s, box-shadow 0.3s",
-                  border:
-                    tempSelectedTheme === theme ? "3px solid #333" : "none",
-                  boxShadow:
-                    tempSelectedTheme === theme
-                      ? "0 6px 12px rgba(0,0,0,0.3)"
-                      : "0 3px 6px rgba(0,0,0,0.2)",
-                  "&:hover": {
-                    transform: isMobile ? "none" : "scale(1.05)",
+                  p: 3,
+                  borderRadius: 3,
+                  cursor: 'pointer',
+                  border: tempSelectedTheme === theme ? `2px solid ${getPrimaryColor()}` : `1px solid ${colors.border}`,
+                  transition: 'all 0.3s ease',
+                  backgroundColor: colors.background,
+                  '&:hover': {
+                    transform: 'translateY(-5px)',
+                    boxShadow: `0 10px 20px rgba(0,0,0,0.1)`
                   },
-                  position: "relative",
+                  position: 'relative',
+                  overflow: 'hidden'
                 }}
               >
-                <Typography
-                  sx={{
-                    fontFamily: "Poppins",
-                    fontWeight: 600,
-                    textAlign: "center",
-                    marginBottom: isMobile ? 1.5 : 3,
-                    fontSize: isMobile ? size.formLabel : size.subtitle,
-                  }}
-                >
-                  {theme.charAt(0).toUpperCase() + theme.slice(1)}
+                {tempSelectedTheme === theme && (
+                  <Box sx={{
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    backgroundColor: getPrimaryColor(),
+                    color: 'white',
+                    px: 2,
+                    py: 1,
+                    borderBottomLeftRadius: 12,
+                    fontSize: '0.8rem',
+                    fontWeight: 600
+                  }}>
+                  {t("selected")}
+                  </Box>
+                )}
+                
+                <Typography variant="h6" sx={{
+                  fontFamily: fonts.poppins,
+                  fontWeight: 600,
+                  mb: 1,
+                  color: colors.textPrimary
+                }}>
+                  {name}
                 </Typography>
-
-                {/* Color Swatches */}
-                <Box
-                  sx={{
-                    position: "relative",
-                    height: isMobile ? 20 : 30,
-                    width:
-                      (colorSet.length - 1) * (isMobile ? 10 : 15) +
-                      (isMobile ? 20 : 30),
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    mb: isMobile ? 1 : 0,
-                  }}
-                >
+                
+                <Typography sx={{
+                  fontFamily: fonts.poppins,
+                  color: colors.textSecondary,
+                  mb: 2,
+                  fontSize: '0.9rem'
+                }}>
+                  {description}
+                </Typography>
+                
+                <Box sx={{
+                  display: 'flex',
+                  height: 40,
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                  mb: 2
+                }}>
                   {colorSet.map((color, index) => (
-                    <Box
+                    <Box 
                       key={index}
                       sx={{
-                        width: isMobile ? 30 : 40,
-                        height: isMobile ? 30 : 40,
-                        background: color,
-                        borderRadius: "50%",
-                        position: "absolute",
-                        left: `${index * (isMobile ? 15 : 23)}px`,
-                        transform: "translateX(-50%)",
-                        zIndex: colorSet.length - index,
-                        pointerEvents: "none",
-                        border: "1px solid gray",
-                        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.2)",
+                        flex: 1,
+                        backgroundColor: color,
+                        position: 'relative',
+                        '&:after': {
+                          content: '""',
+                          position: 'absolute',
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          height: 4,
+                          backgroundColor: 'rgba(0,0,0,0.1)'
+                        }
                       }}
                     />
                   ))}
                 </Box>
+                
+                <Box sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center'
+                }}>
+                  <Typography sx={{
+                    fontFamily: fonts.poppins,
+                    fontSize: '0.8rem',
+                    color: colors.textSecondary
+                  }}>
+                    {colorSet[0].toUpperCase()}
+                  </Typography>
+                  
+                  <Box sx={{
+                    display: 'flex',
+                    gap: 1
+                  }}>
+                    {colorSet.slice(1).map((color, index) => (
+                      <Box 
+                        key={index}
+                        sx={{
+                          width: 16,
+                          height: 16,
+                          borderRadius: '50%',
+                          backgroundColor: color,
+                          border: `1px solid ${colors.border}`
+                        }}
+                      />
+                    ))}
+                  </Box>
+                </Box>
               </Paper>
-
-              {/* Bottom Arrow Indicator */}
-              {tempSelectedTheme === theme && (
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: isMobile ? -12 : -15,
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    width: 0,
-                    height: 0,
-                    borderLeft: isMobile
-                      ? "8px solid transparent"
-                      : "10px solid transparent",
-                    borderRight: isMobile
-                      ? "8px solid transparent"
-                      : "10px solid transparent",
-                    borderTop: isMobile ? "10px solid #333" : "12px solid #333",
-                    zIndex: 2,
-                  }}
-                />
-              )}
-            </Box>
-          ))}
+            ))}
+          </Box>
         </Box>
-      </Box>
-      <Divider />
+      )}
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          padding: isMobile ? "8px" : "14px",
-        }}
-      >
-        <Box>
-          <Typography
-            sx={{
-              fontFamily: fonts.poppins,
-              fontSize: isMobile ? size.subtitle : size.title,
-              fontWeight: 600,
-              color: colors.primary_dark,
-              marginBottom: isMobile ? 3 : 5,
-              textAlign: isMobile ? "center" : "left",
-            }}
-          >
-            Font Switcher
+      {/* Font Styles Section */}
+      {activeTab === 'fonts' && (
+        <Box sx={{
+          mb: 6,
+          animation: 'fadeIn 0.5s ease'
+        }}>
+          <Typography variant="h5" sx={{
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            mb: 3,
+            color: colors.textPrimary,
+            textAlign: 'center'
+          }}>
+            {t("selectFont")}
           </Typography>
-        </Box>
-
-        <Box
-          sx={{
-            display: "flex",
-            gap: isMobile ? 1 : 2,
-            marginBottom: isMobile ? 3 : 5,
-            flexWrap: isMobile ? "wrap" : "nowrap",
-            justifyContent: isMobile ? "center" : "flex-start",
-          }}
-        >
-          {Object.keys(fontThemes).map((theme) => (
-            <Paper
-              key={theme}
-              elevation={isMobile ? 2 : 3}
-              onClick={() => setTempSelectedFontTheme(theme)}
-              sx={{
-                padding: isMobile ? "4px 12px" : "6px 20px",
-                borderRadius: 2,
-                cursor: "pointer",
-                border:
-                  tempSelectedFontTheme === theme ? "2px solid #333" : "none",
-                textAlign: "center",
-                minWidth: isMobile ? "80px" : "auto",
-                flex: isMobile ? "1 0 auto" : "none",
-                margin: isMobile ? "4px" : "0",
-              }}
-            >
-              <Typography
+          
+          <Box sx={{
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(250px, 1fr))',
+            gap: 3,
+            mb: 4
+          }}>
+            {Object.entries(fontThemes).map(([themeKey, { poppins }]) => (
+              <Paper
+                key={themeKey}
+                elevation={tempSelectedFontTheme === themeKey ? 4 : 1}
+                onClick={() => setTempSelectedFontTheme(themeKey)}
                 sx={{
-                  fontFamily: fontThemes[theme].poppins,
-                  fontSize: isMobile ? 16 : 20,
-                  fontWeight: 600,
-                  whiteSpace: "nowrap",
+                  p: 3,
+                  borderRadius: 3,
+                  cursor: 'pointer',
+                  border: tempSelectedFontTheme === themeKey ? `2px solid ${getPrimaryColor()}` : `1px solid ${colors.border}`,
+                  transition: 'all 0.3s ease',
+                  backgroundColor: colors.background,
+                  '&:hover': {
+                    transform: 'translateY(-3px)',
+                    boxShadow: `0 5px 15px rgba(0,0,0,0.1)`
+                  }
                 }}
               >
-                {theme}
-              </Typography>
-            </Paper>
-          ))}
+                <Typography variant="h6" sx={{
+                  fontFamily: poppins,
+                  fontWeight: 600,
+                  mb: 1,
+                  color: colors.textPrimary,
+                  textTransform: 'capitalize'
+                }}>
+                  {themeKey} Style
+                </Typography>
+                
+                <Typography sx={{
+                  fontFamily: poppins,
+                  color: colors.textSecondary,
+                  fontSize: '0.9rem'
+                }}>
+                  {t("fontDesc1")}
+                </Typography>
+                
+                {tempSelectedFontTheme === themeKey && (
+                  <Box sx={{
+                    mt: 2,
+                    textAlign: 'right'
+                  }}>
+                    <Box sx={{
+                      display: 'inline-block',
+                      px: 1.5,
+                      py: 0.5,
+                      borderRadius: 12,
+                      backgroundColor: getPrimaryColor(),
+                      color: 'white',
+                      fontSize: '0.7rem',
+                      fontWeight: 600
+                    }}>
+                      {t("active")}
+                    </Box>
+                  </Box>
+                )}
+              </Paper>
+            ))}
+          </Box>
         </Box>
+      )}
 
-        <Paper
-          elevation={isMobile ? 3 : 5}
-          sx={{
-            padding: isMobile ? 2 : 4,
-            marginTop: isMobile ? 3 : 5,
-            borderRadius: isMobile ? 3 : 5,
-          }}
-        >
-          <Box>
-            <Typography
-              sx={{
-                fontFamily: fontThemes[tempSelectedFontTheme].poppins,
-                fontSize: isMobile ? size.subtitle : size.title,
-                fontWeight: 600,
-                textAlign: "center",
-                marginBottom: isMobile ? 1 : 2,
-              }}
-            >
-              KrushiSetu
+      {/* Preview Section */}
+      <Paper elevation={4} sx={{
+        p: isMobile ? 3 : 4,
+        borderRadius: 3,
+        mb: 4,
+        backgroundColor: selectedThemeData?.colorSet[4] || '#fcfafa'
+      }}>
+        <Typography variant="h5" sx={{
+          fontFamily: selectedFontTheme.poppins,
+          fontWeight: 700,
+          mb: 2,
+          color: selectedThemeData?.colorSet[0] || '#49A74C',
+          textAlign: 'center'
+        }}>
+          {t("themePreview")}
+        </Typography>
+        
+        <Box sx={{
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          gap: 4,
+          mb: 3
+        }}>
+          <Box sx={{
+            flex: 1,
+            p: 3,
+            borderRadius: 2,
+            backgroundColor: selectedThemeData?.colorSet[2] || '#EBFFD7',
+            borderLeft: `6px solid ${selectedThemeData?.colorSet[0] || '#49A74C'}`
+          }}>
+            <Typography sx={{
+              fontFamily: selectedFontTheme.poppins,
+              fontWeight: 600,
+              mb: 1,
+              color: colors.textPrimary
+            }}>
+              {t("primaryColor")}
             </Typography>
-            <Typography
-              sx={{
-                fontFamily: fontThemes[tempSelectedFontTheme].poppins,
-                fontSize: isMobile ? size.smallLabel : size.label,
-                textAlign: "center",
-                lineHeight: 1.5,
-              }}
-            >
-              KrushiSetu is an agricultural platform designed to bridge the gap
-              between farmers, buyers, and service providers. It offers a
-              seamless website and mobile app where users can access key
-              agricultural resources, buy and sell farm products, and connect
-              with experts. The platform aims to empower farmers by providing
-              real-time market insights, weather updates, and access to modern
-              farming techniques. With features like direct farmer-to-buyer
-              transactions, logistics support, and community discussions,
-              KrushiSetu enhances productivity and profitability in the
-              agricultural sector. 🚜🌱
+            <Box sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 2,
+              mb: 2
+            }}>
+              <Box sx={{
+                width: 40,
+                height: 40,
+                borderRadius: '50%',
+                backgroundColor: selectedThemeData?.colorSet[0] || '#49A74C',
+                border: `2px solid white`,
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+              }}/>
+              <Typography sx={{
+                fontFamily: selectedFontTheme.poppins,
+                color: colors.textPrimary
+              }}>
+                {selectedThemeData?.name || 'Classic Theme'}
+              </Typography>
+            </Box>
+            
+            <Typography sx={{
+              fontFamily: selectedFontTheme.poppins,
+              fontWeight: 600,
+              mb: 1,
+              color: colors.textPrimary
+            }}>
+              {t("fontStyle")}
+            </Typography>
+            <Typography sx={{
+              fontFamily: selectedFontTheme.poppins,
+              color: colors.textPrimary,
+              fontStyle: 'italic'
+            }}>
+              {tempSelectedFontTheme.charAt(0).toUpperCase() + tempSelectedFontTheme.slice(1)}
             </Typography>
           </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: isMobile ? 3 : 5,
-            }}
-          >
-            <Button
-              variant="contained"
-              sx={{
-                backgroundColor: getPrimaryColor(),
-                padding: isMobile ? "6px 20px" : "10px 30px",
-                fontSize: isMobile ? "0.9rem" : "1rem",
-                borderRadius: 2,
-                boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
-                transition: "transform 0.3s, box-shadow 0.3s",
-                fontFamily: fonts.poppins,
-                "&:hover": {
-                  transform: isMobile ? "none" : "scale(1.05)",
-                  boxShadow: "0px 3px 8px rgba(0, 0, 0, 0.15)",
-                  backgroundColor: getPrimaryColor(),
-                },
-                textTransform: "none",
-              }}
-              onClick={handleApplyChanges}
-            >
-              Apply Changes
+          
+          <Box sx={{
+            flex: 2,
+            p: 3,
+            borderRadius: 2,
+            backgroundColor: 'white',
+            border: `1px solid ${colors.border}`
+          }}>
+            <Typography sx={{
+              fontFamily: selectedFontTheme.poppins,
+              mb: 2,
+              color: colors.textPrimary,
+              lineHeight: 1.6
+            }}>
+              {t("exampleDesc")} <strong>{selectedThemeData?.name || 'Classic'}</strong> {t("exampleDesc2")} <strong>{tempSelectedFontTheme}</strong> {t("exampleDesc3")}
+            </Typography>
+            
+            <Button variant="contained" sx={{
+              backgroundColor: selectedThemeData?.colorSet[0] || '#49A74C',
+              color: 'white',
+              fontFamily: selectedFontTheme.poppins,
+              fontWeight: 600,
+              py: 1.5,
+              px: 3,
+              borderRadius: 2,
+              '&:hover': {
+                backgroundColor: selectedThemeData?.colorSet[1] || '#AEDC81'
+              }
+            }}>
+              {t("exampleButton")}
             </Button>
           </Box>
-        </Paper>
+        </Box>
+      </Paper>
+
+      {/* Apply Button */}
+      <Box sx={{
+        display: 'flex',
+        justifyContent: 'center'
+      }}>
+        <Button
+          variant="contained"
+          onClick={handleApplyChanges}
+          sx={{
+            backgroundColor: getPrimaryColor(),
+            color: 'white',
+            fontFamily: fonts.poppins,
+            fontWeight: 600,
+            py: 2,
+            px: 6,
+            borderRadius: 3,
+            fontSize: '1.1rem',
+            textTransform: 'none',
+            boxShadow: `0 4px 12px ${getPrimaryColor()}40`,
+            transition: 'all 0.3s ease',
+            '&:hover': {
+              transform: 'translateY(-2px)',
+              boxShadow: `0 6px 16px ${getPrimaryColor()}60`,
+              backgroundColor: getPrimaryColor()
+            }
+          }}
+        >
+          {t("applyChanges")}
+        </Button>
       </Box>
-    </>
+    </Box>
   );
 };
 

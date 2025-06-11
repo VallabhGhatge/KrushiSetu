@@ -55,6 +55,7 @@ import { useActivePage } from "@toolpad/core/useActivePage";
 import SignUp from "../auth/SignUp";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { KrushiSetu } from "../constants/constant";
 
 const testimonials = [
   {
@@ -130,7 +131,7 @@ const Home = ({
   const [openLogin, setOpenLogin] = useState(false);
   const [showMoreBtn, setShowMoreBtn] = useState(false);
   const [showManageBtn, setShowManageBtn] = useState(false);
-    const [highlightButton, setHighlightButton] = useState(true);
+  const [highlightButton, setHighlightButton] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -139,7 +140,6 @@ const Home = ({
 
     return () => clearTimeout(timer);
   }, []);
-
 
   useEffect(() => {
     if (role === "Buyer") {
@@ -427,7 +427,7 @@ const Home = ({
         <>
           {/* Heading*/}
 
-          <Box
+          {/* <Box
             sx={{
               display: "flex",
               justifyContent: "center",
@@ -454,7 +454,7 @@ const Home = ({
                 {t("home-title")}
               </Typography>
             </motion.div>
-          </Box>
+          </Box> */}
 
           {/* Sponsored Card section */}
           <Box sx={{ margin: "14px" }}>
@@ -465,9 +465,10 @@ const Home = ({
                 gap: 5,
                 justifyContent: "center",
                 margin: "14px",
-                // marginBottom: 10,
+                marginTop: 10,
               }}
             >
+              {console.log("isMobile:", isMobile, "displaySponsored.length:", displaySponsored.length)}
               {displaySponsored.length === 0 ? (
                 // Skeleton loading state
                 isMobile ? (
@@ -478,12 +479,17 @@ const Home = ({
                       "& .slick-slide": {
                         padding: "0 10px",
                       },
+                      "& .slick-dots": {
+                        bottom: isMobile ? "-25px" : "inherit", // Adjust dot position for mobile
+                      },
                     }}
                     dots={true}
                     infinite={true}
                     speed={500}
-                    slidesToShow={1}
+                    slidesToShow={isMobile ? 1 : 1} // You can adjust this if needed
                     slidesToScroll={1}
+                    adaptiveHeight={true} // Helps with varying content heights
+                    arrows={!isMobile} // Hide arrows on mobile if needed
                   >
                     {Array.from({ length: 3 }).map((_, index) => (
                       <div key={index}>
@@ -492,26 +498,82 @@ const Home = ({
                             width: "100%",
                             borderRadius: "20px",
                             border: "1px solid rgba(128, 128, 128, 0.5)",
+                            minHeight: isMobile ? "400px" : "auto", // Ensure consistent height on mobile
+                            background: colors.background,
                           }}
                         >
+                          {/* Image skeleton */}
                           <Skeleton
                             variant="rectangular"
                             width="100%"
-                            height={180}
-                            sx={{ borderRadius: "20px", margin: "10px" }}
+                            height={isMobile ? 180 : 180}
+                            sx={{ 
+                              borderRadius: "20px", 
+                              margin: "10px",
+                              marginBottom: "5px"
+                            }}
                           />
-                          <CardContent sx={{ padding: "10px" }}>
-                            <Skeleton variant="text" width="60%" height={24} />
-                            <Skeleton variant="text" width="40%" height={18} />
-                            <Skeleton variant="text" width="50%" height={18} />
+                          
+                          {/* Date and status skeleton */}
+                          <Box sx={{ paddingInline: "10px", marginBottom: "5px" }}>
+                            <Box sx={{ 
+                              display: "flex", 
+                              justifyContent: "space-between", 
+                              alignItems: "center",
+                              marginBottom: "5px"
+                            }}>
+                              <Skeleton variant="text" width="40%" height={16} />
+                              <Skeleton 
+                                variant="rectangular" 
+                                width={60} 
+                                height={24} 
+                                sx={{ borderRadius: 2 }}
+                              />
+                            </Box>
+                          </Box>
+
+                          {/* Category skeleton */}
+                          <Box sx={{ paddingInline: "10px", marginBottom: "5px" }}>
                             <Skeleton variant="text" width="70%" height={18} />
+                            <Box sx={{ display: "flex", alignItems: "center", marginTop: "5px" }}>
+                              <Skeleton variant="circular" width={16} height={16} />
+                              <Skeleton variant="text" width="50%" height={16} sx={{ marginLeft: 1 }} />
+                            </Box>
+                          </Box>
+
+                          {/* Address skeleton */}
+                          <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                            <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
+                              <Skeleton variant="text" width="15%" height={14} />
+                              <Skeleton variant="text" width="60%" height={14} />
+                            </Box>
+                          </Box>
+
+                          {/* Price and area skeleton */}
+                          <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                            <Box sx={{ 
+                              display: "flex", 
+                              justifyContent: "space-between", 
+                              alignItems: "center",
+                              marginBottom: "5px"
+                            }}>
+                              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                <Skeleton variant="text" width="15%" height={14} />
+                                <Skeleton variant="text" width="25%" height={14} />
+                              </Box>
+                              <Skeleton variant="text" width="30%" height={20} />
+                            </Box>
+                          </Box>
+
+                          {/* Button skeleton */}
+                          <Box sx={{ paddingInline: "10px", paddingBottom: "10px" }}>
                             <Skeleton
                               variant="rectangular"
                               width="100%"
                               height={36}
-                              sx={{ borderRadius: 2, marginTop: 1 }}
+                              sx={{ borderRadius: 2 }}
                             />
-                          </CardContent>
+                          </Box>
                         </Card>
                       </div>
                     ))}
@@ -552,7 +614,7 @@ const Home = ({
               ) : isMobile ? (
                 // Mobile view - Slider for actual cards
 
-                <Box sx={{ width: "100%", padding: "0 10px" }}>
+                <Box sx={{ width: "100%", padding: "0 10px", height: "400px", overflow: "hidden" }}>
                   <Slider
                     dots={true}
                     infinite={true}
@@ -1336,8 +1398,8 @@ const Home = ({
               )}
 
               <>
-      {/* Semi-transparent overlay to dim the rest of the page */}
-      {/* <Backdrop
+                {/* Semi-transparent overlay to dim the rest of the page */}
+                {/* <Backdrop
         open={highlightButton}
         sx={{
           backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
@@ -1346,54 +1408,60 @@ const Home = ({
         }}
       /> */}
 
-      {/* Floating Action Button (FAB) */}
-      {showManageBtn && (
-        <Tooltip title="View Plots" arrow>
-          <Fab
-            aria-label="add"
-            onClick={handleFindNowClick}
-            sx={{
-              position: "fixed",
-              bottom: 32,
-              right: 32,
-              zIndex: 2000,
-              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
-              backgroundColor: colors.primary,
-              color: colors.light,
-              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
-              transition: 'all 0.5s ease',
-              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
-              border: highlightButton ? `3px solid ${colors.light}` : 'none',
-              '&:hover': {
-                backgroundColor: colors.primary,
-              },
-            }}
-          >
-            <Add />
-          </Fab>
-        </Tooltip>
-      )}
+                {/* Floating Action Button (FAB) */}
+                {showManageBtn && (
+                  <Tooltip title="View Plots" arrow>
+                    <Fab
+                      aria-label="add"
+                      onClick={handleFindNowClick}
+                      sx={{
+                        position: "fixed",
+                        bottom: 32,
+                        right: 32,
+                        zIndex: 2000,
+                        boxShadow: highlightButton
+                          ? `0 0 20px 10px ${colors.primary_dark}`
+                          : 6,
+                        backgroundColor: colors.primary_dark,
+                        color: colors.light,
+                        transform: highlightButton ? "scale(1.2)" : "scale(1)",
+                        transition: "all 0.5s ease",
+                        animation: highlightButton
+                          ? "pulse 1.5s infinite, glow 2s infinite"
+                          : "none",
+                        border: highlightButton
+                          ? `3px solid ${colors.light}`
+                          : "none",
+                        "&:hover": {
+                          backgroundColor: colors.primary_dark,
+                        },
+                      }}
+                    >
+                      <Add />
+                    </Fab>
+                  </Tooltip>
+                )}
 
-      {/* Add CSS Keyframes for animations */}
-      <style>
-        {`
+                {/* Add CSS Keyframes for animations */}
+                <style>
+                  {`
           @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.25); }
             100% { transform: scale(1.2); }
           }
           @keyframes glow {
-            0% { box-shadow: 0 0 10px 5px ${colors.primary}; }
-            50% { box-shadow: 0 0 20px 10px ${colors.primary}; }
-            100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+            0% { box-shadow: 0 0 10px 5px ${colors.primary_dark}; }
+            50% { box-shadow: 0 0 20px 10px ${colors.primary_dark}; }
+            100% { box-shadow: 0 0 10px 5px ${colors.primary_dark}; }
           }
         `}
-      </style>
-    </>
+                </style>
+              </>
 
               <>
-      {/* Semi-transparent overlay to dim the rest of the page */}
-      {/* <Backdrop
+                {/* Semi-transparent overlay to dim the rest of the page */}
+                {/* <Backdrop
         open={highlightButton}  
         sx={{
           backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dark overlay
@@ -1402,50 +1470,56 @@ const Home = ({
         }}
       /> */}
 
-      {/* Floating Action Button (FAB) */}
-      {showMoreBtn && userData?.role === "Buyer" && (
-        <Tooltip title="View Plots" arrow>
-          <Fab
-            aria-label="add"
-            onClick={handleFindNowClick}
-            sx={{
-              position: "fixed",
-              bottom: 32,
-              right: 32,
-              zIndex: 2000,
-              boxShadow: highlightButton ? `0 0 20px 10px ${colors.primary}` : 6,
-              backgroundColor: colors.primary,
-              color: colors.light,
-              transform: highlightButton ? 'scale(1.2)' : 'scale(1)',
-              transition: 'all 0.5s ease',
-              animation: highlightButton ? 'pulse 1.5s infinite, glow 2s infinite' : 'none',
-              border: highlightButton ? `3px solid ${colors.light}` : 'none',
-              '&:hover': {
-                backgroundColor: colors.primary,
-              },
-            }}
-          >
-            <Visibility/>
-          </Fab>
-        </Tooltip>
-      )}
+                {/* Floating Action Button (FAB) */}
+                {showMoreBtn && userData?.role === "Buyer" && (
+                  <Tooltip title="View Plots" arrow>
+                    <Fab
+                      aria-label="add"
+                      onClick={handleFindNowClick}
+                      sx={{
+                        position: "fixed",
+                        bottom: 32,
+                        right: 32,
+                        zIndex: 2000,
+                        boxShadow: highlightButton
+                          ? `0 0 20px 10px ${colors.primary_dark}`
+                          : 6,
+                        backgroundColor: colors.primary_dark,
+                        color: colors.light,
+                        transform: highlightButton ? "scale(1.2)" : "scale(1)",
+                        transition: "all 0.5s ease",
+                        animation: highlightButton
+                          ? "pulse 1.5s infinite, glow 2s infinite"
+                          : "none",
+                        border: highlightButton
+                          ? `3px solid ${colors.light}`
+                          : "none",
+                        "&:hover": {
+                          backgroundColor: colors.primary_dark,
+                        },
+                      }}
+                    >
+                      <Visibility />
+                    </Fab>
+                  </Tooltip>
+                )}
 
-      {/* Add CSS Keyframes for animations */}
-      <style>
-        {`
+                {/* Add CSS Keyframes for animations */}
+                <style>
+                  {`
           @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.25); }
             100% { transform: scale(1.2); }
           }
           @keyframes glow {
-            0% { box-shadow: 0 0 10px 5px ${colors.primary}; }
-            50% { box-shadow: 0 0 20px 10px ${colors.primary}; }
-            100% { box-shadow: 0 0 10px 5px ${colors.primary}; }
+            0% { box-shadow: 0 0 10px 5px ${colors.primary_dark}; }
+            50% { box-shadow: 0 0 20px 10px ${colors.primary_dark}; }
+            100% { box-shadow: 0 0 10px 5px ${colors.primary_dark}; }
           }
         `}
-      </style>
-    </>
+                </style>
+              </>
 
               {/* Keep your Dialog and ContactPopup components here */}
               <Dialog
@@ -1492,7 +1566,7 @@ const Home = ({
                     marginTop: 5,
                   }}
                 >
-                  <img src="Krushsetu.png" alt="logo" style={{ width: 200 }} />
+                  <img  src={`${KrushiSetu}`} alt="logo" style={{ width: 200 }} />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -2110,7 +2184,7 @@ const Home = ({
               >
                 <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                   <img
-                    src="Krushsetu.png" // Replace with your logo path
+                    src={`${KrushiSetu}`} // Replace with your logo path
                     alt="Company Logo"
                     style={{
                       width: 240,
@@ -2118,7 +2192,7 @@ const Home = ({
                     }}
                   />
                 </Box>
-                <Typography sx={{ opacity: 0.8, fontSize: 14 }}>
+                <Typography sx={{ opacity: 0.8, fontSize: 14, fontFamily: fonts.poppins }}>
                   {t("home-title") ||
                     "Making agriculture smarter and more efficient"}
                 </Typography>
@@ -2185,7 +2259,7 @@ const Home = ({
 
               {/* Quick links */}
               <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+                <Typography  sx={{  mb: 2, fontFamily: fonts.poppins, fontSize:size.subtitle, fontWeight:600 }}>
                   {t("quickLinks")}
                 </Typography>
                 <Box
@@ -2210,6 +2284,7 @@ const Home = ({
                       key={index}
                       onClick={item.action}
                       sx={{
+                        fontFamily: fonts.poppins,
                         cursor: "pointer",
                         fontSize: 14,
                         opacity: 0.8,
@@ -2229,7 +2304,7 @@ const Home = ({
 
               {/* Contact info */}
               <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
+                <Typography  sx={{ fontWeight: 600, mb: 2, fontFamily: fonts.poppins, fontSize:size.subtitle }}>
                   {t("contactUs")}
                 </Typography>
                 <Box
@@ -2237,19 +2312,19 @@ const Home = ({
                 >
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                     <LocationOn sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                    <Typography sx={{ fontSize: 14, opacity: 0.8 , fontFamily: fonts.poppins}}>
                       123 Farm Street, Agricultural City
                     </Typography>
                   </Box>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                     <Email sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                    <Typography sx={{ fontSize: 14, opacity: 0.8, fontFamily: fonts.poppins }}>
                       contact@krushisetu.com
                     </Typography>
                   </Box>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                     <Phone sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8 }}>
+                    <Typography sx={{ fontSize: 14, opacity: 0.8, fontFamily: fonts.poppins }}>
                       +91 9876543210
                     </Typography>
                   </Box>
@@ -2266,7 +2341,7 @@ const Home = ({
                 textAlign: "center",
               }}
             >
-              <Typography sx={{ fontSize: 12, opacity: 0.7 }}>
+              <Typography sx={{ fontSize: 12, opacity: 0.7, fontFamily: fonts.poppins }}>
                 © {new Date().getFullYear()} Krushi Setu. All rights reserved.
               </Typography>
             </Box>

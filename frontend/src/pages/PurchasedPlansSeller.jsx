@@ -103,15 +103,17 @@ const PurchasedPlansSeller = ({ userData }) => {
 
       <Box>
         {plansData.purchasedSellerPlans.length === 0 ? (
-          <Typography
+          <Box sx={{display:"flex", flexDirection:"row", justifyContent:"center", alignItems:"center", height:"60vh"}}>
+            <Typography
             sx={{ 
               fontFamily: fonts.poppins, 
               fontSize: isMobile ? size.smallLabel : size.formLabel,
               textAlign: isMobile ? "center" : "left",
             }}
           >
-            No seller plans purchased yet.
+            {t("noPlansPurchased")}
           </Typography>
+          </Box>
         ) : (
           <TableContainer
             component={Paper}

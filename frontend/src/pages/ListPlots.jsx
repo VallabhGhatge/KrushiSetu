@@ -51,6 +51,7 @@ import { admin, url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { useTranslation } from "react-i18next";
+import { KrushiSetu } from "../constants/constant";
 
 const Android12Switch = styled(Switch)(({ theme }) => ({
   padding: 8,
@@ -1197,44 +1198,48 @@ const ListPlots = ({ userData, setUserData }) => {
               </Popper>
             </Box>
             {navigator.onLine && plots.length === 0 && (
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  textAlign: "center",
-                  animation: "fadeIn 0.5s ease-in-out",
-                  height: "100vh",
-                }}
-              >
-                <Box
-                  component="img"
-                  src="NoPlotFound.png" // Update with the correct path
-                  alt="No Document Found"
-                  sx={{ width: 250, height: "auto" }}
-                />
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontWeight: 700,
-                    fontSize: "24px",
-                  }}
-                >
-                  SORRY!
-                </Typography>
-                <Typography
-                  sx={{
-                    fontFamily: fonts.poppins,
-                    fontWeight: 400,
-                    color: colors.text,
-                    fontSize: "16px",
-                  }}
-                >
-                  We haven't found any Plot
-                </Typography>
-              </Box>
-            )}
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",  // Changed from "flex-start" to "center"
+      textAlign: "center",
+      animation: "fadeIn 0.5s ease-in-out",
+      height: "100vh",          // This ensures full viewport height
+      width: "5000vw",           // Optional: ensures full viewport width
+      // position: "fixed",        // Ensures it stays centered regardless of other content
+      // top: 0,
+      // left: 0,
+    }}
+  >
+    <Box
+      component="img"
+      src="NoPlotFound.png"
+      alt="No Document Found"
+      sx={{ width: 250, height: "auto" }}  // Added margin bottom for spacing
+    />
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontWeight: 700,
+        fontSize: "24px",
+      }}
+    >
+      {t("sorry")}
+    </Typography>
+    <Typography
+      sx={{
+        fontFamily: fonts.poppins,
+        fontWeight: 400,
+        color: colors.text,
+        fontSize: "16px",
+      }}
+    >
+      {t("sorryWeHaventFound")}
+    </Typography>
+  </Box>
+)}
 
             <Grid container sx={{ justifyContent: "flex-end", margin: "16px" }}>
               <Grid item>
@@ -2060,7 +2065,7 @@ const ListPlots = ({ userData, setUserData }) => {
                 }}
               >
                 <img
-                  src="Krushsetu.png"
+                  src={`${KrushiSetu}`}
                   alt="logo"
                   style={{ width: isMobile ? 150 : 250 }} // Scale logo size for mobile
                 />

@@ -30,6 +30,7 @@ import {
 import { fonts, colors, size } from "../ColorFont/color";
 import { Logout } from "@mui/icons-material";
 import { url } from "../ConstUrl/Url";
+import { KrushiSetu } from "../constants/constant";
 
 const profileStyles = {
   container: {
@@ -219,7 +220,7 @@ const Profile = () => {
       >
         <Box sx={{ mb: 3 }}>
           <img
-            src="Krushsetu.png"
+            src={`${KrushiSetu}`}
             alt="logo"
             style={{
               width: 250,

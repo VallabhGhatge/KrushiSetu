@@ -1,1 +1,1 @@
-export const KrushiSetu = 'Krushsetu.png'
+export const KrushiSetu = 'krushisetuLogo.png'
