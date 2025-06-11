@@ -92,6 +92,7 @@ import { themes } from "../ColorFont/themes";
 import RefundPolicy from "./RefundPolicy";
 import ShippingPolicy from "./ShippingPolicy";
 import CancellationPolicy from "./CancellationPolicy";
+import { KrushiSetu } from "../constants/constant";
 
 function useDemoRouter(initialPath) {
   const [pathname, setPathname] = React.useState(initialPath);
@@ -434,12 +435,24 @@ function ToolbarActionsSearch({
                       },
                     }}
                   >
-                    <FavoriteIcon
-                      sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                      onClick={() => {
-                        onWishlistClick();
-                      }}
-                    />
+                  
+  <FavoriteIcon
+  sx={{
+    color: colors.primary_dark,
+    cursor: "pointer",
+    transition: "all 0.5s ease",
+    "&:hover": {
+      color: "#ff4081", // A vibrant pink (or choose another accent color)
+      animation: "bounce 0.5s ease infinite alternate",
+    },
+    "@keyframes bounce": {
+      "0%": { transform: "translateY(0) scale(1)" },
+      "100%": { transform: "translateY(-5px) scale(1.1)" },
+    },
+  }}
+  onClick={() => onWishlistClick()}
+/>
+                    
                   </Badge>
                 </Tooltip>
               </Box>
@@ -542,7 +555,7 @@ function ToolbarActionsSearch({
                 }}
               >
                 <img
-                  src="Krushsetu.png"
+                src={`${KrushiSetu}`}
                   alt="logo"
                   style={{
                     width: isMobile ? 150 : 250, // Adjust size for mobile
@@ -858,13 +871,24 @@ function ToolbarActionsSearch({
                         },
                       }}
                     >
-                      <FavoriteIcon
-                        sx={{ color: colors.primary_dark, cursor: "pointer" }}
-                        onClick={() => {
-                          onWishlistClick();
-                        }}
-                      />
-                    </Badge>
+<FavoriteIcon
+  sx={{
+    color: colors.primary_dark,
+    cursor: "pointer",
+    transition: "all 0.5s ease",
+    "&:hover": {
+      color: "#ff4081", // A vibrant pink (or choose another accent color)
+      animation: "bounce 0.5s ease infinite alternate",
+    },
+    "@keyframes bounce": {
+      "0%": { transform: "translateY(0) scale(1)" },
+      "100%": { transform: "translateY(-5px) scale(1.1)" },
+    },
+  }}
+  onClick={() => onWishlistClick()}
+/>   
+
+    </Badge>
                   </Tooltip>
                 </Box>
               </>
@@ -1771,11 +1795,11 @@ const Dashboard = (props) => {
         branding={{
           logo: (
             <img
-              src={isMobile ? "Krushsetu1.png" : "Krushsetu.png"}
+              src={isMobile ? "KrushisetuLogo2.png" :  `${KrushiSetu}`}
               alt="logo"
               style={{
                 objectFit: "contain",
-                height: isMobile ? "40px" : "100px", // Optional: adjust height for mobile
+                height: isMobile ? "35px" : "100px", // Optional: adjust height for mobile
               }}
             />
           ),

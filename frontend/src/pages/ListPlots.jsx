@@ -51,6 +51,7 @@ import { admin, url } from "../ConstUrl/Url";
 import SignUp from "../auth/SignUp";
 import SponsoredHoursPopup from "./SponsoredHoursPopup";
 import { useTranslation } from "react-i18next";
+import { KrushiSetu } from "../constants/constant";
 
 const Android12Switch = styled(Switch)(({ theme }) => ({
   padding: 8,
@@ -2064,7 +2065,7 @@ const ListPlots = ({ userData, setUserData }) => {
                 }}
               >
                 <img
-                  src="Krushsetu.png"
+                  src={`${KrushiSetu}`}
                   alt="logo"
                   style={{ width: isMobile ? 150 : 250 }} // Scale logo size for mobile
                 />

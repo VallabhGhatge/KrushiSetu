@@ -154,13 +154,16 @@ const PlansPricing = ({ userData, setUserData }) => {
           >
             <Typography
               sx={{
-                fontFamily: "Poppins, sans-serif",
-                fontSize: isMobile ? 24 : 35,
-                fontWeight: 600,
-                color: colors.primary_dark,
-                textAlign: "center",
-                paddingX: isMobile ? 2 : 0,
-              }}
+                          fontFamily: "Poppins, sans-serif",
+                          fontSize: isMobile ? 24 : 35,
+                          fontWeight: 600,
+                          color: colors.primary_dark,
+                          textAlign: "center",
+                          paddingX: isMobile ? 2 : 0,
+                          textDecoration: "underline",
+                          textDecorationThickness: "3px", // Controls underline thickness
+                          textUnderlineOffset: "8px", // Controls distance from text
+                        }}
             >
               {t("planTitle")}
             </Typography>

@@ -34,12 +34,16 @@ const About = () => {
       >
         <Typography
           sx={{
-            fontFamily: fonts.poppins,
-            fontSize: size.title,
-            fontWeight: 600,
-            textAlign: "start",
-            color: colors.primary_dark,
-          }}
+                      fontFamily: "Poppins, sans-serif",
+                      fontSize:35,
+                      fontWeight: 600,
+                      color: colors.primary_dark,
+                      textAlign: "center",
+                      textDecoration: "underline",
+                      textDecorationThickness: "3px", // Controls underline thickness
+                      textUnderlineOffset: "8px", // Controls distance from text
+                      marginBottom:5
+                    }}
         >
           {t("aboutTitle")}
         </Typography>

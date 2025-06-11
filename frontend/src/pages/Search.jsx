@@ -1629,7 +1629,7 @@ const Search = ({ userData, keyword, setUserData }) => {
             }}
           >
             <img
-              src="Krushsetu.png"
+              src="kurshisetuLogo.png"
               alt="logo"
               style={{ width: isMobile ? 150 : 250 }} // Scale image size for mobile
             />

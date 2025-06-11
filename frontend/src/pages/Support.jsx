@@ -13,12 +13,16 @@ const Support = ({ faqsPage }) => {
     <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
-          fontWeight: 600,
-          fontFamily: fonts.poppins,
-          fontSize: size.title,
-          color: colors.primary_dark,
-          marginBottom: 5,
-        }}
+                    fontFamily: "Poppins, sans-serif",
+                    fontSize:  35,
+                    fontWeight: 600,
+                    color: colors.primary_dark,
+                    textAlign: "center",
+                    textDecoration: "underline",
+                    textDecorationThickness: "3px", // Controls underline thickness
+                    textUnderlineOffset: "8px", // Controls distance from text
+                    marginBottom: 5,
+                  }}
       >
         {t("supportTitle")}
       </Typography>

@@ -246,7 +246,7 @@ const testresponse = () => {
               }}
             >
               <img
-                src="Krushsetu.png"
+                 src={`${KrushiSetu}`}
                 alt="logo"
                 style={{
                   width: isMobile ? 150 : 250, // Adjust size for mobile
