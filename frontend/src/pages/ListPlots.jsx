@@ -86,7 +86,7 @@ const Android12Switch = styled(Switch)(({ theme }) => ({
   },
 }));
 
-const ListPlots = ({ userData, setUserData }) => {
+const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
   const role = userData?.role;
   const userId = userData?._id;
   const email = userData?.email;
@@ -601,6 +601,7 @@ const ListPlots = ({ userData, setUserData }) => {
             </Typography>
             <Box sx={{ display: "flex", justifyContent: "center", gap: 2 }}>
               <Button
+              onClick={ handleUpgradePlans}
                 variant="contained"
                 fullWidth
                 sx={{

@@ -15,6 +15,7 @@ import {
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
 import {
+  Agriculture,
   Call,
   Close,
   Favorite,
@@ -26,7 +27,7 @@ import { url } from "../ConstUrl/Url";
 import ContactPopup from "../components/ViewDetails";
 import { t } from "i18next";
 
-const Wishlist = ({ userData, setUserData, role }) => {
+const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const userId = userData?._id;
@@ -240,15 +241,62 @@ const Wishlist = ({ userData, setUserData, role }) => {
 
       {wishlistPlots.paginatedPlots &&
       wishlistPlots.paginatedPlots.length === 0 ? (
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            color: colors.primary_dark,
-            fontSize: size.formLabel,
-          }}
-        >
-          Your wishlist is empty.
-        </Typography>
+        <Box sx={{ textAlign: "center", py: 4 }}>
+          <Box sx={{ maxWidth: 200, mx: "auto", mb: 2 }}>
+            <img
+              src="wishlist.png" // Use an empty basket or field illustration
+              alt="Empty wishlist"
+              style={{ width: "100%", opacity: 0.8 }}
+            />
+          </Box>
+
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              color: colors.primary_dark,
+              fontSize: size.subtitle,
+              fontWeight: 600,
+              mb: 1,
+            }}
+          >
+            Your Farming Wishlist is Empty
+          </Typography>
+
+          <Typography
+            sx={{
+              fontFamily: fonts.poppins,
+              color: colors.text_secondary,
+              fontSize: size.formLabel,
+              mb: 3,
+              maxWidth: 400,
+              mx: "auto",
+            }}
+          >
+            No plots saved yet! Like a careful farmer selecting seeds, bookmark
+            your favorite plots to revisit later.
+          </Typography>
+
+          <Button
+            variant="contained"
+            onClick={handleListPlotPage}
+            sx={{
+              fontFamily: fonts.poppins,
+              backgroundImage: colors.button,
+              borderRadius: "8px",
+              px: 4,
+              py: 1.5,
+              fontSize: size.formLabel,
+              textTransform: "none",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+              "&:hover": {
+                transform: "translateY(-2px)",
+              },
+            }}
+          >
+            <Agriculture sx={{ mr: 1, fontSize: 20 }} /> 
+            Explore Plots
+          </Button>
+        </Box>
       ) : (
         <Box
           sx={{
@@ -256,8 +304,7 @@ const Wishlist = ({ userData, setUserData, role }) => {
             flexWrap: "wrap",
             gap: 5,
             justifyContent: "center",
-                        margin: "14px",
-
+            margin: "14px",
           }}
         >
           {wishlistPlots.paginatedPlots &&

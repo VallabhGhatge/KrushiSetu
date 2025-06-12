@@ -1479,7 +1479,7 @@ const Home = ({
 
                 {/* Floating Action Button (FAB) */}
                 {showManageBtn && (
-                  <Tooltip title="View Plots" arrow>
+                  <Tooltip title="Add Plots" arrow>
                     <Fab
                       aria-label="add"
                       onClick={handleFindNowClick}

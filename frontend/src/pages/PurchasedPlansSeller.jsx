@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useTransition } from "react";
 import {
   Box,
+  Button,
   Paper,
   Table,
   TableBody,
@@ -16,7 +17,7 @@ import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 import { useTranslation } from "react-i18next";
 
-const PurchasedPlansSeller = ({ userData }) => {
+const PurchasedPlansSeller = ({ userData, handleUpgradePlans }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -73,170 +74,220 @@ const PurchasedPlansSeller = ({ userData }) => {
         </Typography>
       </Box>
 
-     <Box
-  sx={{
-    display: "flex",
-    flexDirection: isMobile ? "column" : "row",
-    justifyContent: isMobile ? "center" : "flex-end",
-    alignItems: isMobile ? "center" : "flex-start", // Added for vertical centering
-    mb: isMobile ? 2 : 3,
-    width: "100%", // Ensure full width for proper centering
-  }}
->
-  <Typography
-    sx={{
-      mb: isMobile ? 1 : 3,
-      fontFamily: fonts.poppins,
-      fontWeight: 700,
-      fontSize: isMobile ? size.smallLabel : size.text,
-      color: "#fff",
-      textTransform: "capitalize",
-      letterSpacing: "0.5px",
-      padding: isMobile ? "8px 16px" : "10px 20px",
-      backgroundImage: colors.button,
-      borderRadius: 2,
-      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      maxWidth: "fit-content",
-      width: isMobile ? "auto" : "auto", // Changed from 100% to auto
-      minWidth: isMobile ? "auto" : "auto", // Prevent squeezing
-      textAlign: "center",
-      transition: "all 0.3s ease-in-out",
-    }}
-  >
-    {t("sponsoredHrsRemaining")}: {userData.sponseredHours}
-  </Typography>
-</Box>
-
       <Box>
-        {plansData.purchasedSellerPlans.length === 0 ? (
-          <Box
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            justifyContent: isMobile ? "center" : "flex-end", // Center on mobile, right-align on desktop
+            alignItems: "center", // Added to ensure vertical centering
+            mb: isMobile ? 2 : 5,
+            width: "100%", // Full width for proper centering
+          }}
+        >
+          <Typography
             sx={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "center",
+              fontFamily: fonts.poppins,
+              fontWeight: 700,
+              fontSize: isMobile ? size.smallLabel : size.text,
+              color: "#fff",
+              textTransform: "capitalize",
+              letterSpacing: "0.5px",
+              padding: isMobile ? "8px 24px" : "10px 20px", // Increased side padding on mobile
+              backgroundImage: colors.button,
+              borderRadius: 2,
+              boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+              display: "flex", // Changed from inline-flex for better mobile behavior
               alignItems: "center",
-              height: "60vh",
+              justifyContent: "center",
+              width: isMobile ? "auto" : "auto", // Auto width instead of 100%
+              minWidth: isMobile ? "200px" : "auto", // Minimum width to prevent squeezing
+              textAlign: "center",
+              transition: "all 0.3s ease-in-out",
+              mx: "auto", // Automatic horizontal margins for centering
             }}
           >
-            <Typography
+            {t("sponsoredHrsRemaining")}: {userData.sponseredHours}
+          </Typography>
+        </Box>
+
+        <Box>
+          {plansData.purchasedSellerPlans.length === 0 ? (
+            <Box
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: isMobile ? size.smallLabel : size.formLabel,
-                textAlign: isMobile ? "center" : "left",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+                height: "60vh",
+                gap: 2,
+                textAlign: "center",
+                padding: 2,
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9))",
+                borderRadius: 2,
               }}
             >
-              {t("noPlansPurchased")}
-            </Typography>
-          </Box>
-        ) : (
-          <TableContainer
-            component={Paper}
-            elevation={isMobile ? 1 : 2}
-            sx={{
-              borderRadius: isMobile ? 2 : 4,
-              overflowX: "auto",
-            }}
-          >
-            <Table size={isMobile ? "small" : "medium"}>
-              <TableHead>
-                <TableRow>
-                  <TableCell
-                    sx={{
-                      fontWeight: 600,
-                      fontFamily: fonts.poppins,
-                      fontSize: isMobile ? size.smallLabel : size.formLabel,
-                      padding: isMobile ? "8px" : "16px",
-                    }}
-                  >
-                    {t("planName")}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 600,
-                      fontFamily: fonts.poppins,
-                      fontSize: isMobile ? size.smallLabel : size.formLabel,
-                      padding: isMobile ? "8px" : "16px",
-                    }}
-                  >
-                    {t("discountedPrice")}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 600,
-                      fontFamily: fonts.poppins,
-                      fontSize: isMobile ? size.smallLabel : size.formLabel,
-                      padding: isMobile ? "8px" : "16px",
-                    }}
-                  >
-                    {t("sponsoredHrs")}
-                  </TableCell>
-                  <TableCell
-                    sx={{
-                      fontWeight: 600,
-                      fontFamily: fonts.poppins,
-                      fontSize: isMobile ? size.smallLabel : size.formLabel,
-                      padding: isMobile ? "8px" : "16px",
-                    }}
-                  >
-                    {t("purchasedDate")}
-                  </TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {plansData.purchasedSellerPlans.map((plan) => (
-                  <TableRow key={plan.planId}>
+              <img
+                src="chat.png" // Replace with your farming illustration
+                alt="Empty farm field"
+                style={{
+                  width: isMobile ? 150 : 200,
+                  opacity: 0.8,
+                  marginBottom: 2,
+                }}
+              />
+
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: isMobile ? size.subtitle : size.title,
+                  fontWeight: 600,
+                  color: colors.primary_dark,
+                  mb: 1,
+                }}
+              >
+                Your Plan Stall is Empty
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontFamily: fonts.poppins,
+                  fontSize: isMobile ? size.smallLabel : size.formLabel,
+                  maxWidth: 500,
+                  mb: 2,
+                  lineHeight: 1.6,
+                }}
+              >
+                You have not purchased any plan yet
+              </Typography>
+
+              <Button
+                variant="contained"
+                sx={{
+                  fontFamily: fonts.poppins,
+                  backgroundImage: colors.button,
+                  borderRadius: 2,
+                  padding: "8px 20px",
+                  fontSize: isMobile ? size.smallLabel : size.formLabel,
+                  textTransform: "none",
+                  mt: 2,
+                  "&:hover": {
+                    transform: "translateY(-2px)",
+                  },
+                }}
+                onClick={handleUpgradePlans}
+              >
+                Explore Seller Plans
+              </Button>
+            </Box>
+          ) : (
+            <TableContainer
+              component={Paper}
+              elevation={isMobile ? 1 : 2}
+              sx={{
+                borderRadius: isMobile ? 2 : 4,
+                overflowX: "auto",
+              }}
+            >
+              <Table size={isMobile ? "small" : "medium"}>
+                <TableHead>
+                  <TableRow>
                     <TableCell
                       sx={{
+                        fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: isMobile ? size.smallLabel : size.formLabel,
                         padding: isMobile ? "8px" : "16px",
                       }}
                     >
-                      {plan.name}
+                      {t("planName")}
                     </TableCell>
                     <TableCell
                       sx={{
+                        fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: isMobile ? size.smallLabel : size.formLabel,
                         padding: isMobile ? "8px" : "16px",
                       }}
                     >
-                      ${plan.discountedPrice}
+                      {t("discountedPrice")}
                     </TableCell>
                     <TableCell
                       sx={{
+                        fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: isMobile ? size.smallLabel : size.formLabel,
                         padding: isMobile ? "8px" : "16px",
                       }}
                     >
-                      {plan.sponseredHrs}
+                      {t("sponsoredHrs")}
                     </TableCell>
                     <TableCell
                       sx={{
+                        fontWeight: 600,
                         fontFamily: fonts.poppins,
                         fontSize: isMobile ? size.smallLabel : size.formLabel,
                         padding: isMobile ? "8px" : "16px",
                       }}
                     >
-                      {new Date(plan.purchaseDate).toLocaleString("en-US", {
-                        year: "numeric",
-                        month: isMobile ? "short" : "long",
-                        day: "numeric",
-                        hour: "numeric",
-                        minute: "numeric",
-                        hour12: true,
-                      })}
+                      {t("purchasedDate")}
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        )}
+                </TableHead>
+                <TableBody>
+                  {plansData.purchasedSellerPlans.map((plan) => (
+                    <TableRow key={plan.planId}>
+                      <TableCell
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? size.smallLabel : size.formLabel,
+                          padding: isMobile ? "8px" : "16px",
+                        }}
+                      >
+                        {plan.name}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? size.smallLabel : size.formLabel,
+                          padding: isMobile ? "8px" : "16px",
+                        }}
+                      >
+                        ${plan.discountedPrice}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? size.smallLabel : size.formLabel,
+                          padding: isMobile ? "8px" : "16px",
+                        }}
+                      >
+                        {plan.sponseredHrs}
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontFamily: fonts.poppins,
+                          fontSize: isMobile ? size.smallLabel : size.formLabel,
+                          padding: isMobile ? "8px" : "16px",
+                        }}
+                      >
+                        {new Date(plan.purchaseDate).toLocaleString("en-US", {
+                          year: "numeric",
+                          month: isMobile ? "short" : "long",
+                          day: "numeric",
+                          hour: "numeric",
+                          minute: "numeric",
+                          hour12: true,
+                        })}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </Box>
       </Box>
     </Box>
   );

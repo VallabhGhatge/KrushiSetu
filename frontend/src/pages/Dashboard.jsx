@@ -1712,10 +1712,11 @@ const Dashboard = (props) => {
           <ListPlots
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
+            handleUpgradePlans={handleUpgradePlans}
           />
         );
       case "/buyed-plans-seller":
-        return <PurchasedPlansSeller userData={userDataMongoDb} />;
+        return <PurchasedPlansSeller userData={userDataMongoDb}  handleUpgradePlans={handleUpgradePlans}/>;
       case "/manage-crops":
         return isAdmin ? <ManageCropCategory /> : <Home />;
       case "/manage-plans":
@@ -1739,10 +1740,11 @@ const Dashboard = (props) => {
           <PlansPricing
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
+           
           />
         );
       case "/buyed-plans":
-        return <PurchasedPlans userData={userDataMongoDb} />;
+        return <PurchasedPlans userData={userDataMongoDb}  handleUpgradePlans={handleUpgradePlans}/>;
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
@@ -1751,6 +1753,7 @@ const Dashboard = (props) => {
             userData={userDataMongoDb}
             role={role}
             setUserData={setUserDataMongoDb}
+            handleListPlotPage={handleListPlotPage}
           />
         );
       case "/viewed-plots/:userId":

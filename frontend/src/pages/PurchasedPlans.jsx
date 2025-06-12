@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Paper,
   Table,
   TableBody,
@@ -16,7 +17,7 @@ import { fonts, size, colors } from "../ColorFont/color";
 import { url } from "../ConstUrl/Url";
 import { useTranslation } from "react-i18next";
 
-const PurchasedPlans = ({ userData }) => {
+const PurchasedPlans = ({ userData, handleUpgradePlans }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -81,7 +82,7 @@ const PurchasedPlans = ({ userData }) => {
             flexDirection: isMobile ? "column" : "row",
             justifyContent: isMobile ? "center" : "flex-end", // Center on mobile, right-align on desktop
             alignItems: "center", // Added to ensure vertical centering
-            mb: isMobile ? 2 : 3,
+            mb: isMobile ? 2 : 5,
             width: "100%", // Full width for proper centering
           }}
         >
@@ -115,21 +116,70 @@ const PurchasedPlans = ({ userData }) => {
           <Box
             sx={{
               display: "flex",
-              flexDirection: "row",
+              flexDirection: "column",
               justifyContent: "center",
               alignItems: "center",
               height: "60vh",
+              gap: 2,
+              textAlign: "center",
+              padding: 2,
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9))",
+              borderRadius: 2,
             }}
           >
+            <img
+              src="chat.png" // Replace with your farming illustration
+              alt="Empty farm field"
+              style={{
+                width: isMobile ? 150 : 200,
+                opacity: 0.8,
+                marginBottom: 2,
+              }}
+            />
+
+            <Typography
+              sx={{
+                fontFamily: fonts.poppins,
+                fontSize: isMobile ? size.subtitle : size.title,
+                fontWeight: 600,
+                color: colors.primary_dark,
+                mb: 1,
+              }}
+            >
+              Your Plan Stall is Empty
+            </Typography>
+
             <Typography
               sx={{
                 fontFamily: fonts.poppins,
                 fontSize: isMobile ? size.smallLabel : size.formLabel,
-                textAlign: isMobile ? "center" : "left",
+                maxWidth: 500,
+                mb: 2,
+                lineHeight: 1.6,
               }}
             >
-              {t("noPlansPurchased")}
+              You have not purchased any plan yet
             </Typography>
+
+            <Button
+              variant="contained"
+              sx={{
+                fontFamily: fonts.poppins,
+                backgroundImage: colors.button,
+                borderRadius: 2,
+                padding: "8px 20px",
+                fontSize: isMobile ? size.smallLabel : size.formLabel,
+                textTransform: "none",
+                mt: 2,
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                },
+              }}
+              onClick={handleUpgradePlans}
+            >
+              Explore Buyer Plans
+            </Button>
           </Box>
         ) : (
           <TableContainer
