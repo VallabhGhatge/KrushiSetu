@@ -6,6 +6,8 @@ import {
   Card,
   CardContent,
   Button,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import {
   VerifiedUser,
@@ -17,6 +19,8 @@ import { colors, fonts, size } from "../ColorFont/color";
 import { t } from "i18next";
 
 const About = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   return (
     <Box
       sx={{
@@ -34,16 +38,17 @@ const About = () => {
       >
         <Typography
           sx={{
-                      fontFamily: "Poppins, sans-serif",
-                      fontSize:35,
-                      fontWeight: 600,
-                      color: colors.primary_dark,
-                      textAlign: "center",
-                      textDecoration: "underline",
-                      textDecorationThickness: "3px", // Controls underline thickness
-                      textUnderlineOffset: "8px", // Controls distance from text
-                      marginBottom:5
-                    }}
+            fontFamily: "Poppins, sans-serif",
+            fontSize: isMobile ? 24 : 35,
+            fontWeight: 600,
+            color: colors.primary_dark,
+            textAlign: "center",
+            paddingX: isMobile ? 2 : 0,
+            textDecoration: "underline",
+            textDecorationThickness: "3px", // Controls underline thickness
+            textUnderlineOffset: "8px", // Controls distance from text
+            marginBottom: 5,
+          }}
         >
           {t("aboutTitle")}
         </Typography>
@@ -62,7 +67,7 @@ const About = () => {
               fontSize: { xs: 28, sm: 40 }, // Adjust font size for mobile
             }}
           >
-          {t("aboutTitle1")}
+            {t("aboutTitle1")}
           </Typography>
           <Typography
             sx={{
@@ -71,8 +76,7 @@ const About = () => {
               mt: 1, // Add margin top for spacing
             }}
           >
-          {t("aboutSubTitle")}
-            
+            {t("aboutSubTitle")}
           </Typography>
         </Box>
 
@@ -97,8 +101,7 @@ const About = () => {
                 textAlign: { xs: "center", sm: "start" }, // Center text on mobile
               }}
             >
-          {t("aboutTitle2")}
-              
+              {t("aboutTitle2")}
             </Typography>
             <Typography
               sx={{
@@ -109,7 +112,7 @@ const About = () => {
                 textAlign: { xs: "center", sm: "start" }, // Center text on mobile
               }}
             >
-             {t("aboutDesc1")}
+              {t("aboutDesc1")}
             </Typography>
           </Box>
           <Box sx={{ flex: 1, maxWidth: { xs: "100%", sm: "50%" } }}>
@@ -137,8 +140,7 @@ const About = () => {
               fontFamily: fonts.poppins,
             }}
           >
-          {t("aboutTitle2")}
-            
+            {t("aboutTitle2")}
           </Typography>
 
           <Grid container spacing={3} justifyContent="center">
@@ -146,25 +148,22 @@ const About = () => {
               {
                 icon: <FeaturedPlayList fontSize="large" />,
                 title: t("whatPoint1"),
-                description:t("aboutDesc2")
+                description: t("aboutDesc2"),
               },
               {
                 icon: <VerifiedUser fontSize="large" />,
                 title: t("whatPoint2"),
-                description:t("aboutDesc3")
-
+                description: t("aboutDesc3"),
               },
               {
                 icon: <LocalShipping fontSize="large" />,
                 title: t("whatPoint3"),
-                description:t("aboutDesc4")
-
+                description: t("aboutDesc4"),
               },
               {
                 icon: <MonetizationOn fontSize="large" />,
                 title: t("whatPoint4"),
-                description:t("aboutDesc5")
-
+                description: t("aboutDesc5"),
               },
             ].map((item, index) => (
               <Grid item xs={12} sm={6} md={3} key={index}>
@@ -241,25 +240,22 @@ const About = () => {
               {
                 icon: "🚀",
                 title: t("whyPoint1"),
-                description:t("aboutDesc6")              
+                description: t("aboutDesc6"),
               },
               {
                 icon: "📱",
                 title: t("whyPoint2"),
-                description:t("aboutDesc7")              
-
+                description: t("aboutDesc7"),
               },
               {
                 icon: "💰",
                 title: t("whyPoint3"),
-                description:t("aboutDesc8")              
-
+                description: t("aboutDesc8"),
               },
               {
                 icon: "🌱",
                 title: t("whyPoint4"),
-                description:t("aboutDesc9")              
-
+                description: t("aboutDesc9"),
               },
             ].map((item, index) => (
               <Grid item xs={12} sm={6} md={3} key={index}>
@@ -396,7 +392,7 @@ const About = () => {
               fontSize: size.text,
             }}
           >
-           {t("joinDesc")}
+            {t("joinDesc")}
           </Typography>
           <Button
             variant="contained"

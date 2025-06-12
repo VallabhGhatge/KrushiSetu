@@ -1,4 +1,4 @@
-import React, {  useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Paper,
@@ -11,7 +11,7 @@ import {
   useTheme,
   useMediaQuery,
 } from "@mui/material";
-import { Close,  } from "@mui/icons-material";
+import { Close } from "@mui/icons-material";
 import { colors, fonts, size } from "../ColorFont/color";
 import PaymentPopup from "./PaymentPops/PaymentPopup";
 import { url } from "../ConstUrl/Url";
@@ -154,22 +154,20 @@ const PlansPricing = ({ userData, setUserData }) => {
           >
             <Typography
               sx={{
-                          fontFamily: "Poppins, sans-serif",
-                          fontSize: isMobile ? 24 : 35,
-                          fontWeight: 600,
-                          color: colors.primary_dark,
-                          textAlign: "center",
-                          paddingX: isMobile ? 2 : 0,
-                          textDecoration: "underline",
-                          textDecorationThickness: "3px", // Controls underline thickness
-                          textUnderlineOffset: "8px", // Controls distance from text
-                        }}
+                fontFamily: "Poppins, sans-serif",
+                fontSize: isMobile ? 24 : 35,
+                fontWeight: 600,
+                color: colors.primary_dark,
+                textAlign: "center",
+                paddingX: isMobile ? 2 : 0,
+                textDecoration: "underline",
+                textDecorationThickness: "3px", // Controls underline thickness
+                textUnderlineOffset: "8px", // Controls distance from text
+              }}
             >
               {t("planTitle")}
             </Typography>
           </Box>
-
-          
 
           {buyerPlans.length === 0 ? (
             // Skeleton for 3 placeholder cards
@@ -195,7 +193,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     border: "1px solid green",
                     background: theme.palette.background.paper,
                     boxShadow: 10,
-                    width: isMobile ? "90%" : "30%",
+                    width: isMobile ? "75%" : "30%",
                     textAlign: "start",
                   }}
                 >
@@ -282,7 +280,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     border: "1px solid green",
                     background: theme.palette.background.paper,
                     boxShadow: 10,
-                    width: isMobile ? "90%" : "30%",
+                    width: isMobile ? "75%" : "30%",
                     textAlign: "start",
                   }}
                 >
@@ -407,18 +405,21 @@ const PlansPricing = ({ userData, setUserData }) => {
           >
             <Typography
               sx={{
-                fontFamily: fonts.poppins,
-                fontSize: isMobile ? 28 : 35,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: isMobile ? 24 : 35,
                 fontWeight: 600,
                 color: colors.primary_dark,
                 textAlign: "center",
+                paddingX: isMobile ? 2 : 0,
+                textDecoration: "underline",
+                textDecorationThickness: "3px", // Controls underline thickness
+                textUnderlineOffset: "8px", // Controls distance from text
+                marginBottom: 5,
               }}
             >
               {t("planTitle")}
             </Typography>
           </Box>
-
-        
 
           {/* Plan Cards */}
           {sellerPlans.length === 0 ? (
@@ -445,7 +446,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     border: "1px solid green",
                     background: colors.background3,
                     boxShadow: 10,
-                    width: isMobile ? "90%" : "30%",
+                    width: isMobile ? "75%" : "30%",
                     textAlign: "start",
                   }}
                 >
@@ -532,7 +533,7 @@ const PlansPricing = ({ userData, setUserData }) => {
                     border: "1px solid green",
                     background: colors.background3,
                     boxShadow: 10,
-                    width: isMobile ? "90%" : "30%",
+                    width: isMobile ? "75%" : "30%",
                     textAlign: "start",
                   }}
                 >
@@ -707,7 +708,7 @@ const PlansPricing = ({ userData, setUserData }) => {
           }}
         >
           <img
-            src="Krushsetu.png"
+            src="krushisetuLogo.png"
             alt="logo"
             style={{
               width: isMobile ? 150 : 250, // Adjust size for mobile

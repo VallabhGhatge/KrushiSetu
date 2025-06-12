@@ -67,7 +67,7 @@
   "madeWithLove": "© Made with love by Krushi Setu",
   "changeLanguage": "Change Language",
   "buyedPlans":"Buyed Plans",
-  "viewedPlots":"ViewedPlots",
+  "viewedPlots":"Viewed Plots",
   "t&c":"Terms & Conditions",
   "p&p":"Privacy Policy",
   "listBuyers": "Buyers List",
@@ -122,6 +122,11 @@
   "listYourPlot":"List Your Plot",
   "plotsDesc2":"Get the best price for your land",
   "freePosting":"Free Posting",
+  "addPlot":"Add Plot",
+  "emptyabc":"Your Plan Stall is Empty",
+  "notPurchased":"You have not purchased any plan yet",
+  "exploreSellerPlans":"Explore Seller Plans",
+  "exploreBuyerPlans":"Explore Buyer Plans",
 
   "aboutUs":"About Us",
   "termsConditions":"Terms & Conditions",
@@ -246,4 +251,5 @@
   "join":"Join Us in This Revolution!",
   "joinDesc":"Be part of a movement that transforms agriculture and empowers farmers with the power of technology. Whether you’re a farmer looking for the best buyers or a business seeking quality produce directly from farms, KrushiSetu is your trusted partner.",
   "getStarted":"Get Started"
+  
 }

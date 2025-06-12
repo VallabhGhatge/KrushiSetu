@@ -56,6 +56,7 @@ import SignUp from "../auth/SignUp";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { KrushiSetu } from "../constants/constant";
+import AddPlots from "../components/AddPlots";
 
 const testimonials = [
   {
@@ -132,6 +133,11 @@ const Home = ({
   const [showMoreBtn, setShowMoreBtn] = useState(false);
   const [showManageBtn, setShowManageBtn] = useState(false);
   const [highlightButton, setHighlightButton] = useState(true);
+  const [addPlots, setAddPlots] = useState(false);
+  const [showBtn, setShowBtn] = useState(true);
+  const [showCard, setShowCard] = useState(true);
+  const [isRender, setIsRender] = useState(false);
+  const [isLoadingPlots, setIsLoadingPlots] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -178,6 +184,7 @@ const Home = ({
 
   const fetchSponsoredPlots = async () => {
     try {
+      setIsLoadingPlots(true);
       const response = await fetch(`${url}/api/display-plots-home`);
 
       if (!response.ok) {
@@ -189,6 +196,8 @@ const Home = ({
       setDisplaySponsored(data);
     } catch (error) {
       console.error("Error fetching sponsored plots:", error);
+    } finally {
+      setIsLoadingPlots(false);
     }
   };
 
@@ -468,116 +477,150 @@ const Home = ({
                 marginTop: 10,
               }}
             >
-              {console.log("isMobile:", isMobile, "displaySponsored.length:", displaySponsored.length)}
-              {displaySponsored.length === 0 ? (
+              {console.log(
+                "isMobile:",
+                isMobile,
+                "displaySponsored.length:",
+                displaySponsored.length
+              )}
+              {isLoadingPlots || displaySponsored.length === 0 ? (
                 // Skeleton loading state
                 isMobile ? (
                   // Mobile skeleton slider
-                  <Slider
-                    sx={{
-                      width: "100%",
-                      "& .slick-slide": {
-                        padding: "0 10px",
-                      },
-                      "& .slick-dots": {
-                        bottom: isMobile ? "-25px" : "inherit", // Adjust dot position for mobile
-                      },
-                    }}
-                    dots={true}
-                    infinite={true}
-                    speed={500}
-                    slidesToShow={isMobile ? 1 : 1} // You can adjust this if needed
-                    slidesToScroll={1}
-                    adaptiveHeight={true} // Helps with varying content heights
-                    arrows={!isMobile} // Hide arrows on mobile if needed
-                  >
-                    {Array.from({ length: 3 }).map((_, index) => (
-                      <div key={index}>
-                        <Card
-                          sx={{
-                            width: "100%",
-                            borderRadius: "20px",
-                            border: "1px solid rgba(128, 128, 128, 0.5)",
-                            minHeight: isMobile ? "400px" : "auto", // Ensure consistent height on mobile
-                            background: colors.background,
-                          }}
-                        >
-                          {/* Image skeleton */}
-                          <Skeleton
-                            variant="rectangular"
-                            width="100%"
-                            height={isMobile ? 180 : 180}
-                            sx={{ 
-                              borderRadius: "20px", 
-                              margin: "10px",
-                              marginBottom: "5px"
+                  <Box sx={{ width: "100%" }}>
+                    <Slider
+                      sx={{
+                        width: "100%",
+                        "& .slick-slide": {
+                          padding: "0 10px",
+                        },
+                        "& .slick-dots": {
+                          bottom: "-30px",
+                        },
+                      }}
+                      dots={true}
+                      infinite={true}
+                      speed={500}
+                      slidesToShow={1}
+                      slidesToScroll={1}
+                      adaptiveHeight={true}
+                      arrows={false}
+                    >
+                      {Array.from({ length: 3 }).map((_, index) => (
+                        <div key={index}>
+                          <Card
+                            sx={{
+                              width: "100%",
+                              borderRadius: "20px",
+                              border: "1px solid rgba(128, 128, 128, 0.5)",
+                              background: colors.background,
+                              marginBottom: "40px", // Add space for dots
                             }}
-                          />
-                          
-                          {/* Date and status skeleton */}
-                          <Box sx={{ paddingInline: "10px", marginBottom: "5px" }}>
-                            <Box sx={{ 
-                              display: "flex", 
-                              justifyContent: "space-between", 
-                              alignItems: "center",
-                              marginBottom: "5px"
-                            }}>
-                              <Skeleton variant="text" width="40%" height={16} />
-                              <Skeleton 
-                                variant="rectangular" 
-                                width={60} 
-                                height={24} 
-                                sx={{ borderRadius: 2 }}
-                              />
-                            </Box>
-                          </Box>
-
-                          {/* Category skeleton */}
-                          <Box sx={{ paddingInline: "10px", marginBottom: "5px" }}>
-                            <Skeleton variant="text" width="70%" height={18} />
-                            <Box sx={{ display: "flex", alignItems: "center", marginTop: "5px" }}>
-                              <Skeleton variant="circular" width={16} height={16} />
-                              <Skeleton variant="text" width="50%" height={16} sx={{ marginLeft: 1 }} />
-                            </Box>
-                          </Box>
-
-                          {/* Address skeleton */}
-                          <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
-                            <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
-                              <Skeleton variant="text" width="15%" height={14} />
-                              <Skeleton variant="text" width="60%" height={14} />
-                            </Box>
-                          </Box>
-
-                          {/* Price and area skeleton */}
-                          <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
-                            <Box sx={{ 
-                              display: "flex", 
-                              justifyContent: "space-between", 
-                              alignItems: "center",
-                              marginBottom: "5px"
-                            }}>
-                              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                                <Skeleton variant="text" width="15%" height={14} />
-                                <Skeleton variant="text" width="25%" height={14} />
-                              </Box>
-                              <Skeleton variant="text" width="30%" height={20} />
-                            </Box>
-                          </Box>
-
-                          {/* Button skeleton */}
-                          <Box sx={{ paddingInline: "10px", paddingBottom: "10px" }}>
+                          >
+                            {/* Image skeleton */}
                             <Skeleton
                               variant="rectangular"
                               width="100%"
-                              height={36}
-                              sx={{ borderRadius: 2 }}
+                              height={180}
+                              sx={{
+                                borderRadius: "20px 20px 0 0",
+                                margin: "10px",
+                                marginBottom: "10px",
+                              }}
                             />
-                          </Box>
-                        </Card>
-                      </div>
-                    ))}
-                  </Slider>
+
+                            {/* Date and status skeleton */}
+                            <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  alignItems: "center",
+                                  marginBottom: "5px",
+                                }}
+                              >
+                                <Skeleton variant="text" width="40%" height={16} />
+                                <Skeleton
+                                  variant="rectangular"
+                                  width={60}
+                                  height={24}
+                                  sx={{ borderRadius: 2 }}
+                                />
+                              </Box>
+                            </Box>
+
+                            {/* Category skeleton */}
+                            <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                              <Skeleton variant="text" width="70%" height={18} />
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  marginTop: "5px",
+                                }}
+                              >
+                                <Skeleton variant="circular" width={16} height={16} />
+                                <Skeleton
+                                  variant="text"
+                                  width="50%"
+                                  height={16}
+                                  sx={{ marginLeft: 1 }}
+                                />
+                              </Box>
+                            </Box>
+
+                            {/* Address skeleton */}
+                            <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "baseline",
+                                  gap: 1,
+                                }}
+                              >
+                                <Skeleton variant="text" width="15%" height={14} />
+                                <Skeleton variant="text" width="60%" height={14} />
+                              </Box>
+                            </Box>
+
+                            {/* Price and area skeleton */}
+                            <Box sx={{ paddingInline: "10px", marginBottom: "10px" }}>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  alignItems: "center",
+                                  marginBottom: "5px",
+                                }}
+                              >
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                  }}
+                                >
+                                  <Skeleton variant="text" width="15%" height={14} />
+                                  <Skeleton variant="text" width="25%" height={14} />
+                                </Box>
+                                <Skeleton variant="text" width="30%" height={20} />
+                              </Box>
+                            </Box>
+
+                            {/* Button skeleton */}
+                            <Box sx={{ paddingInline: "10px", paddingBottom: "15px" }}>
+                              <Skeleton
+                                variant="rectangular"
+                                width="100%"
+                                height={36}
+                                sx={{ borderRadius: 2 }}
+                              />
+                            </Box>
+                          </Card>
+                        </div>
+                      ))}
+                    </Slider>
+                  </Box>
                 ) : (
                   // Desktop skeleton grid
                   Array.from({ length: 3 }).map((_, index) => (
@@ -613,19 +656,27 @@ const Home = ({
                 )
               ) : isMobile ? (
                 // Mobile view - Slider for actual cards
-
-                <Box sx={{ width: "100%", padding: "0 10px", height: "400px", overflow: "hidden" }}>
+                <Box sx={{ width: "100%" }}>
                   <Slider
+                    sx={{
+                      width: "100%",
+                      "& .slick-slide": {
+                        padding: "0 10px",
+                      },
+                      "& .slick-dots": {
+                        bottom: "-30px",
+                      },
+                    }}
                     dots={true}
                     infinite={true}
                     speed={500}
                     slidesToShow={1}
                     slidesToScroll={1}
-                    arrows={true}
+                    arrows={false}
                     adaptiveHeight={true}
                   >
                     {displaySponsored.slice(0, 3).map((plot, index) => (
-                      <Box key={index} sx={{ padding: "0 5px" }}>
+                      <Box key={index} sx={{ padding: "0 5px", marginBottom: "40px" }}>
                         <Card
                           sx={{
                             width: "100%",
@@ -751,7 +802,7 @@ const Home = ({
                                 }
                                 sx={{
                                   background: plot.isAvailable
-                                    ? `${colors.primary}90`
+                                    ? `${colors.primary_light}90`
                                     : `${colors.text}90`,
                                   color: "black",
                                   fontFamily: fonts.poppins,
@@ -1116,7 +1167,7 @@ const Home = ({
                           label={plot.isAvailable ? t("forSale") : t("sold")}
                           sx={{
                             background: plot.isAvailable
-                              ? `${colors.primary}90`
+                              ? `${colors.primary_dark}90`
                               : `${colors.text}90`,
                             color: "black",
                             fontFamily: fonts.poppins,
@@ -1346,6 +1397,24 @@ const Home = ({
                   </Card>
                 ))
               )}
+
+              <Button
+                onClick={() => {
+                  setAddPlots(true);
+                }}
+              >
+                ABcd
+              </Button>
+
+              {addPlots && (
+                <AddPlots 
+                  userData={userData} 
+                  setAddPlots={setAddPlots}
+                  setShowBtn={setShowBtn}
+                  setShowCard={setShowCard}
+                  setIsRender={setIsRender}
+                />
+              )}
               {showMoreBtn && (
                 <Box
                   sx={{
@@ -1410,7 +1479,7 @@ const Home = ({
 
                 {/* Floating Action Button (FAB) */}
                 {showManageBtn && (
-                  <Tooltip title="View Plots" arrow>
+                  <Tooltip title="Add Plots" arrow>
                     <Fab
                       aria-label="add"
                       onClick={handleFindNowClick}
@@ -1566,7 +1635,11 @@ const Home = ({
                     marginTop: 5,
                   }}
                 >
-                  <img  src={`${KrushiSetu}`} alt="logo" style={{ width: 200 }} />
+                  <img
+                    src={`${KrushiSetu}`}
+                    alt="logo"
+                    style={{ width: 200 }}
+                  />
                   <Typography
                     sx={{
                       fontFamily: fonts.poppins,
@@ -2155,197 +2228,250 @@ const Home = ({
           </Box>
 
           {/* Footer with background */}
-          <Box
+         <Box
+  sx={{
+    background: colors.background3,
+    padding: { xs: 3, md: 5 },
+    marginTop: 5,
+    boxShadow: "0 -4px 20px rgba(0,0,0,0.1)",
+  }}
+>
+  {/* Main footer content container */}
+  <Box
+    sx={{
+      maxWidth: 1200,
+      margin: "0 auto",
+      display: "flex",
+      flexDirection: { xs: "column", md: "row" },
+      gap: { xs: 5, md: 15 },
+      alignItems: { xs: "center", md: "flex-start" },
+      textAlign: { xs: "center", md: "left" },
+    }}
+  >
+    {/* Logo and company info section */}
+    <Box
+      sx={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        gap: 2,
+        alignItems: { xs: "center", md: "flex-start" },
+      }}
+    >
+      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+        <img
+          src={`${KrushiSetu}`}
+          alt="Company Logo"
+          style={{
+            width: 240,
+            objectFit: "contain",
+          }}
+        />
+      </Box>
+      <Typography
+        sx={{ 
+          opacity: 0.8, 
+          fontSize: 14, 
+          fontFamily: fonts.poppins,
+          maxWidth: 300,
+          mx: { xs: "auto", md: 0 }
+        }}
+      >
+        {t("home-title") || "Making agriculture smarter and more efficient"}
+      </Typography>
+
+      <Box sx={{ display: "flex", gap: 2, mt: 1 }}>
+        {[
+          {
+            name: "facebook",
+            icon: <Facebook sx={{ fontSize: 40, color: colors.dark }} />,
+            url: "#",
+          },
+          {
+            name: "instagram",
+            icon: <Instagram sx={{ fontSize: 40, color: colors.dark }} />,
+            url: "https://www.instagram.com/krushi.setu/",
+          },
+          {
+            name: "linkedin",
+            icon: <LinkedIn sx={{ fontSize: 40, color: colors.dark }} />,
+            url: "#",
+          },
+          {
+            name: "twitter",
+            icon: <Twitter sx={{ fontSize: 40, color: colors.dark }} />,
+            url: "#",
+          },
+        ].map((platform) => (
+          <a
+            key={platform.name}
+            href={platform.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Box
+              sx={{
+                width: 36,
+                height: 36,
+                borderRadius: "50%",
+                backgroundColor: "rgba(255,255,255,0.1)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "all 0.3s ease",
+                ":hover": {
+                  backgroundColor: "rgba(255,255,255,0.2)",
+                  transform: "scale(1.1)",
+                },
+              }}
+            >
+              {platform.icon}
+            </Box>
+          </a>
+        ))}
+      </Box>
+    </Box>
+
+    {/* Quick links section */}
+    <Box
+      sx={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: { xs: "center", md: "flex-start" },
+      }}
+    >
+      <Typography
+        sx={{
+          mb: 2,
+          fontFamily: fonts.poppins,
+          fontSize: size.subtitle,
+          fontWeight: 600,
+        }}
+      >
+        {t("quickLinks")}
+      </Typography>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+          gap: 1.5,
+          justifyItems: { xs: "center", sm: "flex-start" },
+        }}
+      >
+        {[
+          { label: t("aboutUs"), action: aboutUsPage },
+          { label: t("termsConditions"), action: termsConditionPage },
+          { label: t("privacyPolicy"), action: privacyPolicyPage },
+          { label: t("faqs"), action: faqsPage },
+          { label: t("rfTitle"), action: refundPolicyPage },
+          { label: t("spTitle"), action: shippingPolicyPage },
+        ].map((item, index) => (
+          <Typography
+            key={index}
+            onClick={item.action}
             sx={{
-              background: colors.background2, // Cool gradient background
-              padding: { xs: 3, md: 5 },
-              marginTop: 5,
-              boxShadow: "0 -4px 20px rgba(0,0,0,0.1)",
+              fontFamily: fonts.poppins,
+              cursor: "pointer",
+              fontSize: 14,
+              opacity: 0.8,
+              ":hover": {
+                opacity: 1,
+                textDecoration: "underline",
+                color: colors.primary_dark,
+              },
+              transition: "all 0.2s ease",
             }}
           >
-            {/* Footer content container */}
-            <Box
-              sx={{
-                maxWidth: 1200,
-                margin: " auto",
-                display: "flex",
-                flexDirection: { xs: "column", md: "row" },
-                gap: 15,
-              }}
-            >
-              {/* Logo and company info */}
-              <Box
-                sx={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 2,
-                }}
-              >
-                <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                  <img
-                    src={`${KrushiSetu}`} // Replace with your logo path
-                    alt="Company Logo"
-                    style={{
-                      width: 240,
-                      objectFit: "contain",
-                    }}
-                  />
-                </Box>
-                <Typography sx={{ opacity: 0.8, fontSize: 14, fontFamily: fonts.poppins }}>
-                  {t("home-title") ||
-                    "Making agriculture smarter and more efficient"}
-                </Typography>
+            {item.label}
+          </Typography>
+        ))}
+      </Box>
+    </Box>
 
-                <Box sx={{ display: "flex", gap: 2, mt: 1 }}>
-                  {[
-                    {
-                      name: "facebook",
-                      icon: (
-                        <Facebook sx={{ fontSize: 40, color: colors.dark }} />
-                      ),
-                      url: "#",
-                    },
-                    {
-                      name: "instagram",
-                      icon: (
-                        <Instagram sx={{ fontSize: 40, color: colors.dark }} />
-                      ),
-                      url: "https://www.instagram.com/krushi.setu/",
-                    },
-                    {
-                      name: "linkedin",
-                      icon: (
-                        <LinkedIn sx={{ fontSize: 40, color: colors.dark }} />
-                      ),
-                      url: "#",
-                    },
-                    {
-                      name: "twitter",
-                      icon: (
-                        <Twitter sx={{ fontSize: 40, color: colors.dark }} />
-                      ),
-                      url: "#",
-                    },
-                  ].map((platform) => (
-                    <a
-                      key={platform.name}
-                      href={platform.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Box
-                        sx={{
-                          width: 36,
-                          height: 36,
-                          borderRadius: "50%",
-                          backgroundColor: "rgba(255,255,255,0.1)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          transition: "all 0.3s ease",
-                          ":hover": {
-                            backgroundColor: "rgba(255,255,255,0.2)",
-                            transform: "scale(1.1)",
-                          },
-                        }}
-                      >
-                        {platform.icon}
-                      </Box>
-                    </a>
-                  ))}
-                </Box>
-              </Box>
+    {/* Contact info section */}
+    <Box
+      sx={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: { xs: "center", md: "flex-start" },
+      }}
+    >
+      <Typography
+        sx={{
+          fontWeight: 600,
+          mb: 2,
+          fontFamily: fonts.poppins,
+          fontSize: size.subtitle,
+        }}
+      >
+        {t("contactUs")}
+      </Typography>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 1.5,
+          alignItems: { xs: "center", md: "flex-start" },
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+          <LocationOn sx={{ fontSize: 20, opacity: 0.8 }} />
+          <Typography
+            sx={{
+              fontSize: 14,
+              opacity: 0.8,
+              fontFamily: fonts.poppins,
+            }}
+          >
+            123 Farm Street, Agricultural City
+          </Typography>
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+          <Email sx={{ fontSize: 20, opacity: 0.8 }} />
+          <Typography
+            sx={{
+              fontSize: 14,
+              opacity: 0.8,
+              fontFamily: fonts.poppins,
+            }}
+          >
+            contact@krushisetu.com
+          </Typography>
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+          <Phone sx={{ fontSize: 20, opacity: 0.8 }} />
+          <Typography
+            sx={{
+              fontSize: 14,
+              opacity: 0.8,
+              fontFamily: fonts.poppins,
+            }}
+          >
+            +91 9876543210
+          </Typography>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
 
-              {/* Quick links */}
-              <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                <Typography  sx={{  mb: 2, fontFamily: fonts.poppins, fontSize:size.subtitle, fontWeight:600 }}>
-                  {t("quickLinks")}
-                </Typography>
-                <Box
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: {
-                      xs: "1fr 1fr",
-                      sm: "repeat(2, 1fr)",
-                    },
-                    gap: 1.5,
-                  }}
-                >
-                  {[
-                    { label: t("aboutUs"), action: aboutUsPage },
-                    { label: t("termsConditions"), action: termsConditionPage },
-                    { label: t("privacyPolicy"), action: privacyPolicyPage },
-                    { label: t("faqs"), action: faqsPage },
-                    { label: t("rfTitle"), action: refundPolicyPage },
-                    { label: t("spTitle"), action: shippingPolicyPage },
-                  ].map((item, index) => (
-                    <Typography
-                      key={index}
-                      onClick={item.action}
-                      sx={{
-                        fontFamily: fonts.poppins,
-                        cursor: "pointer",
-                        fontSize: 14,
-                        opacity: 0.8,
-                        ":hover": {
-                          opacity: 1,
-                          textDecoration: "underline",
-                          color: colors.primary_dark,
-                        },
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      {item.label}
-                    </Typography>
-                  ))}
-                </Box>
-              </Box>
-
-              {/* Contact info */}
-              <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                <Typography  sx={{ fontWeight: 600, mb: 2, fontFamily: fonts.poppins, fontSize:size.subtitle }}>
-                  {t("contactUs")}
-                </Typography>
-                <Box
-                  sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
-                >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                    <LocationOn sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8 , fontFamily: fonts.poppins}}>
-                      123 Farm Street, Agricultural City
-                    </Typography>
-                  </Box>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                    <Email sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8, fontFamily: fonts.poppins }}>
-                      contact@krushisetu.com
-                    </Typography>
-                  </Box>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                    <Phone sx={{ fontSize: 20, opacity: 0.8 }} />
-                    <Typography sx={{ fontSize: 14, opacity: 0.8, fontFamily: fonts.poppins }}>
-                      +91 9876543210
-                    </Typography>
-                  </Box>
-                </Box>
-              </Box>
-            </Box>
-
-            {/* Copyright section */}
-            <Box
-              sx={{
-                borderTop: "1px solid rgba(255,255,255,0.1)",
-                marginTop: 4,
-                paddingTop: 3,
-                textAlign: "center",
-              }}
-            >
-              <Typography sx={{ fontSize: 12, opacity: 0.7, fontFamily: fonts.poppins }}>
-                © {new Date().getFullYear()} Krushi Setu. All rights reserved.
-              </Typography>
-            </Box>
-          </Box>
+  {/* Copyright section */}
+  <Box
+    sx={{
+      borderTop: "1px solid rgba(255,255,255,0.1)",
+      marginTop: 4,
+      paddingTop: 3,
+      textAlign: "center",
+    }}
+  >
+    <Typography
+      sx={{ fontSize: 12, opacity: 0.7, fontFamily: fonts.poppins }}
+    >
+      © {new Date().getFullYear()} Krushi Setu. All rights reserved.
+    </Typography>
+  </Box>
+</Box>
         </>
       </Box>
     </>
