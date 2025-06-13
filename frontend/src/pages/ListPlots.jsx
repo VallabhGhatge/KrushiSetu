@@ -601,7 +601,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
             </Typography>
             <Box sx={{ display: "flex", justifyContent: "center", gap: 2 }}>
               <Button
-              onClick={ handleUpgradePlans}
+                onClick={handleUpgradePlans}
                 variant="contained"
                 fullWidth
                 sx={{
@@ -679,7 +679,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
                     padding: "8px 20px",
                     fontSize: size.formLabel,
                     textTransform: "none", // Prevents automatic uppercase transformation
-                    borderRadius:2
+                    borderRadius: 2,
                   }}
                   startIcon={
                     <AddIcon sx={{ fontSize: "small", color: "white" }} />

@@ -147,7 +147,9 @@ const PurchasedPlans = ({ userData, handleUpgradePlans }) => {
                 mb: 1,
               }}
             >
-              Your Plan Stall is Empty
+              {/* Your Plan Still is Empty */}
+
+              {t("emptyabc")}
             </Typography>
 
             <Typography
@@ -159,7 +161,8 @@ const PurchasedPlans = ({ userData, handleUpgradePlans }) => {
                 lineHeight: 1.6,
               }}
             >
-              You have not purchased any plan yet
+              {/* You have not purchased any plan yet */}
+              {t("notPurchased")}
             </Typography>
 
             <Button
@@ -178,7 +181,7 @@ const PurchasedPlans = ({ userData, handleUpgradePlans }) => {
               }}
               onClick={handleUpgradePlans}
             >
-              Explore Buyer Plans
+              {t("exploreBuyerPlans")}{" "}
             </Button>
           </Box>
         ) : (
