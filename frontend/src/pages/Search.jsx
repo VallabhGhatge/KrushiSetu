@@ -1300,7 +1300,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                       label={plot.isAvailable ? t("forSale") : t("sold")}
                       sx={{
                         background: plot.isAvailable
-                          ? `${colors.primary}90`
+                          ? `${colors.primary_light}90`
                           : `${colors.text}90`,
                         color: "black",
                         fontFamily: fonts.poppins,
