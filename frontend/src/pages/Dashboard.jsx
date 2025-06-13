@@ -1757,7 +1757,7 @@ const Dashboard = (props) => {
           />
         );
       case "/viewed-plots/:userId":
-        return <ViewedPlots userData={userDataMongoDb} />;
+        return <ViewedPlots userData={userDataMongoDb} handleListPlotPage={handleListPlotPage} />;
       case "/settings":
         return (
           <Settings

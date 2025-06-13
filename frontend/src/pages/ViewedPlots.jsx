@@ -7,6 +7,7 @@ import {
   Pagination,
   useMediaQuery,
   useTheme,
+  Button,
 } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
@@ -14,7 +15,7 @@ import { url } from "../ConstUrl/Url";
 import { Call, SubdirectoryArrowRight } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 
-const ViewedPlots = ({ userData }) => {
+const ViewedPlots = ({ userData,handleListPlotPage }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -61,15 +62,76 @@ const ViewedPlots = ({ userData }) => {
       </Typography>
 
       {wishlistPlots.length === 0 ? (
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            color: colors.primary_dark,
-            fontSize: size.formLabel,
-          }}
-        >
-          Your purchasedPlots is empty.
-        </Typography>
+      <Box sx={{ 
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  p: 4,
+  textAlign: 'center',
+  gap: 3
+}}>
+  <Box sx={{ 
+    width: 200,
+    height: 200,
+    mb: 2
+  }}>
+    <img 
+      src="no-view.png"  
+      alt="Empty plots illustration"
+      style={{ 
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain'
+      }}
+    />
+  </Box>
+
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      color: colors.primary_dark,
+      fontSize: '1.2rem',
+      fontWeight: 600,
+    }}
+  >
+    No Plots Viewed Yet
+  </Typography>
+
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      color: colors.text_secondary,
+      fontSize: size.formLabel,
+      maxWidth: '400px',
+      mb: 1
+    }}
+  >
+    Explore our available plots and get it in best price.
+  </Typography>
+
+  <Button
+    variant="contained"
+    sx={{
+      backgroundImage:colors.button,
+      color: colors.white,
+      fontFamily: fonts.poppins,
+      padding:"8px 20px",
+      borderRadius: '8px',
+      textTransform: 'none',
+      fontSize: '1rem',
+      '&:hover': {
+        bgcolor: colors.primary_dark,
+        transform: 'translateY(-2px)',
+        boxShadow: 2
+      },
+      transition: 'all 0.3s ease'
+    }}
+   onClick={handleListPlotPage}
+  >
+    Explore Available Plots
+  </Button>
+</Box>
       ) : (
         <Box
           sx={{
@@ -378,7 +440,7 @@ const ViewedPlots = ({ userData }) => {
           ))}
         </Box>
       )}
-      {pageData && (
+      {pageData && pageData.pageCount >0 && (
         <Box
           sx={{
             display: "flex",

@@ -1540,7 +1540,7 @@ const Home = ({
                   </Box>
                 )}
 
-                {showManageBtn && (
+                {showManageBtn && userData && (
                   <Tooltip title="Add Plot" arrow placement="top">
                     <Fab
                       onClick={() => {
@@ -1550,7 +1550,7 @@ const Home = ({
                       size="small"
                       sx={{
                         position: "fixed",
-                        bottom: 100,
+                        bottom: 110,
                         right: 40,
                         zIndex: 1000,
                         boxShadow: highlightButton
