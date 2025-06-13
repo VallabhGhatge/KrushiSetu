@@ -45,11 +45,16 @@ const ViewedPlots = ({ userData }) => {
     <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
-          fontFamily: fonts.poppins,
-          color: colors.primary_dark,
+          fontFamily: "Poppins, sans-serif",
+          fontSize: isMobile ? 24 : 35,
           fontWeight: 600,
-          marginBottom: 3,
-          fontSize: size.title,
+          color: colors.primary_dark,
+          textAlign: "center",
+          paddingX: isMobile ? 2 : 0,
+          textDecoration: "underline",
+          textDecorationThickness: "3px", // Controls underline thickness
+          textUnderlineOffset: "8px", // Controls distance from text
+          marginBottom: 5,
         }}
       >
         {t("myViewedPlots")}
