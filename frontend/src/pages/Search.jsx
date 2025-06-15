@@ -1342,7 +1342,10 @@ const Search = ({ userData, keyword, setUserData }) => {
                       }}
                     >
                       <SubdirectoryArrowRight
-                        sx={{ color: colors.dark, fontSize: isMobile ? "1rem" : "1.2rem" }}
+                        sx={{
+                          color: colors.dark,
+                          fontSize: isMobile ? "1rem" : "1.2rem",
+                        }}
                       />
                       <Typography
                         sx={{
@@ -1432,7 +1435,7 @@ const Search = ({ userData, keyword, setUserData }) => {
                         sx={{
                           fontFamily: fonts.poppins,
                           fontWeight: 600,
-                          fontSize: isMobile ? "1rem" : "16px",
+                          fontSize: isMobile ? size.titleMobile : size.title,
                           color: colors.primary_dark,
                         }}
                       >
@@ -1462,12 +1465,11 @@ const Search = ({ userData, keyword, setUserData }) => {
                             color: colors.light,
                           }}
                         >
-                          <VisibilityOff sx={{ fontSize: "12px" }} />{" "}
-                          You can't view the contact
+                          <VisibilityOff sx={{ fontSize: "12px" }} /> You can't
+                          view the contact
                         </Button>
                       ) : userData?.purchasedPlots?.some(
-                          (purchasedPlot) =>
-                            purchasedPlot.plotId === plot._id
+                          (purchasedPlot) => purchasedPlot.plotId === plot._id
                         ) ? (
                         <Box
                           sx={{
@@ -1485,17 +1487,16 @@ const Search = ({ userData, keyword, setUserData }) => {
                               justifyContent: "center",
                               alignItems: "center",
                               gap: 1,
-                              padding: "6px 10px",
+                              padding: "8px 20px",
                               width: "100%",
                               maxWidth: "500px",
-                              boxShadow:
-                                "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                              boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
                             }}
                           >
                             <Call
                               sx={{
                                 color: "white",
-                                fontSize: "14px",
+                                fontSize: isMobile ? size.label : size.label,
                               }}
                             />
                             <Typography
@@ -1504,14 +1505,13 @@ const Search = ({ userData, keyword, setUserData }) => {
                               sx={{
                                 fontFamily: fonts.poppins,
                                 fontWeight: 600,
-                                fontSize: "12px",
                                 color: "white",
                                 textDecoration: "none",
                                 cursor: "pointer",
+                                fontSize: isMobile ? size.text : size.text,
                               }}
                             >
-                              {plot.contactNumber ||
-                                "No phone number"}
+                              {plot.contactNumber || "No phone number"}
                             </Typography>
                           </Box>
                         </Box>
@@ -1523,10 +1523,12 @@ const Search = ({ userData, keyword, setUserData }) => {
                             width: "100%",
                             borderRadius: 2,
                             fontFamily: fonts.poppins,
-                            padding: "6px 10px",
-                            fontSize: "12px",
+                            boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)",
+                            padding: isMobile ? "6px 10px" : "8px 20px",
+                            fontSize: isMobile
+                              ? size.formLabel
+                              : size.formLabel,
                             textTransform: "none",
-                            color: colors.light,
                           }}
                           onClick={() => handleGetContact(plot)}
                         >
