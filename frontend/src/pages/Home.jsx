@@ -381,111 +381,65 @@ const Home = ({
       {!addPlots && (
         <Box sx={{ background: colors.background3 }}>
           {/* Banner section */}
-          <Box sx={{ position: "relative", paddingTop: "14px" }}>
-            {images.length === 0 ? (
-              <Skeleton
-                variant="rectangular"
-                width="100%"
-                height={isMobile ? 150 : 200}
-                sx={{ borderRadius: "10px" }}
-              />
-            ) : (
-              <Box sx={{ position: "relative" }}>
-                {/* Carousel with proper z-index layering */}
-                <Carousel
-                  autoPlay={true}
-                  interval={3000}
-                  timeout={1000}
-                  animation="slide"
-                  indicators={false}
-                  navButtonsAlwaysVisible
-                  swipe={true}
-                  cycleNavigation={true}
-                  navButtonsProps={{
-                    style: {
-                      backgroundColor: colors.background_light,
-                      opacity: "70%",
-                      color: colors.primary_dark,
-                      padding: isMobile ? 0.5 : 5,
-                      zIndex: 3, // Ensure buttons are above overlay
-                    },
-                  }}
-                >
-                  {images.map((image, index) => (
-                    <Box
-                      key={index}
-                      sx={{
-                        display: "flex",
-                        justifyContent: "center",
-                        position: "relative",
-                        height: isMobile ? "220px" : "520px",
-                      }}
-                    >
-                      {/* Semi-transparent image overlay */}
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          backgroundColor: "rgba(0,0,0,0.3)", // Dark overlay
-                          zIndex: 1,
-                        }}
-                      />
-
-                      {/* Original image */}
-                      <img
-                        src={`${url}/${image.url}`}
-                        alt={image.name}
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          position: "relative",
-                          zIndex: 0,
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Carousel>
-
-                {/* Text overlay - positioned to not interfere with nav buttons */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    width: "80%",
-                    zIndex: 2, // Above overlay but below nav buttons
-                    pointerEvents: "none", // Allows clicks to pass through to carousel
-                  }}
-                >
-                  <motion.div
-                    initial={{ opacity: 0, x: -100 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                  >
-                    <Typography
-                      sx={{
-                        color: "white",
-                        fontSize: isMobile ? "1.5rem" : "3rem",
-                        fontWeight: 700,
-                        textAlign: "center",
-                        textShadow: "2px 2px 4px rgba(0, 0, 0, 0.8)",
-                        fontFamily: fonts.poppins,
-                        lineHeight: 1.2,
-                        mb: 2,
-                      }}
-                    >
-                      {t("home-title")}
-                    </Typography>
-                  </motion.div>
-                </Box>
-              </Box>
-            )}
+         <Box sx={{ position: "relative", paddingTop: "14px" }}>
+  {images.length === 0 ? (
+    <Skeleton
+      variant="rectangular"
+      width="100%"
+      height={isMobile ? "220px" : "520px"}
+      sx={{ borderRadius: "10px" }}
+    />
+  ) : (
+    <Box sx={{ position: "relative" }}>
+      <Carousel
+        autoPlay={true}
+        interval={3000}
+        timeout={1000}
+        animation="slide"
+        indicators={false}
+        navButtonsAlwaysVisible
+        swipe={true}
+        cycleNavigation={true}
+        navButtonsProps={{
+          style: {
+            backgroundColor: "transparent", // Removed light background
+            opacity: "70%",
+            color: colors.primary_dark,
+            padding: isMobile ? 0.5 : 5,
+          },
+        }}
+      >
+        {images.map((image, index) => (
+          <Box
+            key={index}
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              position: "relative",
+              // Maintain 16:9 aspect ratio (1280x720)
+              height: 0,
+              paddingBottom: "56.25%", // 720/1280 = 0.5625 (56.25%)
+              overflow: "hidden",
+            }}
+          >
+            <img
+              src={`${url}/${image.url}`}
+              alt={image.name}
+              style={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover", // This will ensure the image covers the area while maintaining aspect ratio
+                top: 0,
+                left: 0,
+              }}
+            />
           </Box>
+        ))}
+      </Carousel>
+    </Box>
+  )}
+</Box>
           
 
           <>
