@@ -32,8 +32,8 @@
   "female": "Female",
   "others": "Others",
   "role": "Role",
-  "seller": "Seller",
-  "buyer": "Buyer",
+  "seller": "Farmer",
+  "buyer": "Supplier",
   "age": "Age",
   "submit": "Submit Form",
 
@@ -70,8 +70,8 @@
   "viewedPlots":"Viewed Plots",
   "t&c":"Terms & Conditions",
   "p&p":"Privacy Policy",
-  "listBuyers": "Buyers List",
-  "listSellers": "Sellers List",
+  "listBuyers": "Suppliers List",
+  "listSellers": "Farmers List",
   "managePlans": "Manage Plans",
 
 
@@ -125,8 +125,8 @@
   "addPlot":"Add Plot",
   "emptyabc":"Your Plan Stall is Empty",
   "notPurchased":"You have not purchased any plan yet",
-  "exploreSellerPlans":"Explore Seller Plans",
-  "exploreBuyerPlans":"Explore Buyer Plans",
+  "exploreSellerPlans":"Explore Farmers Plans",
+  "exploreBuyerPlans":"Explore Suppliers Plans",
 
   "aboutUs":"About Us",
   "termsConditions":"Terms & Conditions",
