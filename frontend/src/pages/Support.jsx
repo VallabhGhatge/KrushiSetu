@@ -125,7 +125,7 @@ const Support = ({ faqsPage }) => {
               onMouseOver={(e) => (e.target.style.color = "#000000")} // Change to your preferred hover color
               onMouseOut={(e) => (e.target.style.color = "#49a74c")}
             >
-              support@krushisetu.com
+              Krushisetuexporter@gmail.com
             </a>{" "}
             {t("for")}
           </Typography>

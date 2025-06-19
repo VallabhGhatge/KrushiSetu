@@ -390,7 +390,7 @@ const Home = ({
                 sx={{ borderRadius: "10px" }}
               />
             ) : (
-              <Box sx={{ position: "relative", border:"1px solid #000" }}>
+              <Box sx={{ position: "relative"}}>
                 {/* Carousel with proper z-index layering */}
                 <Carousel
                   autoPlay={true}
@@ -2572,7 +2572,7 @@ const Home = ({
                           fontFamily: fonts.poppins,
                         }}
                       >
-                        contact@krushisetu.com
+                        mskhairkar50@gmail.com
                       </Typography>
                     </Box>
                     <Box
@@ -2586,7 +2586,7 @@ const Home = ({
                           fontFamily: fonts.poppins,
                         }}
                       >
-                        +91 9876543210
+                        +91 7040180680
                       </Typography>
                     </Box>
                   </Box>

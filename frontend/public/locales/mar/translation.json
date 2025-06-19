@@ -33,8 +33,8 @@
   "female": "स्त्री",
   "others": "इतर",
   "role": "भूमिका",
-  "seller": "विक्रेता",
-  "buyer": "खरेदीदार",
+"seller": "शेतकरी",
+"buyer": "पुरवठादार",
   "age": "वय",
   "submit": "फॉर्म सबमिट करा",
 
@@ -72,8 +72,8 @@
   "t&c": "अटी व शर्ती",
   "p&p": "गोपनीयता धोरण",
 
-  "listBuyers": "खरेदीदार यादी",
-  "listSellers": "विक्रेते यादी",
+  "listBuyers": "पुरवठादार यादी",
+  "listSellers": "शेतकरी यादी",
   "managePlans": "योजना व्यवस्थापित करा",
 
   "home-title": " शेतकरी आणि जागतिक बाजारपेठेतील पूल",
@@ -308,8 +308,8 @@
 
   "user": "वापरकर्ता",
   "YourPlots": "तुमचे प्लॉट्स",
-  "purchasedSellerPlans": "खरेदी केलेले विक्रेता प्लॅन्स",
-  "purchasedBuyerPlans": "खरेदी केलेले खरेदीदार प्लॅन्स",
+  "purchasedSellerPlans": "खरेदी केलेले शेतकरी प्लॅन्स",
+  "purchasedBuyerPlans": "खरेदी केलेले पुरवठादार प्लॅन्स",
   "sponsoredHrsRemaining": "उरलेले प्रायोजित तास",
   "noOfContactsRemaining": "उरलेली संपर्क संख्या",
   "planName": "योजनेचे नाव",
@@ -358,8 +358,8 @@
   "addPlot": "प्लॉट जोडा",
   "emptyabc": "तुमची योजना अजूनही रिकामी आहे",
   "notPurchased": "तुम्ही अजून कोणताही प्लॅन खरेदी केलेला नाही",
-  "exploreSellerPlans": "विक्रेता प्लॅन्स पाहा",
-  "exploreBuyerPlans": "खरेदीदार प्लॅन्स पाहा",
+  "exploreSellerPlans": "शेतकरी प्लॅन्स पाहा",
+  "exploreBuyerPlans": "पुरवठादार प्लॅन्स पाहा",
 
   "emptyPurchasedPlots": "तुम्ही खरेदी केलेले प्लॉट रिकामी आहेत"
 }

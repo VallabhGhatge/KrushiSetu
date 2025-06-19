@@ -332,7 +332,7 @@ const FAQs = () => {
               onMouseOver={(e) => (e.target.style.color = "#000000")}
               onMouseOut={(e) => (e.target.style.color = colors.primary_dark)}
             >
-              krushisetu@gmail.com
+               Krushisetuexporter@gmail.com
             </a>{" "}
             {t("orCall")}{" "}
             <a

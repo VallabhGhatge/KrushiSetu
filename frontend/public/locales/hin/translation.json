@@ -33,8 +33,8 @@
   "female": "महिला",
   "others": "अन्य",
   "role": "भूमिका",
-  "seller": "विक्रेता",
-  "buyer": "खरीदार",
+"seller": "किसान",
+"buyer": "आपूर्तिकर्ता",
   "age": "आयु",
   "submit": "फॉर्म सबमिट करें",
 
@@ -71,7 +71,7 @@
   "t&c": "नियम और शर्तें",
   "p&p": "गोपनीयता नीति",
 
-  "listBuyers": "खरीदारों की सूची",
+  "listBuyers": "आपूर्तिकर्ता की सूची",
   "listSellers": "विक्रेताओं की सूची",
   "managePlans": "योजनाओं का प्रबंधन करें",
 
@@ -307,8 +307,8 @@
 
   "user": "उपयोगकर्ता",
   "YourPlots": "आपके प्लॉट्स",
-  "purchasedSellerPlans": "खरीदे गए विक्रेता प्लान्स",
-  "purchasedBuyerPlans": "खरीदे गए खरीदार प्लान्स",
+  "purchasedSellerPlans": "खरीदे गए किसानों प्लान्स",
+  "purchasedBuyerPlans": "खरीदे गए आपूर्तिकर्ता प्लान्स",
   "sponsoredHrsRemaining": "शेष प्रायोजित घंटे",
   "noOfContactsRemaining": "शेष संपर्कों की संख्या",
   "planName": "प्लान का नाम",
@@ -357,7 +357,7 @@
   "addPlot": "प्लॉट जोड़ें",
   "emptyabc": "आपकी योजना अभी भी खाली है",
   "notPurchased": "आपने अभी तक कोई प्लान नहीं खरीदा है",
-  "exploreSellerPlans": "सेलर प्लान देखें",
-  "exploreBuyerPlans": "बायर प्लान देखें",
+  "exploreSellerPlans": "किसान प्लान देखें",
+  "exploreBuyerPlans": "आपूर्तिकर्ता प्लान देखें",
   "emptyPurchasedPlots": "आपके खरीदे गए प्लॉट खाली हैं"
 }
