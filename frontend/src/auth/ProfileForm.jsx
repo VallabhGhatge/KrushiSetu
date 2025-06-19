@@ -85,6 +85,9 @@ const Profile = () => {
     phoneNumber: "",
   });
 
+  // Check if role is provided from URL (user selected "Yes" and chose role)
+  const isRoleFromURL = location.search.split("=")[1] ? true : false;
+
   useEffect(() => {
     const user = auth.currentUser;
     if (user) {
@@ -125,6 +128,13 @@ const Profile = () => {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate that role is selected when it's required (not from URL)
+    if (!isRoleFromURL && !formData.role) {
+      alert("Please select a role before submitting the form.");
+      return;
+    }
+    
     try {
       const response = await fetch(`${url}/api/user-data`, {
         method: "POST",
@@ -421,15 +431,28 @@ const Profile = () => {
                       name="role"
                       value={formData.role}
                       onChange={handleInputChange}
-                      disabled
-                      sx={{ borderRadius: "8px" }}
+                      disabled={isRoleFromURL}
                     >
                       <MenuItem value="Seller">{t("seller")}</MenuItem>
                       <MenuItem value="Buyer">{t("buyer")}</MenuItem>
                     </Select>
+                    {!isRoleFromURL && (
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: "12px",
+                          mt: 0.5,
+                          fontStyle: "italic"
+                        }}
+                      >
+                        {t("selectRole")}
+                      </Typography>
+                    )}
                   </FormControl>
 
-                  <Box sx={{ mt: 2 }}>
+                  <Box sx={{ mt: 1 }}>
                     <Typography
                       component="legend"
                       sx={{ fontFamily: fonts.poppins, color: colors.text, mb: 1 }}
@@ -529,12 +552,35 @@ const Profile = () => {
                       name="role"
                       value={formData.role}
                       onChange={handleInputChange}
-                      disabled
-                      sx={{ borderRadius: "8px" }}
+                      disabled={isRoleFromURL}
+                      sx={{ 
+                        borderRadius: "8px",
+                        ...(!isRoleFromURL && {
+                          border: `2px solid ${colors.primary_dark}`,
+                          "&:hover": {
+                            borderColor: colors.primary_dark,
+                            boxShadow: `0 0 0 2px ${colors.primary_light}`,
+                          },
+                        })
+                      }}
                     >
                       <MenuItem value="Seller">{t("seller")}</MenuItem>
                       <MenuItem value="Buyer">{t("buyer")}</MenuItem>
                     </Select>
+                    {!isRoleFromURL && (
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: colors.primary_dark,
+                          fontFamily: fonts.poppins,
+                          fontSize: "12px",
+                          mt: 0.5,
+                          fontStyle: "italic"
+                        }}
+                      >
+                        {t("selectRole")}
+                      </Typography>
+                    )}
                   </FormControl>
 
                   <Box sx={{ mt: 2, gridColumn: "1 / -1" }}>

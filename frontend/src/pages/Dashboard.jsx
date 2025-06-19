@@ -435,24 +435,21 @@ function ToolbarActionsSearch({
                       },
                     }}
                   >
-                  
-  <FavoriteIcon
-  sx={{
-    color: colors.primary_dark,
-    cursor: "pointer",
-    transition: "all 0.5s ease",
-    "&:hover": {
-      color: "#ff4081", // A vibrant pink (or choose another accent color)
-      animation: "bounce 0.5s ease infinite alternate",
-    },
-    "@keyframes bounce": {
-      "0%": { transform: "translateY(0) scale(1)" },
-      "100%": { transform: "translateY(-5px) scale(1.1)" },
-    },
-  }}
-  onClick={() => onWishlistClick()}
-/>
-                    
+                    <IconButton
+                      onClick={handleOpenLanguage}
+                      sx={{
+                        color: colors.primary_dark,
+                        background: "rgba(58, 123, 213, 0.1)",
+                        "&:hover": {
+                          background: "rgba(58, 123, 213, 0.2)",
+                          transform: "rotate(12deg)",
+                        },
+                        transition: "all 0.3s ease",
+                        // p: 1.5,
+                      }}
+                    >
+                      <FavoriteIcon onClick={() => onWishlistClick()} />
+                    </IconButton>
                   </Badge>
                 </Tooltip>
               </Box>
@@ -491,39 +488,39 @@ function ToolbarActionsSearch({
               </Tooltip>
             )}
 
-            {!isMobile && (
-              <Divider orientation="vertical" />
-            )}
+            {!isMobile && <Divider orientation="vertical" />}
           </Box>
           <Box>
-          <Typography
-      onClick={handleOpen}
-      sx={{
-        fontFamily: 'fonts.poppins',
-        fontSize: isMobile ? '0.7rem' : '0.8rem', // Smaller on mobile
-        fontWeight: 600,
-        color: '#388e3c',
-        // bgcolor: colors.background_light, // Lighter background color
-        p: isMobile ? '0.3rem 0.8rem 0.3rem 1.5rem' : '0.5rem 1rem 0.5rem 1.8rem',
-        borderRadius: '6px',
-        border: `1px solid ${colors.primary_dark}`,
-        position: 'relative',
-        cursor: 'pointer',
-        transition: 'transform 0.2s',
-        '&:hover': { 
-          transform: isMobile ? 'none' : 'scale(1.03)', // Disable hover effect on mobile
-          bgcolor: colors.background_light, // Change background color on hover
-        },
-        '&:before': {
-          content: '"🌱"',
-          position: 'absolute',
-          left: isMobile ? '0.5rem' : '0.6rem',
-          fontSize: isMobile ? '0.6rem' : '0.7rem'
-        }
-      }}
-    >
-      {t("login")}
-    </Typography>
+            <Typography
+              onClick={handleOpen}
+              sx={{
+                fontFamily: "fonts.poppins",
+                fontSize: isMobile ? "0.7rem" : "0.8rem", // Smaller on mobile
+                fontWeight: 600,
+                color: "#388e3c",
+                // bgcolor: colors.background_light, // Lighter background color
+                p: isMobile
+                  ? "0.3rem 0.8rem 0.3rem 1.5rem"
+                  : "0.5rem 1rem 0.5rem 1.8rem",
+                borderRadius: "6px",
+                border: `1px solid ${colors.primary_dark}`,
+                position: "relative",
+                cursor: "pointer",
+                transition: "transform 0.2s",
+                "&:hover": {
+                  transform: isMobile ? "none" : "scale(1.03)", // Disable hover effect on mobile
+                  bgcolor: colors.background_light, // Change background color on hover
+                },
+                "&:before": {
+                  content: '"🌱"',
+                  position: "absolute",
+                  left: isMobile ? "0.5rem" : "0.6rem",
+                  fontSize: isMobile ? "0.6rem" : "0.7rem",
+                },
+              }}
+            >
+              {t("login")}
+            </Typography>
             <Dialog
               open={open}
               onClose={handleClose}
@@ -572,7 +569,7 @@ function ToolbarActionsSearch({
                 }}
               >
                 <img
-                src={`${KrushiSetu}`}
+                  src={`${KrushiSetu}`}
                   alt="logo"
                   style={{
                     width: isMobile ? 150 : 250, // Adjust size for mobile
@@ -888,24 +885,25 @@ function ToolbarActionsSearch({
                         },
                       }}
                     >
-<FavoriteIcon
-  sx={{
-    color: colors.primary_dark,
-    cursor: "pointer",
-    transition: "all 0.5s ease",
-    "&:hover": {
-      color: "#ff4081", // A vibrant pink (or choose another accent color)
-      animation: "bounce 0.5s ease infinite alternate",
-    },
-    "@keyframes bounce": {
-      "0%": { transform: "translateY(0) scale(1)" },
-      "100%": { transform: "translateY(-5px) scale(1.1)" },
-    },
-  }}
-  onClick={() => onWishlistClick()}
-/>   
-
-    </Badge>
+                      <FavoriteIcon
+                        sx={{
+                          color: colors.primary_dark,
+                          cursor: "pointer",
+                          transition: "all 0.5s ease",
+                          "&:hover": {
+                            color: "#ff4081", // A vibrant pink (or choose another accent color)
+                            animation: "bounce 0.5s ease infinite alternate",
+                          },
+                          "@keyframes bounce": {
+                            "0%": { transform: "translateY(0) scale(1)" },
+                            "100%": {
+                              transform: "translateY(-5px) scale(1.1)",
+                            },
+                          },
+                        }}
+                        onClick={() => onWishlistClick()}
+                      />
+                    </Badge>
                   </Tooltip>
                 </Box>
               </>
@@ -1716,7 +1714,12 @@ const Dashboard = (props) => {
           />
         );
       case "/buyed-plans-seller":
-        return <PurchasedPlansSeller userData={userDataMongoDb}  handleUpgradePlans={handleUpgradePlans}/>;
+        return (
+          <PurchasedPlansSeller
+            userData={userDataMongoDb}
+            handleUpgradePlans={handleUpgradePlans}
+          />
+        );
       case "/manage-crops":
         return isAdmin ? <ManageCropCategory /> : <Home />;
       case "/manage-plans":
@@ -1740,11 +1743,15 @@ const Dashboard = (props) => {
           <PlansPricing
             userData={userDataMongoDb}
             setUserData={setUserDataMongoDb}
-           
           />
         );
       case "/buyed-plans":
-        return <PurchasedPlans userData={userDataMongoDb}  handleUpgradePlans={handleUpgradePlans}/>;
+        return (
+          <PurchasedPlans
+            userData={userDataMongoDb}
+            handleUpgradePlans={handleUpgradePlans}
+          />
+        );
       case "/profile":
         return <Profile userData={userDataMongoDb} />;
       case "/wishlist/:userId":
@@ -1757,7 +1764,12 @@ const Dashboard = (props) => {
           />
         );
       case "/viewed-plots/:userId":
-        return <ViewedPlots userData={userDataMongoDb} />;
+        return (
+          <ViewedPlots
+            userData={userDataMongoDb}
+            handleListPlotPage={handleListPlotPage}
+          />
+        );
       case "/settings":
         return (
           <Settings
@@ -1815,7 +1827,7 @@ const Dashboard = (props) => {
         branding={{
           logo: (
             <img
-              src={isMobile ? "krushisetuLogomark.png" :  `${KrushiSetu}`}
+              src={isMobile ? "krushisetuLogomark.png" : `${KrushiSetu}`}
               alt="logo"
               style={{
                 objectFit: "contain",

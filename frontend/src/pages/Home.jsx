@@ -386,11 +386,11 @@ const Home = ({
               <Skeleton
                 variant="rectangular"
                 width="100%"
-                height={isMobile ? 150 : 200}
+                height={isMobile ? "220px" : "520px"}
                 sx={{ borderRadius: "10px" }}
               />
             ) : (
-              <Box sx={{ position: "relative" }}>
+              <Box sx={{ position: "relative", border:"1px solid #000" }}>
                 {/* Carousel with proper z-index layering */}
                 <Carousel
                   autoPlay={true}
@@ -429,7 +429,7 @@ const Home = ({
                           left: 0,
                           right: 0,
                           bottom: 0,
-                          backgroundColor: "rgba(0,0,0,0.3)", // Dark overlay
+                          // backgroundColor: "rgba(0,0,0,0.3)", // Dark overlay
                           zIndex: 1,
                         }}
                       />
@@ -441,7 +441,7 @@ const Home = ({
                         style={{
                           width: "100%",
                           height: "100%",
-                          objectFit: "cover",
+                           objectFit: "cover",
                           position: "relative",
                           zIndex: 0,
                         }}
@@ -451,7 +451,7 @@ const Home = ({
                 </Carousel>
 
                 {/* Text overlay - positioned to not interfere with nav buttons */}
-                <Box
+                {/* <Box
                   sx={{
                     position: "absolute",
                     top: "50%",
@@ -482,7 +482,7 @@ const Home = ({
                       {t("home-title")}
                     </Typography>
                   </motion.div>
-                </Box>
+                </Box> */}
               </Box>
             )}
           </Box>

@@ -15,7 +15,7 @@ import { url } from "../ConstUrl/Url";
 import { Call, SubdirectoryArrowRight } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 
-const ViewedPlots = ({ userData }) => {
+const ViewedPlots = ({ userData,handleListPlotPage }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -77,7 +77,7 @@ const ViewedPlots = ({ userData }) => {
     mb: 2
   }}>
     <img 
-      src="/empty-plots-illustration.svg"  
+      src="no-view.png"  
       alt="Empty plots illustration"
       style={{ 
         width: '100%',
@@ -93,10 +93,9 @@ const ViewedPlots = ({ userData }) => {
       color: colors.primary_dark,
       fontSize: '1.2rem',
       fontWeight: 600,
-      mb: 1
     }}
   >
-    No Plots Purchased Yet
+    No Plots Viewed Yet
   </Typography>
 
   <Typography
@@ -105,20 +104,19 @@ const ViewedPlots = ({ userData }) => {
       color: colors.text_secondary,
       fontSize: size.formLabel,
       maxWidth: '400px',
-      mb: 3
+      mb: 1
     }}
   >
-    It looks like you haven't added any plots to your portfolio yet. Browse our premium selections and start building your land investments today.
+    Explore our available plots and get it in best price.
   </Typography>
 
   <Button
     variant="contained"
     sx={{
-      bgcolor: colors.primary,
+      backgroundImage:colors.button,
       color: colors.white,
       fontFamily: fonts.poppins,
-      px: 4,
-      py: 1.5,
+      padding:"8px 20px",
       borderRadius: '8px',
       textTransform: 'none',
       fontSize: '1rem',
@@ -129,9 +127,9 @@ const ViewedPlots = ({ userData }) => {
       },
       transition: 'all 0.3s ease'
     }}
-  
+   onClick={handleListPlotPage}
   >
-    Browse Available Plots
+    Explore Available Plots
   </Button>
 </Box>
       ) : (

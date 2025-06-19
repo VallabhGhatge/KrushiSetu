@@ -82,7 +82,11 @@ const SignUp = () => {
       if (data.exists) {
         navigate("/home");
       } else {
-        navigate(`/userform?role=${selectedRole}`);
+        if (showRoleSelection && selectedRole) {
+          navigate(`/userform?role=${selectedRole}`);
+        } else {
+          navigate("/userform");
+        }
       }
     } catch (error) {
       alert("Error logging in with Google. Please try again.");
