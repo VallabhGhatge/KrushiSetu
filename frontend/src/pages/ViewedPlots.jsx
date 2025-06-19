@@ -7,6 +7,7 @@ import {
   Pagination,
   useMediaQuery,
   useTheme,
+  Button,
 } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 import Carousel from "react-material-ui-carousel";
@@ -45,26 +46,94 @@ const ViewedPlots = ({ userData }) => {
     <Box sx={{ margin: "14px" }}>
       <Typography
         sx={{
-          fontFamily: fonts.poppins,
-          color: colors.primary_dark,
+          fontFamily: "Poppins, sans-serif",
+          fontSize: isMobile ? 24 : 35,
           fontWeight: 600,
-          marginBottom: 3,
-          fontSize: size.title,
+          color: colors.primary_dark,
+          textAlign: "center",
+          paddingX: isMobile ? 2 : 0,
+          textDecoration: "underline",
+          textDecorationThickness: "3px", // Controls underline thickness
+          textUnderlineOffset: "8px", // Controls distance from text
+          marginBottom: 5,
         }}
       >
         {t("myViewedPlots")}
       </Typography>
 
       {wishlistPlots.length === 0 ? (
-        <Typography
-          sx={{
-            fontFamily: fonts.poppins,
-            color: colors.primary_dark,
-            fontSize: size.formLabel,
-          }}
-        >
-          Your purchasedPlots is empty.
-        </Typography>
+      <Box sx={{ 
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  p: 4,
+  textAlign: 'center',
+  gap: 3
+}}>
+  <Box sx={{ 
+    width: 200,
+    height: 200,
+    mb: 2
+  }}>
+    <img 
+      src="/empty-plots-illustration.svg"  
+      alt="Empty plots illustration"
+      style={{ 
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain'
+      }}
+    />
+  </Box>
+
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      color: colors.primary_dark,
+      fontSize: '1.2rem',
+      fontWeight: 600,
+      mb: 1
+    }}
+  >
+    No Plots Purchased Yet
+  </Typography>
+
+  <Typography
+    sx={{
+      fontFamily: fonts.poppins,
+      color: colors.text_secondary,
+      fontSize: size.formLabel,
+      maxWidth: '400px',
+      mb: 3
+    }}
+  >
+    It looks like you haven't added any plots to your portfolio yet. Browse our premium selections and start building your land investments today.
+  </Typography>
+
+  <Button
+    variant="contained"
+    sx={{
+      bgcolor: colors.primary,
+      color: colors.white,
+      fontFamily: fonts.poppins,
+      px: 4,
+      py: 1.5,
+      borderRadius: '8px',
+      textTransform: 'none',
+      fontSize: '1rem',
+      '&:hover': {
+        bgcolor: colors.primary_dark,
+        transform: 'translateY(-2px)',
+        boxShadow: 2
+      },
+      transition: 'all 0.3s ease'
+    }}
+  
+  >
+    Browse Available Plots
+  </Button>
+</Box>
       ) : (
         <Box
           sx={{
@@ -373,7 +442,7 @@ const ViewedPlots = ({ userData }) => {
           ))}
         </Box>
       )}
-      {pageData && (
+      {pageData && pageData.pageCount >0 && (
         <Box
           sx={{
             display: "flex",

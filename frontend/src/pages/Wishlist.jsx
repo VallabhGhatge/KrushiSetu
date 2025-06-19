@@ -11,6 +11,7 @@ import {
   Pagination,
   useTheme,
   useMediaQuery,
+  Skeleton,
 } from "@mui/material";
 import { colors, fonts, size } from "../ColorFont/color";
 import Chip from "@mui/material/Chip";
@@ -32,6 +33,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const userId = userData?._id;
   const [pageData, setPageData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [wishlistPlots, setWishlistPlots] = useState({});
   const [plots, setPlots] = useState([]);
@@ -48,20 +50,28 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
   const [purchasedPlots, setPurchasedPlots] = useState(null);
   const [page, setPage] = useState(1);
   const [isChange, setIsChange] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
+  const [isLoadingContact, setIsLoadingContact] = useState(false);
 
   useEffect(() => {
     if (userId) {
+      setIsLoading(true);
       fetch(`${url}/api/wishlist/${userId}?page=${page}`)
         .then((response) => response.json())
         .then((data) => {
           setWishlistPlots(data);
           setPageData(data);
+          setIsLoading(false);
         })
-        .catch((error) => console.error("Error fetching wishlist:", error));
+        .catch((error) => {
+          console.error("Error fetching wishlist:", error);
+          setIsLoading(false);
+        });
     }
   }, [userId, isModalClosed, openPopup, page]);
 
   const handleRemoveFromWishlist = (plotId) => {
+    setIsRemoving(true);
     fetch(`${url}/api/wishlist/${userId}/${plotId}`, {
       method: "DELETE",
     })
@@ -76,8 +86,12 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
             return newPlots;
           });
         }
+        setIsRemoving(false);
       })
-      .catch((error) => console.error("Error removing from wishlist:", error));
+      .catch((error) => {
+        console.error("Error removing from wishlist:", error);
+        setIsRemoving(false);
+      });
   };
 
   const handleGetContact = (plot) => {
@@ -98,6 +112,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
       }
     }
 
+    setIsLoadingContact(true);
     fetch(`${url}/api/view-plot-details`, {
       method: "POST",
       headers: {
@@ -118,8 +133,12 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
           setSelectedPlot(plot);
           setOpenPopup(true);
         }
+        setIsLoadingContact(false);
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        console.error(error);
+        setIsLoadingContact(false);
+      });
   };
 
   const handleToast = (message) => {
@@ -229,17 +248,146 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
       )}
       <Typography
         sx={{
-          fontFamily: fonts.poppins,
-          color: colors.primary_dark,
+          fontFamily: "Poppins, sans-serif",
+          fontSize: isMobile ? 24 : 35,
           fontWeight: 600,
-          marginBottom: 3,
-          fontSize: size.title,
+          color: colors.primary_dark,
+          textAlign: "center",
+          paddingX: isMobile ? 2 : 0,
+          textDecoration: "underline",
+          textDecorationThickness: "3px", // Controls underline thickness
+          textUnderlineOffset: "8px", // Controls distance from text
+          marginBottom: 5,
         }}
       >
         {t("myWishlist")}
       </Typography>
 
-      {wishlistPlots.paginatedPlots &&
+      {isLoading ? (
+        // Skeleton loading state
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 5,
+            justifyContent: "center",
+            margin: "14px",
+          }}
+        >
+          {Array.from({ length: 3 }).map((_, index) => (
+            <Card
+              key={index}
+              sx={{
+                width: isMobile ? "85%" : "30%",
+                minWidth: isMobile ? "none" : "300px",
+                borderRadius: "30px",
+                background: colors.background,
+                border: "1px solid rgba(128, 128, 128, 0.5)",
+                marginBottom: isMobile ? 2 : 0,
+              }}
+            >
+              {/* Image skeleton */}
+              <Skeleton
+                variant="rectangular"
+                width="100%"
+                height={isMobile ? 180 : 250}
+                sx={{
+                  borderRadius: "30px",
+                  margin: isMobile ? "10px" : "12px",
+                }}
+              />
+
+              {/* Date and status skeleton */}
+              <Box sx={{ paddingInline: "16px", marginBottom: "10px" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "5px",
+                  }}
+                >
+                  <Skeleton variant="text" width="40%" height={16} />
+                  <Skeleton
+                    variant="rectangular"
+                    width={60}
+                    height={24}
+                    sx={{ borderRadius: 2 }}
+                  />
+                </Box>
+              </Box>
+
+              {/* Category skeleton */}
+              <Box sx={{ paddingInline: "16px", marginBottom: "10px" }}>
+                <Skeleton variant="text" width="70%" height={18} />
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    marginTop: "5px",
+                  }}
+                >
+                  <Skeleton variant="circular" width={16} height={16} />
+                  <Skeleton
+                    variant="text"
+                    width="50%"
+                    height={16}
+                    sx={{ marginLeft: 1 }}
+                  />
+                </Box>
+              </Box>
+
+              {/* Address skeleton */}
+              <Box sx={{ paddingInline: "16px", marginBottom: "10px" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 1,
+                  }}
+                >
+                  <Skeleton variant="text" width="15%" height={14} />
+                  <Skeleton variant="text" width="60%" height={14} />
+                </Box>
+              </Box>
+
+              {/* Price and area skeleton */}
+              <Box sx={{ paddingInline: "16px", marginBottom: "10px" }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "5px",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                    }}
+                  >
+                    <Skeleton variant="text" width="15%" height={14} />
+                    <Skeleton variant="text" width="25%" height={14} />
+                  </Box>
+                  <Skeleton variant="text" width="30%" height={20} />
+                </Box>
+              </Box>
+
+              {/* Button skeleton */}
+              <Box sx={{ paddingInline: "16px", paddingBottom: "15px" }}>
+                <Skeleton
+                  variant="rectangular"
+                  width="100%"
+                  height={36}
+                  sx={{ borderRadius: 2 }}
+                />
+              </Box>
+            </Card>
+          ))}
+        </Box>
+      ) : wishlistPlots.paginatedPlots &&
       wishlistPlots.paginatedPlots.length === 0 ? (
         <Box sx={{ textAlign: "center", py: 4 }}>
           <Box sx={{ maxWidth: 200, mx: "auto", mb: 2 }}>
@@ -293,7 +441,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
               },
             }}
           >
-            <Agriculture sx={{ mr: 1, fontSize: 20 }} /> 
+            <Agriculture sx={{ mr: 1, fontSize: 20 }} />
             Explore Plots
           </Button>
         </Box>
@@ -417,18 +565,21 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
                   >
                     <Favorite
                       onClick={() => {
-                        handleRemoveFromWishlist(plot._id);
-                        handleToast("Removed from wishlist");
+                        if (!isRemoving) {
+                          handleRemoveFromWishlist(plot._id);
+                          handleToast("Removed from wishlist");
+                        }
                       }}
                       sx={{
                         minWidth: 0,
                         padding: isMobile ? 0.4 : 0.4,
                         backgroundColor: "#ffffff",
                         borderRadius: 2,
-                        opacity: "90%",
-                        cursor: "pointer",
+                        opacity: isRemoving ? "50%" : "90%",
+                        cursor: isRemoving ? "not-allowed" : "pointer",
                         color: "#C91A1A",
                         fontSize: isMobile ? "1.5rem" : "1.5rem",
+                        transition: "all 0.3s ease",
                       }}
                     />
 
@@ -686,6 +837,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
                     ) : (
                       <Button
                         variant="contained"
+                        disabled={isLoadingContact}
                         sx={{
                           backgroundImage: colors.button,
                           width: "100%",
@@ -696,6 +848,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
                             ? size.formLabelMobile
                             : size.formLabel,
                           textTransform: "none",
+                          opacity: isLoadingContact ? 0.7 : 1,
                         }}
                         onClick={() => handleGetContact(plot)}
                       >
@@ -705,7 +858,7 @@ const Wishlist = ({ userData, setUserData, role, handleListPlotPage }) => {
                             marginRight: isMobile ? "4px" : "8px",
                           }}
                         />
-                        {t("getContact")}
+                        {isLoadingContact ? "Loading..." : t("getContact")}
                       </Button>
                     )}
                   </Box>

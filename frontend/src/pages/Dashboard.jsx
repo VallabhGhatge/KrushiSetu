@@ -269,7 +269,7 @@ function ToolbarActionsSearch({
               inputRef={inputRef}
               placeholder={t("searchHere")} // Placeholder text for the search bar
               sx={{
-                width: "140px",
+                width: "100px",
                 display: { xs: "block", md: "none" },
               }} // Adjust the width here
               slotProps={{
@@ -638,7 +638,7 @@ function ToolbarActionsSearch({
             inputRef={inputRef}
             placeholder={t("searchHere")} // Placeholder text for the search bar
             sx={{
-              width: "140px",
+              width: "100px",
               display: { xs: "block", md: "none" },
             }} // Adjust the width here
             slotProps={{
@@ -1815,11 +1815,11 @@ const Dashboard = (props) => {
         branding={{
           logo: (
             <img
-              src={isMobile ? "KrushisetuLogo2.png" :  `${KrushiSetu}`}
+              src={isMobile ? "krushisetuLogomark.png" :  `${KrushiSetu}`}
               alt="logo"
               style={{
                 objectFit: "contain",
-                height: isMobile ? "35px" : "100px", // Optional: adjust height for mobile
+                height: isMobile ? "70px" : "100px", // Optional: adjust height for mobile
               }}
             />
           ),

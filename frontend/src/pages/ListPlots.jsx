@@ -1282,7 +1282,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
                   <Card
                     key={index}
                     sx={{
-                      width: isMobile ? "100%" : "30%",
+                      width: isMobile ? "85%" : "30%",
                       minWidth: isMobile ? "none" : "300px",
                       borderRadius: "30px",
                       background: colors.background,
