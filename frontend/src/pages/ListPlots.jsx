@@ -103,6 +103,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
   const [showBtn, setShowBtn] = useState(true);
   const [showCard, setShowCard] = useState(true);
   const [plots, setPlots] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isSeller, setIsSeller] = useState(false);
   const [isBuyer, setIsBuyer] = useState(false);
   const [filterCategory, setFilterCategory] = useState([]);
@@ -271,6 +272,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
       URI += `&sponsoredHoursRemaining=true`;
     }
 
+    setLoading(true);
     //filter data according to category
     fetch(URI)
       .then((response) => {
@@ -281,10 +283,14 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
         }
       })
       .then((data) => {
-        setPlots(data.paginatedPlots);
+        setPlots(data.paginatedPlots || []);
         setPageData(data);
+        setLoading(false);
       })
-      .catch((error) => console.error(error));
+      .catch((error) => {
+        console.error(error);
+        setLoading(false);
+      });
     setIsModalClosed(false);
     if (showResultsClicked) {
       setShowResultsClicked(false);
@@ -1199,7 +1205,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
                 )}
               </Popper>
             </Box>
-            {navigator.onLine && plots.length === 0 && (
+            {!loading && navigator.onLine && plots.length === 0 && (
               <Box
                 sx={{
                   display: "flex",
@@ -1276,7 +1282,7 @@ const ListPlots = ({ userData, setUserData, handleUpgradePlans }) => {
               margin: "16px",
             }}
           >
-            {plots.length === 0
+            {loading
               ? // Skeleton for placeholder cards
                 Array.from({ length: 6 }).map((_, index) => (
                   <Card
